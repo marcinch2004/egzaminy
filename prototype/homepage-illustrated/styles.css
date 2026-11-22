@@ -1060,15 +1060,162 @@ svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacit
 /* ---------- 08 Końcowe CTA ---------- */
 
 .final { position: relative; overflow: hidden; }
-.final__circle {
+.final__visual {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  justify-items: start;
+  margin: calc(var(--sp) * .55) 0 0 var(--m);
+  width: min(72vw, 280px);
   pointer-events: none;
-  width: 220px; margin: calc(var(--sp) * .8) 0 -24px var(--m); overflow: visible;
+}
+.final__circle {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 .final__track { fill: none; stroke: var(--rule); stroke-width: 1.5; }
-.final__ticks line { stroke: var(--ink); stroke-width: 1; opacity: .5; }
+.final__arc {
+  fill: none;
+  stroke: var(--cobalt);
+  stroke-width: 4;
+  stroke-linecap: round;
+  /* dashoffset is driven by JS (inline style) */
+  stroke-dasharray: 100;
+}
+.final__ticks line {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-linecap: round;
+  opacity: .5;
+  /* Idle ticks stay fully drawn; grow/color only when .is-on */
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+}
 .final__ticks line.major { stroke-width: 1.5; opacity: .8; }
+.final__ticks line.is-on {
+  stroke: var(--cobalt);
+  stroke-width: 2;
+  opacity: 1;
+  stroke-dasharray: var(--tick-len);
+  stroke-dashoffset: 0;
+  animation: final-tick-grow var(--final-tick-grow-ms, .28s) ease-out both;
+}
+@keyframes final-tick-grow {
+  from { stroke-dashoffset: var(--tick-len); }
+  to { stroke-dashoffset: 0; }
+}
 .final__point { fill: var(--cobalt); }
-.final__copy { position: relative; }
+.final__value {
+  fill: #fff;
+  font: 700 18px/1 var(--sans);
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  user-select: none;
+}
+.final__tip-bounce {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.final__tip.is-bounce .final__tip-bounce {
+  animation: final-tip-bounce var(--final-bounce-ms, .75s) cubic-bezier(.34, 1.56, .64, 1) both;
+}
+@keyframes final-tip-bounce {
+  0%   { transform: scale(0); }
+  45%  { transform: scale(1.28); }
+  65%  { transform: scale(.88); }
+  82%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+.final__art {
+  position: relative;
+  grid-area: 1 / 1;
+  z-index: 1;
+  margin: 0;
+  width: 48%;
+  justify-self: center;
+  align-self: end;
+  margin-bottom: 14%;
+}
+/* Same cobalt star clip as .how__plan-star — appears after dial finishes */
+.final__star {
+  --final-star-opacity: 1;
+  position: absolute;
+  z-index: 2;
+  width: 20%;
+  aspect-ratio: 1;
+  background: var(--cobalt);
+  clip-path: polygon(
+    50% 0%,
+    61% 35%,
+    98% 35%,
+    68% 57%,
+    79% 91%,
+    50% 70%,
+    21% 91%,
+    32% 57%,
+    2% 35%,
+    39% 35%
+  );
+  transform: translate(-50%, 0) scale(0.6);
+  transform-origin: center center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+.final__star--1 {
+  left: 32%;
+  top: -18%;
+  --final-star-opacity: .8;
+  scale: .7;
+  --final-star-hover-ms: 4.2s;
+  --final-star-appear-delay: 0s;
+}
+.final__star--2 {
+  left: 52%;
+  top: -22%;
+  --final-star-hover-ms: 3.4s;
+  --final-star-appear-delay: .12s;
+}
+.final__star--3 {
+  left: 64%;
+  top: -14%;
+  --final-star-opacity: .6;
+  scale: .6;
+  --final-star-hover-ms: 3.9s;
+  --final-star-appear-delay: .24s;
+}
+.final.is-complete .final__star {
+  visibility: visible;
+  animation:
+    final-star-appear .45s ease-out var(--final-star-appear-delay, 0s) both,
+    final-star-hover var(--final-star-hover-ms, 3.6s) ease-in-out calc(var(--final-star-appear-delay, 0s) + .45s) infinite;
+}
+@keyframes final-star-appear {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12%) scale(0.4);
+  }
+  to {
+    opacity: var(--final-star-opacity);
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+@keyframes final-star-hover {
+  0%, 100% { transform: translate(-50%, 0); }
+  25% { transform: translate(-50%, -16%); }
+  50% { transform: translate(-50%, -8%); }
+  75% { transform: translate(-50%, -20%); }
+}
+.final__art-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scaleX(-1); /* faces left, toward the section copy */
+}
+.final__copy { position: relative; z-index: 1; }
 @media (max-width: 1099px) { .final .idx .g { display: none; } }
 .final__copy .lead { margin-top: 28px; }
 .final__copy .cta { margin-top: 40px; }
@@ -1077,14 +1224,30 @@ svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacit
 @media (max-width: 699px) {
   .final .wrap.grid { padding-top: 40px; }
   .final .btn--large { padding: 17px 22px 17px 28px; font-size: 1.0625rem; }
+  .final__visual { width: min(78vw, 240px); margin-top: 28px; }
 }
 @media (min-width: 700px) {
   .final__copy { grid-column: 1 / 9; }
-  .final__circle { position: absolute; margin: 0; width: 640px; right: -260px; top: 50%; transform: translateY(-50%); }
+  /* Match pre-illustration dial scale; art stays stacked inside the visual */
+  .final__visual {
+    position: absolute;
+    margin: 0;
+    right: -260px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 640px;
+  }
+  .final__art {
+    width: 36%;
+    margin-bottom: 18%;
+  }
 }
 @media (min-width: 1100px) {
   .final__copy { grid-column: 3 / 9; }
-  .final__circle { width: min(54vw, 780px); right: max(-14vw, -220px); }
+  .final__visual {
+    width: min(54vw, 780px);
+    right: max(-14vw, -220px);
+  }
 }
 
 /* ---------- Motion ---------- */

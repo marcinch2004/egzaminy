@@ -112,7 +112,7 @@ import {
     });
   }
 
-  /* ---------- 02 · Readiness ring + area bars (rAF draw, once on scroll) ---------- */
+  /* ---------- 02 · Readiness ring + area bars (replay on each enter) ---------- */
 
   function cubicBezierEase(x1, y1, x2, y2) {
     const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
@@ -130,6 +130,31 @@ import {
       }
       return sampleY(t);
     };
+  }
+
+  /** Replay `onEnter` every time `el` enters the viewport; `onLeave` when it exits. */
+  function observeViewportReplay(el, { onEnter, onLeave, threshold = 0.2, rootMargin = "0px" } = {}) {
+    let visible = false;
+    const setVisible = (next) => {
+      if (next === visible) return;
+      visible = next;
+      if (visible) onEnter();
+      else onLeave();
+    };
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        const en = entries.find((e) => e.target === el) || entries[0];
+        if (!en) return;
+        setVisible(en.isIntersecting);
+      }, { threshold, rootMargin });
+      io.observe(el);
+    }
+
+    // Initial state (covers load already in view / no IO).
+    const rect = el.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    if (vh > 0 && rect.top < vh && rect.bottom > 0) setVisible(true);
   }
 
   function initRing() {
@@ -159,17 +184,23 @@ import {
       });
     };
 
-    const finish = () => {
-      setProgress(1, () => 1);
-      result.classList.add("is-drawn");
+    let runId = 0;
+    let raf = 0;
+
+    const reset = () => {
+      runId += 1;
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      result.classList.remove("is-drawn");
+      setProgress(0, () => 0);
     };
 
     const play = () => {
-      // Always tween on scroll. GNOME enable-animations=false makes Chromium
-      // report prefers-reduced-motion even when a11y reduced-motion is off.
+      const id = ++runId;
       result.classList.add("is-drawn");
       const t0 = performance.now();
       const tick = (now) => {
+        if (id !== runId) return;
         const elapsed = now - t0;
         const ringT = ease(Math.min(1, elapsed / duration));
         setProgress(ringT, (i) => {
@@ -177,52 +208,19 @@ import {
           return ease(local);
         });
         if (elapsed < duration + areaRows.length * barStaggerMs) {
-          requestAnimationFrame(tick);
+          raf = requestAnimationFrame(tick);
         } else {
-          finish();
+          setProgress(1, () => 1);
         }
       };
-      requestAnimationFrame(tick);
+      raf = requestAnimationFrame(tick);
     };
 
-    let started = false;
-    const start = () => {
-      if (started) return;
-      started = true;
-      play();
-    };
-
-    const inView = () => {
-      const rect = result.getBoundingClientRect();
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      if (rect.height <= 0 || vh <= 0) return false;
-      const visible = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
-      return visible / Math.min(rect.height, vh) >= 0.25;
-    };
-
-    if (inView()) {
-      start();
-      return;
-    }
-
-    const onScroll = () => {
-      if (!inView()) return;
-      start();
-      window.removeEventListener("scroll", onScroll, true);
-      if (io) io.disconnect();
-    };
-    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
-
-    let io = null;
-    if ("IntersectionObserver" in window) {
-      io = new IntersectionObserver((entries) => {
-        if (!entries.some((en) => en.isIntersecting)) return;
-        start();
-        io.disconnect();
-        window.removeEventListener("scroll", onScroll, true);
-      }, { threshold: 0.25 });
-      io.observe(result);
-    }
+    observeViewportReplay(result, {
+      threshold: 0.25,
+      onEnter: play,
+      onLeave: reset
+    });
   }
 
   /* ---------- 03 · Skills map (illustrative data) ---------- */
@@ -430,11 +428,181 @@ import {
     mq.addEventListener("change", render);
   }
 
-  /* ---------- 08 · Empty circle ---------- */
+  /* ---------- 08 · Final circle (replay on each enter) ---------- */
+  // Tweak these to experiment with the final CTA dial animation.
+  const FINAL = {
+    targetPercent: 88,       // arc / number end value (0–100)
+    drawMs: 3200,            // 0 → target draw duration
+    bounceMs: 750,           // tip bounce at 0%
+    startDelayMs: 1000,      // pause at 0% after bounce, before draw
+    tickGrowMs: 280,         // tick line grow-in when tip reaches it
+    tickCount: 50,
+    tickRadius: 262,
+    tickMinorLen: 7,
+    tickMajorLen: 18,
+    tickMajorEvery: 5,
+    ringCx: 300,
+    ringCy: 300,
+    ringR: 250,
+    ease: [0.3, 0.7, 0.2, 1]
+  };
 
   function initFinal() {
-    const g = document.querySelector(".final__ticks");
-    if (g) drawTicks(g, { cx: 300, cy: 300, r: 262, count: 50, minor: 7, major: 18, majorEvery: 5 });
+    const section = document.querySelector(".final");
+    const svg = document.querySelector(".final__circle");
+    const arc = svg && svg.querySelector(".final__arc");
+    const tip = svg && svg.querySelector(".final__tip");
+    const valueLabel = svg && svg.querySelector(".final__value");
+    if (!section || !svg || !arc || !tip || !valueLabel) return;
+
+    const {
+      targetPercent,
+      drawMs,
+      bounceMs,
+      startDelayMs,
+      tickGrowMs,
+      tickCount,
+      tickRadius,
+      tickMinorLen,
+      tickMajorLen,
+      tickMajorEvery,
+      ringCx: CX,
+      ringCy: CY,
+      ringR: R,
+      ease: easePts
+    } = FINAL;
+
+    const ease = cubicBezierEase(...easePts);
+    svg.style.setProperty("--final-bounce-ms", `${bounceMs}ms`);
+    svg.style.setProperty("--final-tick-grow-ms", `${tickGrowMs}ms`);
+
+    const tickGroup = svg.querySelector(".final__ticks");
+    if (!tickGroup) return;
+
+    // Same clock positions as drawTicks (i=0 at 12 o'clock, clockwise).
+    for (let i = 0; i < tickCount; i++) {
+      const isMajor = i % tickMajorEvery === 0;
+      const a = (i / tickCount) * Math.PI * 2 - Math.PI / 2;
+      const len = isMajor ? tickMajorLen : tickMinorLen;
+      const line = el("line", {
+        x1: CX + Math.cos(a) * tickRadius,
+        y1: CY + Math.sin(a) * tickRadius,
+        x2: CX + Math.cos(a) * (tickRadius + len),
+        y2: CY + Math.sin(a) * (tickRadius + len),
+        "data-i": String(i),
+        class: isMajor ? "major" : ""
+      }, tickGroup);
+      line.style.setProperty("--tick-len", String(len));
+    }
+    const tickLines = [...tickGroup.querySelectorAll("line")];
+
+    // pathLength=100: dashoffset 100 = hidden; 100-target = target% shown.
+    arc.style.strokeDasharray = "100";
+    arc.style.strokeDashoffset = "100";
+
+    let runId = 0;
+    let raf = 0;
+    let timers = [];
+    let lastLit = -1;
+
+    const clearTimers = () => {
+      for (const { id, resolve } of timers) {
+        clearTimeout(id);
+        resolve();
+      }
+      timers = [];
+    };
+
+    const wait = (ms) =>
+      new Promise((resolve) => {
+        const id = setTimeout(resolve, ms);
+        timers.push({ id, resolve });
+      });
+
+    const setProgress = (t) => {
+      const shown = targetPercent * Math.max(0, Math.min(1, t));
+      const n = Math.round(shown);
+      arc.style.strokeDashoffset = String(100 - shown);
+      const a = -Math.PI / 2 + (shown / 100) * Math.PI * 2;
+      tip.setAttribute(
+        "transform",
+        `translate(${CX + Math.cos(a) * R} ${CY + Math.sin(a) * R})`
+      );
+      valueLabel.textContent = String(n);
+
+      // Light tick i when shown + 0.001 >= (i / tickCount) * 100.
+      const litThrough = Math.min(
+        tickCount - 1,
+        Math.floor(((shown + 0.001) / 100) * tickCount)
+      );
+      if (litThrough > lastLit) {
+        for (let i = lastLit + 1; i <= litThrough; i++) {
+          tickLines[i].classList.add("is-on");
+        }
+      } else if (litThrough < lastLit) {
+        for (let i = litThrough + 1; i <= lastLit; i++) {
+          tickLines[i].classList.remove("is-on");
+        }
+      }
+      lastLit = litThrough;
+    };
+
+    const reset = () => {
+      runId += 1;
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      clearTimers();
+      tip.classList.remove("is-bounce");
+      section.classList.remove("is-complete");
+      setProgress(0);
+    };
+
+    const playBounce = (id) =>
+      new Promise((resolve) => {
+        if (id !== runId) return resolve();
+        tip.classList.remove("is-bounce");
+        void tip.getBoundingClientRect();
+        tip.classList.add("is-bounce");
+        const timerId = setTimeout(() => {
+          if (id === runId) tip.classList.remove("is-bounce");
+          resolve();
+        }, bounceMs);
+        timers.push({ id: timerId, resolve });
+      });
+
+    const play = async () => {
+      const id = ++runId;
+      section.classList.remove("is-complete");
+      setProgress(0);
+      await playBounce(id);
+      if (id !== runId) return;
+      await wait(startDelayMs);
+      if (id !== runId) return;
+      await new Promise((resolve) => {
+        const t0 = performance.now();
+        const tick = (now) => {
+          if (id !== runId) return resolve();
+          const t = ease(Math.min(1, (now - t0) / drawMs));
+          setProgress(t);
+          if (t < 1) {
+            raf = requestAnimationFrame(tick);
+            return;
+          }
+          setProgress(1);
+          resolve();
+        };
+        raf = requestAnimationFrame(tick);
+      });
+      if (id !== runId) return;
+      section.classList.add("is-complete");
+    };
+
+    observeViewportReplay(section, {
+      threshold: 0.15,
+      rootMargin: "40px 0px",
+      onEnter: play,
+      onLeave: reset
+    });
   }
 
   initTask();

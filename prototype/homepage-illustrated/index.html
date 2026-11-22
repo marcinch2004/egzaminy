@@ -410,11 +410,35 @@
 
 <!-- 08 · Końcowe CTA -->
 <section class="sec final" id="start" aria-labelledby="final-title">
-  <svg class="final__circle" viewBox="0 0 600 600" aria-hidden="true">
-    <g class="final__ticks"></g>
-    <circle cx="300" cy="300" r="250" class="final__track"/>
-    <circle cx="300" cy="50" r="11" class="final__point"/>
-  </svg>
+  <div class="final__visual" aria-hidden="true">
+    <svg class="final__circle" viewBox="0 0 600 600">
+      <g class="final__ticks"></g>
+      <circle cx="300" cy="300" r="250" class="final__track"/>
+      <!-- Start at 12 o'clock, grow clockwise (pathLength dash). -->
+      <g transform="rotate(-90 300 300)">
+        <circle cx="300" cy="300" r="250" class="final__arc" pathLength="100"/>
+      </g>
+      <g class="final__tip" transform="translate(300 50)">
+        <g class="final__tip-bounce">
+          <circle class="final__point" cx="0" cy="0" r="21"/>
+          <text class="final__value" x="0" y="0" text-anchor="middle" dominant-baseline="central">0</text>
+        </g>
+      </g>
+    </svg>
+    <figure class="final__art">
+      <span class="final__star final__star--1" aria-hidden="true"></span>
+      <span class="final__star final__star--2" aria-hidden="true"></span>
+      <span class="final__star final__star--3" aria-hidden="true"></span>
+      <img
+        class="final__art-img"
+        src="illustrations/student-desk-diagnosis.png"
+        width="824"
+        height="960"
+        alt=""
+        decoding="async"
+      >
+    </figure>
+  </div>
   <div class="wrap grid ruled">
     <div class="idx">
       <span class="idx__num">08</span>
