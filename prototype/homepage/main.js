@@ -108,31 +108,131 @@
     });
   }
 
-  /* ---------- 02 · Readiness ring ---------- */
+  /* ---------- 02 · Readiness ring + area bars (rAF draw, once on scroll) ---------- */
+
+  function cubicBezierEase(x1, y1, x2, y2) {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const sampleX = (t) => ((ax * t + bx) * t + cx) * t;
+    const sampleY = (t) => ((ay * t + by) * t + cy) * t;
+    const sampleDX = (t) => (3 * ax * t + 2 * bx) * t + cx;
+    return (x) => {
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const xEst = sampleX(t) - x;
+        const dx = sampleDX(t);
+        if (Math.abs(xEst) < 1e-5 || Math.abs(dx) < 1e-5) break;
+        t -= xEst / dx;
+      }
+      return sampleY(t);
+    };
+  }
 
   function initRing() {
-    const ring = document.querySelector(".ring");
-    if (!ring) return;
-    const value = Number(ring.dataset.value);
-    drawTicks(ring.querySelector(".ring__ticks"), { cx: 160, cy: 160, r: 142, count: 50, minor: 5, major: 12, majorEvery: 5 });
+    const result = document.querySelector("figure.result");
+    const ring = result && result.querySelector(".ring");
+    if (!result || !ring) return;
 
-    const a = (value / 100) * Math.PI * 2 - Math.PI / 2;
-    const end = ring.querySelector(".ring__end");
-    end.setAttribute("cx", 160 + Math.cos(a) * 128);
-    end.setAttribute("cy", 160 + Math.sin(a) * 128);
+    const value = Number(ring.dataset.value) || 0;
+    const cx = 160;
+    const cy = 160;
+    const r = 128;
+    const duration = 1100;
+    const barStaggerMs = 100;
+    const ease = cubicBezierEase(0.3, 0.7, 0.2, 1);
+
+    drawTicks(ring.querySelector(".ring__ticks"), {
+      cx, cy, r: 142, count: 50, minor: 5, major: 12, majorEvery: 5
+    });
 
     const arc = ring.querySelector(".ring__arc");
-    const draw = () => {
-      arc.style.strokeDashoffset = String(100 - value);
-      ring.classList.add("is-drawn");
+    const end = ring.querySelector(".ring__end");
+    const num = ring.querySelector(".ring__num");
+    const areaRows = [...result.querySelectorAll(".result__areas .areas li")].map((li) => ({
+      li,
+      target: Number(li.style.getPropertyValue("--v")) || 0,
+      label: li.querySelector("b")
+    }));
+
+    const setProgress = (ringT, barTFor) => {
+      const current = value * ringT;
+      arc.style.strokeDashoffset = String(100 - current);
+      const a = (current / 100) * Math.PI * 2 - Math.PI / 2;
+      end.setAttribute("cx", String(cx + Math.cos(a) * r));
+      end.setAttribute("cy", String(cy + Math.sin(a) * r));
+      num.textContent = `${Math.round(current)}%`;
+      areaRows.forEach(({ li, target, label }, i) => {
+        const t = barTFor(i);
+        const shown = Math.round(target * t);
+        li.style.setProperty("--shown", String(shown));
+        if (label) label.textContent = `${shown}%`;
+      });
     };
 
-    if (reduceMotion || !("IntersectionObserver" in window)) { draw(); return; }
-    arc.style.transition = "stroke-dashoffset 1.1s cubic-bezier(.3,.7,.2,1)";
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((en) => en.isIntersecting)) { draw(); io.disconnect(); }
-    }, { threshold: 0.45 });
-    io.observe(ring);
+    const finish = () => {
+      setProgress(1, () => 1);
+      result.classList.add("is-drawn");
+    };
+
+    const play = () => {
+      result.classList.add("is-drawn");
+      const t0 = performance.now();
+      const tick = (now) => {
+        const elapsed = now - t0;
+        const ringT = ease(Math.min(1, elapsed / duration));
+        setProgress(ringT, (i) => {
+          const local = Math.min(1, Math.max(0, (elapsed - i * barStaggerMs) / duration));
+          return ease(local);
+        });
+        if (elapsed < duration + areaRows.length * barStaggerMs) {
+          requestAnimationFrame(tick);
+        } else {
+          finish();
+        }
+      };
+      requestAnimationFrame(tick);
+    };
+
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      play();
+    };
+
+    const inView = () => {
+      const rect = result.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      if (rect.height <= 0 || vh <= 0) return false;
+      const visible = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
+      return visible / Math.min(rect.height, vh) >= 0.25;
+    };
+
+    setProgress(0, () => 0);
+
+    if (inView()) {
+      start();
+      return;
+    }
+
+    const onScroll = () => {
+      if (!inView()) return;
+      start();
+      window.removeEventListener("scroll", onScroll, true);
+      if (io) io.disconnect();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
+
+    let io = null;
+    if ("IntersectionObserver" in window) {
+      io = new IntersectionObserver((entries) => {
+        if (!entries.some((en) => en.isIntersecting)) return;
+        start();
+        io.disconnect();
+        window.removeEventListener("scroll", onScroll, true);
+      }, { threshold: 0.25 });
+      io.observe(result);
+    }
   }
 
   /* ---------- 03 · Skills map (illustrative data) ---------- */

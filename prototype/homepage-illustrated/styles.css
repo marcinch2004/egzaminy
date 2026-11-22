@@ -33,11 +33,6 @@
   --h2: clamp(2rem, 1.25rem + 2.5vw, 3.5rem);
   --h2-xl: clamp(2.25rem, 1.2rem + 3.6vw, 4.6rem);
 
-  /* ——— Result draw (ring + area bars) ——— */
-  --result-draw-duration: 1.1s;
-  --result-draw-ease: cubic-bezier(0.3, 0.7, 0.2, 1);
-  --result-bar-stagger: 0.1s;
-
   /* ——— How figure: sizes (scale with --how-student-w) ——— */
   --how-student-w: 168px;
   --how-bar-w: 30px;
@@ -714,6 +709,10 @@ img, svg { display: block; }
   }
 }
 
+.trousers-bgr {
+  fill: var(--paper);
+}
+
 /* diagnostic result specimen */
 .result {
   margin-top: 72px;
@@ -725,17 +724,6 @@ img, svg { display: block; }
 }
 .result__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 16px 0; }
 .result__score { padding-top: 12px; }
-@property --ring-shown {
-  syntax: "<integer>";
-  inherits: true;
-  initial-value: 0;
-}
-@property --shown {
-  syntax: "<integer>";
-  inherits: true;
-  initial-value: 0;
-}
-
 .ring {
   --ring-shown: 0;
   position: relative;
@@ -775,13 +763,6 @@ img, svg { display: block; }
 }
 .ring__label { max-width: 13ch; font: 500 .875rem/1.3 var(--sans); color: var(--ink-2); }
 
-.result.is-drawn .ring {
-  animation: result-ring-grow var(--result-draw-duration) var(--result-draw-ease) forwards;
-}
-@keyframes result-ring-grow {
-  to { --ring-shown: var(--ring-value); }
-}
-
 .result__read { margin-top: 28px; max-width: 26rem; }
 .result__verdict { font: 700 1.625rem/1.15 var(--sans); letter-spacing: -.02em; }
 .result__text { margin-top: 8px; }
@@ -814,25 +795,6 @@ img, svg { display: block; }
 .areas [data-state="good"] { --c: var(--c-good); }
 .areas [data-state="mid"] { --c: var(--c-mid); }
 .areas [data-state="rep"] { --c: var(--c-rep); }
-
-.result.is-drawn .areas li {
-  animation: result-area-grow var(--result-draw-duration) var(--result-draw-ease) forwards;
-  animation-delay: calc(var(--i, 0) * var(--result-bar-stagger));
-}
-@keyframes result-area-grow {
-  to { --shown: var(--v); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .result.is-drawn .ring {
-    animation: none;
-    --ring-shown: var(--ring-value);
-  }
-  .result.is-drawn .areas li {
-    animation: none;
-    --shown: var(--v);
-  }
-}
 
 .glyph { display: inline-block; flex: none; width: 14px; height: 14px; border-radius: 50%; }
 .glyph--good { background: var(--c-good); }

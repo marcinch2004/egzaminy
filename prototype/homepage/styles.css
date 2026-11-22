@@ -473,7 +473,7 @@ img, svg { display: block; }
   transform: rotate(-90deg); transform-origin: 160px 160px;
 }
 .ring__end { fill: var(--cobalt); stroke: var(--raised); stroke-width: 4; opacity: 0; }
-.ring.is-drawn .ring__end { opacity: 1; transition: opacity .3s ease .9s; }
+.result.is-drawn .ring__end { opacity: 1; }
 .ring__ticks line { stroke: var(--ink); stroke-width: 1; }
 .ring__ticks line.major { stroke-width: 1.5; }
 .ring__value {
@@ -498,6 +498,7 @@ img, svg { display: block; }
 .result__areas { margin-top: 36px; display: grid; gap: 28px; }
 .group__title { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; font: 700 1rem/1.2 var(--sans); }
 .areas li {
+  --shown: 0;
   display: grid; grid-template-columns: minmax(0, 1fr) 30% 3em; align-items: center; gap: 14px;
   padding: 9px 0; border-top: 1px solid var(--rule);
   font-family: var(--sans);
@@ -505,7 +506,7 @@ img, svg { display: block; }
 .areas span { font-size: 1rem; font-weight: 500; line-height: 1.3; }
 .areas i {
   height: 6px; border-radius: 3px;
-  background: linear-gradient(90deg, var(--c) calc(var(--v) * 1%), color-mix(in srgb, var(--ink) 9%, transparent) 0);
+  background: linear-gradient(90deg, var(--c) calc(var(--shown) * 1%), color-mix(in srgb, var(--ink) 9%, transparent) 0);
 }
 .areas b { font-size: .9375rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
 .areas [data-state="good"] { --c: var(--c-good); }
@@ -787,9 +788,3 @@ svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacit
   .final__circle { width: min(54vw, 780px); right: max(-14vw, -220px); }
 }
 
-/* ---------- Motion ---------- */
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; animation: none !important; }
-}
