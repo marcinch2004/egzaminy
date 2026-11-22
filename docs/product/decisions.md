@@ -1,0 +1,48 @@
+# Product decisions
+
+Lightweight log of product choices that are not full ADRs.
+Record lasting architecture or system trade-offs in `docs/adr/` instead.
+
+## How to add an entry
+
+Newest first. Each entry: date, decision, context, and consequences.
+
+## Log
+
+### 2026-11-17 — Token `--cobalt-30` replaces translucent cobalt mix
+
+- **Decision:** Design system uses opaque `--cobalt-30: #B7BBE3` instead of `color-mix(in srgb, var(--cobalt) 30%, transparent)`.
+- **Context:** Transparent mixes depend on whatever sits behind; illustration direction already defines light cobalt as 30% cobalt flattened onto paper (`#B7BBE3`).
+- **Consequences:** Tokens in `prototype/homepage/styles.css`, `prototype/homepage-illustrated/styles.css`, and `docs/design/design-direction.md`. Prefer `--cobalt-30` for UI fills/strokes that previously used the 30% mix.
+
+### 2026-11-17 — Prototype: global `prefers-reduced-motion` kill deferred
+
+- **Decision:** In `prototype/homepage-illustrated/`, temporarily remove the global CSS rule that set `animation: none !important` / `transition: none !important` under `prefers-reduced-motion`, so illustration loops (e.g. how-section plan bars) are easy to review on a test site.
+- **Context:** The hard-stop hid CSS bar animations while SVG-in-`<img>` accents still moved; this is a review/prototype surface, not production.
+- **Consequences:** Restore before public launch. Checklist: `prototype/homepage-illustrated/LAUNCH-CHECKLIST.md`.
+
+### 2026-11-16 — Kierunek ilustracji figuratywnych: skill `illustration-direction`
+
+- **Decision:** Ilustracje figuratywne (uczeń, rodzic, biurko, książki) rysujemy według `.cursor/skills/illustration-direction/` na podstawie trzech referencji z `docs/design/illustration-references/`. Paleta: tusz `#16181D`, kobalt `#2B3FD6` i jasny kobalt = 30% kobaltu spłaszczone do kryjącego koloru na deklarowanym tle (papier → `#B7BBE3`, raised → `#BDC2EC`, biel → `#BFC5F3`); skóra w kolorze tła. Tylko jasne tła. Ręcznie budowane SVG z prostych kształtów — bez autotracingu.
+- **Context:** Wcześniejsze próby (`prototype/illustration-svg/` — autotracing, `prototype/illustration-sketches/`) nie oddawały stylu referencji. Przy 30% przezroczystości jasny kobalt znika na kobalcie i brudzi się na tuszu, więc właściciel wybrał kolor spłaszczony do tła.
+- **Consequences:** Każde SVG deklaruje tło (`data-bg`) i używa pasującego odcienia. Szwy między kształtami w tym samym kolorze to przerwa w kolorze tła, nie linia tuszu. Skill obsługuje SVG (ręcznie budowane) i PNG (model generujący obrazy) przy jednym języku wizualnym w `SKILL.md`; gdy zadanie nie określa formatu, agent pyta. PNG jest sprawdzany i dociągany do palety skryptem `scripts/raster_palette.py`; bez narzędzia do generowania agent oddaje gotowy prompt, nie obraz. Decyzja nie zmienia statusu homepage: postaci nadal poza specyfikacją (`design-direction.md` §14) do decyzji właściciela.
+
+### 2026-11-15 — Kierunek wizualny homepage: „Punkt, linia, okrąg”; referencje z `docs/design/references/`
+
+- **Decision:** Obowiązujący design homepage to `prototype/homepage/` (system „Punkt, linia, okrąg”: papier + tusz + kobalt, widoczna siatka z kolumną indeksu, geometria punktu/linii/okręgu). Jedynymi referencjami wizualnymi są pliki w `docs/design/references/` (ASP Warszawa = forma; ekrany aplikacji egzaminy.net = treść okazów produktu). Wycofano kierunek v3.0 „Warm Editorial Learning” i referencje Easy Study / Twin / E-lab.
+- **Context:** Dokumenty v3.0 opisywały inny, ciepły pastelowy kierunek i wskazywały nieistniejący plik `easy-study-reference.jpg`, a prototyp zrealizowano w innym systemie. Właściciel uznał prototyp za finalny design.
+- **Consequences:** `docs/design/design-direction.md` i `docs/design/visual-references.md` przepisane do v4.0 na podstawie kodu prototypu (tokeny, siatka, typografia, komponenty, sekcje). Stare wersje w `docs/design/archive/`. `prototype/homepage-illustrated/` pozostaje eksperymentem bez statusu specyfikacji. Otwarte: mikrocopy demo spoza `homepage-content.md`, niepodłączone linki, lokalne hostowanie fontów, linki prawne w footerze, ciągła animacja na mapie.
+
+### 2026-11-15 — Self-hosted CMP + GA4; raport e-mail jako wiadomość usługowa
+
+- **Decision:** Na start wdrażamy lekki self-hosted baner zgód cookies + Google Consent Mode v2 (Plan B: Cookiebot/Osano). Marketing cookies nie w v1. Tygodniowy raport postępów dla rodzica traktujemy jako wiadomość usługową (część umowy/usługi), nie marketing.
+- **Context:** Finalizacja PP/Regulaminu i plan pomiaru (cookies + GA4); firma/operator jeszcze nieustalone; mały zespół; łatwiejsze wdrożenie bez konta u vendora CMP.
+- **Consequences:** Specyfikacja w `docs/privacy policy and terms of service/cookies-ga4-wdrozenie.md`. PP i Regulamin opisują kategorie cookies, GA4 po zgodzie oraz wiadomości usługowe. Nie włączać produkcyjnego GA4 bez CMP.
+
+<!-- Example:
+### YYYY-MM-DD — Short decision title
+
+- **Decision:** …
+- **Context:** …
+- **Consequences:** …
+-->

@@ -1,0 +1,13 @@
+---
+description: Legal drafting and review constraints for egzaminy.net
+globs: docs/legal/**
+alwaysApply: false
+---
+
+# Legal documents
+
+- Draft and review only. Never present AI output as professional legal clearance.
+- Prefer official primary sources (statutes, regulations, regulator guidance) over secondary blogs.
+- When reviewing privacy policy, terms, cookie notices, or similar, use `/legal-document-review`.
+- Triangulate: legal requirement, verified application behavior, and document coverage.
+- Do not invent statutes, article numbers, or app behavior. Mark unverified items as unknown.

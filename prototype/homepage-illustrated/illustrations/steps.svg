@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 70 360 210" width="360" height="210">
+  <defs>
+    <pattern id="ht" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <circle cx="2.3" cy="2.3" r="1.05" fill="#2B2238"/>
+    </pattern>
+  </defs>
+
+  <!-- ground, approach route and shadow -->
+  <ellipse cx="214" cy="271" rx="140" ry="5" fill="url(#ht)"/>
+  <path d="M8 270 H 352" fill="none" stroke="#2B2238" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M10 262 C 30 262 46 256 58 246" fill="none" stroke="#2B2238" stroke-width="2.4" stroke-linecap="round" stroke-dasharray=".5 8.5"/>
+
+  <g fill="none" stroke="#2B2238" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- three steps -->
+    <path d="M70 270 V 230 H 200 V 190 H 265 V 150 H 340 V 270 Z" fill="#FFFCF6"/>
+    <path d="M70 270 V 256 H 340 V 270 Z" fill="url(#ht)" stroke="none" opacity=".55"/>
+    <path d="M200 230 V 256 M 265 190 V 256" stroke-width="2"/>
+
+    <!-- step marks: diagnosis ring, practice lines, done -->
+    <circle cx="104" cy="246" r="7" stroke="#EFE4D3" stroke-width="4"/>
+    <path d="M104 239 a 7 7 0 1 1 -6.6 9.3" stroke-width="4"/>
+    <path d="M220 206 H 246 M 220 214 H 240" stroke-width="2"/>
+    <path d="M292 170 l 6 6 l 12 -13" stroke-width="2.6"/>
+
+    <!-- hop arcs: krok po kroku -->
+    <path d="M190 222 C 196 204 208 194 224 184" stroke-dasharray=".5 8.5"/>
+    <path d="M252 184 C 258 166 270 154 286 144" stroke-dasharray=".5 8.5"/>
+
+    <!-- flag on the top step -->
+    <path d="M318 150 V 96"/>
+    <path d="M318 98 L 348 107 L 318 117 Z" fill="#FFFCF6"/>
+    <path d="M318 107 L 348 107 L 318 117 Z" fill="url(#ht)" stroke="none" opacity=".6"/>
+  </g>
+
+  <!-- student on the first step, walking toward the next one -->
+  <g transform="translate(-22 54.5) scale(.78)" fill="none" stroke="#2B2238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="204" cy="227" rx="44" ry="5" fill="url(#ht)" stroke="none"/>
+
+    <path d="M192 146 C 188 168 180 190 170 208 L 184 214 C 194 196 202 176 208 150 Z" fill="#FFFCF6"/>
+    <path d="M192 146 C 188 168 180 190 170 208 L 184 214 C 194 196 202 176 208 150 Z" fill="url(#ht)" stroke="none" opacity=".55"/>
+    <path d="M168 206 C 160 210 156 218 160 224 L 184 225 C 186 220 186 215 184 212 Z" fill="#2B2238"/>
+
+    <path d="M204 148 C 214 168 224 190 230 210 L 244 206 C 238 186 230 164 222 146 Z" fill="#FFFCF6"/>
+    <path d="M228 208 L 244 204 C 254 206 262 214 262 222 C 262 224 260 225 258 225 L 230 225 C 228 220 227 214 228 208 Z" fill="#2B2238"/>
+
+    <path d="M150 98 C 150 90 156 86 164 86 L 182 88 L 182 146 L 160 146 C 153 146 148 141 148 134 Z" fill="#F6D77A"/>
+    <path d="M150 122 L 148 134 C 148 141 153 146 160 146 L 182 146 L 182 126 Z" fill="url(#ht)" stroke="none" opacity=".7"/>
+    <path d="M152 116 H 176"/>
+    <path d="M160 116 v 8"/>
+
+    <path d="M180 86 C 192 80 210 80 222 88 C 230 96 232 122 226 152 L 186 152 C 180 128 176 102 180 86 Z" fill="#FFFCF6"/>
+    <path d="M186 152 L 226 152 L 228 140 C 214 146 198 146 184 140 Z" fill="url(#ht)" stroke="none" opacity=".6"/>
+    <path d="M190 86 C 196 96 210 96 216 86"/>
+    <path d="M186 90 C 196 104 206 118 210 130"/>
+
+    <path d="M214 94 C 228 104 238 118 240 132 L 230 136 C 226 124 216 112 206 104" fill="#FFFCF6"/>
+    <path d="M230 136 C 230 144 240 146 244 140 C 246 136 244 132 240 132"/>
+
+    <!-- head facing forward, toward the steps -->
+    <g transform="matrix(-1 0 0 1 400 0)">
+      <path d="M196 84 L 196 74 M 206 84 L 206 74"/>
+      <circle cx="200" cy="56" r="19" fill="#FFFCF6"/>
+      <path d="M182 54 C 182 40 194 32 206 34 C 218 36 222 48 219 60 C 216 55 212 52 206 52 C 198 51 192 48 188 43 C 186 47 184 51 182 54 Z" fill="#2B2238"/>
+      <path d="M181 58 L 175 64 L 182 66"/>
+      <circle cx="188" cy="58" r="2" fill="#2B2238" stroke="none"/>
+      <path d="M185 70 C 188 71 191 70 193 68"/>
+      <path d="M213 58 C 218 57 219 64 214 65"/>
+    </g>
+  </g>
+</svg>

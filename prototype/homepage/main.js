@@ -1,0 +1,307 @@
+(() => {
+  "use strict";
+
+  const SVG = "http://www.w3.org/2000/svg";
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const el = (name, attrs = {}, parent) => {
+    const node = document.createElementNS(SVG, name);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    if (parent) parent.appendChild(node);
+    return node;
+  };
+
+  /* ---------- Tick scales (result ring, final circle) ---------- */
+
+  function drawTicks(group, { cx, cy, r, count, minor, major, majorEvery }) {
+    for (let i = 0; i < count; i++) {
+      const isMajor = i % majorEvery === 0;
+      const a = (i / count) * Math.PI * 2 - Math.PI / 2;
+      const len = isMajor ? major : minor;
+      el("line", {
+        x1: cx + Math.cos(a) * r, y1: cy + Math.sin(a) * r,
+        x2: cx + Math.cos(a) * (r + len), y2: cy + Math.sin(a) * (r + len),
+        class: isMajor ? "major" : ""
+      }, group);
+    }
+  }
+
+  /* ---------- 01 · Task demo ---------- */
+
+  function initTask() {
+    const form = document.getElementById("task");
+    if (!form) return;
+    const aside = form.closest(".task");
+    const check = document.getElementById("task-check");
+    const hintBtn = document.getElementById("task-hint");
+    const hintCount = document.getElementById("hint-count");
+    const hints = [...document.querySelectorAll("#hints li")];
+    const explain = document.getElementById("explain");
+    const title = document.getElementById("explain-title");
+    const text = document.getElementById("explain-text");
+    const reset = document.getElementById("task-reset");
+    const options = [...form.querySelectorAll(".opt")];
+
+    const CORRECT = "B";
+    const feedback = {
+      A: ["Dlaczego nie A?", "Różnica została podzielona przez nową cenę. Podwyżkę liczymy względem ceny sprzed zmiany: 200 zł z 800 zł to 25%."],
+      B: ["Dobrze — 25%", "Cena wzrosła o 200 zł. Podwyżkę liczymy względem ceny sprzed zmiany: 200 zł z 800 zł to 25%."],
+      C: ["Dlaczego nie C?", "80% to stosunek ceny sprzed zmiany do nowej ceny (800 zł : 1000 zł), a nie wzrost. Cena wzrosła o 200 zł, a 200 zł z 800 zł to 25%."],
+      D: ["Dlaczego nie D?", "200 to wzrost w złotych, a nie w procentach. Podwyżkę liczymy względem ceny sprzed zmiany: 200 zł z 800 zł to 25%."]
+    };
+
+    hints.forEach((li, i) => li.setAttribute("data-n", `Podpowiedź ${i + 1}`));
+    let shown = 0;
+
+    form.addEventListener("change", () => {
+      if (!aside.classList.contains("is-done")) check.disabled = false;
+    });
+
+    hintBtn.addEventListener("click", () => {
+      if (shown >= hints.length) return;
+      hints[shown].hidden = false;
+      shown++;
+      if (shown >= hints.length) {
+        hintBtn.disabled = true;
+        hintCount.textContent = "3/3";
+      } else {
+        hintCount.textContent = `${shown + 1}/3`;
+      }
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const picked = form.querySelector("input:checked");
+      if (!picked) return;
+      const v = picked.value;
+      aside.classList.add("is-done");
+      options.forEach((opt) => {
+        const key = opt.dataset.key;
+        const flag = opt.querySelector(".opt__flag");
+        opt.querySelector("input").disabled = true;
+        if (key === CORRECT) { opt.classList.add("is-right"); flag.textContent = "poprawna"; }
+        if (key === v && v !== CORRECT) { opt.classList.add("is-wrong"); flag.textContent = "wybrana"; }
+      });
+      [title.textContent, text.textContent] = feedback[v];
+      explain.hidden = false;
+      check.disabled = true;
+      hintBtn.disabled = true;
+      explain.focus({ preventScroll: true });
+    });
+
+    reset.addEventListener("click", () => {
+      aside.classList.remove("is-done");
+      options.forEach((opt) => {
+        opt.classList.remove("is-right", "is-wrong");
+        opt.querySelector(".opt__flag").textContent = "";
+        const input = opt.querySelector("input");
+        input.disabled = false;
+        input.checked = false;
+      });
+      hints.forEach((li) => (li.hidden = true));
+      shown = 0;
+      hintCount.textContent = "1/3";
+      hintBtn.disabled = false;
+      check.disabled = true;
+      explain.hidden = true;
+      options[0].querySelector("input").focus();
+    });
+  }
+
+  /* ---------- 02 · Readiness ring ---------- */
+
+  function initRing() {
+    const ring = document.querySelector(".ring");
+    if (!ring) return;
+    const value = Number(ring.dataset.value);
+    drawTicks(ring.querySelector(".ring__ticks"), { cx: 160, cy: 160, r: 142, count: 50, minor: 5, major: 12, majorEvery: 5 });
+
+    const a = (value / 100) * Math.PI * 2 - Math.PI / 2;
+    const end = ring.querySelector(".ring__end");
+    end.setAttribute("cx", 160 + Math.cos(a) * 128);
+    end.setAttribute("cy", 160 + Math.sin(a) * 128);
+
+    const arc = ring.querySelector(".ring__arc");
+    const draw = () => {
+      arc.style.strokeDashoffset = String(100 - value);
+      ring.classList.add("is-drawn");
+    };
+
+    if (reduceMotion || !("IntersectionObserver" in window)) { draw(); return; }
+    arc.style.transition = "stroke-dashoffset 1.1s cubic-bezier(.3,.7,.2,1)";
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((en) => en.isIntersecting)) { draw(); io.disconnect(); }
+    }, { threshold: 0.45 });
+    io.observe(ring);
+  }
+
+  /* ---------- 03 · Skills map (illustrative data) ---------- */
+
+  const STATE_LABEL = { good: "Dobrze poszło", mid: "Warto utrwalić", rep: "Warto powtórzyć" };
+  const NODES = [
+    { name: "Liczby i działania", state: "good" },
+    { name: "Ułamki", state: "mid" },
+    { name: "Procenty", state: "rep" },
+    { name: "Potęgi i pierwiastki", state: "mid" },
+    { name: "Wyrażenia algebraiczne", state: "good" },
+    { name: "Równania", state: "mid" },
+    { name: "Geometria płaska", state: "good" },
+    { name: "Twierdzenie Pitagorasa", state: "rep" },
+    { name: "Bryły", state: "rep" }
+  ];
+  // [foundation, builds-on-it]
+  const EDGES = [[0, 1], [1, 2], [0, 3], [0, 4], [4, 5], [1, 5], [3, 7], [6, 7], [7, 8], [6, 8]];
+  const RETURN = [2, 1]; // difficulty in Procenty → back to Ułamki → forward again
+
+  function buildMap(container, vertical) {
+    container.textContent = "";
+    const n = NODES.length;
+    let W, H, pos, edgePath, returnPath, loopPath;
+
+    if (!vertical) {
+      W = 1440; H = 470;
+      const y = 300, x0 = 110, step = (W - 2 * x0) / (n - 1);
+      pos = NODES.map((_, i) => [x0 + i * step, y]);
+      edgePath = (a, b) => {
+        const [xa] = pos[a], [xb] = pos[b];
+        const rx = (xb - xa) / 2, ry = Math.min(rx * 0.82, 268);
+        return `M${xa} ${y} A${rx} ${ry} 0 0 1 ${xb} ${y}`;
+      };
+      const [xf, xt] = [pos[RETURN[0]][0], pos[RETURN[1]][0]];
+      const rr = (xf - xt) / 2, inset = 20;
+      returnPath = `M${xf - inset} ${y - 6} A${rr - inset} ${rr * 0.42} 0 0 0 ${xt + inset} ${y - 6}`;
+      loopPath = `M${xf} ${y} A${rr} ${rr * 0.46} 0 0 0 ${xt} ${y} A${rr} ${rr * 0.82} 0 0 1 ${xf} ${y}`;
+    } else {
+      W = 360; const top = 70, step = 82, x = 140;
+      H = top + (n - 1) * step + 80;
+      pos = NODES.map((_, i) => [x, top + i * step]);
+      edgePath = (a, b) => {
+        const ya = pos[a][1], yb = pos[b][1];
+        const ry = (yb - ya) / 2, rx = Math.min(ry * 0.62, 118);
+        return `M${x} ${ya} A${rx} ${ry} 0 0 0 ${x} ${yb}`;
+      };
+      const [yf, yt] = [pos[RETURN[0]][1], pos[RETURN[1]][1]];
+      const rr = (yf - yt) / 2, inset = 18;
+      returnPath = `M${x - 6} ${yf - inset} A${rr * 0.34} ${rr - inset} 0 0 1 ${x - 6} ${yt + inset}`;
+      loopPath = `M${x} ${yf} A${rr * 0.36} ${rr} 0 0 1 ${x} ${yt} A${Math.min(rr * 0.62, 118)} ${rr} 0 0 0 ${x} ${yf}`;
+    }
+
+    const svg = el("svg", {
+      viewBox: `0 0 ${W} ${H}`, role: "group",
+      "aria-label": "Przykładowa mapa umiejętności: od podstaw do bardziej złożonych zagadnień"
+    }, container);
+
+    const defs = el("defs", {}, svg);
+    const marker = el("marker", { id: "sm-head", viewBox: "0 0 10 10", refX: "5", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" }, defs);
+    el("path", { d: "M1 1 L5 5 L1 9", class: "sm-arrow" }, marker);
+
+    // axis: foundations → more complex topics
+    if (!vertical) {
+      const ay = H - 22;
+      el("path", { d: `M${pos[0][0]} ${ay} H${pos[n - 1][0]}`, class: "sm-axis-line", "marker-end": "url(#sm-axis-head)" }, svg);
+      el("text", { x: pos[0][0], y: ay - 10, class: "sm-axis" }, svg).textContent = "Podstawy";
+      el("text", { x: pos[n - 1][0], y: ay - 10, class: "sm-axis", "text-anchor": "end" }, svg).textContent = "Bardziej złożone zagadnienia";
+    } else {
+      el("text", { x: pos[0][0] - 12, y: 30, class: "sm-axis" }, svg).textContent = "Podstawy";
+      el("text", { x: pos[0][0] - 12, y: H - 18, class: "sm-axis" }, svg).textContent = "Bardziej złożone zagadnienia";
+    }
+    const ah = el("marker", { id: "sm-axis-head", viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "8", markerHeight: "8", orient: "auto" }, defs);
+    el("path", { d: "M2 1 L9 5 L2 9", class: "sm-axis-line" }, ah);
+
+    // baseline through all nodes
+    const [fx, fy] = pos[0], [lx, ly] = pos[n - 1];
+    el("line", { x1: fx, y1: fy, x2: lx, y2: ly, class: "sm-base" }, svg);
+
+    const edgeEls = EDGES.map(([a, b]) => {
+      const p = el("path", { d: edgePath(a, b), class: "sm-edge" }, svg);
+      p.dataset.a = a; p.dataset.b = b;
+      return p;
+    });
+
+    el("path", { d: returnPath, class: "sm-return", "marker-end": "url(#sm-head)" }, svg);
+
+    if (!reduceMotion) {
+      const runner = el("circle", { r: vertical ? 4.5 : 5.5, class: "sm-runner" }, svg);
+      const anim = el("animateMotion", { dur: "7s", repeatCount: "indefinite", path: loopPath, keyPoints: "0;0;1;1", keyTimes: "0;0.12;0.88;1", calcMode: "linear" }, runner);
+      anim.setAttribute("rotate", "0");
+    }
+
+    const labelEls = [];
+    NODES.forEach((node, i) => {
+      const [x, y] = pos[i];
+      const g = el("g", {
+        class: "sm-node", tabindex: "0", role: "img",
+        "data-state": node.state, transform: `translate(${x} ${y})`,
+        "aria-label": `${node.name} — ${STATE_LABEL[node.state]}`
+      }, svg);
+      el("circle", { r: 26, class: "hit" }, g);
+      el("circle", { r: 19, class: "halo" }, g);
+      el("circle", { r: 12, class: "disc" }, g);
+      if (node.state === "mid") el("path", { d: "M-10.75 0 A10.75 10.75 0 0 0 10.75 0 Z", class: "half" }, g);
+
+      let label;
+      if (!vertical) {
+        label = el("text", { x, y: y + 46, "text-anchor": "middle", class: "sm-label" }, svg);
+        const words = node.name.split(" ");
+        const lines = node.name.length > 12 && words.length > 1
+          ? [words.slice(0, Math.ceil(words.length / 2)).join(" "), words.slice(Math.ceil(words.length / 2)).join(" ")]
+          : [node.name];
+        lines.forEach((line, li) => {
+          el("tspan", { x, dy: li === 0 ? 0 : 21 }, label).textContent = line;
+        });
+      } else {
+        label = el("text", { x: x + 28, y: y + 5, class: "sm-label" }, svg);
+        label.textContent = node.name;
+      }
+      label.setAttribute("aria-hidden", "true");
+      labelEls.push(label);
+
+      const on = () => {
+        svg.classList.add("has-focus");
+        g.classList.add("is-on");
+        label.classList.add("is-on");
+        edgeEls.forEach((p) => p.classList.toggle("is-on", +p.dataset.a === i || +p.dataset.b === i));
+      };
+      const off = () => {
+        svg.classList.remove("has-focus");
+        g.classList.remove("is-on");
+        label.classList.remove("is-on");
+        edgeEls.forEach((p) => p.classList.remove("is-on"));
+      };
+      g.addEventListener("mouseenter", on);
+      g.addEventListener("mouseleave", off);
+      g.addEventListener("focus", on);
+      g.addEventListener("blur", off);
+    });
+  }
+
+  function initMap() {
+    const container = document.getElementById("skill-map");
+    if (!container) return;
+
+    const list = document.getElementById("skill-map-list");
+    NODES.forEach((node, i) => {
+      const next = EDGES.filter(([a]) => a === i).map(([, b]) => NODES[b].name);
+      const li = document.createElement("li");
+      li.textContent = `${node.name} — ${STATE_LABEL[node.state]}.` + (next.length ? ` Prowadzi do: ${next.join(", ")}.` : "");
+      list.appendChild(li);
+    });
+
+    const mq = window.matchMedia("(max-width: 1099px)");
+    const render = () => buildMap(container, mq.matches);
+    render();
+    mq.addEventListener("change", render);
+  }
+
+  /* ---------- 08 · Empty circle ---------- */
+
+  function initFinal() {
+    const g = document.querySelector(".final__ticks");
+    if (g) drawTicks(g, { cx: 300, cy: 300, r: 262, count: 50, minor: 7, major: 18, majorEvery: 5 });
+  }
+
+  initTask();
+  initRing();
+  initMap();
+  initFinal();
+})();

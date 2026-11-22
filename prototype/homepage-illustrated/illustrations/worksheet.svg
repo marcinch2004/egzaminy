@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 236" width="300" height="236">
+  <defs>
+    <pattern id="ht" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <circle cx="2.3" cy="2.3" r="1.05" fill="#2B2238"/>
+    </pattern>
+  </defs>
+
+  <!-- sheet shadow + sheet -->
+  <path d="M70 40 L 246 28 L 258 206 L 82 218 Z" fill="url(#ht)"/>
+  <g transform="rotate(-4 150 118)">
+    <rect x="64" y="26" width="176" height="184" rx="4" fill="#FFFCF6" stroke="#2B2238" stroke-width="2.4"/>
+
+    <g fill="none" stroke="#2B2238" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 1000 - 800 = 200 -->
+      <path d="M84 52 v 12 M 92 58 c 0 -8 7 -8 7 0 s -7 8 -7 0 M 104 58 c 0 -8 7 -8 7 0 s -7 8 -7 0 M 116 58 c 0 -8 7 -8 7 0 s -7 8 -7 0"/>
+      <path d="M130 58 h 8"/>
+      <path d="M146 54 c 0 -4 7 -4 7 0 c 0 3 -7 4 -7 7 c 0 4 7 4 7 0 c 0 -3 -7 -4 -7 -7 M 158 58 c 0 -8 7 -8 7 0 s -7 8 -7 0 M 170 58 c 0 -8 7 -8 7 0 s -7 8 -7 0"/>
+      <path d="M184 55 h 8 M 184 61 h 8"/>
+      <path d="M198 54 c 2 -5 8 -4 8 0 c 0 4 -8 7 -8 10 h 9 M 212 58 c 0 -8 7 -8 7 0 s -7 8 -7 0 M 224 58 c 0 -8 7 -8 7 0 s -7 8 -7 0"/>
+
+      <!-- crossed-out attempt: 200 : 1000 -->
+      <path d="M84 88 c 2 -5 8 -4 8 0 c 0 4 -8 7 -8 10 h 9 M 98 92 c 0 -8 7 -8 7 0 s -7 8 -7 0 M 110 92 c 0 -8 7 -8 7 0 s -7 8 -7 0"/>
+      <path d="M126 88 v 1 M 126 96 v 1" stroke-width="2.6"/>
+      <path d="M136 86 v 12 M 144 92 c 0 -8 7 -8 7 0 s -7 8 -7 0 M 156 92 c 0 -8 7 -8 7 0 s -7 8 -7 0 M 168 92 c 0 -8 7 -8 7 0 s -7 8 -7 0"/>
+      <path d="M80 96 C 110 88 150 90 182 84" stroke-width="2.4"/>
+
+      <!-- corrected step: 200 : 800 -->
+      <path d="M92 122 c 2 -5 8 -4 8 0 c 0 4 -8 7 -8 10 h 9 M 106 126 c 0 -8 7 -8 7 0 s -7 8 -7 0 M 118 126 c 0 -8 7 -8 7 0 s -7 8 -7 0"/>
+      <path d="M134 122 v 1 M 134 130 v 1" stroke-width="2.6"/>
+      <path d="M146 122 c 0 -4 7 -4 7 0 c 0 3 -7 4 -7 7 c 0 4 7 4 7 0 c 0 -3 -7 -4 -7 -7 M 158 126 c 0 -8 7 -8 7 0 s -7 8 -7 0 M 170 126 c 0 -8 7 -8 7 0 s -7 8 -7 0"/>
+
+      <!-- = 1/4 -->
+      <path d="M98 158 h 8 M 98 164 h 8"/>
+      <path d="M118 150 l 4 -3 v 10 M 114 162 h 16 M 124 166 l -6 8 h 9 M 124 168 v 9"/>
+
+      <!-- = 25% -->
+      <path d="M98 192 h 8 M 98 198 h 8"/>
+      <path d="M118 188 c 2 -5 8 -4 8 0 c 0 4 -8 7 -8 10 h 9 M 140 186 h -8 l -1 5 c 5 -2 9 1 9 4 c 0 4 -6 6 -9 3"/>
+      <circle cx="150" cy="188" r="3"/>
+      <circle cx="160" cy="199" r="3"/>
+      <path d="M162 185 L 148 202"/>
+      <path d="M114 207 C 134 205 152 205 170 206" stroke-width="2.4"/>
+    </g>
+
+    <!-- terracotta circle around the corrected step -->
+    <path d="M84 118 C 92 106 160 104 184 116 C 200 124 188 140 150 142 C 112 144 82 138 82 126 C 82 120 90 114 100 112"
+          fill="none" stroke="#B9482A" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+
+  <g fill="none" stroke="#2B2238" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- adult hand from the top right, pencil pointing at the circled step -->
+    <path d="M250 62 L 284 30 L 300 48 L 300 64 L 268 88 Z" fill="#FFFCF6"/>
+    <path d="M262 76 L 296 44 L 300 48 L 300 64 L 268 88 Z" fill="url(#ht)" stroke="none" opacity=".6"/>
+    <path d="M250 62 L 268 88"/>
+    <path d="M196 122 L 234 86" stroke-width="5"/>
+    <path d="M196 122 L 202 112 L 206 117 Z" fill="#2B2238" stroke-width="1.6"/>
+    <path d="M226 82 C 228 70 242 62 252 66 C 262 70 266 82 260 90 C 254 98 238 98 230 92 C 226 89 225 86 226 82 Z" fill="#FFFCF6"/>
+    <path d="M232 92 C 236 86 242 84 248 86 M 240 96 C 244 92 250 92 254 94"/>
+
+    <!-- teenager's hand from the bottom left, holding a pencil -->
+    <path d="M2 196 L 34 168 L 58 194 L 26 222 Z" fill="#FFFCF6"/>
+    <path d="M2 196 L 34 168 L 58 194 L 26 222 Z" fill="url(#ht)" stroke="none" opacity=".6"/>
+    <path d="M14 186 L 38 210" stroke-width="2"/>
+    <path d="M80 186 L 98 174" stroke-width="5"/>
+    <path d="M96.3 171.5 L 103.5 170.4 L 99.7 176.5 Z" fill="#2B2238" stroke-width="1.4"/>
+    <path d="M50 176 C 54 166 68 160 78 166 C 90 172 92 188 82 196 C 72 204 58 200 52 192 C 50 188 49 182 50 176 Z" fill="#FFFCF6"/>
+    <path d="M60 172 C 66 170 72 172 76 176 M 56 182 C 62 180 68 182 72 186"/>
+
+    <!-- small "aha" marks -->
+    <path d="M206 24 l -4 -9 M 218 22 l 2 -10 M 229 27 l 7 -7" stroke-width="2"/>
+  </g>
+</svg>
