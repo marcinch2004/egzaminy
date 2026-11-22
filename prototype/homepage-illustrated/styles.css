@@ -709,10 +709,6 @@ img, svg { display: block; }
   }
 }
 
-.trousers-bgr {
-  fill: var(--paper);
-}
-
 /* diagnostic result specimen */
 .result {
   margin-top: 72px;
