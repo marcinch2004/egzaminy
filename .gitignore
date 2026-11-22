@@ -16,3 +16,7 @@ Thumbs.db
 
 # Local scratch (not product source of truth)
 .scratch/
+
+# Python
+__pycache__/
+*.py[cod]
