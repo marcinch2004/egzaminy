@@ -266,7 +266,7 @@ Your job in each session: one clear question → review the recommendation → a
 
 When you say **approve** / **zatwierdzam** / **commit this**, the agent commits the approved files with a clear message. It does **not** push unless you ask. After you push `main`, GitHub Pages rebuilds from `prototype/homepage-illustrated/`.
 
-**One-time Pages setup:** GitHub repo → Settings → Pages → Source = **GitHub Actions**. Public URL: `https://marcinch2004.github.io/egzaminy/`.
+**Pages URL:** `https://marcinch2004.github.io/egzaminy/` (deploys `prototype/homepage-illustrated/` as the site root via GitHub Actions on push to `main`).
 
 **Local factory dashboard** (ideas, opportunities, experiments, UX notes — what needs your decision vs open tickets):
 

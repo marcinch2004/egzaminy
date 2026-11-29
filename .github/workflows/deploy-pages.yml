@@ -26,10 +26,14 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          # Create/enable the Pages site for Actions if missing
+          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
+          # Artifact root becomes the site root (index.html at /)
           path: prototype/homepage-illustrated
 
       - name: Deploy to GitHub Pages
