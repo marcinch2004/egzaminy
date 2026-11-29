@@ -16,6 +16,7 @@ STATIC = HERE / "static"
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+from decide import apply_decision  # noqa: E402
 from parse import collect_all  # noqa: E402
 
 HOST = "127.0.0.1"
@@ -42,6 +43,30 @@ class DashboardHandler(SimpleHTTPRequestHandler):
             return self._send_file(target, ctype)
         self.send_error(404)
 
+    def do_POST(self):  # noqa: N802
+        path = urlparse(self.path).path
+        if path != "/api/decide":
+            self.send_error(404)
+            return
+        length = int(self.headers.get("Content-Length") or 0)
+        if length <= 0 or length > 100_000:
+            return self._send_json({"ok": False, "error": "Invalid body"}, status=400)
+        raw = self.rfile.read(length)
+        try:
+            payload = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            return self._send_json({"ok": False, "error": "Invalid JSON"}, status=400)
+
+        result = apply_decision(
+            path=str(payload.get("path") or ""),
+            title=str(payload.get("title") or ""),
+            action=str(payload.get("action") or ""),
+            note=str(payload.get("note") or ""),
+            kind=str(payload.get("kind") or ""),
+        )
+        status = 200 if result.get("ok") else 400
+        return self._send_json(result, status=status)
+
     def _send_file(self, path: Path, content_type: str) -> None:
         data = path.read_bytes()
         self.send_response(200)
@@ -51,9 +76,9 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
-    def _send_json(self, payload: object) -> None:
+    def _send_json(self, payload: object, status: int = 200) -> None:
         data = json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
-        self.send_response(200)
+        self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
@@ -71,7 +96,7 @@ def main() -> None:
         print(f"Failed to bind {HOST}:{PORT}: {exc}", flush=True)
         sys.exit(1)
     print(f"Factory dashboard: http://{HOST}:{PORT}", flush=True)
-    print("Re-reads docs on each /api/items request. Ctrl+C to stop.", flush=True)
+    print("Re-reads docs on each /api/items request. POST /api/decide writes fields. Ctrl+C to stop.", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

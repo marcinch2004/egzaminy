@@ -56,10 +56,29 @@
         <li><kbd>/</kbd> — focus search</li>
         <li><kbd>R</kbd> — refresh from markdown</li>
         <li>Click <strong>#N</strong> — copy task id for chat</li>
+        <li><strong>Decide</strong> — write a reason and approve / complete / defer / reject</li>
         <li><strong>Copy prompt</strong> — paste-ready line for the agent</li>
       </ul>
       <p>Example: <code>Challenge #2. What could make it fail?</code></p>
       <button type="submit" class="btn">Close</button>
+    </form>
+  </dialog>
+
+  <dialog id="decide-dialog">
+    <form class="decide" id="decide-form">
+      <h2>Decide on <span id="decide-id">#</span></h2>
+      <p class="decide__title" id="decide-title"></p>
+      <p class="decide__path" id="decide-path"></p>
+      <label class="decide__label" for="decide-note">Your decision / reason</label>
+      <textarea id="decide-note" rows="4" placeholder="Required for defer and reject. Optional for approve / complete."></textarea>
+      <p class="decide__error" id="decide-error" hidden></p>
+      <div class="decide__actions">
+        <button type="button" class="btn" data-action="approve">Approve</button>
+        <button type="button" class="btn" data-action="complete">Complete</button>
+        <button type="button" class="btn" data-action="defer">Defer</button>
+        <button type="button" class="btn" data-action="reject">Reject</button>
+        <button type="button" class="btn btn--ghost" id="decide-cancel">Cancel</button>
+      </div>
     </form>
   </dialog>
 
@@ -87,6 +106,7 @@
       kind: "all",
       query: "",
       selected: null,
+      decideItem: null,
     };
 
     function promptsFor(item) {
@@ -272,6 +292,19 @@
       const actions = document.createElement("div");
       actions.className = "item__actions";
 
+      if (item.bucket === "needs_decision" || item.bucket === "open") {
+        const decideBtn = document.createElement("button");
+        decideBtn.type = "button";
+        decideBtn.className = "btn btn--small btn--decide";
+        decideBtn.textContent = "Decide";
+        decideBtn.title = "Write a decision and update markdown status";
+        decideBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openDecide(item);
+        });
+        actions.appendChild(decideBtn);
+      }
+
       const copyPrompt = document.createElement("button");
       copyPrompt.type = "button";
       copyPrompt.className = "btn btn--small";
@@ -330,12 +363,16 @@
       if (item.bucket === "completed") tags.appendChild(tag("completed", "tag--completed"));
       el.appendChild(tags);
 
-      if (item.nextAction || item.reason) {
+      if (item.nextAction || item.reason || item.ownerNote) {
         const next = document.createElement("p");
         next.className = "item__next";
-        next.textContent = item.nextAction
-          ? "Next: " + item.nextAction
-          : item.reason;
+        if (item.nextAction) {
+          next.textContent = "Next: " + item.nextAction;
+        } else if (item.ownerNote) {
+          next.textContent = "Note: " + item.ownerNote;
+        } else {
+          next.textContent = item.reason;
+        }
         el.appendChild(next);
       }
 
@@ -397,7 +434,7 @@
         if (state.bucket === "needs_decision") {
           const lead = document.createElement("p");
           lead.className = "lead";
-          lead.textContent = "Your inbox — approve, defer, reject, or challenge. Click #N or Copy prompt, then paste in chat.";
+          lead.textContent = "Your inbox — use Decide to write a reason, or Copy prompt for chat.";
           section.appendChild(lead);
         } else if (state.bucket === "not_now") {
           const lead = document.createElement("p");
@@ -469,6 +506,63 @@
       }
     }
 
+    function openDecide(item) {
+      state.decideItem = item;
+      document.getElementById("decide-id").textContent = item.id;
+      document.getElementById("decide-title").textContent = item.shortTitle || item.title;
+      document.getElementById("decide-path").textContent = item.path;
+      document.getElementById("decide-note").value = "";
+      const err = document.getElementById("decide-error");
+      err.hidden = true;
+      err.textContent = "";
+      document.getElementById("decide-dialog").showModal();
+      document.getElementById("decide-note").focus();
+    }
+
+    function closeDecide() {
+      state.decideItem = null;
+      document.getElementById("decide-dialog").close();
+    }
+
+    async function submitDecide(action) {
+      const item = state.decideItem;
+      if (!item) return;
+      const note = document.getElementById("decide-note").value;
+      const err = document.getElementById("decide-error");
+      err.hidden = true;
+      err.textContent = "";
+      if ((action === "defer" || action === "reject") && !note.trim()) {
+        err.hidden = false;
+        err.textContent = "Add a reason for defer or reject.";
+        return;
+      }
+      try {
+        const res = await fetch("/api/decide", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            path: item.path,
+            title: item.title,
+            kind: item.kind,
+            action,
+            note,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          err.hidden = false;
+          err.textContent = (data && data.error) || ("HTTP " + res.status);
+          return;
+        }
+        closeDecide();
+        toast(item.id + " → " + action);
+        await load();
+      } catch (e) {
+        err.hidden = false;
+        err.textContent = e.message || "Request failed";
+      }
+    }
+
     document.getElementById("btn-refresh").addEventListener("click", load);
     document.getElementById("btn-help").addEventListener("click", () => {
       document.getElementById("help-dialog").showModal();
@@ -481,6 +575,13 @@
       state.query = e.target.value;
       render();
       syncUrl();
+    });
+    document.getElementById("decide-cancel").addEventListener("click", closeDecide);
+    document.querySelectorAll("#decide-form [data-action]").forEach((btn) => {
+      btn.addEventListener("click", () => submitDecide(btn.getAttribute("data-action")));
+    });
+    document.getElementById("decide-form").addEventListener("submit", (e) => {
+      e.preventDefault();
     });
 
     document.addEventListener("keydown", (e) => {

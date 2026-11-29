@@ -22,14 +22,16 @@ Research-backed choices for the local product-factory dashboard (2026-11-29).
 | Search + `R` refresh + sticky toolbar | Dense triage without leaving the list |
 | URL query for filters | Bookmark a slice (e.g. open journeys only) |
 | `byNumber` in `/api/items` | Agent can resolve `#N` without guessing titles |
+| **Decide** dialog (`POST /api/decide`) | Owner writes reason + approve/complete/defer/reject; upserts fields in the source markdown entry |
 
 ## What we deliberately skipped
 
-- Drag-and-drop kanban status edits (markdown remains source of truth; agent writes files)
+- Drag-and-drop kanban status edits (writes are explicit Decide actions only)
+- Dual-write into `decisions.md` / `rejections.md` from the dialog (v1 updates the source entry only)
 - Auto-refresh polling (manual `R` keeps load predictable)
-- Multi-select bulk approve (approvals stay explicit in chat)
+- Multi-select bulk approve
 
 ## Label
 
 - **Fact:** patterns above appear in the linked docs.
-- **Proposal:** this dashboard stays a router into chat + markdown, not a second workflow system.
+- **Proposal:** dashboard remains a thin inbox over markdown; Decide is limited in-place field writes, not a second product system.

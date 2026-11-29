@@ -157,6 +157,7 @@ def _item(
         "audience": _first_field(fields, "Audience"),
         "nextAction": _first_field(fields, "NextAction", "FollowUp"),
         "reason": _first_field(fields, "Reason", "WhyThisOption"),
+        "ownerNote": _first_field(fields, "OwnerNote"),
         "evidenceLabels": _collect_evidence(body, fields),
     }
     item["bucket"] = _bucket_for(item)

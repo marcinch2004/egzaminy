@@ -461,6 +461,74 @@ dialog::backdrop {
   font-size: 0.92rem;
 }
 
+.btn--decide {
+  border-color: var(--cobalt-30);
+  color: var(--cobalt);
+}
+
+.decide {
+  padding: 1.1rem 1.2rem 1.2rem;
+  display: grid;
+  gap: 0.55rem;
+  min-width: min(28rem, 92vw);
+}
+
+.decide h2 {
+  margin: 0;
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-size: 1.05rem;
+}
+
+.decide__title {
+  margin: 0;
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+
+.decide__path {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  word-break: break-all;
+}
+
+.decide__label {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.decide textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  resize: vertical;
+}
+
+.decide textarea:focus {
+  outline: 2px solid var(--cobalt-30);
+  border-color: var(--cobalt);
+}
+
+.decide__error {
+  margin: 0;
+  color: #8a1f1f;
+  font-size: 0.88rem;
+}
+
+.decide__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+}
+
 @media (max-width: 720px) {
   .top,
   .toolbar,

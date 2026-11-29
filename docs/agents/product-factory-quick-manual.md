@@ -305,4 +305,6 @@ Decide on #1: approve, defer, or reject.
 Work on #4 — execute its next action.
 ```
 
-In the UI: click **`#N`** to copy the id, or **Copy prompt** for a paste-ready line. Filters: queue pills (`1`/`2`/`3`/`4`/`0`), kind pills, search (`/`), refresh (`R`). When you refer to `#N`, the agent resolves it via `http://127.0.0.1:8765/api/items` (`byNumber`).
+In the UI: click **`#N`** to copy the id, **Decide** to write a reason and choose approve / complete / defer / reject (updates the source markdown in place), or **Copy prompt** for a chat-ready line. Filters: queue pills (`1`/`2`/`3`/`4`/`0`), kind pills, search (`/`), refresh (`R`). When you refer to `#N`, the agent resolves it via `http://127.0.0.1:8765/api/items` (`byNumber`).
+
+**Decide vs chat:** use **Decide** when you already know the call; use chat when you want a challenger pass or implementation work. Defer/reject require a written reason.
