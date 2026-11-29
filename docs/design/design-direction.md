@@ -60,6 +60,7 @@ Strona wygląda jak **starannie złożony zeszyt / katalog akademicki**: ciepły
 | H2 XL (`.h2--xl`) | Schibsted Grotesk 700 | `clamp(2.25rem, 1.2rem + 3.6vw, 4.6rem)` / 1.02 | Sekcje 06 i 08 — „głos” strony. |
 | Lead | Source Serif 4 400 | `clamp(1.1875rem, 1.05rem + .45vw, 1.375rem)` / 1.55 | max 38rem, `text-wrap: pretty`. |
 | Body | Source Serif 4 400 | 1.0625rem / 1.6 | Domyślny krój `body`. |
+| Odstęp akapitów | — | `p:not(:last-of-type) { margin-bottom: 1rem }` | Rytm jak w Bootstrap Reboot: odstęp pod akapitem, bez marginesu na ostatnim `p` w rodzicu. |
 | Tytuły elementów (kroki, zasady, FAQ, punkty) | Schibsted Grotesk 700 | 1.1875–1.375rem | tracking −0.01…−0.015em. |
 | Etykiety / indeks / tagi | Schibsted Grotesk 600 | .75rem, UPPERCASE, +0.08em | Jedyne miejsce na wersaliki. |
 | Liczby-bohaterowie | Schibsted Grotesk 800 | „62%” do 5rem, „0 zł” do 7.5rem, numery kroków do 4.25rem | `tabular-nums`, ciasny tracking. |

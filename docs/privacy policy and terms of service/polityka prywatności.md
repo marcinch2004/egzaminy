@@ -19,7 +19,7 @@ Poniższe pozycje **blokują** publikację finalnej Polityki prywatności. Place
 | 6 | **Data wejścia w życie** dokumentu | Do uzupełnienia |
 | 7 | Wdrożenie **banera zgód cookies** + Consent Mode v2 **przed** włączeniem produkcyjnego GA4 | Patrz `cookies-ga4-wdrozenie.md` |
 | 8 | Potwierdzenie z prawnikiem podstawy prawnej przetwarzania **danych ucznia** oraz ewentualnej DPIA | Do uzupełnienia |
-| 9 | Publikacja dokumentu w stopce i w ścieżkach rejestracji / diagnozy | Do wdrożenia |
+| 9 | Publikacja dokumentu w stopce i w ścieżkach rejestracji / diagnozy | Stopka + `/polityka-prywatnosci/` — zrobione; rejestracja / diagnoza — do wdrożenia |
 
 Powiązane: `research.md`, `regulamin serwisu.md`, `cookies-ga4-wdrozenie.md`.
 

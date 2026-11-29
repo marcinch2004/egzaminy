@@ -18,7 +18,7 @@ Poniższe pozycje **blokują** publikację finalnego Regulaminu i/lub bezpieczny
 | 5 | Zasady **rozwiązania umowy / usunięcia konta** (sposób i termin) | Do uzupełnienia — `[określić sposób i termin]` |
 | 6 | Zasady **dostępu ucznia** (link/kod, czas ważności, ograniczenia, cofnięcie dostępu) | Do uzupełnienia |
 | 7 | Potwierdzenie zasad rejestracji, logowania i ewentualnych limitów kont | Do uzupełnienia |
-| 8 | Publikacja Regulaminu i Polityki prywatności w stopce oraz w procesie rejestracji | Do wdrożenia |
+| 8 | Publikacja Regulaminu i Polityki prywatności w stopce oraz w procesie rejestracji | Stopka + `/regulamin/` + `/polityka-prywatnosci/` — zrobione; rejestracja — do wdrożenia |
 | 9 | Spójność z Polityką prywatności (diagnoza browser+serwer, cookies/GA4, wiadomości usługowe) | Po uzupełnieniu PP |
 | 10 | Ewentualne warunki Premium — **dopiero przy sprzedaży** (obecnie poza zakresem) | Nie dotyczy v1 bezpłatnego |
 

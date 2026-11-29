@@ -25,5 +25,5 @@ Prototype skips some production hardening so motion and experiments stay easy to
 ## Related (if still open)
 
 - [ ] Local font hosting (no production dependency on Google Fonts CDN alone)
-- [ ] Footer legal links (privacy / terms) wired to real pages
+- [x] Footer legal links (privacy / terms) wired to real pages (`/polityka-prywatnosci/`, `/regulamin/`)
 - [ ] Demo microcopy reconciled with approved `docs/design/homepage-content.md`
