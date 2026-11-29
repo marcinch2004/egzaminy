@@ -1,0 +1,216 @@
+# Treść podstrony „Zobacz zakres materiału”
+
+> **Status:** draft do zatwierdzenia ownera · 2026-11-29  
+> **Ścieżka:** `/zakres-materialu/`  
+> **Wejście:** arrow-link z homepage §03 (`homepage-content.md`)  
+> **Odbiorca:** rodzic-nabywca  
+> **Źródła faktów:** `docs/product/product-context.md` §6.3; `research/cke-math-skill-taxonomy-for-map.md`  
+> **Powiązane:** brief w planie podstrony; okaz metody = `prototype/skill-map-decision/?variant=D`  
+> **Zasada:** mikrocopy spoza tego dokumentu wymaga potwierdzenia przed produkcją. Nie sugerować certyfikacji CKE.
+
+## Cel dokumentu
+
+Przechowuje draft copy podstrony zaufania merytorycznego: oficjalny zakres (podstawa + Informator CKE) oraz to, jak diagnoza zamienia zakres w plan sesji. Oddziela decyzje komunikacji od layoutu. Warianty designu mają opierać się o treść poniżej 1:1 po zatwierdzeniu.
+
+## Rola strony (nie copy)
+
+- Homepage §03 sprzedaje zależności i stany na mapie.
+- Ta podstrona sprzedaje oficjalny zakres, źródła i okaz metody (diagnoza → sesja).
+- Nie jest katalogiem zadań, pełną mapą zależności ani obietnicą wyniku.
+
+## ---------------------------------------------------------------------
+
+# egzaminy.net — zakres materiału (draft)
+
+*Teksty w italiku to wskazówki dla designu / nazwy slotów — nie renderować na stronie.*
+
+---
+
+### 01. Hero zaufania
+
+**Matematyka · Egzamin ósmoklasisty 2027**
+
+# Zakres jak w oficjalnych dokumentach — nie jak w losowym zbiorze kart.
+
+Przygotowanie opieramy o podstawę programową oraz Informator CKE o egzaminie z matematyki.
+
+*Meta (drobna):* Dobór zadań i adaptacja należą do egzaminy.net — bez certyfikatu Komisji.
+
+**BUTTON: [Rozpocznij bezpłatną diagnozę]**
+
+*Bez rejestracji · Około 15 minut · Wynik od razu*
+
+**[Jak z tego korzysta sesja ↓]** *- anchor do sekcji 05*
+
+*UX: brand hero-level; atmosfera „zeszytu” / papier Informatora; bez kart, chipów i listy działów w pierwszym viewportcie.*
+
+---
+
+### 02. Zakres jak Informator
+
+# Co obejmuje przygotowanie
+
+Numeracja i nazwy działów nawiązują do podstawy programowej dla klas VII i VIII (w zasięgu egzaminu) oraz do Informatora CKE o egzaminie ósmoklasisty z matematyki.
+
+*Wizual — spis / pasek działów (bez procentów i bez stanów diagnozy):*
+
+| Nr | Nazwa (dla rodzica) |
+|---|---|
+| I–II | Potęgi i pierwiastki |
+| III–IV | Wyrażenia i sumy algebraiczne |
+| V | Obliczenia procentowe |
+| VI | Równania z jedną niewiadomą |
+| VII | Proporcjonalność prosta |
+| VIII–IX | Figury i wielokąty |
+| X | Oś liczbowa i układ współrzędnych |
+| XI | Geometria przestrzenna |
+| XII–XIII | Dane, statystyka, elementy losowości |
+
+*Podpis pod spisem:* Wzór redakcyjny na podstawie dokumentów egzaminacyjnych — nie dokument CKE. Numeracja grupuje sąsiednie działy dla czytelności.
+
+*Grupowanie pomocnicze (opcjonalnie pod spisem, nie zamiast) — proposal z research, nie taksonomia CKE:*
+
+**Uporządkowanie dla czytelności** (CKE nie publikuje takiej czwórki):
+
+- **Liczby i rachunek** — potęgi, pierwiastki, procenty, proporcje  
+- **Algebra** — wyrażenia, przekształcenia, równania  
+- **Geometria** — figury, oś i układ, przestrzeń  
+- **Dane i szansa** — odczytywanie danych, elementy losowości  
+
+---
+
+### 03. Warstwy szkoły
+
+# Pod egzaminem leży cała szkoła podstawowa
+
+Fundament klas IV–VI, rozszerzenie VII–VIII, a egzamin sprawdza sprawność na tym materiale.
+
+*Wizual — 3 warstwy (bez chipów diagnostycznych); max 4–5 tematów na warstwę:*
+
+**Fundament · klasy IV–VI**  
+Liczby naturalne i działania · Ułamki · Pola i obwody · Bryły · Obliczenia praktyczne
+
+**Rozszerzenie · klasy VII–VIII**  
+Potęgi i pierwiastki · Procenty · Równania · Figury · Dane i szansa
+
+**Egzamin**  
+Sprawność rachunkowa · Informacje · Reprezentacje · Rozumowanie i argumentacja
+
+Dlatego przy trudnościach sesja może wrócić do podstaw zamiast kazać „wszystko od zera”.
+
+*Most różnicujący (jeden przykład w warstwach lub podpis):* Ułamki → Procenty.
+
+---
+
+### 04. Cztery wymagania ogólne
+
+# Egzamin sprawdza też sposób myślenia
+
+Informator CKE wyróżnia cztery wymagania ogólne — nie tylko listę działów.
+
+1. **Sprawność rachunkowa**
+2. **Wykorzystanie i tworzenie informacji**
+3. **Wykorzystanie i interpretowanie reprezentacji**
+4. **Rozumowanie i argumentacja**
+
+Zadania w aplikacji ćwiczą te sprawności w ramach działów z zakresu powyżej.
+
+*Bez macierzy heat-map. Pełne nazwy widoczne od razu — nie skróty-pill alone.*
+
+---
+
+### 05. Okaz metody (diagnoza → sesja)
+
+# Jak zakres staje się planem dnia
+
+Diagnoza pokazuje luki w tym zakresie. Sesja nie każe przerabiać wszystkiego po kolei — reaguje na wynik i może wrócić po zależności (na przykład z procentów do ułamków).
+
+*Blok wizualny: embed layoutu okaz D (`skill-map-decision` ?variant=D) — jeden okaz `--raised`, finding | decision. Tag: „Przykład — dane demonstracyjne”.*
+
+#### Lewa kolumna · Po diagnozie
+
+**Co widać u dziecka?**
+
+Wynik pokazuje, gdzie dziecko potrzebuje więcej pracy — i gdzie już radzi sobie dobrze.
+
+**Warto powtórzyć** — *(dane demonstracyjne)*  
+Procenty · Twierdzenie Pitagorasa
+
+**Dobrze poszło** — *(dane demonstracyjne)*  
+Liczby i działania · Geometria płaska
+
+*Etykiety stanów wyłącznie: Dobrze poszło / Warto utrwalić / Warto powtórzyć (gdy używane).*
+
+#### Prawa kolumna · W codziennej sesji
+
+**Co zrobi aplikacja?**
+
+Nie musicie sami układać planu. Sesja reaguje na wynik i wybiera, co ćwiczyć dalej.
+
+1. **Nie każe zaczynać całego działu od zera**  
+   Skupia się na tym, co blokuje postęp — bez przerabiania wszystkiego po kolei.
+
+2. **Gdy procenty się sypią, może wrócić do ułamków**  
+   Trudności często biorą się z podstaw. Sesja wraca do powiązanego tematu zamiast kazać „wszystko od początku”.
+
+3. **Potem znów idzie wyżej**  
+   Po wzmocnieniu podstaw trudniejszy temat wraca do codziennych ćwiczeń.
+
+*Winieta łuków (plastyczna): Procenty ← sesja może wrócić — Ułamki.*
+
+**Podpis pod łukiem:** Przy trudnościach sesja może wrócić po zależności — zamiast kazać przerabiać cały dział.
+
+*Fine print przy okazie:* To orientacyjny przykład metody — nie prognoza wyniku egzaminacyjnego. Dobór zadań należy do egzaminy.net, nie do CKE.
+
+*Nie powielać pełnej mapy łukowej z homepage §03.*
+
+---
+
+### 06. Źródła i zastrzeżenia
+
+# Skąd bierzemy zakres
+
+Opieramy się o **podstawę programową** obowiązującą kohortę egzaminu 2027 oraz o **Informator CKE** o egzaminie ósmoklasisty z matematyki (od roku szkolnego 2024/2025).
+
+Dla absolwentów 2027 obowiązuje dotychczasowa podstawa (linia 2017, z późniejszymi zmianami) — nie nowa struktura Reforma26.
+
+*Link / wskazanie źródła:* Informator CKE — matematyka: https://cke.gov.pl/egzamin-osmoklasisty/informatory/  
+*PDF BIP (tekst Informatora):* https://bip.cke.gov.pl/attachments/download/9817
+
+**Ważne zastrzeżenia**
+
+- Zakres przygotowania = podstawa programowa + materiały egzaminacyjne CKE.  
+- Dobór zadań i algorytm adaptacyjny = egzaminy.net — bez certyfikatu, zatwierdzenia ani „pieczątki” CKE.  
+- Wskaźniki przygotowania są orientacyjne — nie są prognozą wyniku na egzaminie CKE.  
+- Relacje zależności na okazach marketingowych są ilustracyjne, dopóki nie zostaną zweryfikowane z danymi aplikacji.
+
+---
+
+### 07. CTA zamykające
+
+# Sprawdź, gdzie jest Wasze dziecko w tym zakresie
+
+Zacznijcie od bezpłatnej diagnozy — orientacyjny obraz przygotowania do egzaminu ósmoklasisty z matematyki.
+
+**BUTTON: [Rozpocznij bezpłatną diagnozę]**
+
+*Bez rejestracji · Około 15 minut · Wynik od razu*
+
+**[Wróć do strony głównej]** *- lub kotwica „Jak to działa?” na homepage*
+
+---
+
+## Czego świadomie nie ma w copy
+
+- Ceny Premium, opinii, logotypów partnerów, „AI”, gwarancji wyniku.  
+- Języka wewnętrznego zespołu („wariant D”, „lab”, tokeny CSS).  
+- Twierdzeń, że CKE stworzyła lub certyfikowała aplikację.  
+- Nagłówków Reforma26 jako zakresu egzaminu 2027.
+
+## Micro-test sukcesu (60–75 s)
+
+Po wizycie rodzic odpowiada bez podpowiedzi:
+
+1. „Na czym opieracie materiał?” → podstawa + Informator CKE.  
+2. „Czy CKE certyfikuje aplikację?” → nie.  
+3. „Co się stanie, gdy dziecko utknie w procentach?” → sesja może wrócić do ułamków.

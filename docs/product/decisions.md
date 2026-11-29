@@ -9,6 +9,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-11-29 — Podstrona `/zakres-materialu/`: zaufanie merytoryczne + okaz metody D
+
+- **Decision:** Podstrona `/zakres-materialu/` („Zobacz zakres materiału” z homepage §03) ma jedną pracę: przekonać rodzica, że zakres opiera się o podstawę programową i Informator CKE, oraz pokazać, jak diagnoza zamienia ten zakres w plan sesji. Homepage §03 sprzedaje zależności i stany na mapie; podstrona sprzedaje oficjalny zakres, źródła i okaz metody. Okaz metody na podstronie = layout wariantu D z `prototype/skill-map-decision/` (finding | decision + łuki powrotu). Nie scalać okazu D do `homepage-illustrated` bez osobnej decyzji.
+- **Context:** Link z §03 prowadził do 404; lab trust + decision ustaliły, że sam spis działów bez metody jest niepełny, a sama mapa zależności na homepage nie dowodzi źródła CKE/podstawy. Kohorta 2027 = pre-Reforma26 (`research/cke-math-skill-taxonomy-for-map.md`). Non-claim: algorytm ≠ certyfikat CKE (`product-context` §6.3).
+- **Consequences:** Draft copy: `docs/design/zakres-materialu-content.md` (do zatwierdzenia ownera). Kolejność sekcji i UX: `docs/design/ux-decisions.md`. Prototyp HTML po zatwierdzeniu copy — ticket w `docs/design/user-journeys.md`.
+
 ### 2026-11-29 — Homepage referencyjny: `prototype/homepage-illustrated/` (z ilustracjami)
 
 - **Decision:** Obowiązującym wzorcem homepage jest `prototype/homepage-illustrated/` (system „Punkt, linia, okrąg” + figuratywne ilustracje). `prototype/homepage-OLD/` to archiwum wcześniejszego prototypu bez tych ilustracji. Figuratywne ilustracje są częścią zatwierdzonego designu; język wizualny: skill `illustration-direction` i `docs/design/illustration-references/`.

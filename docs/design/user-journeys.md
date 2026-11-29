@@ -27,9 +27,26 @@ Working document for parent and student journeys.
 
 Newest first. Ticket/task entries below use `Status` so the factory dashboard lists them as open items.
 
+### 2026-11-29 — [Ticket] Prototyp `/zakres-materialu/` z okazem D
+
+- `Status:` completed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Draft copy i decyzje UX/produktowe dla podstrony „Zobacz zakres materiału” są gotowe; brak prototypu HTML pod ścieżką `/zakres-materialu/`, więc link z homepage §03 nadal kończy się 404 w lokalnym serwerze.
+- `DirectObservation:` Prototyp w `prototype/homepage-illustrated/zakres-materialu/` (sekcje 01–07 + okaz D); link §03 `/zakres-materialu/` działa przy serwowaniu katalogu Pages.
+- `Hypothesis:` Po zatwierdzeniu copy rodzic w 60–75 s zrozumie źródło (podstawa + Informator CKE), non-claim wobec CKE oraz powrót Procenty → Ułamki.
+- `NextAction:` Owner review copy + layout; micro-test 60–75 s; Pages po pushu `main`.
+- `Effort:` M
+- `Confidence:` high
+- `OwnerDecisionNeeded:` yes — zatwierdzenie draft copy / polish
+- `RecommendationState:` prioritize
+- `EvidenceLabels:` DirectObservation | Hypothesis
+- `LabelsUsed:` DirectObservation | Hypothesis
+- `OwnerNote:` 2026-11-29 — zbudowano prototyp HTML/CSS; copy nadal draft w `zakres-materialu-content.md`
+- `RelatedArtifacts:` `prototype/homepage-illustrated/zakres-materialu/`, `docs/design/zakres-materialu-content.md`, `prototype/skill-map-decision/`
+
 ### 2026-11-29 — Parent homepage scan → diagnoza (illustrated prototype)
 
-- `Status:` proposed
+- `Status:` prioritized
 - `Audience:` parent
 - `SourceType:` prototype observation
 - `Scenario:` Rodzic otwiera `prototype/homepage-illustrated` (desktop 1440×900 i mobile 390×844) i szuka: czy ufa stronie, czy rozumie metodę, czy wie, co kliknąć dalej.
@@ -41,7 +58,7 @@ Newest first. Ticket/task entries below use `Status` so the factory dashboard li
 - `PotentialImprovements:` Stub lub działająca ścieżka diagnozy; mobilny chrome z CTA; ujednolicić głos odbiorcy w sekcji metody; drobne poprawki copy.
 - `EvidenceLabels:` DirectObservation | Hypothesis | OpenQuestion
 - `NextAction:` Rozbić na tickety/taski poniżej; właściciel wybiera priorytet przed publicznym launch.
-- `OwnerDecisionNeeded:` yes
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` prioritize
 - `Confidence:` medium (obserwacja prototypu, bez testów z rodzicami)
 - `Effort:` M
@@ -57,14 +74,15 @@ Newest first. Ticket/task entries below use `Status` so the factory dashboard li
 - `NextAction:` Dodać stuby stron albo tymczasowo oznaczyć niedostępność; nie udawać działającej diagnozy.
 - `Effort:` S
 - `Confidence:` high
-- `OwnerDecisionNeeded:` yes
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` prioritize
 - `EvidenceLabels:` DirectObservation | Hypothesis
 - `LabelsUsed:` DirectObservation | Hypothesis
+- `OwnerNote:` 2026-11-29 — appove, chcę dodać wszyszystkie potrzebne podstrony oprócz samego testu i sesji z zadaniami, bo to mamy we właściwej aplikacji
 
 ### 2026-11-29 — [Ticket] Mobile chrome: no nav, no header CTA
 
-- `Status:` proposed
+- `Status:` prioritized
 - `Audience:` parent
 - `ProblemOrOpportunity:` Na 390×844 nawigacja sekcji ma `display: none`, przycisk `.top__cta` ma `display: none`, brak hamburgera — po scrollu rodzic nie ma stałego dojścia do diagnozy ani do sekcji.
 - `DirectObservation:` `getComputedStyle` na mobile: nav `none`, header CTA `display:none` / szerokość 0; hero CTA nadal w pierwszym viewportcie (~y 643 przy wysokości 844).
@@ -72,7 +90,7 @@ Newest first. Ticket/task entries below use `Status` so the factory dashboard li
 - `NextAction:` Zdecydować: sticky CTA, uproszczony mobile menu, albo świadomie zostawić tylko CTA w hero/finale.
 - `Effort:` S
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` explore
 - `EvidenceLabels:` DirectObservation | Hypothesis
 - `LabelsUsed:` DirectObservation | Hypothesis
@@ -99,10 +117,11 @@ Newest first. Ticket/task entries below use `Status` so the factory dashboard li
 - `ProblemOrOpportunity:` Sekcja mapy pokazuje legendę trzech stanów i graf zależności, ale nie ma CTA w samej sekcji; zrozumienie „dlaczego wracamy do podstaw” zależy od odczytania wizualizacji + listy.
 - `DirectObservation:` Tag „Przykład — dane demonstracyjne”; legenda Dobrze poszło / Warto utrwalić / Warto powtórzyć; lista węzłów z „Prowadzi do: …”; brak `<a class="btn">` wewnątrz `#mapa`.
 - `Hypothesis:` Część rodziców zobaczy ładny graf, ale nie zwiąże go z codzienną sesją / adaptacją.
-- `NextAction:` Najmniejszy test: 3–5 rodziców, pytanie „co ta mapa mówi o nauce dziecka?”; ewentualnie osobna podstrona metody (osobny idea card).
-- `Effort:` S
+- `NextAction:` Wybrać wśród `prototype/skill-map-decision/?variant=A|B|C` (I w stylu „Wynik diagnozy”; beat 2 na --raised). Micro-test. Nie scalać do homepage-illustrated bez decyzji.
+- `Effort:` M
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` no
+- `OwnerDecisionNeeded:` yes
+- `OwnerNote:` 2026-11-29 — Owner wybrał I (Diagnoza→decyzja), potem **B** jako bazę. Lab: A/B/C + **D** = B + łuki + copy rodzica (B nietknięte). PM: `prototype/skill-map-decision/PM-REVIEW-B.md`. UX: --raised. homepage-illustrated nietknięty.
 - `RecommendationState:` experiment
 - `EvidenceLabels:` DirectObservation | Hypothesis | OpenQuestion
 - `LabelsUsed:` DirectObservation | Hypothesis | OpenQuestion
@@ -137,7 +156,7 @@ Newest first. Ticket/task entries below use `Status` so the factory dashboard li
 
 ### 2026-11-29 — [Task] Mobile: keep product demo discoverable above long scroll
 
-- `Status:` proposed
+- `Status:` prioritized
 - `Audience:` parent
 - `ProblemOrOpportunity:` Na mobile demo zadania zaczyna się ~y 897 przy wysokości 844 — w pierwszym screenie widać tylko fragment nagłówka demo; pełna interakcja wymaga scrolla.
 - `DirectObservation:` Pozycje DOM na 390×844: hero wysokość ~1561, `#task` ~y 897; screenshot mobile-hero ucina „Sprawdź, jak pomagamy”.
@@ -145,8 +164,9 @@ Newest first. Ticket/task entries below use `Status` so the factory dashboard li
 - `NextAction:` Rozważyć mocniejszy peek / krótszy hero / kolejność bloku demo; bez zmiany copy.
 - `Effort:` M
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` explore
 - `EvidenceLabels:` DirectObservation | Hypothesis
 - `LabelsUsed:` DirectObservation | Hypothesis
+- `OwnerNote:` 2026-11-29 — zrobić research, jakie rozwiązanie jest najlepsze na mobile
 
