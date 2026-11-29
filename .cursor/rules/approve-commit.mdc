@@ -1,0 +1,15 @@
+---
+description: On owner approve, commit related changes (no push unless asked)
+alwaysApply: true
+---
+
+# Approve → commit
+
+When the owner says **approve**, **zatwierdzam**, **commit this**, or clearly accepts the work just done:
+
+1. Stage **only** the files from that approval (not unrelated dirty or untracked files).
+2. Commit with a concise message focused on **why**, using the repo git protocol (HEREDOC, no `--no-verify` / `--no-gpg-sign`).
+3. Do **not** push unless the owner explicitly asks to push.
+4. Never commit secrets, `.env*`, credentials, `.scratch/`, or personal student data.
+
+After commit, remind briefly that Pages rebuilds only after they push `main` (if the change includes the illustrated homepage or the Pages workflow).
