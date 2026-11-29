@@ -153,7 +153,7 @@ Skip link „Przejdź do treści”; semantyczne `section` + `aria-labelledby`; 
 
 ## 12. Treść i prawdziwość [zasada]
 
-- Copy z `homepage-content.md` 1:1. Prototyp zachowuje także zapisy z zatwierdzonego tekstu, które wyglądają na literówki: „Kilka minut **cwiczeń**”, „jedną sesję zadań — bezpłatnie**..**”, „gdzie potrzebuje wsparcia **.**”. **Poprawia je tylko właściciel w `homepage-content.md`**, potem prototyp.
+- Copy z `homepage-content.md` 1:1. Znana literówka w zatwierdzonym tekście: „gdzie potrzebuje wsparcia **.**” (spacja przed kropką). **Poprawia ją tylko właściciel w `homepage-content.md`**, potem prototyp.
 - **Mikrocopy spoza zatwierdzonego dokumentu** (ilustracje i UI demo) — wymaga potwierdzenia przed produkcją: nawigacja i etykiety indeksu (nazwy sekcji); „Przykład zadania”, „Procenty”, treść zadania, opcje, 3 podpowiedzi, teksty „Dlaczego nie A/C/D?”, „Dobrze — 25%”, „poprawna”, „wybrana”, „Sprawdź odpowiedź”, „Podpowiedź n/3”, „Spróbuj ponownie”; „Wynik diagnozy”, „Przykład — dane demonstracyjne”, „orientacyjny poziom przygotowania”, „Dobry punkt startowy”, „Część zagadnień idzie już dobrze…”, „To orientacyjny wskaźnik, nie prognoza wyniku egzaminacyjnego.”; nazwy 9 obszarów i ich wartości; osie mapy „Podstawy” / „Bardziej złożone zagadnienia”.
 - Nie dodawać: ceny Premium (199 zł to założenie wewnętrzne), przycisku zakupu, opinii, statystyk, logotypów partnerów, funkcji AI, harmonogramu powtórek (np. „Podobne zadanie wróci za kilka dni” z ekranu aplikacji — harmonogram nie jest ustalony w `product-context.md`).
 - 2–3 stopniowane podpowiedzi to fakt produktowy; prototyp pokazuje 3.

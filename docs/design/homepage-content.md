@@ -50,7 +50,7 @@ Rozwiąż bezpłatną diagnozę bez zakładania konta. Poznaj orientacyjny pozio
 
 ### 2. Ucz się na własnym poziomie
 
-Krótkie sesje, zadania dobrane do umiejętności i podpowiedzi, kiedy pojawią się trudności. Po założeniu konta rodzica możesz wypróbować jedną sesję zadań — bezpłatnie..
+Krótkie sesje, zadania dobrane do umiejętności i podpowiedzi, kiedy pojawią się trudności. Po założeniu konta rodzica możesz wypróbować jedną sesję zadań — bezpłatnie.
 
 ### 3. Sprawdzaj swoje postępy
 
@@ -92,7 +92,7 @@ Od liczb i procentów po równania i geometrię. Zamiast przerabiać wszystko od
 
 ### Dla ucznia
 
-**Kilka minut cwiczeń**
+**Kilka minut ćwiczeń**
 
 Krótkie sesje łatwiej włączyć w codzienny plan nauki.
 
