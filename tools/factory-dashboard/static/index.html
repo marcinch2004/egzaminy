@@ -10,30 +10,59 @@
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-  <header>
-    <h1>Factory dashboard</h1>
-    <p>Overview of ideas, opportunities, experiments, UX notes, and what still needs your approval or decision.</p>
+  <header class="top">
+    <div class="top__row">
+      <div>
+        <h1>Factory dashboard</h1>
+        <p>Decision queue for ideas, tickets, and experiments. Use <strong>#N</strong> in chat with the agent.</p>
+      </div>
+      <div class="top__actions">
+        <button type="button" class="btn" id="btn-refresh" title="Refresh (R)">Refresh</button>
+        <button type="button" class="btn btn--ghost" id="btn-help" title="Keyboard shortcuts (?)">?</button>
+      </div>
+    </div>
     <div class="meta" id="meta">Loading…</div>
-    <div class="counts" id="counts"></div>
   </header>
-  <div id="error"></div>
-  <main>
-    <section id="needs_decision" aria-labelledby="h-needs">
-      <h2 id="h-needs">Needs your decision</h2>
-      <p class="lead">OwnerDecisionNeeded, reviewed ideas, or items waiting on your call.</p>
-      <div class="list" data-bucket="needs_decision"></div>
-    </section>
-    <section id="open" aria-labelledby="h-open">
-      <h2 id="h-open">Open tickets</h2>
-      <p class="lead">Proposed, exploring, experiments in flight, explore / experiment / prioritize.</p>
-      <div class="list" data-bucket="open"></div>
-    </section>
-    <section id="parked" aria-labelledby="h-parked">
-      <h2 id="h-parked">Parked / closed</h2>
-      <p class="lead">Deferred, rejected, completed, cancelled, and logged decisions.</p>
-      <div class="list" data-bucket="parked"></div>
-    </section>
-  </main>
+
+  <div class="toolbar" role="search">
+    <label class="search">
+      <span class="sr-only">Search</span>
+      <input type="search" id="search" placeholder="Search title, path, next action…  (/)" autocomplete="off">
+    </label>
+    <div class="pills" id="bucket-pills" aria-label="Queue filter"></div>
+    <div class="pills pills--kinds" id="kind-pills" aria-label="Kind filter"></div>
+  </div>
+
+  <div id="error" class="banner banner--error" hidden></div>
+  <div id="toast" class="toast" hidden role="status"></div>
+
+  <aside class="hint" id="chat-hint" hidden>
+    <div class="hint__label">Say in chat</div>
+    <code class="hint__code" id="hint-code"></code>
+    <button type="button" class="btn btn--small" id="hint-copy">Copy</button>
+  </aside>
+
+  <main id="main"></main>
+
+  <footer class="foot">
+    <span>Shortcuts: <kbd>1</kbd> decisions <kbd>2</kbd> open <kbd>3</kbd> not now <kbd>4</kbd> completed <kbd>0</kbd> all · <kbd>/</kbd> search · <kbd>R</kbd> refresh · click <strong>#N</strong> to copy</span>
+  </footer>
+
+  <dialog id="help-dialog">
+    <form method="dialog" class="help">
+      <h2>Keyboard &amp; chat</h2>
+      <ul>
+        <li><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> / <kbd>4</kbd> / <kbd>0</kbd> — needs decision / open / not now / completed / all</li>
+        <li><kbd>/</kbd> — focus search</li>
+        <li><kbd>R</kbd> — refresh from markdown</li>
+        <li>Click <strong>#N</strong> — copy task id for chat</li>
+        <li><strong>Copy prompt</strong> — paste-ready line for the agent</li>
+      </ul>
+      <p>Example: <code>Challenge #2. What could make it fail?</code></p>
+      <button type="submit" class="btn">Close</button>
+    </form>
+  </dialog>
+
   <script>
     const KIND_LABELS = {
       opportunity: "opportunity",
@@ -45,81 +74,378 @@
       journey: "journey",
     };
 
+    const BUCKETS = [
+      { id: "needs_decision", label: "Needs decision", key: "1" },
+      { id: "open", label: "Open", key: "2" },
+      { id: "not_now", label: "Not now", key: "3" },
+      { id: "completed", label: "Completed", key: "4" },
+    ];
+
+    const state = {
+      data: null,
+      bucket: "needs_decision",
+      kind: "all",
+      query: "",
+      selected: null,
+    };
+
+    function promptsFor(item) {
+      const id = item.id;
+      const title = item.shortTitle || item.title;
+      const next = item.nextAction || "";
+      if (item.bucket === "needs_decision") {
+        return [
+          `Decide on ${id} (${title}): approve, defer, or reject.`,
+          `Challenge ${id}. What could make it fail? Suggest a cheaper alternative.`,
+          next ? `For ${id}, do this next: ${next}` : `Summarize ${id} in 5 bullets + recommendation.`,
+        ];
+      }
+      if (item.bucket === "open") {
+        const lines = [
+          `Work on ${id}: ${title}.`,
+          next ? `Execute next action for ${id}: ${next}` : `Propose the smallest next step for ${id}.`,
+        ];
+        if (item.kind === "opportunity") {
+          lines.push(`Turn ${id} into a full idea card under docs/product/ideas/.`);
+        }
+        if (item.recommendationState === "experiment") {
+          lines.push(`Turn ${id} into 1–3 low-cost experiments and save to docs/product/experiments.md after I pick one.`);
+        }
+        return lines;
+      }
+      if (item.bucket === "completed") {
+        return [
+          `Summarize what ${id} (${title}) decided or shipped.`,
+          `Mark related follow-ups for ${id} if anything is still open.`,
+        ];
+      }
+      return [
+        `Remind me why ${id} (${title}) is Not now (deferred / rejected / cancelled).`,
+        `Reopen ${id} only if new evidence appears; otherwise leave as Not now.`,
+      ];
+    }
+
+    function notNowSubtype(item) {
+      const values = [
+        item.decision,
+        item.status,
+        item.recommendationState,
+      ].map((v) => String(v || "").toLowerCase());
+      if (values.some((v) => v.includes("reject"))) return "rejected";
+      if (values.some((v) => v.includes("cancel"))) return "cancelled";
+      if (values.some((v) => v.includes("defer"))) return "deferred";
+      return "";
+    }
+
+    function toast(message) {
+      const el = document.getElementById("toast");
+      el.hidden = false;
+      el.textContent = message;
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => { el.hidden = true; }, 1600);
+    }
+
+    async function copyText(text, okMessage) {
+      try {
+        await navigator.clipboard.writeText(text);
+        toast(okMessage || "Copied");
+      } catch {
+        toast("Copy failed — select text manually");
+      }
+    }
+
+    function matchesQuery(item, q) {
+      if (!q) return true;
+      const hay = [
+        item.id,
+        String(item.number),
+        item.title,
+        item.shortTitle,
+        item.path,
+        item.status,
+        item.recommendationState,
+        item.nextAction,
+        item.kind,
+        item.audience,
+      ].join(" ").toLowerCase();
+      return q.split(/\s+/).every((part) => hay.includes(part));
+    }
+
+    function visibleItems() {
+      if (!state.data) return [];
+      return state.data.items.filter((item) => {
+        if (state.bucket !== "all" && item.bucket !== state.bucket) return false;
+        if (state.kind !== "all" && item.kind !== state.kind) return false;
+        return matchesQuery(item, state.query.trim().toLowerCase());
+      });
+    }
+
+    function setSelected(item) {
+      state.selected = item;
+      const hint = document.getElementById("chat-hint");
+      const code = document.getElementById("hint-code");
+      if (!item) {
+        hint.hidden = true;
+        return;
+      }
+      const primary = promptsFor(item)[0];
+      code.textContent = primary;
+      hint.hidden = false;
+      hint.dataset.prompt = primary;
+    }
+
+    function renderPills() {
+      const counts = state.data ? state.data.counts : {};
+      const total = state.data ? state.data.total : 0;
+      const bucketRoot = document.getElementById("bucket-pills");
+      bucketRoot.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "pill" + (state.bucket === "all" ? " is-active" : "");
+      allBtn.textContent = "All " + total;
+      allBtn.addEventListener("click", () => { state.bucket = "all"; render(); syncUrl(); });
+      bucketRoot.appendChild(allBtn);
+
+      BUCKETS.forEach((b) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill" + (state.bucket === b.id ? " is-active" : "");
+        if (b.id === "needs_decision" && (counts[b.id] || 0) > 0) {
+          btn.classList.add("pill--warn");
+        }
+        btn.textContent = b.label + " " + (counts[b.id] || 0);
+        btn.title = "Shortcut " + b.key;
+        btn.addEventListener("click", () => { state.bucket = b.id; render(); syncUrl(); });
+        bucketRoot.appendChild(btn);
+      });
+
+      const kindRoot = document.getElementById("kind-pills");
+      kindRoot.innerHTML = "";
+      const kindCounts = state.data ? state.data.kindCounts || {} : {};
+      const kinds = ["all", ...Object.keys(KIND_LABELS).filter((k) => kindCounts[k])];
+      kinds.forEach((kind) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill pill--quiet" + (state.kind === kind ? " is-active" : "");
+        const label = kind === "all" ? "All kinds" : (KIND_LABELS[kind] || kind);
+        const n = kind === "all" ? total : (kindCounts[kind] || 0);
+        btn.textContent = label + " · " + n;
+        btn.addEventListener("click", () => { state.kind = kind; render(); syncUrl(); });
+        kindRoot.appendChild(btn);
+      });
+    }
+
+    function renderItem(item) {
+      const el = document.createElement("article");
+      el.className = "item" + (state.selected && state.selected.number === item.number ? " is-selected" : "");
+      el.dataset.number = String(item.number);
+
+      const head = document.createElement("div");
+      head.className = "item__head";
+
+      const num = document.createElement("button");
+      num.type = "button";
+      num.className = "item__num";
+      num.textContent = item.id;
+      num.title = "Copy " + item.id + " for chat";
+      num.addEventListener("click", (e) => {
+        e.stopPropagation();
+        copyText(item.id, item.id + " copied");
+        setSelected(item);
+        render();
+      });
+      head.appendChild(num);
+
+      const titleWrap = document.createElement("div");
+      titleWrap.className = "item__titles";
+      const title = document.createElement("h3");
+      title.className = "item__title";
+      title.textContent = item.shortTitle || item.title;
+      titleWrap.appendChild(title);
+      const path = document.createElement("div");
+      path.className = "item__path";
+      path.textContent = item.path;
+      titleWrap.appendChild(path);
+      head.appendChild(titleWrap);
+
+      const actions = document.createElement("div");
+      actions.className = "item__actions";
+
+      const copyPrompt = document.createElement("button");
+      copyPrompt.type = "button";
+      copyPrompt.className = "btn btn--small";
+      copyPrompt.textContent = "Copy prompt";
+      copyPrompt.title = "Copy a chat-ready line";
+      copyPrompt.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const line = promptsFor(item)[0];
+        copyText(line, "Prompt copied");
+        setSelected(item);
+        render();
+      });
+      actions.appendChild(copyPrompt);
+
+      const more = document.createElement("details");
+      more.className = "item__more";
+      const sum = document.createElement("summary");
+      sum.textContent = "More prompts";
+      more.appendChild(sum);
+      const list = document.createElement("ul");
+      promptsFor(item).forEach((line) => {
+        const li = document.createElement("li");
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "prompt-line";
+        b.textContent = line;
+        b.addEventListener("click", (e) => {
+          e.stopPropagation();
+          copyText(line, "Prompt copied");
+        });
+        li.appendChild(b);
+        list.appendChild(li);
+      });
+      more.appendChild(list);
+      actions.appendChild(more);
+      head.appendChild(actions);
+      el.appendChild(head);
+
+      const tags = document.createElement("div");
+      tags.className = "tags";
+      tags.appendChild(tag(KIND_LABELS[item.kind] || item.kind, "tag--kind"));
+      if (item.status) tags.appendChild(tag(item.status));
+      if (item.recommendationState) tags.appendChild(tag("rec: " + item.recommendationState));
+      if (item.effort) tags.appendChild(tag(item.effort));
+      if (item.confidence) {
+        const conf = String(item.confidence).split("(")[0].trim();
+        tags.appendChild(tag(conf));
+      }
+      if (item.audience) tags.appendChild(tag(item.audience));
+      if (item.bucket === "needs_decision") tags.appendChild(tag("needs decision", "tag--decision"));
+      if (item.bucket === "not_now") {
+        tags.appendChild(tag("not now", "tag--not-now"));
+        const subtype = notNowSubtype(item);
+        if (subtype) tags.appendChild(tag(subtype, "tag--not-now"));
+      }
+      if (item.bucket === "completed") tags.appendChild(tag("completed", "tag--completed"));
+      el.appendChild(tags);
+
+      if (item.nextAction || item.reason) {
+        const next = document.createElement("p");
+        next.className = "item__next";
+        next.textContent = item.nextAction
+          ? "Next: " + item.nextAction
+          : item.reason;
+        el.appendChild(next);
+      }
+
+      el.addEventListener("click", () => {
+        setSelected(item);
+        render();
+      });
+
+      return el;
+    }
+
     function tag(text, className) {
-      if (!text) return "";
       const span = document.createElement("span");
       span.className = "tag" + (className ? " " + className : "");
       span.textContent = text;
       return span;
     }
 
-    function renderItem(item) {
-      const el = document.createElement("article");
-      el.className = "item";
+    function render() {
+      renderPills();
+      const main = document.getElementById("main");
+      main.innerHTML = "";
+      const items = visibleItems();
 
-      const title = document.createElement("h3");
-      title.className = "item__title";
-      title.textContent = item.title;
-      el.appendChild(title);
-
-      const path = document.createElement("div");
-      path.className = "item__path";
-      path.textContent = item.path;
-      el.appendChild(path);
-
-      const tags = document.createElement("div");
-      tags.className = "tags";
-      tags.appendChild(tag(KIND_LABELS[item.kind] || item.kind, "tag--kind"));
-      if (item.status) tags.appendChild(tag("Status: " + item.status));
-      if (item.recommendationState) {
-        tags.appendChild(tag("Rec: " + item.recommendationState));
-      }
-      if (item.decision) tags.appendChild(tag("Decision: " + item.decision));
-      if (item.ownerDecisionNeeded) {
-        const od = tag("OwnerDecisionNeeded: " + item.ownerDecisionNeeded);
-        if (String(item.ownerDecisionNeeded).toLowerCase().startsWith("y")) {
-          od.classList.add("tag--decision");
-        }
-        tags.appendChild(od);
-      }
-      if (item.confidence) tags.appendChild(tag("Confidence: " + item.confidence));
-      if (item.effort) tags.appendChild(tag("Effort: " + item.effort));
-      if (item.audience) tags.appendChild(tag("Audience: " + item.audience));
-      (item.evidenceLabels || []).forEach((label) => tags.appendChild(tag(label)));
-      if (item.bucket === "needs_decision") {
-        tags.appendChild(tag("needs decision", "tag--decision"));
-      }
-      if (item.bucket === "parked") {
-        tags.appendChild(tag("parked", "tag--parked"));
-      }
-      el.appendChild(tags);
-
-      if (item.nextAction) {
-        const next = document.createElement("p");
-        next.className = "item__next";
-        next.textContent = "Next: " + item.nextAction;
-        el.appendChild(next);
-      } else if (item.reason) {
-        const reason = document.createElement("p");
-        reason.className = "item__next";
-        reason.textContent = item.reason;
-        el.appendChild(reason);
-      }
-
-      return el;
-    }
-
-    function fillBucket(name, items) {
-      const root = document.querySelector('.list[data-bucket="' + name + '"]');
-      root.innerHTML = "";
       if (!items.length) {
         const empty = document.createElement("p");
         empty.className = "empty";
-        empty.textContent = "Nothing here.";
-        root.appendChild(empty);
+        if (!state.data) {
+          empty.textContent = "Loading…";
+        } else if (state.bucket === "not_now" && !state.query.trim() && state.kind === "all") {
+          empty.textContent = "Deferred, rejected, or cancelled work. Undecided items stay in Needs decision.";
+        } else {
+          empty.textContent = "Nothing matches these filters.";
+        }
+        main.appendChild(empty);
         return;
       }
-      items.forEach((item) => root.appendChild(renderItem(item)));
+
+      if (state.bucket === "all") {
+        BUCKETS.forEach((b) => {
+          const group = items.filter((i) => i.bucket === b.id);
+          if (!group.length) return;
+          const section = document.createElement("section");
+          const h = document.createElement("h2");
+          h.textContent = b.label + " (" + group.length + ")";
+          section.appendChild(h);
+          const list = document.createElement("div");
+          list.className = "list";
+          group.forEach((item) => list.appendChild(renderItem(item)));
+          section.appendChild(list);
+          main.appendChild(section);
+        });
+      } else {
+        const section = document.createElement("section");
+        const h = document.createElement("h2");
+        const label = BUCKETS.find((b) => b.id === state.bucket)?.label || state.bucket;
+        h.textContent = label + " (" + items.length + ")";
+        section.appendChild(h);
+        if (state.bucket === "needs_decision") {
+          const lead = document.createElement("p");
+          lead.className = "lead";
+          lead.textContent = "Your inbox — approve, defer, reject, or challenge. Click #N or Copy prompt, then paste in chat.";
+          section.appendChild(lead);
+        } else if (state.bucket === "not_now") {
+          const lead = document.createElement("p");
+          lead.className = "lead";
+          lead.textContent = "Deferred, rejected, or cancelled work. Undecided items stay in Needs decision.";
+          section.appendChild(lead);
+        } else if (state.bucket === "completed") {
+          const lead = document.createElement("p");
+          lead.className = "lead";
+          lead.textContent = "Finished work and logged decisions.";
+          section.appendChild(lead);
+        }
+        const list = document.createElement("div");
+        list.className = "list";
+        items.forEach((item) => list.appendChild(renderItem(item)));
+        section.appendChild(list);
+        main.appendChild(section);
+      }
+
+      if (state.selected) {
+        const still = items.find((i) => i.number === state.selected.number);
+        setSelected(still || null);
+      }
+    }
+
+    function syncUrl() {
+      const params = new URLSearchParams();
+      if (state.bucket !== "needs_decision") params.set("bucket", state.bucket);
+      if (state.kind !== "all") params.set("kind", state.kind);
+      if (state.query) params.set("q", state.query);
+      const qs = params.toString();
+      history.replaceState(null, "", qs ? "?" + qs : location.pathname);
+    }
+
+    function readUrl() {
+      const params = new URLSearchParams(location.search);
+      let bucket = params.get("bucket");
+      if (bucket === "parked") bucket = "not_now"; // legacy URL
+      if (bucket && (bucket === "all" || BUCKETS.some((b) => b.id === bucket))) {
+        state.bucket = bucket;
+      }
+      const kind = params.get("kind");
+      if (kind) state.kind = kind;
+      const q = params.get("q");
+      if (q) {
+        state.query = q;
+        document.getElementById("search").value = q;
+      }
     }
 
     async function load() {
@@ -128,22 +454,57 @@
         const res = await fetch("/api/items");
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
+        state.data = data;
+        const now = new Date();
         document.getElementById("meta").textContent =
-          data.total + " items · refreshed from markdown on each load";
-        document.getElementById("counts").innerHTML =
-          "<span>Needs decision: " + data.counts.needs_decision + "</span>" +
-          "<span>Open: " + data.counts.open + "</span>" +
-          "<span>Parked: " + data.counts.parked + "</span>";
-        fillBucket("needs_decision", data.buckets.needs_decision);
-        fillBucket("open", data.buckets.open);
-        fillBucket("parked", data.buckets.parked);
-        err.style.display = "none";
+          data.total + " items · #" + (data.items[0] ? data.items[0].number : "—") +
+          "–#" + (data.items.length ? data.items[data.items.length - 1].number : "—") +
+          " · refreshed " + now.toLocaleTimeString();
+        err.hidden = true;
+        render();
+        syncUrl();
       } catch (e) {
-        err.style.display = "block";
+        err.hidden = false;
         err.textContent = "Failed to load factory data: " + e.message;
       }
     }
 
+    document.getElementById("btn-refresh").addEventListener("click", load);
+    document.getElementById("btn-help").addEventListener("click", () => {
+      document.getElementById("help-dialog").showModal();
+    });
+    document.getElementById("hint-copy").addEventListener("click", () => {
+      const prompt = document.getElementById("chat-hint").dataset.prompt;
+      if (prompt) copyText(prompt, "Prompt copied");
+    });
+    document.getElementById("search").addEventListener("input", (e) => {
+      state.query = e.target.value;
+      render();
+      syncUrl();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) || "";
+      const typing = tag === "INPUT" || tag === "TEXTAREA" || e.target.isContentEditable;
+      if (e.key === "/" && !typing) {
+        e.preventDefault();
+        document.getElementById("search").focus();
+        return;
+      }
+      if (typing) return;
+      if (e.key === "r" || e.key === "R") { load(); return; }
+      if (e.key === "?" ) {
+        document.getElementById("help-dialog").showModal();
+        return;
+      }
+      if (e.key === "1") { state.bucket = "needs_decision"; render(); syncUrl(); }
+      if (e.key === "2") { state.bucket = "open"; render(); syncUrl(); }
+      if (e.key === "3") { state.bucket = "not_now"; render(); syncUrl(); }
+      if (e.key === "4") { state.bucket = "completed"; render(); syncUrl(); }
+      if (e.key === "0") { state.bucket = "all"; render(); syncUrl(); }
+    });
+
+    readUrl();
     load();
   </script>
 </body>

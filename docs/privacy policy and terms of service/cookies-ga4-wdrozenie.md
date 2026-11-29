@@ -117,7 +117,7 @@ Implement a lightweight **self-hosted** cookie consent UI and wire **Google Anal
 4. Persist choice in a **necessary** cookie or localStorage (document the key name).
 5. Footer: „Ustawienia cookies” opens the same UI.
 6. Do not classify GA identifiers as „niezbędne”.
-7. If the repo already has a frontend stack, integrate there; if only prototype/homepage exists, implement in the appropriate app entry or document clearly where production wiring must go.
+7. If the repo already has a frontend stack, integrate there; if only `prototype/homepage-illustrated/` exists, implement in the appropriate app entry or document clearly where production wiring must go.
 8. Prefer small, reviewable changes. No unrelated refactors.
 
 ## Out of scope

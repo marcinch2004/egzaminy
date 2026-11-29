@@ -30,7 +30,7 @@ Label unclear claims as **fact / assumption / proposal**.
 
 | | |
 |---|---|
-| **Open** | `docs/design/ux-decisions.md` (create when first real UX choice lands); prototype under `prototype/homepage/` |
+| **Open** | `docs/design/ux-decisions.md` (create when first real UX choice lands); prototype under `prototype/homepage-illustrated/` |
 | **Write** | UX decisions + small prototype tweaks |
 | **Skill** | `/prototype` when testing a flow or state model |
 

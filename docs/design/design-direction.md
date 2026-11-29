@@ -1,11 +1,11 @@
 # egzaminy.net — Design Direction & Specification
 
-> **System:** „Punkt, linia, okrąg” — editorial grid z widoczną siatką, kolumną indeksu i geometrią punktu, linii i okręgu.  
-> **Wersja:** 4.0 · 15.11.2026  
-> **Status:** **zatwierdzony kierunek** dla homepage. Implementacją referencyjną jest `prototype/homepage/` (`index.html`, `styles.css`, `main.js`). Jeśli ten dokument i prototyp się różnią, rozstrzyga **prototyp**, a różnicę trzeba zgłosić i poprawić w dokumencie.  
+> **System:** „Punkt, linia, okrąg” — editorial grid z widoczną siatką, kolumną indeksu i geometrią punktu, linii i okręgu; figuratywne ilustracje w tym samym systemie.  
+> **Wersja:** 4.1 · 29.11.2026  
+> **Status:** **zatwierdzony kierunek** dla homepage. Implementacją referencyjną jest `prototype/homepage-illustrated/` (`index.html`, `styles.css`, `main.js`, `illustrations/`). Jeśli ten dokument i prototyp się różnią, rozstrzyga **prototyp**, a różnicę trzeba zgłosić i poprawić w dokumencie. Archiwum bez ilustracji: `prototype/homepage-OLD/`.  
 > **Zastępuje:** v3.0 „Warm Editorial Learning / Illustrated Editorial” (archiwum: `docs/design/archive/`). Referencje Easy Study, Twin i E-lab **nie obowiązują**.  
 > **Dokumenty nadrzędne:** `docs/product/product-context.md` (fakty o produkcie), `docs/design/homepage-content.md` (niezmienne copy i kolejność sekcji).  
-> **Referencje wizualne:** `docs/design/visual-references.md` → pliki w `docs/design/references/`.
+> **Referencje wizualne:** `docs/design/visual-references.md` → pliki w `docs/design/references/`. Ilustracje figuratywne: `.cursor/skills/illustration-direction/` → `docs/design/illustration-references/`.
 
 **Oznaczenia:** **[fakt]** — stan zweryfikowany w kodzie prototypu lub w plikach repo; **[zasada]** — reguła obowiązująca przy dalszej pracy; **[otwarte]** — decyzja do podjęcia przez właściciela projektu.
 
@@ -167,14 +167,19 @@ Skip link „Przejdź do treści”; semantyczne `section` + `aria-labelledby`; 
 5. Relacje na mapie i nazwy obszarów — potwierdzić z danymi aplikacji.
 6. Mikrocopy z §12 — zatwierdzić lub przenieść do `homepage-content.md`.
 
-## 14. Eksploracje poza zatwierdzonym systemem
+## 14. Ilustracje figuratywne [zasada]
 
-`prototype/homepage-illustrated/` (tracker: `.scratch/homepage-illustrated/`) testuje dodanie kilku figuratywnych ilustracji przekolorowanych do tokenów z §3. **To eksperyment, nie część specyfikacji.** Do czasu decyzji właściciela: brak postaci na homepage; `prototype/homepage/` pozostaje wzorcem.
+Figuratywne ilustracje (uczeń, rodzic, biurko, książki, sceny planu nauki) **są częścią zatwierdzonego homepage**. Wzorzec: `prototype/homepage-illustrated/illustrations/` (SVG i PNG).
+
+- **Jak rysować:** skill `.cursor/skills/illustration-direction/` i referencje w `docs/design/illustration-references/`. Paleta: tusz / kobalt / jasny kobalt (`--cobalt-30` i warianty spłaszczone do tła) — zgodna z §3; skóra = kolor tła.
+- **Rola:** wspierają sekcje (np. plan / „jak to działa”, „dlaczego”, final CTA), nie zastępują okazów produktu (zadanie, wynik diagnozy, mapa).
+- **Nie mylić z maskotkami / stockiem:** §2.6 nadal wyklucza maskotki, emoji i zdjęcia stockowe; dozwolone są wyłącznie ilustracje w języku skillu.
+- **Archiwum:** `prototype/homepage-OLD/` to wcześniejszy prototyp bez tych ilustracji — nie jest wzorcem.
 
 ## 15. Jak pracować z tym dokumentem (dla agentów AI)
 
 1. Przeczytaj: ten plik → `homepage-content.md` → (gdy potrzeba faktów) `product-context.md` → (gdy potrzeba uzasadnienia formy) `visual-references.md`.
-2. Przy nowych stronach i komponentach **używaj tokenów, siatki i komponentów z prototypu** (`styles.css`). Nie wprowadzaj nowych kolorów, fontów, promieni, cieni ani teł sekcji bez decyzji zapisanej tutaj.
+2. Przy nowych stronach i komponentach **używaj tokenów, siatki i komponentów z prototypu** (`prototype/homepage-illustrated/styles.css`). Nie wprowadzaj nowych kolorów, fontów, promieni, cieni ani teł sekcji bez decyzji zapisanej tutaj. Nowe postaci / sceny figuratywne → skill `illustration-direction`.
 3. Nowy element graficzny musi być punktem, linią lub okręgiem o jasnym znaczeniu (§2.4) i mieć alternatywę tekstową.
 4. Przed oddaniem: kontrola copy 1:1, oznaczenia danych demo, kontrast (§3), klawiatura i reduced motion, render desktop/tablet/mobile.
 5. Zmiana kierunku wizualnego → najpierw aktualizacja tego dokumentu i wpis w `docs/product/decisions.md`, potem kod.
@@ -189,4 +194,5 @@ Skip link „Przejdź do treści”; semantyczne `section` + `aria-labelledby`; 
 - [ ] Pierścień + paski (poziomy) oddzielone od mapy łuków (zależności).
 - [ ] Wszystkie dane demo oznaczone; brak sugestii prognozy CKE; Premium bez ceny i przycisku.
 - [ ] Copy 1:1; mikrocopy spoza dokumentu oznaczone jako do potwierdzenia.
+- [ ] Ilustracje figuratywne zgodne z `illustration-direction` (§14); nie maskotki / stock.
 - [ ] WCAG AA dla tekstu; stan nie tylko kolorem; działa bez animacji.

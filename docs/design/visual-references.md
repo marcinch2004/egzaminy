@@ -1,9 +1,10 @@
 # egzaminy.net — Visual References & Translation
 
-> **Wersja:** 4.0 · 15.11.2026  
-> **Rola:** co bierzemy z każdej referencji, jak to zostało przetłumaczone w `prototype/homepage/` i czego nie kopiować.  
-> **Decyzja:** jedynymi obowiązującymi referencjami są pliki w `docs/design/references/` (zapis w `docs/product/decisions.md`, 15.11.2026).  
-> **Dokument nadrzędny:** `docs/design/design-direction.md` v4.0 (system „Punkt, linia, okrąg”).  
+> **Wersja:** 4.1 · 29.11.2026  
+> **Rola:** co bierzemy z każdej referencji, jak to zostało przetłumaczone w `prototype/homepage-illustrated/` i czego nie kopiować.  
+> **Decyzja:** jedynymi obowiązującymi referencjami formy/okazów produktu są pliki w `docs/design/references/` (zapis w `docs/product/decisions.md`, 15.11.2026; ścieżka prototypu zaktualizowana 29.11.2026).  
+> **Dokument nadrzędny:** `docs/design/design-direction.md` v4.1 (system „Punkt, linia, okrąg” + ilustracje figuratywne).  
+> **Ilustracje figuratywne:** osobny zestaw — `docs/design/illustration-references/` + skill `illustration-direction` (nie mylić z referencjami ASP / ekranów aplikacji poniżej).  
 > **Wycofane:** Easy Study (`easy-study-reference.jpg` — plik nigdy nie trafił do repo), Twin, E-lab, Brilliant, GeoGebra, Wise, Khan Academy. Archiwum v3.0: `docs/design/archive/`.
 
 ## 1. Pliki i ich role

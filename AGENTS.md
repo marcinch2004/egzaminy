@@ -31,7 +31,7 @@ Do not invent empty stubs.
 | Research sources (when written) | `research/sources.md` |
 | Feature specs (when written) | `specs/` |
 | Glossary (when terms stabilize) | `GLOSSARY.md` |
-| Homepage prototype | `prototype/homepage/` |
+| Homepage prototype | `prototype/homepage-illustrated/` |
 
 ## Sources of truth
 

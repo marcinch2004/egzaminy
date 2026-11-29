@@ -277,3 +277,32 @@ python tools/factory-dashboard/server.py
 ```
 
 Open `http://127.0.0.1:8765`. Dashboard is local only; it is not published to Pages.
+
+### Task numbers (`#1`, `#2`, …)
+
+The dashboard assigns a stable **`#N`** to every item (needs decision → open → not now → completed; within that: smaller effort, then kind). Use them in chat so you do not re-paste long titles:
+
+**Queues:**
+
+| Queue | Meaning |
+|---|---|
+| Needs decision | Inbox — you have not chosen yet |
+| Open | In flight / exploring |
+| Not now | Deliberately deferred, rejected, or cancelled (not undecided) |
+| Completed | Finished work and logged decisions |
+
+Undecided items never go to Not now; they stay in Needs decision until you approve, defer, or reject.
+
+```text
+Challenge #2. What could make it fail?
+```
+
+```text
+Decide on #1: approve, defer, or reject.
+```
+
+```text
+Work on #4 — execute its next action.
+```
+
+In the UI: click **`#N`** to copy the id, or **Copy prompt** for a paste-ready line. Filters: queue pills (`1`/`2`/`3`/`4`/`0`), kind pills, search (`/`), refresh (`R`). When you refer to `#N`, the agent resolves it via `http://127.0.0.1:8765/api/items` (`byNumber`).

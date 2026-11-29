@@ -9,11 +9,18 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-11-29 — Homepage referencyjny: `prototype/homepage-illustrated/` (z ilustracjami)
+
+- **Decision:** Obowiązującym wzorcem homepage jest `prototype/homepage-illustrated/` (system „Punkt, linia, okrąg” + figuratywne ilustracje). `prototype/homepage-OLD/` to archiwum wcześniejszego prototypu bez tych ilustracji. Figuratywne ilustracje są częścią zatwierdzonego designu; język wizualny: skill `illustration-direction` i `docs/design/illustration-references/`.
+- **Context:** Pages i praca bieżąca już serwują wariant illustrated; właściciel potwierdził, że design homepage (w tym postaci) jest zatwierdzony. Dokumentacja wciąż wskazywała usunięty `prototype/homepage/` i traktowała illustrated jako eksperyment (§14 v4.0).
+- **Consequences:** `docs/design/design-direction.md` → v4.1 (ścieżka wzorca, §14). Zaktualizowano mapę w `AGENTS.md`, `visual-references.md`, regułę `approved-content`, `workflow-by-area.md`. Wpis z 15.11.2026 pozostaje historyczny co do systemu wizualnego; ścieżka prototypu i status ilustracji nadpisuje ten wpis. Otwarte luki z §13 design-direction nadal obowiązują (linki, fonty lokalne, footer prawny, animacja mapy, mikrocopy).
+
 ### 2026-11-17 — Token `--cobalt-30` replaces translucent cobalt mix
 
 - **Decision:** Design system uses opaque `--cobalt-30: #B7BBE3` instead of `color-mix(in srgb, var(--cobalt) 30%, transparent)`.
 - **Context:** Transparent mixes depend on whatever sits behind; illustration direction already defines light cobalt as 30% cobalt flattened onto paper (`#B7BBE3`).
-- **Consequences:** Tokens in `prototype/homepage/styles.css`, `prototype/homepage-illustrated/styles.css`, and `docs/design/design-direction.md`. Prefer `--cobalt-30` for UI fills/strokes that previously used the 30% mix.
+- **Status:** completed
+- **Consequences:** Token `#B7BBE3` in `:root` of `prototype/homepage-illustrated/styles.css`, `prototype/homepage-OLD/styles.css`, `prototype/illustration-sketches/sketches.css`, `tools/factory-dashboard/static/styles.css`, and documented in `docs/design/design-direction.md`. Prefer `var(--cobalt-30)` for UI fills/strokes that previously used the 30% mix. Standalone SVG/PNG still bake the paper-flattened hex (or bg-specific tint) per illustration-direction. Verified 2026-11-29: no remaining `color-mix(... cobalt 30% ...)`.
 
 ### 2026-11-17 — Prototype: global `prefers-reduced-motion` kill deferred
 

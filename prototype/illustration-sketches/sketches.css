@@ -7,6 +7,7 @@
   --ink-2: #4A4E57;
   --rule: #CDC8BD;
   --cobalt: #2B3FD6;
+  --cobalt-30: #B7BBE3; /* 30% cobalt flattened onto --paper (opaque hex, not alpha) */
   --navy: #111A3B;
   --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
   --serif: "Source Serif 4", Georgia, serif;

@@ -39,15 +39,20 @@ OPEN_STATUSES = {
     "draft",
 }
 OPEN_RECOMMENDATIONS = {"explore", "experiment", "prioritize"}
+COMPLETED_STATUSES = {
+    "completed",
+    "done",
+    "approved",
+}
 PARKED_STATUSES = {
     "deferred",
     "rejected",
-    "completed",
     "cancelled",
-    "approved",
 }
 PARKED_RECOMMENDATIONS = {"defer", "reject"}
 PARKED_DECISIONS = {"deferred", "rejected"}
+# Logged product/UX decisions are finished outcomes, not "not now" backlog.
+COMPLETED_KINDS = {"decision", "ux_decision"}
 
 
 def repo_root() -> Path:
@@ -84,18 +89,15 @@ def _bucket_for(item: dict[str, Any]) -> str:
 
     if owner_needed in {"yes", "y", "true"} or status in NEEDS_DECISION_STATUSES:
         return "needs_decision"
-    if kind == "decision":
-        return "parked"
     if decision in PARKED_DECISIONS or status in PARKED_STATUSES:
-        return "parked"
+        return "not_now"
     if recommendation in PARKED_RECOMMENDATIONS:
-        return "parked"
+        return "not_now"
+    if status in COMPLETED_STATUSES or kind in COMPLETED_KINDS:
+        return "completed"
     if status in OPEN_STATUSES or recommendation in OPEN_RECOMMENDATIONS:
         return "open"
-    if kind in {"ux_decision", "journey"} and not status and not recommendation:
-        # Logged decisions / journeys without open flags → parked reference
-        if kind == "ux_decision":
-            return "parked"
+    if kind == "journey" and not status and not recommendation:
         return "open"
     if status or recommendation:
         return "open"
@@ -192,6 +194,51 @@ def parse_idea_cards(ideas_dir: Path) -> list[dict[str, Any]]:
     return items
 
 
+BUCKET_ORDER = ("needs_decision", "open", "not_now", "completed")
+KIND_ORDER = (
+    "opportunity",
+    "idea",
+    "experiment",
+    "journey",
+    "ux_decision",
+    "rejection",
+    "decision",
+)
+EFFORT_ORDER = {"s": 0, "m": 1, "l": 2}
+
+
+def _short_title(title: str) -> str:
+    """Drop leading date stamp for denser list labels."""
+    return re.sub(r"^\d{4}-\d{2}-\d{2}\s*[—–-]\s*", "", title).strip() or title
+
+
+def _sort_key(item: dict[str, Any]) -> tuple:
+    bucket_rank = (
+        BUCKET_ORDER.index(item["bucket"])
+        if item["bucket"] in BUCKET_ORDER
+        else 99
+    )
+    kind = item.get("kind", "")
+    kind_rank = KIND_ORDER.index(kind) if kind in KIND_ORDER else 50
+    effort = _norm(item.get("effort", ""))
+    effort_rank = EFFORT_ORDER.get(effort, 9)
+    return (bucket_rank, effort_rank, kind_rank, item.get("title", "").lower())
+
+
+def _assign_numbers(
+    items: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
+    """Stable #1…#N for chat: decision → open → not now → completed."""
+    ordered = sorted(items, key=_sort_key)
+    by_number: dict[str, dict[str, Any]] = {}
+    for index, item in enumerate(ordered, start=1):
+        item["number"] = index
+        item["id"] = f"#{index}"
+        item["shortTitle"] = _short_title(item["title"])
+        by_number[str(index)] = item
+    return ordered, by_number
+
+
 def collect_all(root: Path | None = None) -> dict[str, Any]:
     root = root or repo_root()
     items: list[dict[str, Any]] = []
@@ -205,17 +252,26 @@ def collect_all(root: Path | None = None) -> dict[str, Any]:
     items.extend(parse_dated_log(root / "docs/design/ux-decisions.md", "ux_decision"))
     items.extend(parse_dated_log(root / "docs/design/user-journeys.md", "journey"))
 
+    ordered, by_number = _assign_numbers(items)
+
     buckets = {
         "needs_decision": [],
         "open": [],
-        "parked": [],
+        "not_now": [],
+        "completed": [],
     }
-    for item in items:
+    for item in ordered:
         buckets[item["bucket"]].append(item)
 
+    kind_counts: dict[str, int] = {}
+    for item in ordered:
+        kind_counts[item["kind"]] = kind_counts.get(item["kind"], 0) + 1
+
     return {
-        "items": items,
+        "items": ordered,
+        "byNumber": by_number,
         "buckets": buckets,
         "counts": {k: len(v) for k, v in buckets.items()},
-        "total": len(items),
+        "kindCounts": kind_counts,
+        "total": len(ordered),
     }

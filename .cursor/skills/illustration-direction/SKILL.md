@@ -9,7 +9,7 @@ One illustration family: flat figures built from few deliberate shapes, three pa
 
 Primary references — look at them before every task: `docs/design/illustration-references/` → `student.png`, `student-parent.png`, `student-desk.png`.
 
-This skill governs **how** illustrations look. Whether characters appear on the homepage is decided by `docs/design/design-direction.md` §14.
+This skill governs **how** illustrations look. Figurative illustrations on the homepage are approved (`docs/design/design-direction.md` §14); the reference implementation is `prototype/homepage-illustrated/`.
 
 ## Format routing
 

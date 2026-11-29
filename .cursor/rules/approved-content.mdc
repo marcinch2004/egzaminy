@@ -1,6 +1,6 @@
 ---
 description: Protect approved homepage copy and design sources of truth
-globs: docs/design/**,docs/product/product-context.md,prototype/homepage/**
+globs: docs/design/**,docs/product/product-context.md,prototype/homepage-illustrated/**
 alwaysApply: false
 ---
 

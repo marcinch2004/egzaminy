@@ -64,7 +64,7 @@ Labels: **[observed]** = visible in the PNGs. **[rule]** = approved art-directio
 
 ## 6. Fitting the website
 
-Source: `docs/design/design-direction.md` (v4.0) and `prototype/homepage/styles.css`.
+Source: `docs/design/design-direction.md` (v4.1) and `prototype/homepage-illustrated/styles.css`.
 
 - The site is paper `#F3F0E8` with ink text, 1 px rule lines and 1.5 px ink accent lines; illustration outlines rendering at 1.5–2.5 px sit in the same family.
 - Cobalt on the site means action (CTA, links, "Dobrze poszło"). In illustrations keep cobalt to garments and small accents so a figure never out-shouts a CTA beside it.
