@@ -270,6 +270,8 @@ When you say **approve** / **zatwierdzam** / **commit this**, the agent commits 
 
 **Local factory dashboard** (ideas, opportunities, experiments, UX notes — what needs your decision vs open tickets):
 
+In chat: **start dashboard**. In a terminal: `start-dashboard` (shell alias) or:
+
 ```bash
 python tools/factory-dashboard/server.py
 ```

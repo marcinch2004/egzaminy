@@ -1,0 +1,12 @@
+---
+description: Start the local factory dashboard when the owner asks
+alwaysApply: true
+---
+
+# Start dashboard
+
+When the owner says **start dashboard** (or clearly the same request):
+
+1. From the repo root, start `python3 tools/factory-dashboard/server.py` in the background if port `8765` is not already serving the factory dashboard.
+2. Reply with the URL: `http://127.0.0.1:8765`.
+3. Do not commit or push as part of this request.
