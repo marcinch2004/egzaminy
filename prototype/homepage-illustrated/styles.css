@@ -25,6 +25,9 @@
   --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
+  /* Prototype header chrome; bump +0.1 per commit (8.5 → 9.0). Quote required for content:. */
+  --proto-ver: "0.9";
+
   /* ——— Layout & type scale ——— */
   --m: clamp(20px, 2.8vw, 40px);
   --g: clamp(16px, 1.7vw, 24px);
@@ -316,6 +319,15 @@ ol.list { list-style: decimal; }
 }
 .brand__mark { width: 26px; height: 26px; }
 .brand__tld { color: var(--ink-2); font-weight: 600; }
+.top__ver {
+  display: inline-block;
+  margin-left: .4em;
+  vertical-align: super;
+  font: 500 .625rem/1 var(--sans);
+  letter-spacing: .04em;
+  color: var(--ink-2);
+}
+.top__ver::before { content: var(--proto-ver); }
 .top__nav { display: none; }
 .top__cta { display: none; }
 

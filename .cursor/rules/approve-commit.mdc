@@ -7,9 +7,16 @@ alwaysApply: true
 
 When the owner says **approve**, **zatwierdzam**, **commit this**, or clearly accepts the work just done:
 
-1. Stage **only** the files from that approval (not unrelated dirty or untracked files).
-2. Commit with a concise message focused on **why**, using the repo git protocol (HEREDOC, no `--no-verify` / `--no-gpg-sign`).
-3. Do **not** push unless the owner explicitly asks to push.
-4. Never commit secrets, `.env*`, credentials, `.scratch/`, or personal student data.
+1. **Bump prototype version** in `prototype/homepage-illustrated/styles.css` (`:root --proto-ver`) before staging:
+   - Read the quoted value (e.g. `"0.8"`).
+   - Add `0.1`. Format with one decimal (`1.0` not `1`).
+   - If the new value would be `8.5` (same as `8.50`), write `9.0` instead; then keep adding `0.1` on later commits (`9.1`, `9.2`, …).
+   - Stage the `styles.css` change with the approved files.
+2. Stage **only** the files from that approval (plus the version bump) — not unrelated dirty or untracked files.
+3. Commit with a concise message focused on **why**, using the repo git protocol (HEREDOC, no `--no-verify` / `--no-gpg-sign`).
+4. Do **not** push unless the owner explicitly asks to push.
+5. Never commit secrets, `.env*`, credentials, `.scratch/`, or personal student data.
+
+The same `--proto-ver` bump applies whenever this agent creates a git commit for this repo (not only on approve), so the header digit tracks commits.
 
 After commit, remind briefly that Pages rebuilds only after they push `main` (if the change includes the illustrated homepage or the Pages workflow).

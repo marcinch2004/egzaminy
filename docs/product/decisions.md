@@ -9,6 +9,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-11-30 — Numer wersji prototypu w headerze (`--proto-ver`)
+
+- **Decision:** W headerze `homepage-illustrated` przy brandzie widać mały numer wersji (start **0.8**). Jedno źródło: CSS `:root --proto-ver` (wyświetlane przez `.top__ver::before`). Przy każdym commicie agenta: **+0.1**; gdy wynik byłby **8.5** / **8.50** → zapisz **9.0**, potem znowu +0.1.
+- **Context:** Właściciel chce widoczny licznik iteracji prototypu bez osobnego builda.
+- **Consequences:** Reguła bump w `.cursor/rules/approve-commit.mdc`; HTML stron ma tylko pusty `.top__ver`.
+
 ### 2026-11-30 — `.arrow-link` trust-link: kobalt + wypełniona ikona
 
 - **Decision:** Linki do podstron zaufania (`.arrow-link`) są kobaltowe z ikoną wypełnioną już w spoczynku; secondary względem `.btn` diagnozy. Outline-pill i „wiersz akcji” nie wchodzą do systemu teraz; wiersz akcji zapisany jako opcja na później w `docs/design/ux-decisions.md`.
