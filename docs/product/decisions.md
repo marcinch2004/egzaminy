@@ -9,6 +9,18 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-11-30 — `.arrow-link` trust-link: kobalt + wypełniona ikona
+
+- **Decision:** Linki do podstron zaufania (`.arrow-link`) są kobaltowe z ikoną wypełnioną już w spoczynku; secondary względem `.btn` diagnozy. Outline-pill i „wiersz akcji” nie wchodzą do systemu teraz; wiersz akcji zapisany jako opcja na później w `docs/design/ux-decisions.md`.
+- **Context:** Arrow-link wyglądał jak body; porównanie A/B/C na `/o-nas/` przy primary CTA.
+- **Consequences:** design-direction v4.4; globalny CSS w `homepage-illustrated/styles.css`.
+
+### 2026-11-30 — Nowe widoki na design systemie; lista prozy `.list`
+
+- **Decision:** Każdy nowy widok / podstrona publiczna powstaje w oparciu o design system `prototype/homepage-illustrated/` + `docs/design/design-direction.md` (tokeny, siatka, komponenty). Listy punktowane i numerowane w prozie używają wyłącznie `class="list"` (`ul.list` / `ol.list`); brakujący komponent najpierw trafia do systemu, potem do widoku.
+- **Context:** Listy w regulaminie/polityce były ad-hoc pod `.qa dd`; potrzeba wspólnego wzorca i reguły dla kolejnych stron.
+- **Consequences:** `styles.css` — komponent `.list`; design-direction v4.2 (§7, §15.2); `AGENTS.md` + `workflow-by-area.md`. Specjalistyczne listy UI (`.ticks`, spisy, kroki) pozostają osobnymi komponentami.
+
 ### 2026-11-30 — CTA diagnozy: stub `/diagnoza/` teraz; docelowo działająca diagnoza po scaleniu z apką
 
 - **Decision:** Ścieżka publiczna zostaje **otwarta diagnoza** (nie invite/waitlist jako docelowy model CTA). W tym repo, dopóki design nie jest scalony z działającą aplikacją, martwe CTA „Rozpocznij bezpłatną diagnozę” zastępujemy podstroną `/diagnoza/` — nawet minimalnym stubem z informacją w stylu „Tu będzie działająca diagnoza”. Nie budujemy interaktywnego testu na Pages. Po przeniesieniu designu homepage + podstron do właściwej aplikacji stub zastępuje prawdziwa diagnoza z bety.

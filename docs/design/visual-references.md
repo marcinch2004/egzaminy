@@ -40,7 +40,7 @@
 | Widoczne linie siatki | `--rule` między sekcjami, linia marginesu `.ruled`, wiersze definicji między liniami | Porządek i wiarygodność „instytucji wiedzy” bez chłodu SaaS. |
 | Wąska kolumna kategorii | **Kolumna indeksu**: numer 01–08 + nazwa sekcji + glif | Rodzic widzi strukturę strony jak spis treści. |
 | Zdanie-manifest dużym groteskiem | H1 / H2 XL w Schibsted Grotesk 700, drugie zdanie kobaltowe | Mocniejsza waga niż ASP — strona ma prowadzić do działania, nie tylko informować. |
-| Okrągła ikona strzałki | `.arrow-link` dla linków do podstron | Rozpoznawalny, spokojny wzorzec „przejdź dalej”. |
+| Okrągła ikona strzałki | `.arrow-link` dla linków do podstron — okrąg **wypełniony kobaltem** (nie sam obrys jak ASP) + tekst kobaltowy | ASP = forma okręgu; egzaminy.net dodaje kolor działania, żeby trust-linki nie ginęły w body. |
 | Punkt / linia / strzałka w grafice | Cały język wizualizacji: punkt startu, linia procesu, łuki zależności, pętla powrotu, pierścień wyniku | Geometria opowiada o metodzie nauki zamiast ozdabiać. |
 | Jedna ciężka płaszczyzna | Granatowa sekcja 03 z mapą umiejętności na pełną szerokość | Najważniejszy obraz produktu dostaje najmocniejsze miejsce. |
 | Neutralna baza + punktowy akcent | Papier `#F3F0E8` + tusz + jeden kolor działania (kobalt) | Ciepło przez papier i szeryf zamiast bieli; jeden akcent = jasne CTA. |

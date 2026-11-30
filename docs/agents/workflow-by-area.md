@@ -22,6 +22,8 @@ Label unclear claims as **fact / assumption / proposal**.
 | **Do not** | Rewrite `docs/design/homepage-content.md` without explicit permission |
 | **Skill** | Usually none; grill or prototype only if exploring a layout question |
 
+**New views:** Build every new public page/view on the design system — `prototype/homepage-illustrated/styles.css` + components in `design-direction.md` §7 (e.g. prose bullets/numbers → `class="list"`). Extend the system first; do not invent a parallel style sheet.
+
 **Decision tip:** If it changes visual language, update design-direction first. If it only changes wording users see, that is copy—not design direction.
 
 ---

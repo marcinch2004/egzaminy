@@ -92,8 +92,13 @@ AI output as professional legal clearance.
 When reviewing policies or terms, use
 `/legal-document-review`.
 
-Design: follow approved art direction,
-avoid generic layouts and preserve copy.
+Design: follow approved art direction in
+`docs/design/design-direction.md`; build new
+public views on the design system in
+`prototype/homepage-illustrated/` (tokens,
+grid, components in `styles.css`—e.g. prose
+lists use `.list`). Avoid generic layouts;
+preserve approved copy.
 
 Engineering: follow repository-specific
 instructions, tests and architecture.

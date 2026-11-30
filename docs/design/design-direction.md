@@ -1,8 +1,8 @@
 # egzaminy.net — Design Direction & Specification
 
 > **System:** „Punkt, linia, okrąg” — editorial grid z widoczną siatką, kolumną indeksu i geometrią punktu, linii i okręgu; figuratywne ilustracje w tym samym systemie.  
-> **Wersja:** 4.1 · 29.11.2026  
-> **Status:** **zatwierdzony kierunek** dla homepage. Implementacją referencyjną jest `prototype/homepage-illustrated/` (`index.html`, `styles.css`, `main.js`, `illustrations/`). Jeśli ten dokument i prototyp się różnią, rozstrzyga **prototyp**, a różnicę trzeba zgłosić i poprawić w dokumencie. Archiwum bez ilustracji: `prototype/homepage-OLD/`.  
+> **Wersja:** 4.4 · 30.11.2026  
+> **Status:** **zatwierdzony kierunek** i **design system** dla publicznych widoków. Implementacją referencyjną jest `prototype/homepage-illustrated/` (`index.html`, `styles.css`, `main.js`, `illustrations/`). **Nowe widoki i podstrony budujemy w oparciu o ten design system** (tokeny, siatka, komponenty z `styles.css` + ten dokument) — bez osobnych stylów „od zera”. Jeśli ten dokument i prototyp się różnią, rozstrzyga **prototyp**, a różnicę trzeba zgłosić i poprawić w dokumencie. Archiwum bez ilustracji: `prototype/homepage-OLD/`.  
 > **Zastępuje:** v3.0 „Warm Editorial Learning / Illustrated Editorial” (archiwum: `docs/design/archive/`). Referencje Easy Study, Twin i E-lab **nie obowiązują**.  
 > **Dokumenty nadrzędne:** `docs/product/product-context.md` (fakty o produkcie), `docs/design/homepage-content.md` (niezmienne copy i kolejność sekcji).  
 > **Referencje wizualne:** `docs/design/visual-references.md` → pliki w `docs/design/references/`. Ilustracje figuratywne: `.cursor/skills/illustration-direction/` → `docs/design/illustration-references/`.
@@ -100,11 +100,13 @@ Każda sekcja ma `.idx`: numer `01–08`, nazwę sekcji (etykieta z copy, np. �
 
 - **Przycisk główny `.btn`:** pigułka (radius 999px), tło kobalt, biały tekst 600 1.0625rem, **kropka na końcu** (`.btn__dot`) przesuwa się o 3 px przy hover. Warianty: `--small` (header), `--large` (sekcja 08), `--ink` (czarny — „Sprawdź odpowiedź” w zadaniu, żeby nie konkurował z CTA diagnozy).
 - **`.link-btn`:** tekstowy kobaltowy przycisk z podkreśleniem (podpowiedź, „Spróbuj ponownie”).
-- **`.arrow-link`:** tekst + okrągła ikona ze strzałką (obrys 1.5 px), wypełnia się przy hover. Dla linków do podstron („Zobacz zakres materiału”, „Poznaj nas…”).
+- **`.arrow-link`:** trust / secondary navigation do podstron („Zobacz zakres materiału”, „Poznaj nas…”). Tekst `--cobalt` + okrągła ikona **wypełniona kobaltem już w spoczynku** (strzałka `--paper`); hover → `--cobalt-deep`. Na granacie (§03): ta sama rola przez `--c-good`, strzałka `--navy`; hover → papier. Hierarchia: `.btn` = diagnoza (primary); `.arrow-link` = zaufanie / podstrona (secondary, nie pigułka). **Odłożone (nie wdrożone):** wariant „wiersz akcji” — linia tuszu + opcjonalna etykieta uppercase + większy link; rozważyć pod długim esejem (§06), jeśli A okaże się za słabe — `docs/design/ux-decisions.md`.
 - **`.tag`:** pigułka z obrysem `--rule`, etykieta uppercase — np. „Przykład — dane demonstracyjne”. Wariant `--dark` na granacie.
 - **Notka CTA (`.cta__note`):** grotesk 500 .9375rem, `--ink-2`, pod przyciskiem.
 - **Wiersze definicji (`dl`):** tytuł grotesk 700 + opis szeryfowy `--ink-2`, oddzielone liniami `--rule`; od 700px podział 5/7, od 1100px 4/6. Używane w: punkty Duo, zasady Why, FAQ.
-- **Lista „ticks”:** krótka pozioma kreska zamiast punktora; w Premium kreski i separatory przerywane.
+- **Lista prozy `.list`:** jedyny wzorzec listy punktowanej / numerowanej w treści. `ul.list` = disc, `ol.list` = decimal; wcięcie 1.35em, odstęp między pozycjami 0.35em, margines dolny 1rem jak u akapitów gdy lista nie jest ostatnim dzieckiem. Globalny reset `ul, ol { list-style: none }` zostaje — **zawsze** dodawać `class="list"`. Nie inventować lokalnych `list-style` / paddingów dla prozy. (Listy strukturalne UI — np. `.ticks`, kroki, spisy — to osobne komponenty, nie `.list`.)
+- **Tymczasowe luki robocze `.todo-fill`:** czerwony marker (tło `#F0C4B6`, tekst `--coral-ink`) na placeholdery typu `[… — do uzupełnienia]`. **Tylko w draftach** — usunąć klasę i style przed publicznym launch. Nie używać jako stałego komponentu produktowego.
+- **Lista „ticks”:** krótka pozioma kreska zamiast punktora; w Premium kreski i separatory przerywane. Do list korzyści / planów, nie do prozy dokumentów.
 - **Glify stanu umiejętności:** `good` = pełne koło kobalt; `mid` = koło z obrysem ochry, wypełnione w połowie; `rep` = pusty okrąg koralowy. **Stan zawsze rozróżniony kształtem + tekstem + %**, nigdy tylko kolorem.
 
 ## 8. Sekcje homepage — specyfikacja układu [fakt]
@@ -129,7 +131,7 @@ Kolumny podane dla ≥ 1100px (12 kolumn; 1–2 = indeks). Kolejność i treść
 
 **08 Końcowe CTA.** H2 XL kol. 3–8, lead, `btn--large`, notka. Po prawej, wychodząc poza krawędź okna, **duży pusty okrąg z podziałką i kobaltowym punktem na szczycie** — echo pierścienia wyniku, jeszcze bez wartości. Mobile: mały okrąg nad tekstem.
 
-**Footer.** Marka + 6 kotwic sekcji. (Linki prawne do dodania, gdy powstaną podstrony — patrz §13.)
+**Footer.** Marka + 6 kotwic sekcji + linki podstron zaufania (`Zakres materiału`, `O nas`) + linki prawne. Header homepage bez tych podstron — tylko kotwice + CTA (decyzja UX 2026-11-30).
 
 ## 9. Wizualizacje danych [zasada]
 
@@ -143,7 +145,7 @@ Kolumny podane dla ≥ 1100px (12 kolumn; 1–2 = indeks). Kolejność i treść
 ## 10. Ruch i interakcje [fakt]
 
 - Pierścień rysuje się raz (1.1 s) po wejściu w widok; punkt końcowy pojawia się po 0.9 s.
-- Hover: zmiana tła przycisków .15 s, przesunięcie kropki, wypełnienie ikony `arrow-link`, podkreślenie nawigacji.
+- Hover: zmiana tła przycisków .15 s, przesunięcie kropki, pogłębienie koloru `arrow-link` (ikona już wypełniona w spoczynku), podkreślenie nawigacji.
 - Mapa: punkt krąży po pętli powrotu (7 s, bez końca) — **jedyna ciągła animacja**; pokazuje sens „wróć do podstaw i idź dalej”.
 - `prefers-reduced-motion: reduce` wyłącza wszystkie przejścia, animacje i punkt na mapie; pierścień od razu narysowany.
 - **[zasada]** Żadna informacja nie może być dostępna wyłącznie przez ruch lub hover.
@@ -180,10 +182,11 @@ Figuratywne ilustracje (uczeń, rodzic, biurko, książki, sceny planu nauki) **
 ## 15. Jak pracować z tym dokumentem (dla agentów AI)
 
 1. Przeczytaj: ten plik → `homepage-content.md` → (gdy potrzeba faktów) `product-context.md` → (gdy potrzeba uzasadnienia formy) `visual-references.md`.
-2. Przy nowych stronach i komponentach **używaj tokenów, siatki i komponentów z prototypu** (`prototype/homepage-illustrated/styles.css`). Nie wprowadzaj nowych kolorów, fontów, promieni, cieni ani teł sekcji bez decyzji zapisanej tutaj. Nowe postaci / sceny figuratywne → skill `illustration-direction`.
-3. Nowy element graficzny musi być punktem, linią lub okręgiem o jasnym znaczeniu (§2.4) i mieć alternatywę tekstową.
-4. Przed oddaniem: kontrola copy 1:1, oznaczenia danych demo, kontrast (§3), klawiatura i reduced motion, render desktop/tablet/mobile.
-5. Zmiana kierunku wizualnego → najpierw aktualizacja tego dokumentu i wpis w `docs/product/decisions.md`, potem kod.
+2. **Nowe widoki = design system.** Każdą nową podstronę / widok publiczny buduj na `prototype/homepage-illustrated/` (ten sam `styles.css`, tokeny §3, siatka §5, komponenty §7). Nie zakładaj osobnego arkusza „od zera” ani równoległego zestawu przycisków, list, typografii. Brakujący komponent → najpierw dodaj do design systemu (CSS + §7), potem użyj.
+3. Przy nowych stronach i komponentach **używaj tokenów, siatki i komponentów z prototypu**. Nie wprowadzaj nowych kolorów, fontów, promieni, cieni ani teł sekcji bez decyzji zapisanej tutaj. Listy w prozie → wyłącznie `.list`. Nowe postaci / sceny figuratywne → skill `illustration-direction`.
+4. Nowy element graficzny musi być punktem, linią lub okręgiem o jasnym znaczeniu (§2.4) i mieć alternatywę tekstową.
+5. Przed oddaniem: kontrola copy 1:1, oznaczenia danych demo, kontrast (§3), klawiatura i reduced motion, render desktop/tablet/mobile.
+6. Zmiana kierunku wizualnego → najpierw aktualizacja tego dokumentu i wpis w `docs/product/decisions.md`, potem kod.
 
 ## 16. Kryteria akceptacji
 
@@ -195,5 +198,6 @@ Figuratywne ilustracje (uczeń, rodzic, biurko, książki, sceny planu nauki) **
 - [ ] Pierścień + paski (poziomy) oddzielone od mapy łuków (zależności).
 - [ ] Wszystkie dane demo oznaczone; brak sugestii prognozy CKE; Premium bez ceny i przycisku.
 - [ ] Copy 1:1; mikrocopy spoza dokumentu oznaczone jako do potwierdzenia.
+- [ ] Nowe widoki oparte o design system (§15.2); listy prozy z `class="list"`.
 - [ ] Ilustracje figuratywne zgodne z `illustration-direction` (§14); nie maskotki / stock.
 - [ ] WCAG AA dla tekstu; stan nie tylko kolorem; działa bez animacji.
