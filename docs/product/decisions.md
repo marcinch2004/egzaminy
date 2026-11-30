@@ -9,6 +9,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-11-30 — CTA diagnozy: stub `/diagnoza/` teraz; docelowo działająca diagnoza po scaleniu z apką
+
+- **Decision:** Ścieżka publiczna zostaje **otwarta diagnoza** (nie invite/waitlist jako docelowy model CTA). W tym repo, dopóki design nie jest scalony z działającą aplikacją, martwe CTA „Rozpocznij bezpłatną diagnozę” zastępujemy podstroną `/diagnoza/` — nawet minimalnym stubem z informacją w stylu „Tu będzie działająca diagnoza”. Nie budujemy interaktywnego testu na Pages. Po przeniesieniu designu homepage + podstron do właściwej aplikacji stub zastępuje prawdziwa diagnoza z bety.
+- **Context:** Opportunity discovery 2026-11-30 (#1 bridge `/diagnoza/` + #3 obietnica Free vs dostęp). Aplikacja beta już ma diagnozę; ten projekt dostarcza design i podstrony do scalenia. Invite/waitlist odrzucone jako framing CTA na teraz — unikamy 404 i nie zmieniamy zatwierdzonej obietnicy Free bez konta.
+- **Consequences:** Dodać `prototype/homepage-illustrated/diagnoza/` (stub OK). Opportunity #1 → prioritized / next: stub page; #3 → resolved by this posture (open diagnosis after merge). Pełny bridge copy (czas, non-claim, handoff) można rozwinąć później; nie jest wymagany przed stubem. Linked: `docs/product/opportunities.md`, ticket CTA 404 w `docs/design/user-journeys.md`.
+
 ### 2026-11-29 — Podstrona `/zakres-materialu/`: zaufanie merytoryczne + okaz metody D
 
 - **Decision:** Podstrona `/zakres-materialu/` („Zobacz zakres materiału” z homepage §03) ma jedną pracę: przekonać rodzica, że zakres opiera się o podstawę programową i Informator CKE, oraz pokazać, jak diagnoza zamienia ten zakres w plan sesji. Homepage §03 sprzedaje zależności i stany na mapie; podstrona sprzedaje oficjalny zakres, źródła i okaz metody. Okaz metody na podstronie = layout wariantu D z `prototype/skill-map-decision/` (finding | decision + łuki powrotu). Nie scalać okazu D do `homepage-illustrated` bez osobnej decyzji.

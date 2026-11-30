@@ -1,0 +1,59 @@
+/* /diagnoza/ — temporary stub until design merges with the working app */
+
+.dg-stub > .wrap.grid {
+  min-height: min(72vh, 40rem);
+  align-content: center;
+}
+
+.dg-stub__copy {
+  grid-column: 1 / -1;
+  max-width: 36rem;
+}
+
+.dg-stub__copy .h1 { margin: 0 0 1rem; }
+.dg-stub__copy .lead { margin: 0 0 1.25rem; }
+.dg-stub__back { margin-top: 2rem; }
+
+.dg-stub__mark {
+  display: none;
+}
+
+@media (min-width: 700px) {
+  .dg-stub__copy {
+    grid-column: 3 / 9;
+  }
+
+  .dg-stub__mark {
+    display: block;
+    grid-column: 9 / -1;
+    align-self: center;
+    justify-self: end;
+    width: min(100%, 14rem);
+    aspect-ratio: 1;
+    position: relative;
+  }
+
+  .dg-stub__ring {
+    position: absolute;
+    inset: 8%;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+  }
+
+  .dg-stub__ring::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background: var(--cobalt);
+  }
+}
+
+@media (min-width: 1100px) {
+  .dg-stub__copy { grid-column: 3 / 8; }
+  .dg-stub__mark { grid-column: 9 / 13; }
+}

@@ -52,7 +52,7 @@ Newest first. Ticket/task entries below use `Status` so the factory dashboard li
 - `Scenario:` Rodzic otwiera `prototype/homepage-illustrated` (desktop 1440×900 i mobile 390×844) i szuka: czy ufa stronie, czy rozumie metodę, czy wie, co kliknąć dalej.
 - `Goal:` Zrozumieć ofertę i uruchomić bezpłatną diagnozę.
 - `Steps:` 1) Hero (obietnica + CTA). 2) Demo zadania z wyjaśnieniem błędu. 3) Plan 3 kroków + wynik demonstracyjny. 4) Mapa umiejętności. 5) Dla rodzica/ucznia. 6) Free/Premium. 7) FAQ. 8) Końcowe CTA.
-- `FrictionPoints:` Na mobile brak nawigacji i CTA w headerze; demo zadania pod pierwszym viewportem; kroki „Jak to działa?” w drugiej osobie ucznia przy hero skierowanym do rodzica; linki `/diagnoza/`, `/zakres-materialu/`, `/o-nas/` zwracają 404 w lokalnym serwerze prototypu.
+- `FrictionPoints:` Na mobile brak nawigacji i CTA w headerze; demo zadania pod pierwszym viewportem; kroki „Jak to działa?” w drugiej osobie ucznia przy hero skierowanym do rodzica; `/diagnoza/` to stub (nie test), `/o-nas/` draft copy do review; `/zakres-materialu/` istnieje.
 - `TrustQuestions:` Czy „orientacyjny poziom” jest bezpiecznie wytłumaczony? (tak w FAQ i przy wyniku). Czy Premium nie wygląda na sprzedaż „teraz”? (oznaczone „wkrótce”, bez ceny).
 - `OpenQuestions:` Czy rodzic na telefonie scrolluje do demo przed kliknięciem CTA? Czy mapa bez interakcji wystarcza do zrozumienia zależności umiejętności?
 - `PotentialImprovements:` Stub lub działająca ścieżka diagnozy; mobilny chrome z CTA; ujednolicić głos odbiorcy w sekcji metody; drobne poprawki copy.
@@ -71,14 +71,14 @@ Newest first. Ticket/task entries below use `Status` so the factory dashboard li
 - `ProblemOrOpportunity:` Główne CTA „Rozpocznij bezpłatną diagnozę” / „Wypróbuj…” / „…za darmo” oraz linki „Zobacz zakres materiału” i „Poznaj nas…” prowadzą do ścieżek, które w lokalnym prototypie zwracają HTTP 404.
 - `DirectObservation:` `curl` na `http://127.0.0.1:8766/diagnoza/`, `/zakres-materialu/`, `/o-nas/` → 404; href w DOM to dokładnie te ścieżki.
 - `Hypothesis:` Kliknięcie „martwego” CTA tuż przed launchem niszczy zaufanie silniej niż brak przycisku.
-- `NextAction:` Dodać stuby stron albo tymczasowo oznaczyć niedostępność; nie udawać działającej diagnozy.
+- `NextAction:` `/zakres-materialu/`, stub `/diagnoza/`, draft `/o-nas/` są w prototypie. Po merge design→app: podmienić stub diagnozy na prawdziwy test. Review copy `/o-nas/` (`docs/design/o-nas-content.md`).
 - `Effort:` S
 - `Confidence:` high
 - `OwnerDecisionNeeded:` no
 - `RecommendationState:` prioritize
 - `EvidenceLabels:` DirectObservation | Hypothesis
 - `LabelsUsed:` DirectObservation | Hypothesis
-- `OwnerNote:` 2026-11-29 — appove, chcę dodać wszyszystkie potrzebne podstrony oprócz samego testu i sesji z zadaniami, bo to mamy we właściwej aplikacji
+- `OwnerNote:` 2026-11-29 — approve, chcę dodać wszystkie potrzebne podstrony oprócz samego testu i sesji z zadaniami, bo to mamy we właściwej aplikacji. 2026-11-30 — decyzja: otwarta diagnoza (nie invite); stub `/diagnoza/` + draft `/o-nas/` dodane.
 
 ### 2026-11-29 — [Ticket] Mobile chrome: no nav, no header CTA
 

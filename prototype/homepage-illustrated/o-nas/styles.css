@@ -1,0 +1,161 @@
+/* /o-nas/ — draft about page; copy in docs/design/o-nas-content.md */
+
+.onas-draft {
+  margin: 0;
+  padding: .65rem var(--g);
+  font: 500 .8125rem/1.35 var(--sans);
+  color: var(--ink-2);
+  background: var(--raised, #ebe7dc);
+  border-bottom: 1px solid var(--rule);
+  text-align: center;
+}
+
+.onas-draft code {
+  font-size: .78em;
+  color: var(--ink);
+}
+
+.onas-hero__copy {
+  grid-column: 1 / -1;
+  max-width: 38rem;
+}
+
+.onas-hero__copy .h1 { margin: 0 0 1rem; }
+.onas-hero__copy .lead { margin: 0 0 1.5rem; }
+
+.onas-story__copy {
+  grid-column: 1 / -1;
+  max-width: 40rem;
+}
+
+.onas-story__copy .h2 { margin: 0 0 1rem; }
+.onas-story__copy .lead { margin: 0 0 1rem; }
+.onas-story__close { margin-bottom: 0 !important; }
+
+.onas-craft__title,
+.onas-bounds__title,
+.onas-after__title {
+  grid-column: 1 / -1;
+  margin: 0;
+  max-width: 28rem;
+}
+
+.onas-craft__list {
+  grid-column: 1 / -1;
+  margin-top: 40px;
+}
+
+.onas-craft__note {
+  grid-column: 1 / -1;
+  margin: 28px 0 0;
+  max-width: 36rem;
+  font: 500 1rem/1.45 var(--sans);
+  color: var(--ink-2);
+}
+
+.onas-bounds__list {
+  grid-column: 1 / -1;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 40rem;
+}
+
+.onas-bounds__list li {
+  padding: 20px 0 22px;
+  border-top: 1px solid var(--rule);
+  font: 500 1.0625rem/1.45 var(--sans);
+  color: var(--ink-2);
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.onas-bounds__list li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.onas-bounds__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.55rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cobalt);
+}
+
+.onas-steps {
+  grid-column: 1 / -1;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0;
+  max-width: 42rem;
+}
+
+.onas-steps > li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 22px 0 24px;
+  border-top: 1px solid var(--rule);
+}
+
+.onas-steps > li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.onas-steps__num {
+  font: 800 1.75rem/1 var(--sans);
+  color: var(--cobalt);
+  letter-spacing: -.03em;
+}
+
+.onas-steps__label {
+  margin: 0 0 .35rem;
+  font: 700 1.1875rem/1.25 var(--sans);
+  letter-spacing: -.01em;
+}
+
+.onas-steps > li p:last-child {
+  margin: 0;
+  color: var(--ink-2);
+  max-width: 34rem;
+}
+
+.onas-cta__copy {
+  grid-column: 1 / -1;
+  max-width: 36rem;
+}
+
+.onas-cta__copy .h2 { margin: 0 0 1rem; }
+.onas-cta__copy .lead { margin: 0 0 1.5rem; }
+.onas-cta__alt { margin-top: 2rem; }
+
+@media (min-width: 700px) {
+  .onas-hero__copy,
+  .onas-story__copy,
+  .onas-cta__copy {
+    grid-column: 3 / 11;
+  }
+
+  .onas-craft__title,
+  .onas-bounds__title,
+  .onas-after__title {
+    grid-column: 3 / 10;
+  }
+
+  .onas-craft__list,
+  .onas-craft__note,
+  .onas-bounds__list,
+  .onas-steps {
+    grid-column: 3 / 12;
+  }
+}
+
+@media (min-width: 1100px) {
+  .onas-hero__copy { grid-column: 3 / 10; }
+  .onas-story__copy { grid-column: 3 / 10; }
+}
