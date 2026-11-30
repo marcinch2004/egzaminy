@@ -9,8 +9,9 @@ When the owner says **approve**, **zatwierdzam**, **commit this**, or clearly ac
 
 1. **Bump prototype version** in `prototype/homepage-illustrated/styles.css` (`:root --proto-ver`) before staging:
    - Read the quoted value (e.g. `"0.8"`).
-   - Add `0.1`. Format with one decimal (`1.0` not `1`).
-   - If the new value would be `8.5` (same as `8.50`), write `9.0` instead; then keep adding `0.1` on later commits (`9.1`, `9.2`, …).
+   - Add `0.01` (so `"0.8"` → `"0.81"`, then `"0.82"`, …).
+   - Format with two decimals once past the initial tenths form (`0.81`); use one decimal for exact tenths like `1.0` / `9.0`.
+   - If the new value would be `8.50`, write `9.0` instead; then keep adding `0.01` (`9.01`, `9.02`, …).
    - Stage the `styles.css` change with the approved files.
 2. Stage **only** the files from that approval (plus the version bump) — not unrelated dirty or untracked files.
 3. Commit with a concise message focused on **why**, using the repo git protocol (HEREDOC, no `--no-verify` / `--no-gpg-sign`).
