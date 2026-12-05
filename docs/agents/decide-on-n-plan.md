@@ -65,7 +65,7 @@ In `tools/factory-dashboard/static/index.html` + `styles.css`:
 
 ## Docs to update when implementing
 
-- `docs/agents/product-factory-quick-manual.md` — dashboard decide vs chat
+- `docs/agents/product-factory.md` (formerly the quick manual) — dashboard decide vs chat
 - `docs/agents/factory-dashboard-ux-notes.md` — limited in-place writes allowed; dual-write still skipped
 
 ## Verification

@@ -362,6 +362,11 @@
         if (subtype) tags.appendChild(tag(subtype, "tag--not-now"));
       }
       if (item.bucket === "completed") tags.appendChild(tag("completed", "tag--completed"));
+      if (item.missingExperiment) {
+        const noTest = tag("brak testu", "tag--no-test");
+        noTest.title = "Prioritize bez LinkedExperiment ani NoExperimentBecause";
+        tags.appendChild(noTest);
+      }
       if (item.warnings && item.warnings.length) {
         const stale = tag("⚠ stale", "tag--stale");
         stale.title = item.warnings.join("\n");

@@ -72,6 +72,8 @@
 ## 15) Recommendation
 
 - `RecommendationState:` explore | experiment | prioritize | defer | reject
+- `LinkedExperiment:` `docs/product/experiments.md` — entry title (required for `prioritize`)
+- `NoExperimentBecause:` ... (only if no test makes sense)
 - `Reason:` ...
 
 ## 16) Challenger Pass (Required)

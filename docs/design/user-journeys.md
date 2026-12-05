@@ -21,7 +21,7 @@ Working document for parent and student journeys.
 - `TrustQuestions:` ...
 - `OpenQuestions:` ...
 - `PotentialImprovements:` ...
-- `EvidenceLabels:` VerifiedFact | DirectObservation | ResearchFinding | Hypothesis | Opinion | OpenQuestion
+- `LabelsUsed:` VerifiedFact | DirectObservation | ResearchFinding | Hypothesis | Opinion | OpenQuestion
 
 ## Active entries
 
@@ -39,7 +39,6 @@ Newest first. Tickets and tasks live in `docs/product/backlog.md`.
 - `TrustQuestions:` Czy „orientacyjny poziom” jest bezpiecznie wytłumaczony? (tak w FAQ i przy wyniku). Czy Premium nie wygląda na sprzedaż „teraz”? (oznaczone „wkrótce”, bez ceny).
 - `OpenQuestions:` Czy rodzic na telefonie scrolluje do demo przed kliknięciem CTA? Czy mapa bez interakcji wystarcza do zrozumienia zależności umiejętności?
 - `PotentialImprovements:` Stub lub działająca ścieżka diagnozy; mobilny chrome z CTA; ujednolicić głos odbiorcy w sekcji metody; drobne poprawki copy.
-- `EvidenceLabels:` DirectObservation | Hypothesis | OpenQuestion
 - `NextAction:` Rozbić na tickety/taski poniżej; właściciel wybiera priorytet przed publicznym launch.
 - `OwnerDecisionNeeded:` no
 - `RecommendationState:` prioritize

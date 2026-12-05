@@ -9,6 +9,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-05 — Factory: bramka testu przed `prioritize`; jeden dokument po polsku
+
+- **Decision:** Wpis (opportunity, idea, ticket) dostaje `prioritize` tylko z `LinkedExperiment:` albo `NoExperimentBecause:`; dashboard oznacza brak tagiem „brak testu”. Playbook i quick manual scalone w `docs/agents/product-factory.md` (po polsku). Jedno pole etykiet dowodów: `LabelsUsed` (zdublowane `EvidenceLabels` usunięte); fakt/założenie/propozycja to skrót 6 etykiet.
+- **Context:** `experiments.md` i `rejections.md` były puste, a każda szansa dostawała `prioritize` — factory nie zbierało wiedzy od rodziców. Dwa dokumenty factory się dublowały i były po angielsku.
+- **Consequences:** Pierwszy eksperyment: mikro-test `/zakres-materialu/` (kryteria do potwierdzenia przez właściciela). Szablon notatki: `docs/agents/templates/test-session-template.md`. 5 wpisów z `prioritize` czeka na `LinkedExperiment` lub `NoExperimentBecause`.
+
 ### 2026-12-05 — Factory: backlog osobno, lint „stale”, wspólne reguły agentów
 
 - **Decision:** Tickety i taski żyją w `docs/product/backlog.md` (kind `ticket` w dashboardzie); `docs/design/user-journeys.md` zawiera tylko podróże. Dashboard oznacza wpisy ze sprzecznymi polami jako **stale** (np. `completed` + `OwnerDecisionNeeded: yes`). Reguły approve→commit i start dashboard są w `AGENTS.md` (wspólne dla Cursora i Claude Code, `CLAUDE.md` → `@AGENTS.md`); `.cursor/rules/*.mdc` tylko do nich odsyłają.

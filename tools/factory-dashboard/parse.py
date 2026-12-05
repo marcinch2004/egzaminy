@@ -134,6 +134,22 @@ def _lint(item: dict[str, Any]) -> list[str]:
     return warnings
 
 
+EXPERIMENT_GATED_KINDS = {"opportunity", "idea", "ticket"}
+
+
+def _missing_experiment(item: dict[str, Any]) -> bool:
+    """Prioritized work needs a linked experiment or an explicit reason to skip one."""
+    if item.get("kind") not in EXPERIMENT_GATED_KINDS:
+        return False
+    if item.get("bucket") not in {"open", "needs_decision"}:
+        return False
+    status = _norm(item.get("status", ""))
+    recommendation = _norm(item.get("recommendationState", ""))
+    if status != "prioritized" and recommendation != "prioritize":
+        return False
+    return not (item.get("linkedExperiment") or item.get("noExperimentBecause"))
+
+
 def _parse_sections(text: str) -> list[tuple[str, str]]:
     matches = list(HEADING_RE.finditer(text))
     sections: list[tuple[str, str]] = []
@@ -188,10 +204,13 @@ def _item(
         "nextAction": _first_field(fields, "NextAction", "FollowUp"),
         "reason": _first_field(fields, "Reason", "WhyThisOption"),
         "ownerNote": _first_field(fields, "OwnerNote"),
+        "linkedExperiment": _first_field(fields, "LinkedExperiment"),
+        "noExperimentBecause": _first_field(fields, "NoExperimentBecause"),
         "evidenceLabels": _collect_evidence(body, fields),
     }
     item["bucket"] = _bucket_for(item)
     item["warnings"] = _lint(item)
+    item["missingExperiment"] = _missing_experiment(item)
     return item
 
 
@@ -309,4 +328,7 @@ def collect_all(root: Path | None = None) -> dict[str, Any]:
         "kindCounts": kind_counts,
         "total": len(ordered),
         "staleCount": sum(1 for item in ordered if item["warnings"]),
+        "missingExperimentCount": sum(
+            1 for item in ordered if item["missingExperiment"]
+        ),
     }

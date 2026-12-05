@@ -15,6 +15,7 @@ Tickets (`[Ticket]`: problem to solve, needs a direction) and tasks (`[Task]`: c
 - `Confidence:` low | medium | high
 - `OwnerDecisionNeeded:` yes | no
 - `RecommendationState:` explore | experiment | prioritize | defer | reject
+- `LinkedExperiment:` / `NoExperimentBecause:` — one is required before `prioritize`
 - `LabelsUsed:` VerifiedFact | DirectObservation | ResearchFinding | Hypothesis | Opinion | OpenQuestion
 
 Rule: when `Status` is `completed`, `deferred` or `rejected`, `OwnerDecisionNeeded` must be `no`. The dashboard flags contradictions as **stale**.
@@ -40,7 +41,6 @@ Newest first.
 - `RecommendationState:` prioritize
 - `RelatedOpportunity:` `docs/product/opportunities.md` — 2026-11-30 — `/o-nas/`
 - `RelatedArtifacts:` `research/o-nas-about-page-practices.md` §8, `docs/design/o-nas-review.md`, `docs/design/o-nas-content.md`, `prototype/homepage-illustrated/o-nas/`, idea `docs/product/ideas/2026-11-30-o-nas-figurative-illustrations.md` (art still defer)
-- `EvidenceLabels:` ResearchFinding | DirectObservation | Opinion
 - `LabelsUsed:` ResearchFinding | DirectObservation | Opinion
 
 ### 2026-11-29 — [Ticket] Prototyp `/zakres-materialu/` z okazem D
@@ -55,9 +55,9 @@ Newest first.
 - `Confidence:` high
 - `OwnerDecisionNeeded:` yes — zatwierdzenie draft copy / polish (prototyp HTML zbudowany; status `draft` do czasu zatwierdzenia copy)
 - `RecommendationState:` prioritize
-- `EvidenceLabels:` DirectObservation | Hypothesis
 - `LabelsUsed:` DirectObservation | Hypothesis
 - `OwnerNote:` 2026-11-29 — zbudowano prototyp HTML/CSS; copy nadal draft w `zakres-materialu-content.md`
+- `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Mikro-test `/zakres-materialu/`
 - `RelatedArtifacts:` `prototype/homepage-illustrated/zakres-materialu/`, `docs/design/zakres-materialu-content.md`, `prototype/skill-map-decision/`
 
 ### 2026-11-29 — [Ticket] CTA destinations 404 in prototype
@@ -72,7 +72,6 @@ Newest first.
 - `Confidence:` high
 - `OwnerDecisionNeeded:` no
 - `RecommendationState:` prioritize
-- `EvidenceLabels:` DirectObservation | Hypothesis
 - `LabelsUsed:` DirectObservation | Hypothesis
 - `OwnerNote:` 2026-11-29 — approve, chcę dodać wszystkie potrzebne podstrony oprócz samego testu i sesji z zadaniami, bo to mamy we właściwej aplikacji. 2026-11-30 — decyzja: otwarta diagnoza (nie invite); stub `/diagnoza/` + draft `/o-nas/` dodane.
 
@@ -88,7 +87,6 @@ Newest first.
 - `Confidence:` medium
 - `OwnerDecisionNeeded:` no
 - `RecommendationState:` explore
-- `EvidenceLabels:` DirectObservation | Hypothesis
 - `LabelsUsed:` DirectObservation | Hypothesis
 
 ### 2026-11-29 — [Ticket] Method voice: parent hero vs student “how” steps
@@ -103,7 +101,6 @@ Newest first.
 - `Confidence:` low
 - `OwnerDecisionNeeded:` yes
 - `RecommendationState:` explore
-- `EvidenceLabels:` DirectObservation | Hypothesis
 - `LabelsUsed:` DirectObservation | Hypothesis
 
 ### 2026-11-29 — [Ticket] Skill map comprehension without interaction
@@ -119,7 +116,6 @@ Newest first.
 - `OwnerDecisionNeeded:` yes
 - `OwnerNote:` 2026-11-29 — Owner wybrał I (Diagnoza→decyzja), potem **B** jako bazę. Lab: A/B/C + **D** = B + łuki + copy rodzica (B nietknięte). PM: `prototype/skill-map-decision/PM-REVIEW-B.md`. UX: --raised. homepage-illustrated nietknięty.
 - `RecommendationState:` experiment
-- `EvidenceLabels:` DirectObservation | Hypothesis | OpenQuestion
 - `LabelsUsed:` DirectObservation | Hypothesis | OpenQuestion
 
 ### 2026-11-29 — [Task] Fix typo „cwiczeń” in parent/student section
@@ -133,7 +129,6 @@ Newest first.
 - `Confidence:` high
 - `OwnerDecisionNeeded:` no
 - `RecommendationState:` prioritize
-- `EvidenceLabels:` DirectObservation
 - `LabelsUsed:` DirectObservation
 
 ### 2026-11-29 — [Task] Fix double period in how-step 2
@@ -147,7 +142,6 @@ Newest first.
 - `Confidence:` high
 - `OwnerDecisionNeeded:` no
 - `RecommendationState:` prioritize
-- `EvidenceLabels:` DirectObservation
 - `LabelsUsed:` DirectObservation
 
 ### 2026-11-29 — [Task] Mobile: keep product demo discoverable above long scroll
@@ -162,6 +156,5 @@ Newest first.
 - `Confidence:` medium
 - `OwnerDecisionNeeded:` no
 - `RecommendationState:` explore
-- `EvidenceLabels:` DirectObservation | Hypothesis
 - `LabelsUsed:` DirectObservation | Hypothesis
 - `OwnerNote:` 2026-11-29 — zrobić research, jakie rozwiązanie jest najlepsze na mobile

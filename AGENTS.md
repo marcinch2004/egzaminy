@@ -77,6 +77,9 @@ For policy/terms discrepancy review, use
 the same thread of work, use `/handoff`.
 See `docs/agents/workflow-by-area.md` for which
 path and skill to pick by work area.
+Product discovery runs through the factory:
+`docs/agents/product-factory.md` (workflows,
+evidence labels, test gate, dashboard).
 
 ## Workflow
 

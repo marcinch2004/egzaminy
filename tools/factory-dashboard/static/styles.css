@@ -358,6 +358,12 @@ section .lead {
   cursor: help;
 }
 
+.tag--no-test {
+  border-color: var(--warn);
+  color: var(--warn);
+  cursor: help;
+}
+
 .item__next {
   margin: 0;
   font-size: 0.9rem;

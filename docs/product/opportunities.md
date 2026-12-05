@@ -25,6 +25,8 @@ Active backlog of product opportunities for egzaminy.net discovery work.
 - `NextAction:` ...
 - `OwnerDecisionNeeded:` yes | no
 - `LinkedIdeaCard:` `docs/product/ideas/...`
+- `LinkedExperiment:` `docs/product/experiments.md` — entry title (required before `prioritize`, or:)
+- `NoExperimentBecause:` ... (e.g. dead link fix, legal requirement)
 - `LabelsUsed:` VerifiedFact | DirectObservation | ResearchFinding | Hypothesis | Opinion | OpenQuestion
 
 ---
