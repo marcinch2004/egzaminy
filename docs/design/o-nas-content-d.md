@@ -1,85 +1,105 @@
-# Treść `/o-nas/` — wariant D (zespół + metoda)
+# Treść `/o-nas/` — wariant D (owner draft 2026-12-05)
 
-> **Status:** draft propozycji · 2026-12-05  
-> **Cel strony:** pokazać **nas** (mały zespół) i **naszą metodę** — nie dublować homepage promise ani szczegółów CKE z `/zakres-materialu/`.  
-> **Źródła:** `research/o-nas-about-page-practices.md`; product-context §2–7; inspiracje: Matemaks (who), Brilliant About (method depth), NN/g (summary + authentic visuals).  
-> **Prototyp (kanoniczny):** `prototype/homepage-illustrated/o-nas/` (wariant D)  
-> **Mock porównawczy:** `prototype/homepage-illustrated/o-nas/warianty/d.html`  
-> **Nie jest** zatwierdzonym copy.
+> **Status:** draft treści właściciela · 2026-12-05  
+> **Cel strony:** historia powstania, zespół, podejście, wartości, kontakt, CTA diagnozy.  
+> **Prototyp (kanoniczny):** `prototype/homepage-illustrated/o-nas/`  
+> **Nie jest** jeszcze formalnie „zatwierdzonym” copy w sensie homepage — to bieżąca treść strony.
 
-## Art / motion brief (wzmacnia przekaz)
+## Art (bez zmian layoutu)
 
-| Slot | Co | Dlaczego (research) | Status w mocku |
-|---|---|---|---|
-| Hero | Zdjęcie małego zespołu (placeholder → własne) | PL peers + NN/g: real faces na About; H1 „Mały zespół” | `founders-duo.jpg` (stand-in) |
-| Metoda | Animowana **mapa zależności** (punkt → linia → okrąg) | Metoda jest abstrakcyjna — diagram nosi treść (jak Brilliant visuals); design system §punkt/linia/okrąg | Nowe SVG `method-map-loop.svg` |
-| Zespół | Copy + nota o imionach (bez osobnego shotu) | Face-shot w hero; unika dublowania | Tylko tekst |
-| CTA | Bez dekoracji | Honesty > ornament | — |
-
-**Animacje proponowane (po approve copy):**
-1. **Map loop** (w mocku): sygnał błędu na węźle → linia do bazy → wzmocnienie → powrót wyżej.
-2. **Sesja micro:** 1–2 podpowiedzi pojawiają się jak warstwy (opcjonalnie później).
-3. Unikać stock / czysto dekoracyjnych loopów (NN/g Photos as Web Content).
-
-**Owner decision:** imiona + role w §02; bez tego zostaje uczciwy zbiorowy „my”.
+| Slot | Co |
+|---|---|
+| Hero (pod H1) | `founders-duo.jpg` (placeholder → własne) |
+| Nasze podejście | `method-map-loop.svg` |
+| Zespół | Nota: miejsce na zdjęcia, imiona, krótkie bio |
+| Kontakt | Adres e-mail — do uzupełnienia |
 
 ---
 
-## 01. Hero — skrót (NN/g summary)
+## 01. O nas
 
-**O nas · Zespół i metoda · Matematyka, egzamin ósmoklasisty 2027**
+**O nas**
 
-# Mały zespół. Jasna metoda nauki.
+# Zaczęło się od prostego pytania: co ćwiczyć dalej?
 
-Jesteśmy rodzicami i praktykami edukacji. Zrobiliśmy egzaminy.net, bo sami potrzebowaliśmy narzędzia, które powie „co ćwiczyć dziś” — zamiast zostawiać rodzica z stosem arkuszy i niepewnością.
+Kiedy jako rodzice pomagaliśmy dzieciom przygotowywać się do egzaminu ósmoklasisty, nie brakowało nam materiałów do nauki. Były podręczniki, zbiory zadań, arkusze egzaminacyjne i materiały dostępne w internecie.
 
-**BUTTON:** [Zobacz, jak zacząć diagnozę]  
-*Bez rejestracji · Ok. 15 min · Pełny test po scaleniu z aplikacją*
+Trudniej było znaleźć odpowiedź na pytanie, które z tych zadań warto rozwiązać właśnie teraz.
+
+Czy powtórzyć ułamki? Przejść do równań? A może wrócić do czegoś, co dziecko powinno już umieć?
+
+Z tej potrzeby powstało egzaminy.net.
 
 ---
 
 ## 02. Zespół
 
-### Ludzie, nie logo
+### Tworzymy coś, z czego sami chcielibyśmy korzystać.
 
-Nie jesteśmy siecią korepetycji ani anonimową platformą „z AI w tle”. Jesteśmy rodzicami i praktykami, którzy znają wieczór przed sprawdzianem — od strony kuchni i od strony zadań.
+Jesteśmy małym zespołem, który łączy perspektywę rodziców z zainteresowaniem edukacją i technologią.
 
-Produkt ma być możliwy do utrzymania przez mały zespół: proste decyzje, uczciwy ton, bez strachu sprzedażowego. Uzupełniamy szkołę, korepetycje i oficjalne arkusze. Nie udajemy, że zastępujemy nauczyciela.
+Chcemy tworzyć rozwiązania, które odpowiadają na rzeczywiste problemy, zamiast dodawać kolejne narzędzia do i tak już wymagającej codzienności uczniów i rodziców.
 
-*(Do uzupełnienia przez właściciela: imiona i role — bez wymyślonych tytułów.)*
+Egzaminy.net jest naszym niezależnym projektem edukacyjnym.
 
----
-
-## 03. Metoda
-
-### Gdy coś nie idzie, często brakuje bazy niżej
-
-Umiejętności matematyczne są powiązane. Dlatego nie układamy kolejnego arkusza „od deski do deski”, tylko proces:
-
-1. **Diagnoza** — orientacyjny punkt startu (nie werdykt CKE).
-2. **Mapa umiejętności** — widać, co jest mocne, co warto utrwalić, co wraca do podstaw.
-3. **Krótka sesja** — zadania dobrane do aktualnego opanowania.
-4. **Podpowiedzi i wyjaśnienie błędu** — poprawna odpowiedź to za mało; błąd ma sens.
-5. **Spokojny obraz dla rodzica** — regularność i obszary, bez sprawdzania każdego kroku.
-
-Zakres przygotowania opieramy na podstawie programowej i Informatorze CKE (kohorta 2027). **Algorytm doboru to nasza metoda — nie certyfikat Komisji.** Szczegóły zakresu i okaz: podstrona `/zakres-materialu/`.
+*(Miejsce na zdjęcia, imiona i krótkie przedstawienie twórców.)*
 
 ---
 
-## 04. Granice
+## 03. Nasze podejście
 
-- Nie straszymy wynikiem egzaminu ani „stratą szansy”, jeśli nie kupisz Premium.
-- Nie sprzedajemy prognozy punktów z CKE — wskaźnik przygotowania jest orientacyjny.
-- Konto zakłada rodzic; nie wymagamy e-maila od ucznia.
-- Gdy dziecko utknie poza zakresem narzędzia, nie udajemy, że aplikacja zastępuje człowieka.
+### Więcej zadań nie zawsze oznacza więcej wiedzy.
+
+Wyobraźmy sobie ucznia, który ma trudności z procentami. Problem niekoniecznie leży w samych procentach. Być może wcześniej nie opanował działań na ułamkach.
+
+Rozwiązywanie kolejnych zadań z procentów może wtedy prowadzić do tych samych błędów i narastającego zniechęcenia.
+
+Interesuje nas nie tylko to, czy odpowiedź jest poprawna, ale przede wszystkim to, skąd bierze się trudność.
+
+To właśnie ta perspektywa leży u podstaw naszej metody nauki.
+
+*(Wizual: mapa zależności — `method-map-loop.svg`.)*
 
 ---
 
-## 05. CTA
+## 04. W co wierzymy
 
-Chcesz zobaczyć, od czego zacząć u Was?
+### Edukacja, która daje przestrzeń na popełnianie błędów.
 
-**BUTTON:** [Zobacz, jak zacząć diagnozę]  
-*Bez rejestracji · Ok. 15 min · Stub w prototypie*
+**Błąd jest częścią nauki.**  
+Nie powinien być powodem do wstydu ani zniechęcenia. Jest wskazówką, która pomaga lepiej zrozumieć, czego jeszcze trzeba się nauczyć.
 
-**LINK:** [Zakres materiału]
+**Każdy uczeń ma własną drogę.**  
+Nie wszyscy muszą zaczynać w tym samym miejscu, uczyć się w tym samym tempie i mieć trudności z tymi samymi zagadnieniami.
+
+**Technologia ma wspierać, nie zastępować.**  
+Szkoła, nauczyciele, rodzice i korepetytorzy odgrywają ważną rolę w edukacji. Chcemy dostarczyć im użyteczne narzędzie, które uzupełnia ich pracę.
+
+**Zaufanie jest ważniejsze niż obietnice.**  
+Nie obiecujemy określonego wyniku egzaminu. Wolimy rzetelnie pokazywać możliwości naszego narzędzia i jego ograniczenia.
+
+---
+
+## 05. Rozwijamy się
+
+### Dobry produkt powstaje w rozmowie z użytkownikami.
+
+Chcemy rozwijać egzaminy.net w oparciu o doświadczenia uczniów, rodziców i nauczycieli.
+
+Interesuje nas nie tylko to, czy aplikacja działa poprawnie, ale również to, czy jest zrozumiała, czy pomaga w codziennej nauce i czy odpowiada na rzeczywiste potrzeby.
+
+Jeśli masz uwagi, pytania lub pomysł na to, co moglibyśmy zrobić lepiej — napisz do nas.
+
+**BUTTON:** [Skontaktuj się z nami]  
+*(Adres e-mail — do uzupełnienia.)*
+
+---
+
+## 06. Poznaj egzaminy.net
+
+### Najlepiej poznać naszą metodę w praktyce.
+
+Zacznijcie od bezpłatnej diagnozy i zobaczcie, czy nasze podejście do nauki odpowiada Waszym potrzebom.
+
+**BUTTON:** [Rozpocznij bezpłatną diagnozę]  
+*Bez rejestracji · Około 15 minut*
