@@ -9,6 +9,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-05 — Strona główna mówi do rodzica
+
+- **Decision:** Strona główna zwraca się do rodzica w całości, także w krokach „Jak to działa?”, bo to rodzic decyduje o zakupie i o korzystaniu z aplikacji. Uczeń występuje w trzeciej osobie („dziecko”, „uczeń”).
+- **Context:** UX review strony głównej (`docs/design/homepage-review.md`, P2-2): hero mówi do rodzica, a kroki sekcji 02 do ucznia („Ucz się…”, „udało Ci się”).
+- **Consequences:** Kroki sekcji 02 (i każde inne miejsce w drugiej osobie do ucznia) dostały nowe brzmienie, zatwierdzone przez właściciela 2026-12-05 i wprowadzone w `docs/design/homepage-content.md` oraz na stronie. Pytanie (d) z Rundy 1 sprawdza teraz nowe brzmienie, a nie to, czy w ogóle mówić do rodzica.
+
 ### 2026-12-05 — Dokumenty prawne: wersja robocza 1.2; cookies/GA4 i formularze po stronie aplikacji
 
 - **Decision:** Polityka prywatności i Regulamin zostają **wersją roboczą** z placeholderami (administrator, e-mail, daty, retencja, dostawcy) do czasu decyzji właściciela; publiczne strony `/polityka-prywatnosci/` i `/regulamin/` mają widoczne oznaczenie „Wersja robocza — dokument jeszcze nie obowiązuje”, żeby przed launchem nie zapomnieć o finalizacji. Treść poprawiona tam, gdzie wzmacnia zgodność (v1.2). Baner zgód, GA4 i brzmienie checkboxów rejestracji realizuje **aplikacja**; to repo dostarcza treść, design i przekaz.

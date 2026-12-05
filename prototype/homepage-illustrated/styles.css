@@ -26,7 +26,7 @@
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
   /* Prototype header chrome; bump +0.01 per commit (0.8 → 0.81 …; 8.50 → 9.0). Quote required for content:. */
-  --proto-ver: "0.89";
+  --proto-ver: "0.9";
 
   /* ——— Layout & type scale ——— */
   --m: clamp(20px, 2.8vw, 40px);
@@ -260,6 +260,8 @@ ol.list { list-style: decimal; }
 .btn--ink { background: var(--ink); padding: 14px 22px; font-size: 1rem; }
 .btn--ink:hover { background: #000; }
 .btn:disabled { opacity: .32; cursor: not-allowed; }
+/* Disabled ink button reads as "waiting for your choice", not as a dead grey pill. */
+.btn--ink:disabled { opacity: 1; background: transparent; color: var(--ink-2); box-shadow: inset 0 0 0 1.5px var(--rule); }
 
 .link-btn {
   padding: 8px 0; border: 0; background: none;
@@ -358,6 +360,11 @@ ol.list { list-style: decimal; }
 .foot__meta a:hover,
 .foot__legal a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .foot__legal { color: var(--ink-2); }
+/* Phone: 44px tap targets instead of ~29px rows. */
+@media (max-width: 699px) {
+  .foot__nav, .foot__meta, .foot__legal { row-gap: 0; }
+  .foot__nav a, .foot__meta a, .foot__legal a { display: inline-flex; align-items: center; min-height: 44px; }
+}
 .foot__meta a:nth-child(n + 3) { color: var(--ink-2); }
 .foot__legal a[aria-current="page"],
 .foot__meta a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }

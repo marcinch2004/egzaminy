@@ -40,21 +40,21 @@ interaktywne zadanie z procentów, z możliwością sprawdzenia odpowiedzi i zob
 
 ### 02. Jak to działa?
 
-# Twój plan na egzamin ósmoklasisty
+# Plan na egzamin ósmoklasisty — krok po kroku
 
 Od pierwszej diagnozy do ostatnich powtórek. Uczeń wie, co powinien ćwiczyć, a rodzic może obserwować jego postępy.
 
-### 1. Sprawdź, co już umiesz
+### 1. Sprawdźcie, co dziecko już umie
 
-Rozwiąż bezpłatną diagnozę bez zakładania konta. Poznaj orientacyjny poziom przygotowania i zobacz, które tematy warto powtórzyć.
+Dziecko rozwiązuje bezpłatną diagnozę, bez zakładania konta. Zobaczycie orientacyjny poziom przygotowania i tematy, które warto powtórzyć.
 
-### 2. Ucz się na własnym poziomie
+### 2. Dziecko uczy się na swoim poziomie
 
 Krótkie sesje, zadania dobrane do umiejętności i podpowiedzi, kiedy pojawią się trudności. Po założeniu konta rodzica możesz wypróbować jedną sesję zadań — bezpłatnie.
 
-### 3. Sprawdzaj swoje postępy
+### 3. Ty widzisz postępy
 
-Wracaj do trudniejszych zagadnień i rozwiązuj kolejne sprawdziany. Porównuj rezultaty, żeby zobaczyć, co udało Ci się opanować.
+Dziecko wraca do trudniejszych zagadnień i rozwiązuje kolejne sprawdziany. Porównujesz wyniki i widzisz, co już opanowało.
 
 **BUTTON: [Wypróbuj bezpłatną diagnozę]**
 
@@ -104,7 +104,7 @@ Kiedy zadanie sprawia trudność, aplikacja pomaga zrozumieć rozwiązanie.
 
 **Wiesz, co wymaga uwagi**
 
-Widzisz, nad czym dziecko pracuje i gdzie potrzebuje wsparcia .
+Widzisz, nad czym dziecko pracuje i gdzie potrzebuje wsparcia.
 
 **Masz wgląd w postępy**
 

@@ -26,4 +26,5 @@ Prototype skips some production hardening so motion and experiments stay easy to
 
 - [ ] Local font hosting (no production dependency on Google Fonts CDN alone)
 - [x] Footer legal links (privacy / terms) wired to real pages (`/polityka-prywatnosci/`, `/regulamin/`)
+- [ ] Hide the prototype version badge next to the logo (`.top__ver`, fed by `--proto-ver`) — keep the variable for the commit bump rule
 - [ ] Demo microcopy reconciled with approved `docs/design/homepage-content.md`
