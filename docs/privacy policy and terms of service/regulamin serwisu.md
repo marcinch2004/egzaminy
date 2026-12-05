@@ -1,6 +1,6 @@
 # Regulamin serwisu egzaminy.net
 
-Wersja robocza 1.1 — etap bezpłatny, bez sprzedaży Premium  
+Wersja robocza 1.2 (2026-12-05) — etap bezpłatny, bez sprzedaży Premium  
 **Uwaga:** dokument nie stanowi porady prawnej. Przed publikacją wymagany jest przegląd przez człowieka (prawnika).
 
 ---
@@ -99,6 +99,10 @@ Użytkownik powinien odpowiednio zabezpieczyć swoje urządzenie oraz dane wykor
 
 Usługodawca podejmuje działania w celu zapewnienia prawidłowego i bezpiecznego działania Serwisu oraz informuje o znanych istotnych ograniczeniach technicznych.
 
+Korzystanie z usług świadczonych drogą elektroniczną wiąże się z zagrożeniami typowymi dla Internetu. Szczególne zagrożenia związane z korzystaniem z Serwisu to w szczególności: przejęcie danych logowania do Konta Rodzica lub linku dostępu ucznia przez osobę nieuprawnioną (np. po przekazaniu linku dalej albo w wyniku wiadomości podszywającej się pod Serwis — phishingu), dostęp innych osób do konta na współdzielonym urządzeniu oraz działanie złośliwego oprogramowania na urządzeniu Użytkownika. Aby ograniczyć te zagrożenia, należy chronić hasło i link dostępu ucznia, wylogowywać się na współdzielonych urządzeniach i korzystać z aktualnego oprogramowania.
+
+Informacje o funkcji i celu plików cookies oraz innych danych zapisywanych przez Serwis w urządzeniu Użytkownika (np. localStorage) zawiera §10 Polityki prywatności.
+
 ## §5. Bezpłatna diagnoza
 
 Diagnoza może zostać przeprowadzona bez tworzenia Konta Rodzica.
@@ -171,6 +175,7 @@ Użytkownik jest zobowiązany do korzystania z Serwisu w sposób zgodny z prawem
 
 Zabronione jest:
 
+- dostarczanie przez Użytkownika treści o charakterze bezprawnym;
 - podejmowanie prób nieuprawnionego dostępu do kont i danych innych osób;
 - wykorzystywanie Serwisu do działań naruszających bezpieczeństwo infrastruktury;
 - celowe zakłócanie działania aplikacji;
@@ -215,7 +220,7 @@ Zgłoszenie powinno umożliwiać zidentyfikowanie problemu oraz kontakt z osobą
 
 Usługodawca udziela odpowiedzi na reklamację w terminie przewidzianym przepisami prawa. Jeżeli Usługodawca jest przedsiębiorcą w rozumieniu przepisów o prawach konsumenta, odpowiedź na reklamację konsumenta następuje co do zasady w terminie **14 dni** od jej otrzymania; brak odpowiedzi w terminie może wywoływać skutki przewidziane tymi przepisami.
 
-Odpowiedź przekazywana jest na adres e-mail lub w inny uzgodniony sposób.
+Odpowiedź przekazywana jest na adres e-mail, z którego wysłano zgłoszenie, albo — na życzenie Użytkownika — w inny sposób, na papierze lub innym trwałym nośniku.
 
 Niniejszy Regulamin nie ogranicza praw przysługujących Użytkownikowi na podstawie obowiązujących przepisów dotyczących usług cyfrowych i ochrony konsumentów.
 

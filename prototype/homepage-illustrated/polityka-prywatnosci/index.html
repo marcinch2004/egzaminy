@@ -43,6 +43,7 @@
     </div>
 
     <h1 id="doc-title" class="h1">Polityka prywatności</h1>
+    <p class="cta__note"><strong class="todo-fill">Wersja robocza — dokument jeszcze nie obowiązuje. Zostanie uzupełniony i zweryfikowany przed publicznym uruchomieniem Serwisu.</strong></p>
 
     <dl class="qa">
       <div id="par-1">
@@ -72,13 +73,14 @@
         <p>Dane mogą być przetwarzane w następujących celach:</p>
         <p><strong>Utworzenie i obsługa konta rodzica oraz świadczenie usług edukacyjnych:</strong> art. 6 ust. 1 lit. b RODO, w zakresie danych niezbędnych do wykonania umowy zawartej z rodzicem lub opiekunem. W zakres usługi wchodzi m.in. udostępnianie informacji o postępach ucznia w koncie oraz <strong>wiadomości usługowe</strong> związane z działaniem Serwisu (np. okresowy raport o aktywności i postępach dziecka). Wiadomości usługowe nie są marketingiem i nie wymagają osobnej zgody marketingowej.</p>
         <p><strong>Obsługa danych ucznia i personalizacja nauki:</strong> [podstawa prawna do ostatecznego ustalenia w odniesieniu do danych dziecka, jego udziału w usłudze oraz roli rodzica; do potwierdzenia z prawnikiem].</p>
-        <p><strong>Zapewnienie bezpieczeństwa Serwisu, przeciwdziałanie nadużyciom i diagnostyka techniczna:</strong> art. 6 ust. 1 lit. f RODO, w zakresie prawnie uzasadnionego interesu Administratora, po dokonaniu wymaganej oceny.</p>
-        <p><strong>Obsługa korespondencji i zgłoszeń:</strong> art. 6 ust. 1 lit. b lub f RODO, zależnie od charakteru sprawy.</p>
+        <p><strong>Zapewnienie bezpieczeństwa Serwisu, przeciwdziałanie nadużyciom i diagnostyka techniczna:</strong> art. 6 ust. 1 lit. f RODO — prawnie uzasadnionym interesem Administratora jest zapewnienie bezpieczeństwa i ciągłości działania Serwisu, wykrywanie nadużyć oraz usuwanie błędów technicznych.</p>
+        <p><strong>Obsługa korespondencji i zgłoszeń:</strong> art. 6 ust. 1 lit. b RODO, gdy korespondencja dotyczy zawartej umowy (np. Konta Rodzica); w pozostałych przypadkach art. 6 ust. 1 lit. f RODO — prawnie uzasadnionym interesem Administratora jest udzielenie odpowiedzi na wiadomość.</p>
         <p><strong>Realizacja obowiązków prawnych:</strong> art. 6 ust. 1 lit. c RODO, jeżeli odpowiedni obowiązek znajduje zastosowanie.</p>
         <p><strong>Analityka stron (GA4) wymagająca zgody:</strong> art. 6 ust. 1 lit. a RODO oraz wymogi przepisów o komunikacji elektronicznej dotyczących zgody na storage/access w urządzeniu użytkownika. GA4 nie jest uruchamiane przed udzieleniem zgody na cookies analityczne.</p>
-        <p><strong>Dochodzenie lub obrona roszczeń:</strong> art. 6 ust. 1 lit. f RODO, po uwzględnieniu właściwych okoliczności.</p>
+        <p><strong>Dochodzenie lub obrona roszczeń:</strong> art. 6 ust. 1 lit. f RODO — prawnie uzasadnionym interesem Administratora jest ustalenie, dochodzenie lub obrona roszczeń.</p>
         <p><strong>Marketing (w tym marketingowe cookies i komunikacja reklamowa)</strong> nie jest stosowany w wersji startowej Serwisu. Gdyby został uruchomiony, będzie wymagał odrębnej zgody (art. 6 ust. 1 lit. a RODO), o ile przepisy nie przewidują innej podstawy, oraz aktualizacji niniejszej Polityki.</p>
         <p>Jeżeli podstawą przetwarzania jest zgoda, można ją wycofać w dowolnym momencie, bez wpływu na zgodność z prawem wcześniejszego przetwarzania.</p>
+        <p><strong>Czy podanie danych jest obowiązkowe?</strong> Podanie adresu e-mail oraz ustalenie hasła jest warunkiem utworzenia Konta Rodzica (wymóg umowny); bez tych danych założenie konta nie jest możliwe. Diagnoza bez konta nie wymaga podawania imienia, nazwiska ani adresu e-mail. Podanie danych w korespondencji jest dobrowolne, ale niezbędne do udzielenia odpowiedzi. Podanie danych nie jest wymogiem ustawowym.</p>
         </dd>
       </div>
       <div id="par-4">
@@ -167,7 +169,13 @@
           <li>link <strong>„Ustawienia cookies”</strong> w stopce Serwisu — umożliwiający zmianę lub wycofanie zgody w dowolnym momencie.</li>
         </ol>
         <p>Wycofanie zgody jest równie proste jak jej udzielenie.</p>
-        <p>Po wdrożeniu banera zgód należy uzupełnić tu wykaz konkretnych nazw cookies / okresów życia na podstawie rzeczywistej konfiguracji: <strong class="todo-fill">[wykaz cookies — do uzupełnienia po wdrożeniu]</strong>.</p>
+        <p><strong>Dane zapisywane w urządzeniu:</strong></p>
+        <ul class="list">
+          <li><strong>egzaminy.pendingGuestClaim</strong> (localStorage, niezbędne) — powiązanie wyniku diagnozy wykonanej bez konta z Kontem Rodzica (token i czas zapisu); czas przechowywania: <strong class="todo-fill">[do uzupełnienia]</strong>.</li>
+          <li><strong>egzaminy-theme</strong> (localStorage, niezbędne — ustawienie wybrane przez użytkownika) — zapamiętanie wybranego motywu wyświetlania; czas przechowywania: <strong class="todo-fill">[do uzupełnienia]</strong>.</li>
+          <li><strong>Zapamiętanie wyboru zgód</strong> (niezbędne) — zapis decyzji z banera cookies: <strong class="todo-fill">[do uzupełnienia po wdrożeniu banera]</strong>.</li>
+          <li><strong>Cookies GA4</strong> (analityczne, tylko po zgodzie) — statystyki korzystania z Serwisu: <strong class="todo-fill">[do uzupełnienia po wdrożeniu]</strong>.</li>
+        </ul>
         </dd>
       </div>
       <div id="par-11">

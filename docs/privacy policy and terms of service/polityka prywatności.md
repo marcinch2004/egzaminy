@@ -1,6 +1,6 @@
 # Polityka prywatności serwisu egzaminy.net
 
-Wersja robocza 1.1 — do uzupełnienia i weryfikacji przed publikacją  
+Wersja robocza 1.2 (2026-12-05) — do uzupełnienia i weryfikacji przed publikacją  
 **Uwaga:** dokument nie stanowi porady prawnej. Przed publikacją wymagany jest przegląd przez człowieka (prawnika).
 
 ---
@@ -53,15 +53,17 @@ Dane mogą być przetwarzane w następujących celach:
 
 1. **Utworzenie i obsługa konta rodzica oraz świadczenie usług edukacyjnych** — art. 6 ust. 1 lit. b RODO, w zakresie danych niezbędnych do wykonania umowy zawartej z rodzicem lub opiekunem. W zakres usługi wchodzi m.in. udostępnianie informacji o postępach ucznia w koncie oraz **wiadomości usługowe** związane z działaniem Serwisu (np. okresowy raport o aktywności i postępach dziecka). Wiadomości usługowe nie są marketingiem i nie wymagają osobnej zgody marketingowej.
 2. **Obsługa danych ucznia i personalizacja nauki** — [podstawa prawna do ostatecznego ustalenia w odniesieniu do danych dziecka, jego udziału w usłudze oraz roli rodzica; do potwierdzenia z prawnikiem].
-3. **Zapewnienie bezpieczeństwa Serwisu, przeciwdziałanie nadużyciom i diagnostyka techniczna** — art. 6 ust. 1 lit. f RODO, w zakresie prawnie uzasadnionego interesu Administratora, po dokonaniu wymaganej oceny.
-4. **Obsługa korespondencji i zgłoszeń** — art. 6 ust. 1 lit. b lub f RODO, zależnie od charakteru sprawy.
+3. **Zapewnienie bezpieczeństwa Serwisu, przeciwdziałanie nadużyciom i diagnostyka techniczna** — art. 6 ust. 1 lit. f RODO — prawnie uzasadnionym interesem Administratora jest zapewnienie bezpieczeństwa i ciągłości działania Serwisu, wykrywanie nadużyć oraz usuwanie błędów technicznych.
+4. **Obsługa korespondencji i zgłoszeń** — art. 6 ust. 1 lit. b RODO, gdy korespondencja dotyczy zawartej umowy (np. Konta Rodzica); w pozostałych przypadkach art. 6 ust. 1 lit. f RODO — prawnie uzasadnionym interesem Administratora jest udzielenie odpowiedzi na wiadomość.
 5. **Realizacja obowiązków prawnych** — art. 6 ust. 1 lit. c RODO, jeżeli odpowiedni obowiązek znajduje zastosowanie.
 6. **Analityka stron (GA4) wymagająca zgody** — art. 6 ust. 1 lit. a RODO oraz wymogi przepisów o komunikacji elektronicznej dotyczących zgody na storage/access w urządzeniu użytkownika. GA4 nie jest uruchamiane przed udzieleniem zgody na cookies analityczne.
-7. **Dochodzenie lub obrona roszczeń** — art. 6 ust. 1 lit. f RODO, po uwzględnieniu właściwych okoliczności.
+7. **Dochodzenie lub obrona roszczeń** — art. 6 ust. 1 lit. f RODO — prawnie uzasadnionym interesem Administratora jest ustalenie, dochodzenie lub obrona roszczeń.
 
 **Marketing (w tym marketingowe cookies i komunikacja reklamowa)** nie jest stosowany w wersji startowej Serwisu. Gdyby został uruchomiony, będzie wymagał odrębnej zgody (art. 6 ust. 1 lit. a RODO), o ile przepisy nie przewidują innej podstawy, oraz aktualizacji niniejszej Polityki.
 
 Jeżeli podstawą przetwarzania jest zgoda, można ją wycofać w dowolnym momencie, bez wpływu na zgodność z prawem wcześniejszego przetwarzania.
+
+**Czy podanie danych jest obowiązkowe?** Podanie adresu e-mail oraz ustalenie hasła jest warunkiem utworzenia Konta Rodzica (wymóg umowny); bez tych danych założenie konta nie jest możliwe. Diagnoza bez konta nie wymaga podawania imienia, nazwiska ani adresu e-mail. Podanie danych w korespondencji jest dobrowolne, ale niezbędne do udzielenia odpowiedzi. Podanie danych nie jest wymogiem ustawowym.
 
 ## §4. Dane dzieci i udział rodzica
 
@@ -165,7 +167,16 @@ Użytkownik może zarządzać zgodami na opcjonalne technologie przez:
 
 Wycofanie zgody jest równie proste jak jej udzielenie.
 
-Szczegóły wdrożenia technicznego: dokument `cookies-ga4-wdrozenie.md` (wewnętrzny). Po wdrożeniu należy uzupełnić tu wykaz konkretnych nazw cookies / okresów życia na podstawie rzeczywistej konfiguracji: **[wykaz cookies — do uzupełnienia po wdrożeniu]**.
+### Dane zapisywane w urządzeniu
+
+| Nazwa | Kategoria | Cel | Czas przechowywania |
+|---|---|---|---|
+| `egzaminy.pendingGuestClaim` (localStorage) | Niezbędne | Powiązanie wyniku diagnozy wykonanej bez konta z Kontem Rodzica (token i czas zapisu) | **[do uzupełnienia; opis do potwierdzenia z zespołem aplikacji]** |
+| `egzaminy-theme` (localStorage) | Niezbędne — ustawienie wybrane przez użytkownika | Zapamiętanie wybranego motywu wyświetlania | **[do uzupełnienia; kwalifikacja do potwierdzenia]** |
+| Zapamiętanie wyboru zgód | Niezbędne | Zapis decyzji z banera cookies | **[do uzupełnienia po wdrożeniu banera]** |
+| Cookies GA4 | Analityczne | Statystyki korzystania z Serwisu — tylko po zgodzie | **[do uzupełnienia po wdrożeniu]** |
+
+Szczegóły wdrożenia technicznego: dokument `cookies-ga4-wdrozenie.md` (wewnętrzny).
 
 ## §11. Bezpieczeństwo danych
 

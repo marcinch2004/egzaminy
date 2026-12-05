@@ -194,6 +194,41 @@ Każde twierdzenie: **Fact** / **Assumption** / **Proposal**. Źródła pierwotn
 - **Fact (user-provided):** vendrzy nieznani → w PP kategorie odbiorców ogólnie, bez nazw; uzupełnić po audycie.
 - **Proposal:** nie inventować hostingu / e-mail / GA4 role bez faktów.
 
+### 11. Treść regulaminu i informacje wg uśude (dosłownie, t.j. 2024)
+
+- **Fact (prawo):** art. 8 ust. 3 uśude — regulamin określa „w szczególności”: 1) rodzaje i zakres usług; 2) warunki świadczenia, w tym a) wymagania techniczne, **b) „zakaz dostarczania przez usługobiorcę treści o charakterze bezprawnym”**; 3) warunki zawierania i rozwiązywania umów; 4) tryb reklamacyjny. Art. 8 ust. 2 — usługobiorca nie jest związany postanowieniami nieudostępnionymi przed umową. ([Dz.U. 2024 poz. 1513](https://eli.gov.pl/api/acts/DU/2024/1513/text.pdf))
+- **Fact (prawo):** art. 6 uśude — usługodawca zapewnia dostęp do aktualnej informacji o: 1) **szczególnych zagrożeniach** związanych z korzystaniem z usługi; 2) **funkcji i celu oprogramowania lub danych** niebędących składnikiem treści usługi, wprowadzanych do systemu usługobiorcy (np. cookies / localStorage). (tamże)
+
+### 12. Usługa bezpłatna a prawo konsumenckie
+
+- **Fact (prawo):** art. 3 ust. 1 pkt 11 PrKonsU — ustawy nie stosuje się do umów o dostarczanie treści/usługi cyfrowej, jeżeli konsument nie jest zobowiązany do świadczeń innych niż dostarczanie danych osobowych, **a dane te są przetwarzane wyłącznie w celu wykonania umowy lub obowiązku ustawowego**. ([t.j. Dz.U. 2026 poz. 1244](https://eli.gov.pl/api/acts/DU/2026/1244/text/U/D20261244Lj.pdf))
+- **Fact (prawo):** art. 7a ust. 3 PrKonsU — odpowiedź na reklamację na papierze lub innym trwałym nośniku. (tamże)
+- **Assumption:** darmowe Konto Rodzica może mieścić się w wyłączeniu z art. 3 ust. 1 pkt 11, o ile dane nie są używane do innych celów (np. analityka produktowa, marketing) jako „zapłata”; przy Premium (cena) stosuje się m.in. art. 27 (odstąpienie 14 dni) i art. 38 (wyjątki) oraz rozdział 5b. **Do potwierdzenia przez prawnika.**
+
+### 13. Standardy ochrony małoletnich (ustawa „Kamilka”)
+
+- **Fact (prawo):** art. 22b ustawy o przeciwdziałaniu zagrożeniom przestępczością na tle seksualnym i ochronie małoletnich — obowiązek standardów ma m.in. (pkt 2) „organizator działalności oświatowej, opiekuńczej, wychowawczej, […] lub związanej z rozwijaniem zainteresowań przez małoletnich”; art. 22c ust. 2 pkt 2–3 — standardy obejmują zasady korzystania z Internetu i ochrony przed treściami szkodliwymi; art. 22c ust. 7 — publikacja na stronie internetowej (wersja pełna i skrócona dla małoletnich). ([t.j. Dz.U. 2026 poz. 110](https://eli.gov.pl/api/acts/DU/2026/110/text/T/D20260110L.pdf))
+- **OpenQuestion:** czy aplikacja edukacyjna online (bez personelu w kontakcie z dzieckiem) jest „organizatorem działalności oświatowej” w rozumieniu art. 22b pkt 2. **Do oceny prawnika** — nie zakładać ani obowiązku, ani zwolnienia.
+
+### 14. Zgoda, informacja i storage w przeglądarce
+
+- **Fact (prawo):** art. 7 ust. 2 i 4 RODO — zgoda wyraźnie odróżnialna od innych spraw; ocena dobrowolności przy uzależnieniu umowy od zgody. Art. 13 RODO — obowiązek informacyjny realizuje administrator; nie jest czynnością, którą osoba „akceptuje”. ([EUR-Lex 2016/679](https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32016R0679))
+- **ResearchFinding:** EDPB Guidelines 05/2020 on consent (v1.1, 4.05.2020) — zgoda wpleciona w akceptację warunków jest co do zasady niedobrowolna. ([EDPB](https://edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052020-consent-under-regulation-2016679_en))
+- **ResearchFinding:** EDPB Guidelines 2/2023 on technical scope of art. 5(3) ePrivacy (v2.0, 7.10.2024) — zakres obejmuje każde przechowywanie / dostęp do informacji w urządzeniu, nie tylko cookies. ([EDPB PDF](https://edpb.europa.eu/system/files/2024-10/edpb_guidelines_202302_technical_scope_art_53_eprivacydirective_v2_en_0.pdf))
+- **ResearchFinding:** WP29 Opinion 04/2012 (WP194) — cookies personalizacji interfejsu ustawione przez użytkownika mogą korzystać ze zwolnienia z obowiązku zgody (z zastrzeżeniem czasu życia). ([WP194](https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2012/wp194_el.pdf)) — opinia z 2012 r., sprawdzić aktualność.
+
+### 15. Transfery do USA (GA4 / Google)
+
+- **Fact (prawo):** decyzja wykonawcza Komisji (UE) 2023/1795 (EU-US Data Privacy Framework, 10.07.2023); Sąd UE oddalił skargę w sprawie T-553/23 *Latombe v Komisja* (3.09.2025) — decyzja obowiązuje; możliwe odwołanie do TSUE. ([EUR-Lex 2023/1795](https://eur-lex.europa.eu/eli/dec_impl/2023/1795/oj); omówienie: [Hunton](https://www.hunton.com/privacy-and-cybersecurity-law-blog/eus-general-court-confirms-adequacy-of-eu-u-s-data-privacy-framework))
+- **OpenQuestion:** czy konkretni dostawcy (Google, hosting) są certyfikowani w DPF — sprawdzić na liście DPF przed wpisaniem do PP §7.
+
+### 16. Stan działającej bety (obserwacja 2026-12-05)
+
+- **DirectObservation:** bundle `https://egzaminy.net/` nie zawiera GA4 / GTM / innych trackerów — dziś brak pomiaru bez zgody.
+- **DirectObservation:** formularz rejestracji ma wymagane checkboxy „Akceptuję regulamin (`terms_version`)” i „Akceptuję politykę prywatności (`privacy_version`)”; panel staff pokazuje `policy_version` — wersjonowanie akceptacji istnieje.
+- **DirectObservation:** localStorage: `egzaminy.pendingGuestClaim` (token + czas zapisu, powiązanie diagnozy gościa) i `egzaminy-theme` (motyw).
+- **OpenQuestion:** jakie teksty dokumentów beta pokazuje zaproszonym użytkownikom i kto jest w nich wskazany jako administrator.
+
 ## Open questions blocking final documents
 
 1. **Forma i pełne dane operatora / administratora / usługodawcy** — firma nie założona / decyzja w toku. **Do sprawdzenia** (blokuje finalne §1 PP i Regulaminu).
@@ -249,8 +284,16 @@ Każde twierdzenie: **Fact** / **Assumption** / **Proposal**. Źródła pierwotn
 | UOKiK — reklamacja / 14 dni | https://prawakonsumenta.uokik.gov.pl/reklamacja/niezgodnosc/ |
 | Ustawa o ochronie danych osobowych (krajowa) | https://www.dziennikustaw.gov.pl/D2018000100001.pdf |
 | Google — Consent Mode / zgoda użytkowników (Analytics Help) | https://support.google.com/analytics/answer/14275483?hl=pl |
+| Ustawa o przeciwdziałaniu zagrożeniom przestępczością na tle seksualnym i ochronie małoletnich — t.j. Dz.U. 2026 poz. 110 (art. 22b–22c) | https://eli.gov.pl/api/acts/DU/2026/110/text/T/D20260110L.pdf |
+| Ustawa o prawach konsumenta — t.j. Dz.U. 2026 poz. 1244 (art. 3 ust. 1 pkt 11, art. 7a, 27, 38) | https://eli.gov.pl/api/acts/DU/2026/1244/text/U/D20261244Lj.pdf |
+| EDPB Guidelines 05/2020 on consent | https://edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052020-consent-under-regulation-2016679_en |
+| EDPB Guidelines 2/2023 — technical scope art. 5(3) ePrivacy (v2.0) | https://edpb.europa.eu/system/files/2024-10/edpb_guidelines_202302_technical_scope_art_53_eprivacydirective_v2_en_0.pdf |
+| WP29 Opinion 04/2012 (WP194) — cookie consent exemption | https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2012/wp194_el.pdf |
+| Decyzja wykonawcza (UE) 2023/1795 — EU-US DPF | https://eur-lex.europa.eu/eli/dec_impl/2023/1795/oj |
 | Product context (stan beta / pre-launch) | `docs/product/product-context.md` |
 
 ---
 
-*Ostatnia aktualizacja briefu: 2026-11-15 — odpowiedzi użytkownika + przyjęty self-hosted CMP; zaktualizowane drafty PP/Regulamin v1.1; plik `cookies-ga4-wdrozenie.md`. Nie stanowi porady prawnej.*
+*Aktualizacja 2026-12-05: sekcje 11–16 (uśude dosłownie, prawo konsumenckie, standardy ochrony małoletnich, zgoda/storage, DPF, obserwacja bety) — przegląd `review-2026-12-05.md`.*
+
+*Ostatnia aktualizacja briefu (poprzednia): 2026-11-15 — odpowiedzi użytkownika + przyjęty self-hosted CMP; zaktualizowane drafty PP/Regulamin v1.1; plik `cookies-ga4-wdrozenie.md`. Nie stanowi porady prawnej.*

@@ -9,6 +9,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-05 — Dokumenty prawne: wersja robocza 1.2; cookies/GA4 i formularze po stronie aplikacji
+
+- **Decision:** Polityka prywatności i Regulamin zostają **wersją roboczą** z placeholderami (administrator, e-mail, daty, retencja, dostawcy) do czasu decyzji właściciela; publiczne strony `/polityka-prywatnosci/` i `/regulamin/` mają widoczne oznaczenie „Wersja robocza — dokument jeszcze nie obowiązuje”, żeby przed launchem nie zapomnieć o finalizacji. Treść poprawiona tam, gdzie wzmacnia zgodność (v1.2). Baner zgód, GA4 i brzmienie checkboxów rejestracji realizuje **aplikacja**; to repo dostarcza treść, design i przekaz.
+- **Context:** Przegląd `docs/privacy policy and terms of service/review-2026-12-05.md` (skill `legal-document-review`): 3 blockery (dane administratora, retencja, podstawa danych ucznia), braki z art. 6 i 8 uśude oraz art. 13 RODO, checkbox „Akceptuję politykę prywatności” w becie. Beta nie ładuje GA/GTM (obserwacja 2026-12-05).
+- **Consequences:** Lista „Do przekazania aplikacji” w przeglądzie; 7 pytań do prawnika. Nie jest to opinia prawna — przed publikacją wymagany przegląd prawnika.
+
 ### 2026-12-05 — Factory review #1: porządki, wspólna runda testu, spec homepage
 
 - **Decision:** Zamknięte jako `completed`: ticket CTA 404 (podstrony istnieją), podróż rodzica (rozbita na tickety), opportunity obietnicy Free (rozstrzygnięta 2026-11-30). Ticket „Mobile chrome” wraca do decyzji właściciela (z adnotacją, że header tylko z marką na mobile to świadomy wybór z `design-direction.md` §8); task „demo na mobile” → `exploring` (research niezrobiony). Mikro-test `/zakres-materialu/` rozszerzony do „Runda 1 z rodzicami” (zakres + o-nas + CTA na telefonie + głos kroków) i podpięty do `/o-nas/` i mobile nav. Pierwsza specyfikacja dla aplikacji: `specs/2026-12-05-homepage.md` (draft). Właściciel potwierdził status `docs/design/homepage-content.md` jako „zatwierdzone” (nagłówek zaktualizowany; treść copy bez zmian).
