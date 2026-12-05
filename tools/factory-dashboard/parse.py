@@ -37,12 +37,14 @@ OPEN_STATUSES = {
     "planned",
     "running",
     "draft",
+    "ready",
 }
 OPEN_RECOMMENDATIONS = {"explore", "experiment", "prioritize"}
 COMPLETED_STATUSES = {
     "completed",
     "done",
     "approved",
+    "handed-off",
 }
 PARKED_STATUSES = {
     "deferred",
@@ -226,6 +228,26 @@ def parse_dated_log(path: Path, kind: str) -> list[dict[str, Any]]:
     return items
 
 
+def parse_specs(specs_dir: Path) -> list[dict[str, Any]]:
+    """App handoff specs: one file per page, title from H1."""
+    if not specs_dir.is_dir():
+        return []
+    items: list[dict[str, Any]] = []
+    for path in sorted(specs_dir.glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        h1 = re.search(r"^#\s+(.+)$", text, re.MULTILINE)
+        items.append(
+            _item(
+                kind="spec",
+                title=h1.group(1).strip() if h1 else path.stem,
+                path=str(path.relative_to(repo_root())),
+                fields=_fields_from_body(text),
+                body=text,
+            )
+        )
+    return items
+
+
 def parse_idea_cards(ideas_dir: Path) -> list[dict[str, Any]]:
     if not ideas_dir.is_dir():
         return []
@@ -250,6 +272,7 @@ KIND_ORDER = (
     "opportunity",
     "idea",
     "experiment",
+    "spec",
     "ticket",
     "journey",
     "ux_decision",
@@ -303,6 +326,7 @@ def collect_all(root: Path | None = None) -> dict[str, Any]:
     items.extend(parse_dated_log(root / "docs/product/decisions.md", "decision"))
     items.extend(parse_dated_log(root / "docs/design/ux-decisions.md", "ux_decision"))
     items.extend(parse_dated_log(root / "docs/product/backlog.md", "ticket"))
+    items.extend(parse_specs(root / "specs"))
     items.extend(parse_dated_log(root / "docs/design/user-journeys.md", "journey"))
 
     ordered, by_number = _assign_numbers(items)

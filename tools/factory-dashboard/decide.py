@@ -24,8 +24,8 @@ def _safe_docs_path(rel: str, root: Path | None = None) -> Path | None:
     if not rel or ".." in Path(rel).parts:
         return None
     target = (root / rel).resolve()
-    docs = (root / "docs").resolve()
-    if not str(target).startswith(str(docs) + "/") and target != docs:
+    allowed = [(root / name).resolve() for name in ("docs", "specs")]
+    if not any(str(target).startswith(str(base) + "/") for base in allowed):
         return None
     if not target.is_file():
         return None
@@ -42,7 +42,7 @@ def _fields_for_action(action: str, kind: str, note: str) -> dict[str, str]:
     today = date.today().isoformat()
 
     if action == "approve":
-        fields["Status"] = "approved" if kind == "idea" else "prioritized"
+        fields["Status"] = {"idea": "approved", "spec": "ready"}.get(kind, "prioritized")
     elif action == "complete":
         fields["Status"] = "completed"
     elif action == "defer":
@@ -138,16 +138,17 @@ def apply_decision(
 
     target = _safe_docs_path(path, root)
     if target is None:
-        return {"ok": False, "error": "Path must be an existing file under docs/"}
+        return {"ok": False, "error": "Path must be an existing file under docs/ or specs/"}
 
     text = target.read_text(encoding="utf-8")
     updates = _fields_for_action(action, kind, note)
 
     # Idea cards: whole file is one entry (match H1 when present)
-    if kind == "idea" or "/ideas/" in path.replace("\\", "/"):
+    normalized = path.replace("\\", "/")
+    if kind in {"idea", "spec"} or "/ideas/" in normalized or normalized.startswith("specs/"):
         h1 = H1_RE.search(text)
         if h1 and h1.group(1).strip() != title:
-            return {"ok": False, "error": f"Idea title mismatch: expected {title!r}"}
+            return {"ok": False, "error": f"Title mismatch: expected {title!r}"}
         new_text = _upsert_fields_in_text(text, updates)
     else:
         span = _section_span(text, title)

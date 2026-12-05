@@ -42,13 +42,17 @@ Tanie testy przed launchem: 3–5 rodziców ze znajomych, 60–75 s na stronie +
 
 | Co | Powiedz np. | Szablon | Zapis |
 |---|---|---|---|
-| Szanse | „Zrób discovery szans dla rodziców, niski wysiłek przed launchem, max 3.” | — | `docs/product/opportunities.md` |
-| Ocena pomysłu | „Oceń pomysł: [2–5 zdań]. Odbiorca: rodzic. Karta + challenger.” | `templates/idea-card-template.md` | `docs/product/ideas/RRRR-MM-DD-tytul.md` |
+| Szanse (`factory-discover`) | „Zrób discovery szans dla rodziców, niski wysiłek przed launchem, max 3.” | — | `docs/product/opportunities.md` |
+| Ocena pomysłu (`factory-evaluate`) | „Oceń pomysł: [2–5 zdań]. Odbiorca: rodzic. Karta + challenger.” | `templates/idea-card-template.md` | `docs/product/ideas/RRRR-MM-DD-tytul.md` |
 | Przegląd UX / designu | „Przegląd UX homepage z perspektywy rodzica, screenshoty desktop + mobile. Oddziel obserwacje od hipotez.” | `templates/review-template.md` | tickety → `docs/product/backlog.md`; podróże → `docs/design/user-journeys.md`; decyzje UX → `docs/design/ux-decisions.md` |
 | Eksperyment | „Zamień założenie [X] na 1–3 tanie testy z kryteriami sukcesu i porażki.” | wpis w `experiments.md` | `docs/product/experiments.md` |
 | Zapis decyzji | „Zapisz decyzję: [zdanie]. Kontekst: … Konsekwencje: …” | — | `docs/product/decisions.md`; defer/reject → `docs/product/rejections.md` |
 
-Inne starterki: „Miesięczny przegląd: top szanse, otwarte założenia, najmniejsze testy”, „Szanse SEO wokół bezpłatnej diagnozy dla 8 klasy — bez wymyślonych wolumenów, źródła do `research/sources.md`”, „Omówiliśmy X — zapisz tylko trwały wniosek we właściwym pliku”.
+Inne starterki: „Miesięczny przegląd (`factory-review`): top szanse, otwarte założenia, najmniejsze testy”, „Szanse SEO wokół bezpłatnej diagnozy dla 8 klasy — bez wymyślonych wolumenów, źródła do `research/sources.md`”, „Omówiliśmy X — zapisz tylko trwały wniosek we właściwym pliku”.
+
+**Skille factory** (w repo, `.cursor/skills/` = `.claude/skills/`): `factory-discover` (szanse), `factory-evaluate` (karta pomysłu + challenger), `factory-challenge` (osobny pass krytyka, np. „challenge #3”), `factory-review` (miesięczny przegląd + sprzątanie stale / brak testu), `legal-document-review` (polityka, regulamin, cookies). Globalne, spoza repo: `/research`, `/handoff`, `/grill-me`, `/prototype`.
+
+**Przekazanie do aplikacji:** gdy strona ma zatwierdzone copy i jest gotowa do przeniesienia z prototypu, agent pisze `specs/RRRR-MM-DD-strona.md` z `templates/page-spec-template.md` (copy, komponenty, stany, non-claims, kryteria akceptacji). Dashboard pokazuje ją jako **app spec**: `draft` → Decide approve → `ready` → `handed-off` (Completed).
 
 **Perspektywy w jednej sesji** (nie osobne agenty): discovery (szanse, założenia, tańsza alternatywa), SEO/growth (intencje wyszukiwania), UX/design (przepływy, zaufanie, zgodność z design systemem), **challenger** (słabe dowody, złożoność, koszt alternatywny, co by to obaliło). Challenger jest obowiązkowy przed `prioritize`.
 

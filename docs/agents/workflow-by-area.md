@@ -46,7 +46,7 @@ Label unclear claims as **fact / assumption / proposal**.
 |---|---|
 | **Open** | `docs/product/product-context.md` |
 | **Write** | `docs/product/decisions.md`; longer strategy notes under `docs/business/` when they exist |
-| **Skill** | `/grill-me` or `/grilling` before locking a costly path |
+| **Skill** | `factory-evaluate` / `factory-challenge` for ideas (see `docs/agents/product-factory.md`); `/grill-me` or `/grilling` before locking a costly path |
 
 **Decision tip:** Sustainable for a small team beats clever. Log the decision even if the answer is “defer.”
 

@@ -9,6 +9,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-05 — Factory: skille w repo i etap specyfikacji dla aplikacji
+
+- **Decision:** Workflowy factory są wersjonowanymi skillami w `.cursor/skills/` (`factory-discover`, `factory-evaluate`, `factory-challenge`, `factory-review`); `.claude/skills` to symlink, więc Cursor i Claude Code mają te same. Dodany brakujący `legal-document-review` (triangulacja: prawo z cytatami ↔ fakty o produkcie ↔ treść dokumentu; wynik w `review-RRRR-MM-DD.md`, bez edycji draftów bez zgody). Przekazanie strony do aplikacji = `specs/RRRR-MM-DD-strona.md` z `docs/agents/templates/page-spec-template.md`; dashboard czyta `specs/` jako kind „app spec” (`draft` → `ready` → `handed-off`), Decide może tam zapisywać.
+- **Context:** „Pody” z playbooka były tylko nazwami; `/legal-document-review` był wymieniany w 3 dokumentach, ale nie istniał. Brakowało artefaktu przekazania prototyp → aplikacja, a scalenie designu z apką blokuje launch.
+- **Consequences:** `specs/` powstaje przy pierwszej specyfikacji (kandydaci po zatwierdzeniu copy: `/zakres-materialu/`, `/o-nas/`, `/diagnoza/`). `/research`, `/handoff`, `/grill-me`, `/prototype` pozostają globalnymi skillami właściciela.
+
 ### 2026-12-05 — Factory: bramka testu przed `prioritize`; jeden dokument po polsku
 
 - **Decision:** Wpis (opportunity, idea, ticket) dostaje `prioritize` tylko z `LinkedExperiment:` albo `NoExperimentBecause:`; dashboard oznacza brak tagiem „brak testu”. Playbook i quick manual scalone w `docs/agents/product-factory.md` (po polsku). Jedno pole etykiet dowodów: `LabelsUsed` (zdublowane `EvidenceLabels` usunięte); fakt/założenie/propozycja to skrót 6 etykiet.

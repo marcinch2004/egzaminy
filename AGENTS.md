@@ -81,6 +81,16 @@ Product discovery runs through the factory:
 `docs/agents/product-factory.md` (workflows,
 evidence labels, test gate, dashboard).
 
+Repo skills live in `.cursor/skills/`
+(`.claude/skills` is a symlink to it):
+`factory-discover`, `factory-evaluate`,
+`factory-challenge`, `factory-review`,
+`legal-document-review`,
+`illustration-direction`,
+`plain-english-prompt`. `/research`,
+`/handoff`, `/grill-me` and `/prototype`
+are the owner's global skills, not in the repo.
+
 ## Workflow
 
 1. Understand the task and relevant context.
