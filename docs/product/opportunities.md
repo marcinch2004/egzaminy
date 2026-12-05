@@ -35,7 +35,7 @@ Newest first. Discovery 2026-11-30: parents, pre-launch, low effort; exclude new
 
 ### 2026-11-30 — Bridge page `/diagnoza/`: expectation + handoff (not the test itself)
 
-- `Status:` prioritized
+- `Status:` completed
 - `Audience:` parent
 - `ProblemOrOpportunity:` Nearly every homepage CTA points to `diagnoza/`, but that path has no page in the Pages prototype. Public path in product truth starts with a free ~15 min diagnosis without registration; the live beta already has diagnosis in-app. Without a bridge page, parents either hit a dead end (trust break) or land in the app with no pre-click framing (time, no-account, what “orientacyjny poziom” means, what happens next).
 - `Evidence:`
@@ -47,7 +47,7 @@ Newest first. Discovery 2026-11-30: parents, pre-launch, low effort; exclude new
 - `ExpectedBusinessValue:` Unblocks the main conversion path before public launch; stops CTA → 404 as a launch blocker.
 - `Effort:` S–M (copy + static page + one handoff rule; no in-app feature work)
 - `Confidence:` high — CTA concentration + missing page are DirectObservation; product path is VerifiedFact; conversion lift remains Hypothesis
-- `NextAction:` Stub exists at `prototype/homepage-illustrated/diagnoza/`. Optional: richer bridge copy later. Real diagnosis when design merges into the working app.
+- `NextAction:` Done — stub exists at `prototype/homepage-illustrated/diagnoza/`. Optional: richer bridge copy later (new entry if pursued). Real diagnosis when design merges into the working app.
 - `OwnerDecisionNeeded:` no
 - `Decision:` 2026-11-30 — open-diagnosis path; stub now, real UI after design→app merge. See `docs/product/decisions.md`.
 - `LinkedIdeaCard:` (none yet)

@@ -5,19 +5,4 @@ alwaysApply: true
 
 # Approve → commit
 
-When the owner says **approve**, **zatwierdzam**, **commit this**, or clearly accepts the work just done:
-
-1. **Bump prototype version** in `prototype/homepage-illustrated/styles.css` (`:root --proto-ver`) before staging:
-   - Read the quoted value (e.g. `"0.8"`).
-   - Add `0.01` (so `"0.8"` → `"0.81"`, then `"0.82"`, …).
-   - Format with two decimals once past the initial tenths form (`0.81`); use one decimal for exact tenths like `1.0` / `9.0`.
-   - If the new value would be `8.50`, write `9.0` instead; then keep adding `0.01` (`9.01`, `9.02`, …).
-   - Stage the `styles.css` change with the approved files.
-2. Stage **only** the files from that approval (plus the version bump) — not unrelated dirty or untracked files.
-3. Commit with a concise message focused on **why**, using the repo git protocol (HEREDOC, no `--no-verify` / `--no-gpg-sign`).
-4. Do **not** push unless the owner explicitly asks to push.
-5. Never commit secrets, `.env*`, credentials, `.scratch/`, or personal student data.
-
-The same `--proto-ver` bump applies whenever this agent creates a git commit for this repo (not only on approve), so the header digit tracks commits.
-
-After commit, remind briefly that Pages rebuilds only after they push `main` (if the change includes the illustrated homepage or the Pages workflow).
+Follow the **Approve → commit** section of `AGENTS.md` (single source for Cursor and Claude Code): bump `--proto-ver` by 0.01, stage only approved files, commit with a "why" message, never push unless asked.

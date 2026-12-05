@@ -80,6 +80,11 @@ def _collect_evidence(text: str, fields: dict[str, str]) -> list[str]:
     return found
 
 
+def _is_yes(value: str) -> bool:
+    """`yes`, or `yes — reason` (owner comments often follow the flag)."""
+    return bool(re.match(r"^(yes|y|true)\b", value.strip().lower()))
+
+
 def _bucket_for(item: dict[str, Any]) -> str:
     status = _norm(item.get("status", ""))
     recommendation = _norm(item.get("recommendationState", ""))
@@ -87,7 +92,7 @@ def _bucket_for(item: dict[str, Any]) -> str:
     owner_needed = _norm(item.get("ownerDecisionNeeded", ""))
     kind = item.get("kind", "")
 
-    if owner_needed in {"yes", "y", "true"} or status in NEEDS_DECISION_STATUSES:
+    if _is_yes(owner_needed) or status in NEEDS_DECISION_STATUSES:
         return "needs_decision"
     if decision in PARKED_DECISIONS or status in PARKED_STATUSES:
         return "not_now"
@@ -102,6 +107,31 @@ def _bucket_for(item: dict[str, Any]) -> str:
     if status or recommendation:
         return "open"
     return "open"
+
+
+DONE_HINT_RE = re.compile(
+    r"^(done\b|zrobione\b|gotowe\b)|\bis live\b|\bstub exists\b",
+    re.IGNORECASE,
+)
+
+
+def _lint(item: dict[str, Any]) -> list[str]:
+    """Flag contradictory fields so stale entries surface in the dashboard."""
+    warnings: list[str] = []
+    status = _norm(item.get("status", ""))
+    owner_needed = _is_yes(_norm(item.get("ownerDecisionNeeded", "")))
+    decision = _norm(item.get("decision", ""))
+    next_action = (item.get("nextAction") or "").strip()
+
+    if owner_needed and status in COMPLETED_STATUSES:
+        warnings.append(f"Status '{status}' but OwnerDecisionNeeded: yes")
+    if owner_needed and (status in PARKED_STATUSES or decision in PARKED_DECISIONS):
+        warnings.append("Parked (deferred/rejected) but OwnerDecisionNeeded: yes")
+    if status in OPEN_STATUSES and DONE_HINT_RE.search(next_action):
+        warnings.append(f"Status '{status}' but NextAction says it is done")
+    if decision in PARKED_DECISIONS and status and status not in PARKED_STATUSES:
+        warnings.append(f"Decision '{decision}' but Status '{status}'")
+    return warnings
 
 
 def _parse_sections(text: str) -> list[tuple[str, str]]:
@@ -161,6 +191,7 @@ def _item(
         "evidenceLabels": _collect_evidence(body, fields),
     }
     item["bucket"] = _bucket_for(item)
+    item["warnings"] = _lint(item)
     return item
 
 
@@ -200,6 +231,7 @@ KIND_ORDER = (
     "opportunity",
     "idea",
     "experiment",
+    "ticket",
     "journey",
     "ux_decision",
     "rejection",
@@ -251,6 +283,7 @@ def collect_all(root: Path | None = None) -> dict[str, Any]:
     items.extend(parse_dated_log(root / "docs/product/rejections.md", "rejection"))
     items.extend(parse_dated_log(root / "docs/product/decisions.md", "decision"))
     items.extend(parse_dated_log(root / "docs/design/ux-decisions.md", "ux_decision"))
+    items.extend(parse_dated_log(root / "docs/product/backlog.md", "ticket"))
     items.extend(parse_dated_log(root / "docs/design/user-journeys.md", "journey"))
 
     ordered, by_number = _assign_numbers(items)
@@ -275,4 +308,5 @@ def collect_all(root: Path | None = None) -> dict[str, Any]:
         "counts": {k: len(v) for k, v in buckets.items()},
         "kindCounts": kind_counts,
         "total": len(ordered),
+        "staleCount": sum(1 for item in ordered if item["warnings"]),
     }

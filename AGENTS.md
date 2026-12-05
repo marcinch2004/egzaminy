@@ -18,6 +18,7 @@ Do not invent empty stubs.
 |---|---|
 | Product truth | `docs/product/product-context.md` |
 | Product decisions (lightweight) | `docs/product/decisions.md` |
+| Backlog (tickets/tasks) | `docs/product/backlog.md` |
 | Roadmap (when written) | `docs/product/roadmap.md` |
 | Approved homepage copy | `docs/design/homepage-content.md` |
 | Design direction | `docs/design/design-direction.md` |
@@ -45,6 +46,10 @@ Do not invent empty stubs.
   go in `docs/adr/`.
 - Distinguish established facts from
   assumptions and proposals.
+- Do not treat a model summary as a
+  substitute for a cited source: put
+  citations in the research file and
+  work from that file.
 
 ## Working principles
 
@@ -81,6 +86,42 @@ path and skill to pick by work area.
 4. Present significant choices for approval.
 5. Modify only authorized artifacts.
 6. Verify results and summarize changes.
+
+## Approve → commit
+
+Applies to every agent (Cursor, Claude Code).
+When the owner says **approve**, **zatwierdzam**,
+**commit this**, or clearly accepts the work:
+
+1. Bump the prototype version in
+   `prototype/homepage-illustrated/styles.css`
+   (`:root --proto-ver`): add `0.01`
+   (`"0.8"` → `"0.81"` → `"0.82"` …); two
+   decimals past tenths, one decimal for exact
+   tenths (`1.0`); if the result would be `8.50`,
+   write `9.0`, then continue `9.01`, …
+   The same bump applies to every commit an
+   agent makes in this repo.
+2. Stage only the approved files plus the bump;
+   never unrelated, `.scratch/`, `.env*`,
+   credentials or student data.
+3. Commit with a concise "why" message; never
+   `--no-verify` / `--no-gpg-sign`.
+4. Do not push unless explicitly asked. After a
+   commit touching the illustrated homepage or
+   the Pages workflow, remind that Pages
+   rebuilds only after pushing `main`.
+
+## Factory dashboard
+
+When the owner says **start dashboard**: if port
+`8765` is not already serving it, run
+`python3 tools/factory-dashboard/server.py` in
+the background from the repo root, reply with
+`http://127.0.0.1:8765`, do not commit. Resolve
+`#N` references via `/api/items` (`byNumber`).
+Items flagged **stale** have contradictory
+fields; fix them in the source markdown.
 
 ## Domain guidance
 

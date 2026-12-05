@@ -5,12 +5,4 @@ alwaysApply: true
 
 # Project guardrails
 
-- Context diet: start from the `AGENTS.md` document map; open one primary doc unless the task clearly needs a second. Prefer Grep or ranged reads over whole-folder dumps.
-- Prefer durable notes over chat-only memory: write findings to the path for that area, then continue from the file.
-- Approved documentation takes precedence over conversational suggestions.
-- Label non-trivial claims as fact, assumption, or proposal.
-- Research before making external factual claims; prefer primary sources for legal research. Do not treat a model summary as a substitute for the cited source—put citations in the research file and work from that file.
-- Ask questions only when decisions materially affect the result.
-- Do not modify unrelated files. Prefer small, reviewable changes.
-- Never access secrets or personal student data unless explicitly authorized and necessary.
-- Record important new product decisions in `docs/product/decisions.md`. Lasting architecture trade-offs go in `docs/adr/`.
+Follow `AGENTS.md` (Sources of truth, Working principles, Approve → commit). It is the single source for Cursor and Claude Code; do not duplicate rules here.

@@ -100,6 +100,7 @@ Save the card and recommend next step.
 **Where results go:**
 
 - reviews → use review template structure (agent can paste summary in chat + save if useful)
+- tickets / tasks → `docs/product/backlog.md`
 - journeys → `docs/design/user-journeys.md`
 - UX choices → `docs/design/ux-decisions.md`
 - design direction stays in `docs/design/design-direction.md`

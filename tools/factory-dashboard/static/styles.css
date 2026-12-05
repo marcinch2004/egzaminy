@@ -351,6 +351,13 @@ section .lead {
   color: var(--ok);
 }
 
+.tag--stale {
+  background: var(--warn);
+  border-color: transparent;
+  color: var(--paper);
+  cursor: help;
+}
+
 .item__next {
   margin: 0;
   font-size: 0.9rem;

@@ -58,5 +58,5 @@ Log of concrete UX decisions for prototype/discovery work.
 - `WhyThisOption:` Porównanie B vs D w micro-teście; baseline zostaje.
 - `Consequences:` Lab URL `?variant=D`; ocena w `prototype/skill-map-decision/PM-REVIEW-B.md`. Nie scalać do homepage-illustrated bez decyzji. Później: D jako okaz na `/zakres-materialu/` (osobna decyzja UX z tego dnia).
 - `ValidationNeeded:` yes — micro-test B vs D: „Co aplikacja zrobi, gdy dziecko utknie w procentach?”
-- `RelatedArtifacts:` `prototype/skill-map-decision/`, `docs/design/user-journeys.md` (ticket skill map comprehension)
+- `RelatedArtifacts:` `prototype/skill-map-decision/`, `docs/product/backlog.md` (ticket skill map comprehension)
 

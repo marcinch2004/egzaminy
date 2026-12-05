@@ -20,7 +20,7 @@ It supports product thinking, research, UX exploration, and design decision supp
 
 Use one orchestrator and four specialist passes as needed.
 
-1. Product Lead (main Cursor Agent): intake, scoping, synthesis, recommendation.
+1. Product Lead (main agent — Cursor or Claude Code): intake, scoping, synthesis, recommendation.
 2. DiscoveryResearchPod: opportunities, assumptions, alternatives, smallest experiment.
 3. SEOGrowthPod: search intent, content opportunities, landing page hypotheses.
 4. UXDesignPod: UX flows, IA clarity, trust points, design and design-system consistency.
@@ -75,6 +75,7 @@ Every non-trivial claim must be explicitly labeled with one of:
 - Idea cards under consideration: `docs/product/ideas/`
 - Experiments backlog and outcomes: `docs/product/experiments.md`
 - Rejected/deferred ideas with rationale: `docs/product/rejections.md`
+- Tickets and tasks (prototype/pages): `docs/product/backlog.md`
 - Parent and student journeys: `docs/design/user-journeys.md`
 - UX decisions: `docs/design/ux-decisions.md`
 - Research source index: `research/sources.md`
