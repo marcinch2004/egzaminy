@@ -27,6 +27,25 @@ Working document for parent and student journeys.
 
 Newest first. Ticket/task entries below use `Status` so the factory dashboard lists them as open items.
 
+### 2026-12-05 — [Ticket] Mock `/o-nas/` layout variants A vs B (density + job split)
+
+- `Status:` prioritized
+- `Audience:` parent
+- `ProblemOrOpportunity:` Draft `/o-nas/` is ~383 words across 6 sparse full-height sections. Research (`research/o-nas-about-page-practices.md`) weakens “too much copy”; strongest issue is low-density scroll + job overlap with homepage/zakres. Need owner-comparable layout mocks before copy approve / figurative art.
+- `Evidence:`
+  - ResearchFinding: NN/g low-density About hubs + authenticity > stock; ~3–5 trust jobs usually suffice (see research §4–5).
+  - DirectObservation: Local review — long empty section frames, mild method/diagnose overlap, stub diagnose CTA (`docs/design/o-nas-review.md`).
+  - Opinion: Prefer mock Position A (tight strip) and B (who + limits); C only if attached to six titles.
+- `NextAction:` **D is live** at `prototype/homepage-illustrated/o-nas/`. Approve `o-nas-content-d.md`; team names + real photo. A/B/C (+ d.html) remain under `o-nas/warianty/`.
+- `Effort:` M
+- `Confidence:` high on problem framing (research + review); medium which of A/B ships
+- `OwnerDecisionNeeded:` yes — choose Position A vs B (C optional)
+- `RecommendationState:` prioritize
+- `RelatedOpportunity:` `docs/product/opportunities.md` — 2026-11-30 — `/o-nas/`
+- `RelatedArtifacts:` `research/o-nas-about-page-practices.md` §8, `docs/design/o-nas-review.md`, `docs/design/o-nas-content.md`, `prototype/homepage-illustrated/o-nas/`, idea `docs/product/ideas/2026-11-30-o-nas-figurative-illustrations.md` (art still defer)
+- `EvidenceLabels:` ResearchFinding | DirectObservation | Opinion
+- `LabelsUsed:` ResearchFinding | DirectObservation | Opinion
+
 ### 2026-11-29 — [Ticket] Prototyp `/zakres-materialu/` z okazem D
 
 - `Status:` completed

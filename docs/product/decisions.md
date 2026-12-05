@@ -9,6 +9,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-05 — `/o-nas/` = wariant D (zespół + metoda)
+
+- **Decision:** Kanoniczna podstrona `/o-nas/` w prototypie to **wariant D** (H1 „Mały zespół / jasna metoda”, sekcje zespół → metoda z mapą → granice → CTA). Copy draft: `docs/design/o-nas-content-d.md`. Mocki A/B/C/D zostają w `o-nas/warianty/` do porównania.
+- **Context:** Research About + review starego draftu; owner wybrał D jako żywą stronę zamiast poprzedniego 6-sekcyjnego layoutu.
+- **Consequences:** `prototype/homepage-illustrated/o-nas/index.html` + `styles.css` + `method-map-loop.svg`; hero: placeholder `founders-duo.jpg` pod H1. Nadal potrzebne: approve copy, prawdziwe zdjęcie, imiona/role.
+
 ### 2026-11-30 — Numer wersji prototypu w headerze (`--proto-ver`)
 
 - **Decision:** W headerze `homepage-illustrated` przy brandzie widać mały numer wersji (obecnie **0.8**). Jedno źródło: CSS `:root --proto-ver` (wyświetlane przez `.top__ver::before`). Przy każdym commicie agenta: **+0.01** (`0.8` → `0.81` → `0.82` …); gdy wynik byłby **8.50** → zapisz **9.0**, potem znowu +0.01.

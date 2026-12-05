@@ -208,3 +208,51 @@ See `research/skill-map-comprehension-alternatives.md`.
 - `EvidenceType:` ResearchFinding
 - `VerificationNotes:` Used for exam-cohort taxonomy in trust lab; Reforma 2026 noted separately as future.
 
+## About / O nas page practices (2026-12-05)
+
+See `research/o-nas-about-page-practices.md`.
+
+### Great Summaries on ‘About Us’ Pages Engage Users and Build Trust (NN/g)
+
+- `URL:` https://www.nngroup.com/articles/about-us-summaries/
+- `PublisherOrOwner:` Nielsen Norman Group
+- `PublicationDate:` 2015-06-21
+- `ResearchDate:` 2026-12-05
+- `Area:` UX
+- `KeyClaimsUsed:` Top-level About should answer who/what/why succinctly; low-density pages that force drill-down hurt trust.
+- `EvidenceType:` ResearchFinding
+- `VerificationNotes:` First-party NN/g article; used for `/o-nas/` length and density decisions.
+
+### ‘About Us’ Information on Corporate Websites (NN/g)
+
+- `URL:` https://www.nngroup.com/articles/about-us-information-on-websites/
+- `PublisherOrOwner:` Nielsen Norman Group
+- `PublicationDate:` 2019-05-26
+- `ResearchDate:` 2026-12-05
+- `Area:` UX
+- `KeyClaimsUsed:` Authenticity over jargon/stock photos; depth ladder (tagline → short summary → optional subpages); walls of text and insufficient whitespace both detract.
+- `EvidenceType:` ResearchFinding
+- `VerificationNotes:` Usability research summary (~70 users across studies); primary for illustration and section-structure implications.
+
+### Trustworthiness in Web Design: 4 Credibility Factors (NN/g)
+
+- `URL:` https://www.nngroup.com/articles/trustworthy-design/
+- `PublisherOrOwner:` Nielsen Norman Group
+- `PublicationDate:` 2016-05-08
+- `ResearchDate:` 2026-12-05
+- `Area:` UX
+- `KeyClaimsUsed:` Design quality, upfront disclosure, comprehensive/current content, connection to the rest of the web.
+- `EvidenceType:` ResearchFinding
+- `VerificationNotes:` Cited for CTA honesty and external proof patterns on About pages.
+
+### GOV.UK content design — clear structure / meet user needs / clear language
+
+- `URL:` https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-structure/
+- `PublisherOrOwner:` GOV.UK / GDS
+- `PublicationDate:` unknown (living guidance)
+- `ResearchDate:` 2026-12-05
+- `Area:` UX
+- `KeyClaimsUsed:` Users skim; frontload; no universal page-length rule; publish only what meets the user need; remove duplication.
+- `EvidenceType:` ResearchFinding
+- `VerificationNotes:` Also meet-user-needs and clear-language pages under same guidance hub; primary for section/job count vs homepage overlap.
+

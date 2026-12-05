@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>egzaminy.net — O nas</title>
   <meta name="robots" content="noindex">
-  <meta name="description" content="Kim jesteśmy i jak przygotowujemy naukę matematyki przed egzaminem ósmoklasisty.">
+  <meta name="description" content="Kim jesteśmy i jak działa nasza metoda nauki matematyki przed egzaminem ósmoklasisty.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="page-onas">
+<body class="page-onas page-onas-d">
 
 <a class="skip" href="#main">Przejdź do treści</a>
 
@@ -26,170 +26,146 @@
       <span>egzaminy<span class="brand__tld">.net</span><span class="top__ver" aria-hidden="true"></span></span>
     </a>
     <nav class="top__nav" aria-label="Na tej stronie">
-      <a href="#skad">Skąd to</a>
-      <a href="#material">Materiał</a>
+      <a href="#zespol">Zespół</a>
+      <a href="#metoda">Metoda</a>
       <a href="#granice">Granice</a>
-      <a href="#po-diagnozie">Po diagnozie</a>
     </nav>
-    <a class="btn btn--small top__cta" href="../diagnoza/">Rozpocznij bezpłatną diagnozę</a>
+    <a class="btn btn--small top__cta" href="../diagnoza/">Jak zacząć</a>
   </div>
 </header>
 
 <main id="main">
 
-<!-- Draft banner: copy is proposal, not approved homepage content -->
-<p class="onas-draft" role="note">Draft treści — do wspólnej pracy · źródło: <code>docs/design/o-nas-content.md</code></p>
+<p class="onas-draft" role="note">Draft treści — do wspólnej pracy · źródło: <code>docs/design/o-nas-content-d.md</code></p>
 
 <!-- 01 · Hero -->
-<section class="sec onas-hero" id="top" aria-labelledby="onas-hero-title">
+<section class="sec onas-d-hero" id="top" aria-labelledby="d-hero-title">
   <div class="wrap grid ruled">
     <div class="idx">
       <span class="idx__num">01</span>
-      <p class="idx__label">O nas · Matematyka · Egzamin ósmoklasisty 2027</p>
+      <p class="idx__label">O nas · Zespół i metoda · Egzamin ósmoklasisty 2027</p>
       <span class="g g--ring" aria-hidden="true"></span>
     </div>
 
-    <div class="onas-hero__copy">
-      <h1 id="onas-hero-title" class="h1">
-        <span class="h1__a">Nie zbieramy arkuszy.</span>
-        <span class="h1__b">Budujemy rytm nauki.</span>
+    <div class="onas-d-hero__copy">
+      <h1 id="d-hero-title" class="h1">
+        <span class="h1__a">Mały zespół.</span>
+        <span class="h1__b">Jasna metoda nauki.</span>
       </h1>
-      <p class="lead">Jesteśmy małym zespołem rodziców i praktyków edukacji. Zrobiliśmy egzaminy.net, bo sami szukaliśmy narzędzia, które powie „co ćwiczyć dziś” — zamiast zostawiać rodzica z stosem PDF-ów i niepewnością.</p>
+
+      <figure class="onas-d-hero__art">
+        <img
+          src="../illustrations/stock/founders-duo.jpg"
+          alt="Twórcy egzaminy.net — placeholder do wymiany na własne zdjęcie"
+          width="1152"
+          height="864"
+          decoding="async">
+        <figcaption>Twórcy egzaminy.net — placeholder do wymiany na własne zdjęcie.</figcaption>
+      </figure>
+
+      <p class="lead">Jesteśmy rodzicami i praktykami edukacji. Zrobiliśmy egzaminy.net, bo sami potrzebowaliśmy narzędzia, które powie „co ćwiczyć dziś” — zamiast zostawiać rodzica z stosem arkuszy i niepewnością.</p>
       <div class="cta">
-        <a class="btn" href="../diagnoza/">Rozpocznij bezpłatną diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
-        <p class="cta__note">Bez rejestracji · Około 15 minut · Wynik od razu</p>
+        <a class="btn" href="../diagnoza/">Zobacz, jak zacząć diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
+        <p class="cta__note cta__note--honest">Bez rejestracji · Ok. 15 min · Pełny test po scaleniu z aplikacją</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 02 · Skąd się wzięło -->
-<section class="sec onas-story" id="skad" aria-labelledby="onas-story-title">
+<!-- 02 · Zespół -->
+<section class="sec onas-d-team" id="zespol" aria-labelledby="d-team-title">
   <div class="wrap grid ruled">
     <div class="idx">
       <span class="idx__num">02</span>
-      <p class="idx__label">Skąd to się wzięło</p>
+      <p class="idx__label">Zespół</p>
       <span class="g g--line" aria-hidden="true"></span>
     </div>
 
-    <div class="onas-story__copy">
-      <h2 id="onas-story-title" class="h2">Wieczór przed sprawdzianem wygląda znajomo</h2>
-      <p class="lead">Kartki na stole. Arkusze z trzech lat. Korepetycje „na wszelki wypadek”. I pytanie, którego nikt nie lubi: czy to, co robimy, w ogóle trafia w lukę?</p>
-      <p class="lead">Brakuje nie materiałów — brakuje <strong>nawigatora</strong>. Dlatego zamiast kolejnego zbioru zadań zbudowaliśmy proces: diagnoza → mapa umiejętności → krótka sesja → wyjaśnienie błędu → spokojny obraz dla rodzica.</p>
-      <p class="lead onas-story__close">Uzupełniamy szkołę, korepetycje i oficjalne arkusze. Nie udajemy, że zastępujemy nauczyciela.</p>
+    <div class="onas-d-team__grid">
+      <div class="onas-d-team__copy">
+        <h2 id="d-team-title" class="h2">Ludzie, nie logo</h2>
+        <p class="lead">Nie jesteśmy siecią korepetycji ani anonimową platformą „z AI w tle”. Jesteśmy rodzicami i praktykami, którzy znają wieczór przed sprawdzianem — od strony kuchni i od strony zadań.</p>
+        <p class="lead">Produkt ma być możliwy do utrzymania przez mały zespół: proste decyzje, uczciwy ton, bez strachu sprzedażowego. Uzupełniamy szkołę, korepetycje i oficjalne arkusze. Nie udajemy, że zastępujemy nauczyciela.</p>
+        <p class="onas-d-owner-note" role="note">Gdy będziecie gotowi — imiona i role. Bez wymyślonych tytułów. Na razie zostaje uczciwy zbiorowy „my”.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 03 · Jak przygotowujemy materiał -->
-<section class="sec onas-craft" id="material" aria-labelledby="onas-craft-title">
+<!-- 03 · Metoda -->
+<section class="sec onas-d-method" id="metoda" aria-labelledby="d-method-title">
   <div class="wrap grid ruled">
     <div class="idx">
       <span class="idx__num">03</span>
-      <p class="idx__label">Jak przygotowujemy materiał</p>
+      <p class="idx__label">Metoda</p>
       <span class="g g--point" aria-hidden="true"></span>
     </div>
 
-    <h2 id="onas-craft-title" class="h2 onas-craft__title">Zakres z dokumentów, dobór z mapy zależności</h2>
+    <div class="onas-d-method__intro">
+      <h2 id="d-method-title" class="h2">Gdy coś nie idzie, często brakuje bazy niżej</h2>
+      <p class="lead">Umiejętności matematyczne są powiązane. Dlatego nie układamy kolejnego arkusza „od deski do deski”, tylko proces dopasowany do tego, co dziecko już umie — i czego jeszcze nie.</p>
+    </div>
 
-    <dl class="principles onas-craft__list">
-      <div>
-        <dt>Źródło zakresu</dt>
-        <dd>Podstawa programowa i Informator CKE o egzaminie z matematyki (kohorta 2027). Szczegóły na stronie <a href="../zakres-materialu/">Zakres materiału</a>.</dd>
-      </div>
-      <div>
-        <dt>Mapa umiejętności</dt>
-        <dd>Zadania nie wiszą w próżni — łączymy je zależnościami, żeby po potknięciu wracać do sensownej bazy, a nie „robić kolejny arkusz od deski do deski”.</dd>
-      </div>
-      <div>
-        <dt>Wyjaśnienia błędów</dt>
-        <dd>Poprawna odpowiedź to za mało; pokazujemy, na czym polegała pomyłka i jak iść dalej.</dd>
-      </div>
-      <div>
-        <dt>Krótki rytm</dt>
-        <dd>Sesje mają być do utrzymania w tygodniu szkolnym, nie maratonem weekendowym.</dd>
-      </div>
-    </dl>
+    <figure class="onas-d-method__visual">
+      <img src="method-map-loop.svg?v=5" width="640" height="360" alt="Animowana mapa: potknięcie wyżej wraca do bazy, potem znów wyżej">
+      <figcaption>Animacja metody: punkt = umiejętność, linia = zależność, okrąg = cykl sesji.</figcaption>
+    </figure>
 
-    <p class="onas-craft__note">Algorytm doboru to nasza metoda — <strong>nie certyfikat Komisji</strong>.</p>
+    <ol class="onas-d-steps list" aria-label="Kroki metody">
+      <li><strong>Diagnoza</strong> — orientacyjny punkt startu (nie werdykt CKE).</li>
+      <li><strong>Mapa umiejętności</strong> — widać mocne strony, utrwalenie i powrót do podstaw.</li>
+      <li><strong>Krótka sesja</strong> — zadania dobrane do aktualnego opanowania.</li>
+      <li><strong>Podpowiedzi i wyjaśnienie</strong> — błąd ma sens; poprawna odpowiedź to za mało.</li>
+      <li><strong>Widok rodzica</strong> — regularność i obszary, bez sprawdzania każdego kroku.</li>
+    </ol>
+
+    <p class="onas-d-method__note">
+      Zakres: podstawa programowa i Informator CKE (kohorta 2027).
+      <strong>Algorytm doboru to nasza metoda — nie certyfikat Komisji.</strong>
+      <a class="arrow-link" href="../zakres-materialu/">Zakres materiału i okaz<span class="arrow-link__icon" aria-hidden="true"></span></a>
+    </p>
   </div>
 </section>
 
-<!-- 04 · Czego nie robimy -->
-<section class="sec onas-bounds" id="granice" aria-labelledby="onas-bounds-title">
+<!-- 04 · Granice -->
+<section class="sec onas-d-bounds" id="granice" aria-labelledby="d-bounds-title">
   <div class="wrap grid ruled">
     <div class="idx">
       <span class="idx__num">04</span>
-      <p class="idx__label">Czego świadomie nie robimy</p>
+      <p class="idx__label">Granice</p>
       <span class="g g--line" aria-hidden="true"></span>
     </div>
 
-    <h2 id="onas-bounds-title" class="h2 onas-bounds__title">Granice, których pilnujemy</h2>
-
-    <ul class="onas-bounds__list" aria-label="Czego nie robimy">
-      <li>Nie straszymy wynikiem egzaminu ani „stratą szansy”, jeśli nie kupisz Premium.</li>
-      <li>Nie sprzedajemy prognozy punktów z CKE — wskaźnik przygotowania jest orientacyjny.</li>
-      <li>Nie wymagamy e-maila od ucznia; konto zakłada rodzic.</li>
-      <li>Nie udajemy, że aplikacja zastępuje kontakt z człowiekiem, gdy dziecko naprawdę utknie poza zakresem narzędzia.</li>
-    </ul>
+    <div class="onas-col">
+      <h2 id="d-bounds-title" class="h2">Czego świadomie nie robimy</h2>
+      <ul class="onas-bounds__list" aria-label="Granice">
+        <li>Nie straszymy wynikiem egzaminu ani „stratą szansy”, jeśli nie kupisz Premium.</li>
+        <li>Nie sprzedajemy prognozy punktów z CKE — wskaźnik przygotowania jest orientacyjny.</li>
+        <li>Konto zakłada rodzic; nie wymagamy e-maila od ucznia.</li>
+        <li>Gdy dziecko utknie poza zakresem narzędzia, nie udajemy, że aplikacja zastępuje człowieka.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<!-- 05 · Po diagnozie -->
-<section class="sec onas-after" id="po-diagnozie" aria-labelledby="onas-after-title">
+<!-- 05 · CTA -->
+<section class="sec start onas-d-cta" id="start" aria-labelledby="d-cta-title">
   <div class="wrap grid ruled">
     <div class="idx">
       <span class="idx__num">05</span>
-      <p class="idx__label">Co zobaczysz po diagnozie</p>
-      <span class="g g--point" aria-hidden="true"></span>
-    </div>
-
-    <h2 id="onas-after-title" class="h2 onas-after__title">Trzy rzeczy, bez magii</h2>
-
-    <ol class="onas-steps" aria-label="Po diagnozie">
-      <li>
-        <span class="onas-steps__num" aria-hidden="true">1</span>
-        <div>
-          <p class="onas-steps__label">Orientacyjny punkt startowy</p>
-          <p>Nie werdykt egzaminacyjny — punkt, od którego planujemy dalszą naukę.</p>
-        </div>
-      </li>
-      <li>
-        <span class="onas-steps__num" aria-hidden="true">2</span>
-        <div>
-          <p class="onas-steps__label">Obszary do pracy</p>
-          <p>Dobrze poszło / warto utrwalić / warto powtórzyć — w języku zrozumiałym dla rodzica.</p>
-        </div>
-      </li>
-      <li>
-        <span class="onas-steps__num" aria-hidden="true">3</span>
-        <div>
-          <p class="onas-steps__label">Droga do sesji próbnej</p>
-          <p>Gdy założysz konto rodzica, dziecko może wypróbować, jak działają zadania, podpowiedzi i wyjaśnienia.</p>
-        </div>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- 06 · CTA -->
-<section class="sec start onas-cta" id="start" aria-labelledby="onas-cta-title">
-  <div class="wrap grid ruled">
-    <div class="idx">
-      <span class="idx__num">06</span>
       <p class="idx__label">Gotowi?</p>
       <span class="g g--start" aria-hidden="true"></span>
     </div>
 
-    <div class="onas-cta__copy">
-      <h2 id="onas-cta-title" class="h2 h2--xl">Chcesz zobaczyć, od czego zacząć u Was?</h2>
-      <p class="lead">Bezpłatna diagnoza pokazuje orientacyjny poziom i tematy warte ćwiczenia — bez zakładania konta.</p>
+    <div class="onas-col">
+      <h2 id="d-cta-title" class="h2 h2--xl">Chcesz zobaczyć, od czego zacząć u Was?</h2>
+      <p class="lead">Bezpłatna diagnoza — orientacyjny poziom i tematy warte ćwiczenia, bez konta.</p>
       <div class="cta">
-        <a class="btn btn--large" href="../diagnoza/">Rozpocznij bezpłatną diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
-        <p class="cta__note">Bez rejestracji · Około 15 minut · Wynik od razu</p>
+        <a class="btn btn--large" href="../diagnoza/">Zobacz, jak zacząć diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
+        <p class="cta__note cta__note--honest">Bez rejestracji · Ok. 15 min · Stub w prototypie</p>
       </div>
       <p class="onas-cta__alt">
-        <a class="arrow-link" href="../zakres-materialu/">Zobacz zakres materiału<span class="arrow-link__icon" aria-hidden="true"></span></a>
+        <a class="arrow-link" href="../">Wróć na stronę główną<span class="arrow-link__icon" aria-hidden="true"></span></a>
       </p>
     </div>
   </div>

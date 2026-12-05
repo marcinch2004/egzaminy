@@ -56,23 +56,25 @@ Newest first. Discovery 2026-11-30: parents, pre-launch, low effort; exclude new
 
 ### 2026-11-30 — `/o-nas/`: who runs this + how tasks are prepared
 
-- `Status:` exploring
+- `Status:` prioritized
 - `Audience:` parent
 - `ProblemOrOpportunity:` Homepage § “Dlaczego…” links to “Poznaj nas i naszą metodę nauki” (`o-nas/`). That destination is missing. Parents buying (or trying) learning software for a minor need a human/operator signal: who you are, why the product exists, how material is prepared — distinct from the CKE-scope trust page already scoped as `/zakres-materialu/`.
 - `Evidence:`
   - VerifiedFact: `homepage-content.md` defines the link as a subpage about creators and how tasks are prepared; `product-context` §3 parent fears include effectiveness and untrustworthy exam promises; §13 lists missing public info pages.
-  - DirectObservation: Draft page live at `prototype/homepage-illustrated/o-nas/`; draft copy in `docs/design/o-nas-content.md` (not approved).
+  - DirectObservation: Canonical draft at `prototype/homepage-illustrated/o-nas/` = **wariant D** (team + method); copy `docs/design/o-nas-content-d.md` (not approved). Older six-section draft + A/B/C/D mocks remain under `o-nas/warianty/` / `o-nas-content.md`.
+  - ResearchFinding: `research/o-nas-about-page-practices.md` (2026-12-05) — ~383 words / 6 sections is not “too much copy” vs peers; primary defect is low density + job overlap; figurative art defer; mock Position A vs B → D chosen as live page.
   - Hypothesis: A short who/why page reduces “anonymous edtech” distrust more cheaply than more product demos on the homepage.
 - `KeyAssumptions:` Creator/operator story can be published before formal company setup is final, with careful legal wording; page can stay thin (1 screen + FAQ-adjacent claims only).
 - `ExpectedUserValue:` Know who is behind the product and that preparation is deliberate, not random worksheets.
 - `ExpectedBusinessValue:` Trust support for diagnosis CTA and later Premium; closes an approved-copy link that currently 404s.
-- `Effort:` S (outline + static page in homepage visual system)
-- `Confidence:` medium — link and audience fears are solid; impact size untested
-- `NextAction:` Owner review draft copy/tone in `docs/design/o-nas-content.md` + `o-nas/` prototype; iterate before treating as approved.
-- `OwnerDecisionNeeded:` yes — approve / rewrite draft “o nas” copy
-- `LinkedIdeaCard:` (none yet)
-- `RecommendationState:` explore
-- `LabelsUsed:` VerifiedFact | DirectObservation | Hypothesis
+- `Effort:` S–M (layout mock A/B + copy lock; art later)
+- `Confidence:` medium–high — link/fears solid; layout diagnosis backed by research; impact size untested
+- `NextAction:` Approve D copy (`o-nas-content-d.md`); owner names + real team photo in hero; A/B/C remain comparison mocks only.
+- `OwnerDecisionNeeded:` yes — approve “o nas” copy; names/photo
+- `LinkedIdeaCard:` (none for the page itself yet)
+- `RelatedIdeaCard:` `docs/product/ideas/2026-11-30-o-nas-figurative-illustrations.md` (illustrations vs text-first — still defer until copy lock)
+- `RecommendationState:` prioritize
+- `LabelsUsed:` VerifiedFact | DirectObservation | ResearchFinding | Hypothesis
 
 ### 2026-11-30 — Align public Free promise with real beta access
 
