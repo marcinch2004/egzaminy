@@ -29,7 +29,7 @@ Newest first. Tickets and tasks live in `docs/product/backlog.md`.
 
 ### 2026-11-29 — Parent homepage scan → diagnoza (illustrated prototype)
 
-- `Status:` prioritized
+- `Status:` completed
 - `Audience:` parent
 - `SourceType:` prototype observation
 - `Scenario:` Rodzic otwiera `prototype/homepage-illustrated` (desktop 1440×900 i mobile 390×844) i szuka: czy ufa stronie, czy rozumie metodę, czy wie, co kliknąć dalej.
@@ -41,6 +41,7 @@ Newest first. Tickets and tasks live in `docs/product/backlog.md`.
 - `PotentialImprovements:` Stub lub działająca ścieżka diagnozy; mobilny chrome z CTA; ujednolicić głos odbiorcy w sekcji metody; drobne poprawki copy.
 - `NextAction:` Rozbić na tickety/taski poniżej; właściciel wybiera priorytet przed publicznym launch.
 - `OwnerDecisionNeeded:` no
+- `Decision:` 2026-12-05 — completed in factory review: friction points split into tickets in `docs/product/backlog.md`.
 - `RecommendationState:` prioritize
 - `Confidence:` medium (obserwacja prototypu, bez testów z rodzicami)
 - `Effort:` M

@@ -1,6 +1,6 @@
 # Treść homepage
 
-> **Status:** szablon — do uzupełnienia.
+> **Status:** zatwierdzone przez właściciela · 2026-12-05
 
 ## Cel dokumentu
 

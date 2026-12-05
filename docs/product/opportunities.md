@@ -74,13 +74,14 @@ Newest first. Discovery 2026-11-30: parents, pre-launch, low effort; exclude new
 - `NextAction:` Approve D copy (`o-nas-content-d.md`); owner names + real team photo in hero; A/B/C remain comparison mocks only.
 - `OwnerDecisionNeeded:` yes — approve “o nas” copy; names/photo
 - `LinkedIdeaCard:` (none for the page itself yet)
+- `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
 - `RelatedIdeaCard:` `docs/product/ideas/2026-11-30-o-nas-figurative-illustrations.md` (illustrations vs text-first — still defer until copy lock)
 - `RecommendationState:` prioritize
 - `LabelsUsed:` VerifiedFact | DirectObservation | ResearchFinding | Hypothesis
 
 ### 2026-11-30 — Align public Free promise with real beta access
 
-- `Status:` prioritized
+- `Status:` completed
 - `Audience:` parent
 - `ProblemOrOpportunity:` Marketing surface promises “start free diagnosis without an account” (hero, Free section, FAQ). Product truth still says access is invite-only beta, payments/sales not ready. If the homepage goes (semi-)public before open diagnosis, parents who believe FAQ and hit a closed beta experience a trust and conversion failure — worse than slow SEO.
 - `Evidence:`

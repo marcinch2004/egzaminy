@@ -9,6 +9,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-05 — Factory review #1: porządki, wspólna runda testu, spec homepage
+
+- **Decision:** Zamknięte jako `completed`: ticket CTA 404 (podstrony istnieją), podróż rodzica (rozbita na tickety), opportunity obietnicy Free (rozstrzygnięta 2026-11-30). Ticket „Mobile chrome” wraca do decyzji właściciela (z adnotacją, że header tylko z marką na mobile to świadomy wybór z `design-direction.md` §8); task „demo na mobile” → `exploring` (research niezrobiony). Mikro-test `/zakres-materialu/` rozszerzony do „Runda 1 z rodzicami” (zakres + o-nas + CTA na telefonie + głos kroków) i podpięty do `/o-nas/` i mobile nav. Pierwsza specyfikacja dla aplikacji: `specs/2026-12-05-homepage.md` (draft). Właściciel potwierdził status `docs/design/homepage-content.md` jako „zatwierdzone” (nagłówek zaktualizowany; treść copy bez zmian).
+- **Context:** Pierwszy przegląd skillem `factory-review`; przed nim 5 wpisów miało tag „brak testu”, a pula szans była prawie wyczerpana.
+- **Consequences:** Dashboard: 0 stale, 0 brak testu; skrzynka = decyzje właściciela + spec homepage. Następny krok discovery: `factory-discover`, bo pula szans jest prawie pusta.
+
 ### 2026-12-05 — Factory: skille w repo i etap specyfikacji dla aplikacji
 
 - **Decision:** Workflowy factory są wersjonowanymi skillami w `.cursor/skills/` (`factory-discover`, `factory-evaluate`, `factory-challenge`, `factory-review`); `.claude/skills` to symlink, więc Cursor i Claude Code mają te same. Dodany brakujący `legal-document-review` (triangulacja: prawo z cytatami ↔ fakty o produkcie ↔ treść dokumentu; wynik w `review-RRRR-MM-DD.md`, bez edycji draftów bez zgody). Przekazanie strony do aplikacji = `specs/RRRR-MM-DD-strona.md` z `docs/agents/templates/page-spec-template.md`; dashboard czyta `specs/` jako kind „app spec” (`draft` → `ready` → `handed-off`), Decide może tam zapisywać.

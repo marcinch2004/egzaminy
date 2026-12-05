@@ -34,20 +34,19 @@ Session notes: one file per round under `docs/product/experiments/` using `docs/
 
 Newest first.
 
-### 2026-12-05 — Mikro-test `/zakres-materialu/`
+### 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
 
 - `Status:` planned
-- `RelatedOpportunity:` `docs/product/backlog.md` — 2026-11-29 — [Ticket] Prototyp `/zakres-materialu/` z okazem D
-- `Question:` Czy rodzic po krótkim kontakcie z podstroną rozumie, skąd jest zakres i jak diagnoza zamienia go w plan?
-- `AssumptionUnderTest:` Hypothesis (z ticketu): rodzic w 60–75 s zrozumie źródło (podstawa programowa + Informator CKE), non-claim wobec CKE oraz powrót Procenty → Ułamki.
-- `Method:` prototype test — 3–5 rodziców uczniów 7–8 klasy (znajomi, rozmowa 10 min, telefon lub na żywo); 75 s na stronie, potem 3 pytania bez podpowiedzi: (1) Na czym opiera się zakres? (2) Czy to oficjalny materiał CKE? (3) Co się stanie, gdy dziecko nie radzi sobie z procentami?
-- `ScopeAndEffort:` S — ok. 1 h łącznie; Pages URL `/zakres-materialu/`; bez nagrywania i bez danych dziecka.
-- `SuccessCriteria:` Proposal (do potwierdzenia przez właściciela): ≥3 z 5 osób poprawnie odpowiada na (1) i (3), nikt nie twierdzi, że to „certyfikat/materiał CKE”.
-- `FailureCriteria:` Proposal: ≤2 z 5 poprawnie na (1) lub (3), albo ktokolwiek odczytuje stronę jako oficjalny produkt CKE.
+- `RelatedOpportunity:` `docs/product/backlog.md` — [Ticket] Prototyp `/zakres-materialu/` z okazem D; [Ticket] Mobile chrome; [Ticket] Method voice · `docs/product/opportunities.md` — `/o-nas/`
+- `Question:` Czy rodzic po krótkim kontakcie rozumie, skąd jest zakres i kto stoi za serwisem — i czy na telefonie znajduje drogę do diagnozy?
+- `AssumptionUnderTest:` Hypothesis: (a) w 60–75 s na `/zakres-materialu/` rodzic rozumie źródło (podstawa + Informator CKE), non-claim wobec CKE i powrót Procenty → Ułamki; (b) po `/o-nas/` umie powiedzieć, kto prowadzi serwis i jak powstają zadania; (c) na telefonie, po zjechaniu do FAQ, znajduje „Rozpocznij bezpłatną diagnozę” bez przewijania do góry; (d) kroki „Jak to działa?” nie mylą, do kogo mówi strona.
+- `Method:` prototype test — 3–5 rodziców uczniów 7–8 klasy (znajomi), ok. 15 min na osobę, Pages URL na własnym telefonie. Zadania: 75 s na `/zakres-materialu/` + 3 pytania bez podpowiedzi ((1) Na czym opiera się zakres? (2) Czy to oficjalny materiał CKE? (3) Co się stanie, gdy dziecko nie radzi sobie z procentami?); 45 s na `/o-nas/` + pytanie „Kto to robi i skąd biorą zadania?”; na homepage zjechać do FAQ i „zacznij diagnozę”; „Do kogo mówią kroki «Jak to działa?»”.
+- `ScopeAndEffort:` S — ok. 1–1,5 h łącznie; bez nagrywania i bez danych dziecka; notatki z `docs/agents/templates/test-session-template.md`.
+- `SuccessCriteria:` Proposal (do potwierdzenia przez właściciela): (a) ≥3/5 poprawnie na (1) i (3), nikt nie bierze strony za materiał CKE; (b) ≥3/5 nazywa operatora i sposób przygotowania zadań; (c) ≥4/5 znajduje CTA w < 10 s; (d) ≤1/5 sygnalizuje zamieszanie.
+- `FailureCriteria:` Proposal: (a) ≤2/5 lub ktokolwiek uważa stronę za oficjalny produkt CKE; (b) ≤2/5; (c) ≥2/5 przewija do góry lub się gubi → decyzja w ticketcie Mobile chrome; (d) ≥2/5 zdezorientowanych → decyzja copy w ticketcie Method voice.
 - `EvidenceTypeExpected:` DirectObservation
 - `ResultSummary:` (po teście)
-- `DecisionImpact:` prioritize (zatwierdzić copy) albo explore (poprawić okaz metody / non-claim)
-- `FollowUp:` Uruchomić po zatwierdzeniu copy `zakres-materialu-content.md`.
+- `DecisionImpact:` zatwierdzenie copy `/zakres-materialu/` i `/o-nas/` albo poprawki; wybór wariantu mobile CTA; czy ruszać głos kroków.
+- `FollowUp:` Uruchomić po zatwierdzeniu copy obu podstron (lub testować drafty, jeśli właściciel woli najpierw dowody).
 - `OwnerDecisionNeeded:` yes — potwierdź kryteria sukcesu i kto rekrutuje rodziców
 - `LabelsUsed:` Hypothesis | Opinion
-

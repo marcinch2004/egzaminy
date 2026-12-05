@@ -57,12 +57,12 @@ Newest first.
 - `RecommendationState:` prioritize
 - `LabelsUsed:` DirectObservation | Hypothesis
 - `OwnerNote:` 2026-11-29 — zbudowano prototyp HTML/CSS; copy nadal draft w `zakres-materialu-content.md`
-- `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Mikro-test `/zakres-materialu/`
+- `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
 - `RelatedArtifacts:` `prototype/homepage-illustrated/zakres-materialu/`, `docs/design/zakres-materialu-content.md`, `prototype/skill-map-decision/`
 
 ### 2026-11-29 — [Ticket] CTA destinations 404 in prototype
 
-- `Status:` prioritized
+- `Status:` completed
 - `Audience:` parent
 - `ProblemOrOpportunity:` Główne CTA „Rozpocznij bezpłatną diagnozę” / „Wypróbuj…” / „…za darmo” oraz linki „Zobacz zakres materiału” i „Poznaj nas…” prowadzą do ścieżek, które w lokalnym prototypie zwracają HTTP 404.
 - `DirectObservation:` `curl` na `http://127.0.0.1:8766/diagnoza/`, `/zakres-materialu/`, `/o-nas/` → 404; href w DOM to dokładnie te ścieżki.
@@ -72,12 +72,13 @@ Newest first.
 - `Confidence:` high
 - `OwnerDecisionNeeded:` no
 - `RecommendationState:` prioritize
+- `Decision:` 2026-12-05 — completed in factory review: `/diagnoza/`, `/o-nas/`, `/zakres-materialu/` exist in the prototype; swapping the diagnosis stub for the real flow belongs to the app spec.
 - `LabelsUsed:` DirectObservation | Hypothesis
 - `OwnerNote:` 2026-11-29 — approve, chcę dodać wszystkie potrzebne podstrony oprócz samego testu i sesji z zadaniami, bo to mamy we właściwej aplikacji. 2026-11-30 — decyzja: otwarta diagnoza (nie invite); stub `/diagnoza/` + draft `/o-nas/` dodane.
 
 ### 2026-11-29 — [Ticket] Mobile chrome: no nav, no header CTA
 
-- `Status:` prioritized
+- `Status:` proposed
 - `Audience:` parent
 - `ProblemOrOpportunity:` Na 390×844 nawigacja sekcji ma `display: none`, przycisk `.top__cta` ma `display: none`, brak hamburgera — po scrollu rodzic nie ma stałego dojścia do diagnozy ani do sekcji.
 - `DirectObservation:` `getComputedStyle` na mobile: nav `none`, header CTA `display:none` / szerokość 0; hero CTA nadal w pierwszym viewportcie (~y 643 przy wysokości 844).
@@ -85,8 +86,11 @@ Newest first.
 - `NextAction:` Zdecydować: sticky CTA, uproszczony mobile menu, albo świadomie zostawić tylko CTA w hero/finale.
 - `Effort:` S
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` no
+- `OwnerDecisionNeeded:` yes — wybierz: CTA w headerze na mobile / uproszczone menu / tylko CTA w hero i finale
 - `RecommendationState:` explore
+- `VerifiedFact:` `docs/design/design-direction.md` §8 (Header): „Na mobile tylko marka — CTA hero jest od razu widoczne” — obecny stan to świadoma decyzja designu, nie przeoczenie.
+- `Opinion:` 2026-12-05 — najtańsza zmiana, jeśli runda testu pokaże problem: pokazać istniejący `.top__cta` także poniżej 700 px (komponent już jest, tylko `display: none`); sprawdzić w rundzie testu.
+- `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
 - `LabelsUsed:` DirectObservation | Hypothesis
 
 ### 2026-11-29 — [Ticket] Method voice: parent hero vs student “how” steps
@@ -146,7 +150,7 @@ Newest first.
 
 ### 2026-11-29 — [Task] Mobile: keep product demo discoverable above long scroll
 
-- `Status:` prioritized
+- `Status:` exploring
 - `Audience:` parent
 - `ProblemOrOpportunity:` Na mobile demo zadania zaczyna się ~y 897 przy wysokości 844 — w pierwszym screenie widać tylko fragment nagłówka demo; pełna interakcja wymaga scrolla.
 - `DirectObservation:` Pozycje DOM na 390×844: hero wysokość ~1561, `#task` ~y 897; screenshot mobile-hero ucina „Sprawdź, jak pomagamy”.
@@ -157,4 +161,4 @@ Newest first.
 - `OwnerDecisionNeeded:` no
 - `RecommendationState:` explore
 - `LabelsUsed:` DirectObservation | Hypothesis
-- `OwnerNote:` 2026-11-29 — zrobić research, jakie rozwiązanie jest najlepsze na mobile
+- `OwnerNote:` 2026-11-29 — zrobić research, jakie rozwiązanie jest najlepsze na mobile. 2026-12-05 — factory review: research jeszcze nie zrobiony → `exploring`.
