@@ -20,6 +20,7 @@ Prototype skips some production hardening so motion and experiments stay easy to
   - [ ] How-section plan bars (`.how__plan-bar`)
   - [ ] Animated SVGs loaded as `<img>` (e.g. `girl-learning-steps-animated.svg`) — page CSS does not reach inside them; add `@media (prefers-reduced-motion: reduce)` inside each animated SVG if they should freeze
   - [ ] JS motion gated by `prefers-reduced-motion` in `main.js`
+  - [ ] Hero task nudge: arrow bob (`.is-bob`) and A→D sweep (`.is-sweep`) — covered by the global rule; check the bubble stays visible and still
 - [ ] Smoke-test with OS “reduce motion” on and off
 
 ## Related (if still open)

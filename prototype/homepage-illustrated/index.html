@@ -61,12 +61,13 @@
 
       <form class="task__card" id="task" novalidate>
         <div class="task__meta">
-          <span>Przykład zadania</span>
+          <span>Rozwiąż przykładowe zadanie</span>
           <span class="task__topic">Procenty</span>
         </div>
 
         <fieldset class="task__q">
           <legend>Cena roweru wzrosła z 800&nbsp;zł do 1000&nbsp;zł. O&nbsp;ile procent wzrosła cena?</legend>
+          <div class="nudge" aria-hidden="true"><span class="nudge__text">Spróbuj — kliknij odpowiedź</span><svg class="nudge__arrow" viewBox="0 0 30 34" width="40" height="46"><path d="M4 4c14 1 20 10 18 26M22 30l-7-6M22 30l4-8"/></svg></div>
           <label class="opt" data-key="A"><input type="radio" name="ans" value="A"><span class="opt__key">A</span><span class="opt__val">20%</span><span class="opt__flag"></span></label>
           <label class="opt" data-key="B"><input type="radio" name="ans" value="B"><span class="opt__key">B</span><span class="opt__val">25%</span><span class="opt__flag"></span></label>
           <label class="opt" data-key="C"><input type="radio" name="ans" value="C"><span class="opt__key">C</span><span class="opt__val">80%</span><span class="opt__flag"></span></label>
@@ -80,9 +81,10 @@
         </ol>
 
         <div class="task__actions">
-          <button class="btn btn--ink" type="submit" id="task-check" disabled>Sprawdź odpowiedź</button>
+          <button class="btn btn--ink" type="submit" id="task-check">Sprawdź odpowiedź</button>
           <button class="link-btn" type="button" id="task-hint" aria-controls="hints">Podpowiedź <span id="hint-count">1/3</span></button>
         </div>
+        <p class="task__msg" id="task-msg" role="status"></p>
 
         <div class="explain" id="explain" hidden tabindex="-1">
           <h3 class="explain__title" id="explain-title"></h3>

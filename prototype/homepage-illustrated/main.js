@@ -45,6 +45,7 @@ import {
     const text = document.getElementById("explain-text");
     const reset = document.getElementById("task-reset");
     const options = [...form.querySelectorAll(".opt")];
+    const msg = document.getElementById("task-msg");
 
     const CORRECT = "B";
     const feedback = {
@@ -58,8 +59,35 @@ import {
     let shown = 0;
 
     form.addEventListener("change", () => {
-      if (!aside.classList.contains("is-done")) check.disabled = false;
+      aside.classList.add("is-touched");
+      aside.classList.remove("is-bob", "is-sweep");
+      msg.textContent = "";
     });
+
+    // One-off sweep A→D the first time the card is mostly in view.
+    let swept = false;
+    function sweep() {
+      aside.classList.remove("is-sweep");
+      void aside.offsetWidth; // restart the animation if it is already set
+      aside.classList.add("is-sweep");
+      clearTimeout(sweep.t);
+      sweep.t = setTimeout(() => aside.classList.remove("is-sweep"), 2700); // last option: 1.35s delay + 1.2s
+    }
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (swept || !entries.some((e) => e.isIntersecting)) return;
+        swept = true;
+        io.disconnect();
+        // Wait 1.5 s so a parent has settled on the card, then the bubble bobs while the
+        // options light up A→D once. Motion ends ~5 s after the card appears (WCAG 2.2.2).
+        setTimeout(() => {
+          if (aside.classList.contains("is-touched")) return;
+          aside.classList.add("is-bob");
+          sweep();
+        }, 1500);
+      }, { threshold: 0.6 });
+      io.observe(form);
+    }
 
     hintBtn.addEventListener("click", () => {
       if (shown >= hints.length) return;
@@ -76,7 +104,11 @@ import {
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const picked = form.querySelector("input:checked");
-      if (!picked) return;
+      if (!picked) {
+        msg.textContent = "Najpierw wybierz odpowiedź.";
+        sweep();
+        return;
+      }
       const v = picked.value;
       aside.classList.add("is-done");
       options.forEach((opt) => {
@@ -106,7 +138,8 @@ import {
       shown = 0;
       hintCount.textContent = "1/3";
       hintBtn.disabled = false;
-      check.disabled = true;
+      check.disabled = false;
+      msg.textContent = "";
       explain.hidden = true;
       options[0].querySelector("input").focus();
     });

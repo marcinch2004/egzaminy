@@ -26,7 +26,7 @@
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
   /* Prototype header chrome; bump +0.01 per commit (0.8 → 0.81 …; 8.50 → 9.0). Quote required for content:. */
-  --proto-ver: "0.9";
+  --proto-ver: "0.91";
 
   /* ——— Layout & type scale ——— */
   --m: clamp(20px, 2.8vw, 40px);
@@ -424,32 +424,81 @@ ol.list { list-style: decimal; }
 .opt {
   position: relative;
   display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 14px;
-  padding: 11px 4px;
-  border-top: 1px solid var(--rule);
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--rule);
+  border-radius: 10px;
+  background: var(--raised);
   cursor: pointer;
   font-family: var(--sans);
+  transition: background-color .15s, border-color .15s;
 }
-.opt:last-of-type { border-bottom: 1px solid var(--rule); }
+.opt + .opt { margin-top: 8px; }
 .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.opt:has(input:focus-visible) { outline: 3px solid var(--cobalt); outline-offset: -1px; }
+.opt:has(input:focus-visible) { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+.opt:hover, .opt:active { border-color: var(--ink); background: color-mix(in srgb, var(--cobalt) 6%, var(--raised)); }
 .opt:hover .opt__key { border-color: var(--ink); }
 .opt__key {
   display: grid; place-items: center;
   width: 30px; height: 30px; border-radius: 50%;
-  border: 1.5px solid var(--rule);
+  border: 1.5px solid var(--ink-2);
+  background: var(--paper);
   font-size: .875rem; font-weight: 700;
   transition: background-color .15s, border-color .15s, color .15s;
 }
 .opt__val { font-size: 1.1875rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 .opt__flag { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.opt:has(input:checked) { border-color: var(--ink); }
 .opt:has(input:checked) .opt__key { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
 .task.is-done .opt { cursor: default; }
+.task.is-done .opt:hover { border-color: var(--rule); background: var(--raised); }
+.task.is-done .opt.is-wrong { border-color: var(--coral); }
+.task.is-done .opt.is-right { border-color: var(--cobalt); }
 .task.is-done .opt.is-wrong .opt__key { background: transparent; border: 2.5px solid var(--coral); color: var(--coral-ink); }
 .opt.is-wrong .opt__val, .opt.is-wrong .opt__flag { color: var(--coral-ink); }
 .task.is-done .opt.is-right .opt__key { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
 .opt.is-right .opt__val, .opt.is-right .opt__flag { color: var(--cobalt); }
 .opt.is-right .opt__val { font-weight: 700; }
+
+/* Homepage-only nudge: bubble + hand-drawn arrow pointing at the whole list (not at one option,
+   so it never reads as a hint to the answer). Not part of the app's option component. */
+.nudge {
+  display: flex; justify-content: flex-end; align-items: flex-start; gap: 2px;
+  height: 54px; margin: -8px 14px 0 0;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+.nudge__arrow { flex: none; margin-top: 2px; fill: none; stroke: var(--cobalt); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.nudge__text {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--cobalt); color: #fff;
+  font: 600 .8125rem/1.2 var(--sans);
+  white-space: nowrap;
+}
+.task.is-touched .nudge, .task.is-done .nudge { opacity: 0; }
+/* Only the arrow bobs (towards the list), 3 cycles then still (stays under WCAG 2.2.2's 5 s). main.js adds .is-bob. */
+@keyframes nudge-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 5px; } }
+.task.is-bob .nudge__arrow { animation: nudge-bob 1.1s ease-in-out 3; }
+
+/* One-off sweep A→D when the card first scrolls into view (main.js adds .is-sweep). */
+@keyframes opt-sweep {
+  0%, 100% { border-color: var(--ink-2); background: var(--paper); }
+  40% { border-color: var(--cobalt); background: var(--cobalt-30); }
+}
+@keyframes opt-row-sweep {
+  0%, 100% { border-color: var(--rule); }
+  40% { border-color: var(--cobalt); }
+}
+.task.is-sweep .opt { animation: opt-row-sweep 1.2s ease-in-out both; }
+.task.is-sweep .opt__key { animation: opt-sweep 1.2s ease-in-out both; }
+.task.is-sweep .opt:nth-of-type(2), .task.is-sweep .opt:nth-of-type(2) .opt__key { animation-delay: .45s; }
+.task.is-sweep .opt:nth-of-type(3), .task.is-sweep .opt:nth-of-type(3) .opt__key { animation-delay: .9s; }
+.task.is-sweep .opt:nth-of-type(4), .task.is-sweep .opt:nth-of-type(4) .opt__key { animation-delay: 1.35s; }
+
+.task__msg { margin-top: 10px; font: 600 .9375rem/1.4 var(--sans); color: var(--coral-ink); }
+.task__msg:empty { display: none; }
 
 .hints { margin-top: 4px; }
 .hints li {

@@ -20,6 +20,16 @@ Log of concrete UX decisions for prototype/discovery work.
 - `ValidationNeeded:` yes | no (how)
 - `RelatedArtifacts:` ...
 
+### 2026-12-05 — Zadanie demo w hero: sygnały interaktywności
+
+- `Decision:` (1) Odpowiedzi to pojedyncza kolumna wierszy-kafelków (ramka, zaokrąglenie, reakcja na hover/tap, okrąg z literą jak na arkuszu) — **baza komponentu odpowiedzi w aplikacji**. (2) Tylko homepage: dymek „Spróbuj — kliknij odpowiedź” ze strzałką w dół nad listą (A) + jednorazowe podświetlenie A→D po wejściu karty w widok (B). (3) „Sprawdź odpowiedź” aktywny od początku; klik bez wyboru → „Najpierw wybierz odpowiedź.” + ponowne podświetlenie. (4) Nagłówek karty: „Rozwiąż przykładowe zadanie” zamiast „Przykład zadania”.
+- `Context:` Sekcja „Sprawdź, jak pomagamy zrozumieć błędy” nie wyglądała na interaktywną: odpowiedzi jak wiersze tabeli, szary nieaktywny przycisk, brak sygnału na mobile.
+- `AlternativesConsidered:` Układ 2×2 (odrzucony — gorsza czytelność w aplikacji); pulsująca kropka (za słaby sygnał); strzałka na odpowiedź A (odrzucona — sugerowałaby odpowiedź).
+- `WhyThisOption:` NN/g: słabe sygnały klikalności wydłużają szukanie; wskazówki w kontekście działają lepiej niż nakładki; nieaktywny submit nie mówi, czego brakuje.
+- `Consequences:` `prototype/homepage-illustrated/` (index.html, styles.css, main.js). Dymek i animacja nie wchodzą do komponentu aplikacji. Bez „30 sekund” w nagłówku, dopóki nie zmierzymy czasu.
+- `ValidationNeeded:` yes — micro-test mobile: czy rodzic w 5 s zauważa, że może rozwiązać zadanie.
+- `RelatedArtifacts:` `prototype/homepage-illustrated/`
+
 ### 2026-11-30 — Zakres / O nas: nie w headerze homepage; tak w stopce
 
 - `Decision:` „Zakres materiału” i „O nas” **nie** wchodzą do headera homepage. Zostają trust-linkami w body (§03, §06). W stopce homepage dostają stałe linki do podstron. Na podstronach (`/diagnoza/`, `/o-nas/`, `/zakres-materialu/` itd.) cross-page w headerze/stopce jest OK.
