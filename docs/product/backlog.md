@@ -24,6 +24,106 @@ Rule: when `Status` is `completed`, `deferred` or `rejected`, `OwnerDecisionNeed
 
 Newest first.
 
+### 2026-12-06 — [Task] `/zakres-materialu/`: dostępność i błędy CSS
+
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Numery kroków w okazie są zepsute, koralowy tekst nie spełnia AA, a kilka drobnych rzeczy utrudnia korzystanie z czytnikiem ekranu i na telefonie.
+- `DirectObservation:` Krytyka 2026-12-06 (przegląd i detektor niezależnie): F5 — `.zm-steps span` (0,1,1, `styles.css:332`) nadpisuje `.zm-steps__n` (0,1,0, `:319`), więc numery 1/2/3 to szary szeryf 16 px zamiast kobaltu 24 px/800; F9 — koral #D9573A na tle papieru 3,4–3,7:1 (`.zm-layer__bridge`, krok „2”, napisy łuku), `--coral-ink` daje 5,7:1; F17 — kropka na łuku krąży bez końca (`repeatCount="indefinite"`, WCAG 2.2.2); F18 — linki do źródeł 23 px wysokości; F23 — `<svg role="img" aria-hidden="true">` w podwójnej `figure`; F24 — linki otwierają nową kartę bez uprzedzenia, strzałka ↗ podkreślona.
+- `NextAction:` Selektor `.zm-steps div > span` dla opisu kroku; `--coral-ink` dla tekstu, `--coral` tylko dla linii i wypełnień; `repeatCount="2" fill="freeze"` (albo start/stop po wejściu w widok); `min-height: 44px` dla linków źródeł poniżej 700 px; usunąć `role="img"` i `aria-label` zewnętrznej figury; `.zm-ext{display:inline-block}` i sr-only „(otwiera się w nowej karcie)”.
+- `Effort:` S
+- `Confidence:` high
+- `OwnerDecisionNeeded:` no
+- `RecommendationState:` prioritize
+- `NoExperimentBecause:` błędy techniczne i wymagania WCAG; nie wymagają testu
+- `LabelsUsed:` DirectObservation | VerifiedFact
+
+### 2026-12-06 — [Task] `/zakres-materialu/`: okaz i łuk na telefonie
+
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Na telefonie najważniejsza sekcja strony (05) jest najtrudniejsza do przeczytania.
+- `DirectObservation:` Krytyka 2026-12-06: F6 — poniżej 700 px połowy okazu „Po diagnozie” i „W codziennej sesji” zlewają się (0 px odstępu, „Geometria płaska 71%” wchodzi w „W CODZIENNEJ SESJI”); F7 — przy 390 px napisy łuku mają 7–9 px; F8 — napis „← sesja może wrócić” (y=42) nachodzi na łuk; detektor: przy 390 px słowo „dział.” zostaje samo w ostatniej linii podpisu łuku.
+- `NextAction:` Poniżej 700 px: `.zm-okaz__act{margin-top:32px;padding-top:28px;border-top:1px solid var(--rule)}`; napisy łuku powiększone w CSS albo przeniesione do HTML (min. 12 px po przeskalowaniu); napis nad szczytem łuku (y≈12) albo usunięty (patrz ticket o powtórzeniach); `text-wrap: pretty` w podpisie.
+- `Effort:` S
+- `Confidence:` high
+- `OwnerDecisionNeeded:` no
+- `RecommendationState:` prioritize
+- `NoExperimentBecause:` czytelność mierzalna w przeglądarce; nie wymaga testu
+- `LabelsUsed:` DirectObservation
+
+### 2026-12-06 — [Ticket] `/zakres-materialu/`: warstwy szkoły do góry nogami
+
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Nagłówek mówi „Pod egzaminem leży cała szkoła podstawowa”, a rysunek stawia Fundament (IV–VI) na górze i Egzamin na dole. Obraz przeczy metaforze.
+- `DirectObservation:` Krytyka 2026-12-06: F1 — kolejność `.zm-layers` w `index.html:126-157`; F14 — warstwa „Egzamin” skraca wymagania do „Informacje” i „Reprezentacje”, a sekcja 04 zaraz potem podaje je w pełnym brzmieniu (draft sam zastrzega „nie skróty-pill alone”).
+- `NextAction:` Kolejność od góry: Egzamin → Rozszerzenie → Fundament (`flex-direction: column-reverse` przy zachowaniu kolejności w DOM od dołu albo zmiana DOM). Zamiast skróconych wymagań w warstwie Egzamin jedna linia: „Cztery wymagania ogólne — niżej” z linkiem do `#wymagania`; albo połączyć sekcję 04 z górną warstwą.
+- `Effort:` S
+- `Confidence:` high
+- `OwnerDecisionNeeded:` yes — linia odsyłająca czy połączenie sekcji 03 i 04
+- `RecommendationState:` explore
+- `NoExperimentBecause:` sprzeczność obrazu z nagłówkiem; nie wymaga testu
+- `LabelsUsed:` DirectObservation
+
+### 2026-12-06 — [Ticket] `/zakres-materialu/`: powtórzenia i nadmiar zastrzeżeń
+
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Strona ma więcej powtórzeń i zastrzeżeń niż treści. Lękliwy rodzic czyta „bez certyfikatu Komisji”, zanim zobaczy jakąkolwiek wartość, a koniec strony zostawia go z wątpliwością.
+- `DirectObservation:` Krytyka 2026-12-06: F2 — „sesja może wrócić” ok. 7 razy (`:146`, `:159`, `:208`, `:258-259`, `:303`, `:306`), przy czym `:159` powtarza zdanie tuż nad nim; F13 — zastrzeżenie, że CKE nie certyfikuje, 5 razy (`:56`, `:89`, `:310`, `:340-341`); F22 — okaz podpisany trzy razy („Diagnoza → sesja”, „Po diagnozie → sesja”, „Po diagnozie”); sekcja 06 kończy się zdaniem o niezweryfikowanych przykładach tuż przed CTA.
+- `Hypothesis:` Mniej zastrzeżeń w górnej części strony i koniec na sekcji 05 zwiększą zaufanie bez utraty uczciwości.
+- `NextAction:` Propozycje tekstu: „sesja może wrócić” zostaje w 03 (tylko linia mostu, usunąć `:159`), w leadzie 05 i w kroku 2; z łuku zostaje napis albo podpis. Zastrzeżenie o CKE zostaje w 06 i w drobnym druku okazu; w hero pozytywnie: „Dobór zadań i dopasowanie do dziecka opracowujemy w egzaminy.net.” (do sprawdzenia prawnego). Figcaption okazu tylko z oznaczeniem danych demonstracyjnych. Do akceptacji.
+- `Effort:` S
+- `Confidence:` medium
+- `OwnerDecisionNeeded:` yes — akceptacja tekstów i liczby zastrzeżeń (zastrzeżenie o CKE: sprawdzić z prawnikiem)
+- `RecommendationState:` explore
+- `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
+- `LabelsUsed:` DirectObservation | Hypothesis
+
+### 2026-12-06 — [Ticket] `/zakres-materialu/`: jedna nazwa materiału i spójny przykład
+
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Ten sam materiał ma na stronie kilka różnych nazw, a przykład w sekcji 05 ma dziurę: sesja wraca do ułamków, których diagnoza nie pokazała.
+- `DirectObservation:` Krytyka 2026-12-06: F3 — spis działów (`:78-88`), cztery obszary (`:92-109`), warstwy (`:130-155`) i przykład („Liczby i działania”, „Geometria płaska”, „Twierdzenie Pitagorasa”, `:228-236`) nazywają materiał inaczej; F4 — półpełny symbol Ułamków znaczy w systemie „Warto utrwalić”, a podpis brzmi „podstawa”; F26 — lead 02 (`:76`) mówi tylko o klasach VII–VIII, a sekcja 03 o fundamencie IV–VI; F25 — wiersz XII–XIII pomija kombinatorykę (plik badawczy: XII „Wprowadzenie do kombinatoryki i rachunku prawdopodobieństwa”), link do załącznika BIP `/attachments/download/9817` może się zdezaktualizować.
+- `NextAction:` W przykładzie grupa „Warto utrwalić” z „Ułamkami” (`data-state="mid"`), podpis łuku „warto utrwalić”; wiersze przykładu z nazwami ze spisu działów; cztery obszary jako nagłówki grup nad spisem albo usunięte (draft oznacza je „opcjonalnie”); lead 02 uzupełniony o IV–VI. Sprawdzić fakty: nazwa XII–XIII i link BIP (`/research`, `research/cke-math-skill-taxonomy-for-map.md`).
+- `Effort:` M
+- `Confidence:` medium
+- `OwnerDecisionNeeded:` yes — los czterech obszarów (grupy czy usunąć) i akceptacja tekstów
+- `RecommendationState:` explore
+- `NoExperimentBecause:` spójność i poprawność faktów; nie wymaga testu
+- `LabelsUsed:` DirectObservation | ResearchFinding | OpenQuestion
+
+### 2026-12-06 — [Ticket] `/zakres-materialu/`: żargon i język wewnętrzny
+
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Część tekstu jest zrozumiała dla zespołu, a nie dla rodzica. Niektóre zdania brzmią, jakby produkt jeszcze nie działał.
+- `DirectObservation:` Krytyka 2026-12-06: F10 — H1 „nie jak w losowym zbiorze kart” (karty = fiszki? karty pracy?) i przytyk do nienazwanej konkurencji; F11 — „Wzór redakcyjny” (`:89`), „Reforma26” i „linia 2017” (`:327`), „okazach marketingowych … dopóki nie zostaną zweryfikowane z danymi aplikacji” (`:343`), skrót CKE nigdzie nierozwinięty; F12 — „opieramy o” (`:55`, `:326`) zamiast „opieramy na”.
+- `NextAction:` Propozycje: H1 „Zakres jak w oficjalnych dokumentach — nie przypadkowy zbiór zadań.”; „Nasze zestawienie na podstawie dokumentów CKE — nie oficjalny dokument.”; „Nowa podstawa programowa (reforma od 2026 r.) nie obejmuje egzaminu 2027 — dziecko zdaje według dotychczasowej.” (sprawdzić z przepisem przejściowym); zdanie o niezweryfikowanych przykładach przenieść do wewnętrznej listy albo: „Przykłady powiązań między tematami na tej stronie są poglądowe.”; „Centralnej Komisji Egzaminacyjnej (CKE)” raz w hero; „opieramy na”. Do akceptacji.
+- `Effort:` S
+- `Confidence:` medium
+- `OwnerDecisionNeeded:` yes — akceptacja tekstów; czy zdanie o weryfikacji zostaje publiczne
+- `RecommendationState:` explore
+- `NoExperimentBecause:` jakość języka; ocenić w rundzie z rodzicami
+- `LabelsUsed:` DirectObservation | Opinion
+
+### 2026-12-06 — [Ticket] `/zakres-materialu/`: ścieżka rodzica i spójność z resztą serwisu
+
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Najmocniejsza odpowiedź na pytanie rodzica („co gdy utknie w procentach?”) leży w sekcji 05, pod trzema sekcjami spisów. Na telefonie przycisk diagnozy jest na górze i dopiero po ok. 7000 px. Nawigacja i nazwy różnią się od sąsiednich stron.
+- `DirectObservation:` Krytyka 2026-12-06: F15 — nawigacja w nagłówku pomija `#wymagania` i ma wewnętrzne „Warstwy”; stopka bez „O nas” i bez `aria-current`; F16 — „Wróć do strony głównej” prowadzi do `../#jak-to-dziala`, a skok w hero używa strzałki w prawo zamiast w dół; F27 — przycisk w nagłówku „Rozpocznij bezpłatną diagnozę”, na `/o-nas/` „Rozpocznij diagnozę”; F19 — drugi napis „egzaminy.net” 8 px pod logo; F21 — etykieta w hero łamie się z „· EGZAMIN” na początku linii (ten sam problem co F1/F2 na homepage); F20 — pusta prawa połowa hero na desktopie; F28 — goła sekcja końcowa.
+- `Hypothesis:` Sekcja 05 bliżej hero i przycisk diagnozy po niej skrócą drogę od pytania do działania.
+- `NextAction:` (1) Rozważyć kolejność: hero → 05 → 02–04 → 06 → CTA, albo przycisk diagnozy pod 05; (2) nawigacja: Zakres · Wymagania · Metoda · Źródła; stopka jak na `/o-nas/` z `aria-current`; (3) „Zobacz, jak działa egzaminy.net” albo link do `../`; strzałka w dół dla skoków na stronie; (4) jedna nazwa przycisku: „Rozpocznij bezpłatną diagnozę” (K2, także na `/o-nas/`); (5) usunąć drugi napis marki; (6) etykieta hero jako dwa bloki jak na homepage; (7) cichy element wizualny w prawej połowie hero i w finale.
+- `Effort:` M
+- `Confidence:` medium
+- `OwnerDecisionNeeded:` yes — czy przestawiamy kolejność sekcji
+- `RecommendationState:` explore
+- `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
+- `LabelsUsed:` DirectObservation | Hypothesis
+
 ### 2026-12-06 — [Ticket] `/o-nas/`: mapa metody pokazuje abstrakcję zamiast opisanej historii
 
 - `Status:` proposed
