@@ -87,7 +87,11 @@ Repo skills live in `.cursor/skills/`
 `factory-challenge`, `factory-review`,
 `legal-document-review`,
 `illustration-direction`,
-`plain-english-prompt`. `/research`,
+`plain-english-prompt`, `impeccable`
+(design critique and polish; its
+subagents live in `.claude/agents/` and
+`.cursor/agents/`; installer updates
+must not replace the symlink). `/research`,
 `/handoff`, `/grill-me` and `/prototype`
 are the owner's global skills, not in the repo.
 
