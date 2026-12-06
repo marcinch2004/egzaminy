@@ -23,6 +23,14 @@ Prototype skips some production hardening so motion and experiments stay easy to
   - [ ] Hero task nudge: bubble pop + bob (`.is-nudge`) and A→D sweep (`.is-sweep`). in `initTask` set `taskReduce` to `matchMedia("(prefers-reduced-motion: reduce)").matches` (now hard-coded `false` for testing) so both are skipped and the bubble stays visible and still
 - [ ] Smoke-test with OS “reduce motion” on and off
 
+## Placeholders on subpages (owner decision 2026-12-06)
+
+- [ ] `/o-nas/`: replace the placeholder photo `founders-duo.jpg` with the real one (and drop the visible "placeholder do wymiany" caption)
+- [ ] `/o-nas/`: name the team (names, roles) in §02 Zespół; remove owner notes (`.onas-d-owner-note`)
+- [ ] `/o-nas/`: real contact e-mail instead of the mock-up button (`href="#kontakt"` points at its own section)
+- [ ] `/o-nas/`: final method map (owner working on it; proposal in `docs/product/backlog.md`)
+- [ ] All pages: diagnosis CTAs lead to the real diagnosis instead of the `/diagnoza/` stub
+
 ## Related (if still open)
 
 - [ ] Local font hosting (no production dependency on Google Fonts CDN alone)

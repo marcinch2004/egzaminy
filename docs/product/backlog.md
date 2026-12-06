@@ -24,6 +24,99 @@ Rule: when `Status` is `completed`, `deferred` or `rejected`, `OwnerDecisionNeed
 
 Newest first.
 
+### 2026-12-06 — [Ticket] `/o-nas/`: mapa metody pokazuje abstrakcję zamiast opisanej historii
+
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Tekst sekcji 03 opowiada konkret (procenty → ułamki), a mapa pod nim pokazuje abstrakcyjne węzły „Baza / Powiązanie / Trudniejsze” i „Sesja dziś” jako punkt, choć legenda mówi, że punkt to umiejętność. Rodzic musi sam przełożyć jedno na drugie.
+- `DirectObservation:` Krytyka 2026-12-06 (F2, F9, F17, F19): powrót to kobaltowa linia bez strzałki (design-direction §9.3 wymaga koralowej przerywanej ze strzałką); kreski przechodzą przez napis „Powiązanie”; podpisy faz zmieniają się co <1 s; na 390 px napisy mają ok. 7 px; dwa podpisy mapy się różnią („cykl nauki” vs „cykl sesji”); SVG w `<img>` nie ładuje fontu.
+- `Hypothesis:` Mapa opowiadająca tę samą historię co tekst skróci sekcję i będzie najmocniejszym dowodem „jasnej metody”.
+- `NextAction:` Właściciel pracuje nad mapą. Propozycja:
+  1. Węzły z przykładu: **Ułamki** (półpełny, „warto utrwalić”) → **Procenty** (koral, „tu jest trudność”) → **Równania** (pusty kobalt, „następny krok”).
+  2. Łuk w przód kobaltowy; powrót Procenty → Ułamki koralową przerywaną linią ze strzałką (jak `.arc-return` na `/zakres-materialu/`: ten sam komponent, ta sama wymowa na obu stronach).
+  3. Zamiast węzła „Sesja dziś”: okrąg wokół aktywnego węzła.
+  4. Fazy jako `ol` w HTML pod mapą (prawdziwy font, czytelne na telefonie): „1. Procenty nie wychodzą · 2. Krótka powtórka ułamków · 3. Wracamy do procentów, pewniej”. Jeden podpis zamiast dwóch.
+  5. Ruch: jeden przebieg ok. 7 s po wejściu w widok, potem pełny stan; przy „ogranicz ruch” od razu pełny stan.
+  6. SVG wstawione w HTML (font Schibsted), na telefonie wersja pionowa albo napisy tylko w `ol`.
+- `Effort:` M
+- `Confidence:` medium
+- `OwnerDecisionNeeded:` yes — czy idziemy w propozycję (z komponentem z `/zakres-materialu/`), czy we własną wersję właściciela
+- `RecommendationState:` explore
+- `NoExperimentBecause:` zgodność z kierunkiem artystycznym i treścią sekcji; czytelność sprawdzić w rundzie z rodzicami
+- `RelatedArtifacts:` `prototype/homepage-illustrated/o-nas/method-map-loop.svg`, `prototype/homepage-illustrated/zakres-materialu/index.html` (`.arc-return`), `docs/design/design-direction.md` §9.3
+- `LabelsUsed:` DirectObservation | Hypothesis | Opinion
+
+### 2026-12-06 — [Ticket] `/o-nas/`: zduplikowana treść z homepage
+
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Rodzic klika na homepage „Poznaj nas i naszą metodę nauki” i na `/o-nas/` czyta to, co już zna. Strona zaufania nie dodaje nowej informacji.
+- `DirectObservation:` Krytyka 2026-12-06: F10 — zdanie „Jesteśmy małym zespołem, który łączy perspektywę rodziców z zainteresowaniem edukacją i technologią.” jest słowo w słowo w homepage §06 (po K14) i w `/o-nas/` §02; F11 — H2 §02 „Tworzymy coś, z czego sami chcielibyśmy korzystać.” powtarza homepage „Stworzyliśmy aplikację, której sami potrzebowaliśmy”; F17 — mapa ma dwa podpisy.
+- `NextAction:` Zostawić zdanie na homepage (zatwierdzone K14). Na `/o-nas/` §02 zamiast niego: kim jesteśmy konkretnie (przed publikacją imiona i role, decyzja 2026-12-06); do tego czasu jedno zdanie, które dodaje nowy fakt, nie powtarza strony głównej. Przepisać H2 §02 (propozycja: „Budujemy to, czego brakowało nam przy własnych dzieciach.”). Propozycje tekstu do akceptacji.
+- `Effort:` S
+- `Confidence:` high
+- `OwnerDecisionNeeded:` yes — akceptacja tekstu §02
+- `RecommendationState:` explore
+- `NoExperimentBecause:` higiena treści; nie wymaga testu
+- `LabelsUsed:` DirectObservation | Opinion
+
+### 2026-12-06 — [Ticket] `/o-nas/`: zaufanie przez konkret, nie deklaracje
+
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Strona deklaruje uczciwość i metodę, ale ich nie pokazuje. Lękliwy rodzic dostaje obietnice bez dowodu.
+- `DirectObservation:` Krytyka 2026-12-06: F14 — §04 obiecuje „rzetelnie pokazywać możliwości naszego narzędzia i jego ograniczenia”, a strona nie podaje żadnego ograniczenia; F15 — §03 kończy się „To właśnie ta perspektywa leży u podstaw naszej metody” bez mechanizmu (diagnoza → sesja → powrót do podstaw); F22 — hero kończy „Z tej potrzeby powstało egzaminy.net.” bez jednego zdania, co produkt robi.
+- `NextAction:` Propozycje tekstu: (1) 2–3 konkretne ograniczenia w §04, np. „Wynik diagnozy to orientacyjny wskaźnik, nie prognoza wyniku egzaminu.”; (2) w §03 jedno zdanie o mechanizmie: „Dlatego diagnoza sprawdza też umiejętności, na których opiera się dany temat, a sesja zaczyna od nich, zanim wróci do procentów.”; (3) koniec hero: „Z tej potrzeby powstało egzaminy.net: narzędzie, które po krótkiej diagnozie podpowiada, co ćwiczyć dalej.” Fakty sprawdzić z `product-context.md`.
+- `Effort:` S
+- `Confidence:` medium
+- `OwnerDecisionNeeded:` yes — akceptacja tekstów
+- `RecommendationState:` prioritize
+- `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
+- `LabelsUsed:` DirectObservation | Hypothesis
+
+### 2026-12-06 — [Ticket] `/o-nas/`: jakość treści i język do rodzica
+
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Część tekstu brzmi jak strona dowolnej firmy technologicznej albo jak notatka zespołu produktowego, nie jak rozmowa z rodzicem.
+- `DirectObservation:` Krytyka 2026-12-06: F12 — §05 „Dobry produkt powstaje w rozmowie z użytkownikami”, „czy aplikacja działa poprawnie”; F11 — §02 ogólniki („coś”, „rozwiązania”, „rzeczywiste problemy”, „kolejne narzędzia”); przekonania 2–3 w §04 pasowałyby do każdej strony „O nas”.
+- `NextAction:` Propozycje: §05 H2 „Napisz nam, co działa, a co nie.”, treść „Czytamy każdą wiadomość od rodziców, uczniów i nauczycieli. Twoje uwagi decydują, co poprawimy najpierw.”; §02 treść „Nie chcemy dokładać dziecku kolejnej aplikacji. Chcemy, żeby wieczorem było jasne, co ćwiczyć.”; przekonania 2–3 przepisać na konkretne zachowania produktu. Do akceptacji.
+- `Effort:` S
+- `Confidence:` medium
+- `OwnerDecisionNeeded:` yes — akceptacja tekstów
+- `RecommendationState:` explore
+- `NoExperimentBecause:` jakość tekstu; ocenić w rundzie z rodzicami razem z ticketem o zaufaniu
+- `LabelsUsed:` DirectObservation | Opinion
+
+### 2026-12-06 — [Ticket] `/o-nas/`: spójność przekazu z homepage
+
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Po przejściu z homepage rodzic trafia na inną formę zwracania się, inne nazwy i inną symbolikę. Strona wygląda na część innego serwisu.
+- `DirectObservation:` Krytyka 2026-12-06: F8 — „masz” (:164) obok „Zacznijcie… zobaczcie… Waszym” (:184), a homepage mówi do rodzica w liczbie pojedynczej (K11); F16 — symbole sekcji niezgodne ze znaczeniem w systemie (hero `g--ring`, metoda `g--point`, trzy razy `g--line`); F20 — „Wierzymy” w nawigacji to czasownik obok rzeczowników; przycisk w nagłówku „Rozpocznij diagnozę” zamiast „Rozpocznij bezpłatną diagnozę” (K2); F21 — `decisions.md` (2026-12-05) podaje H1 „Mały zespół / jasna metoda”, którego na stronie nie ma.
+- `NextAction:` Liczba pojedyncza w całej stronie (np. finał: „Zacznij od bezpłatnej diagnozy i zobacz, czy nasze podejście odpowiada potrzebom Twojego dziecka.”); symbole: hero `g--point`, zespół `g--pair`, metoda `g--arc`, przekonania `g--ring`, kontakt `g--line`; nawigacja „Wartości”; nazwa przycisku jak K2; poprawić wpis w `decisions.md`. Tekst do akceptacji, reszta to kod.
+- `Effort:` S
+- `Confidence:` high
+- `OwnerDecisionNeeded:` yes — akceptacja tekstów (forma „Ty”, „Wartości”)
+- `RecommendationState:` explore
+- `NoExperimentBecause:` spójność z zatwierdzonymi decyzjami K2 i K11; nie wymaga testu
+- `LabelsUsed:` DirectObservation
+
+### 2026-12-06 — [Ticket] `/o-nas/`: ścieżka rodzica i układ (UX/UI)
+
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Na telefonie rodzic czyta ok. 5000 px bez żadnego przycisku diagnozy i bez nawigacji. Na desktopie cała treść stoi w jednej wąskiej kolumnie, a zdjęcie spycha historię pod pierwszy ekran. Kontakt i diagnoza wyglądają na równie ważne.
+- `DirectObservation:` Krytyka 2026-12-06: F4 — na 390 px pierwszy przycisk diagnozy po ok. 5000 px (strona 5512 px); F6 — brak nawigacji na telefonie; F5 — treść w kolumnach 3–9/10, prawe ~35% puste, 434 słowa na 5662 px, pierwsza linia historii na y≈880 przy 1440×900 (kierunek §5: „asymetria zamiast kart”); F3 — „Skontaktuj się z nami” i „Rozpocznij bezpłatną diagnozę” to dwa jednakowe `.btn`.
+- `Hypothesis:` Przycisk diagnozy po sekcji metody (03) złapie rodzica w momencie, gdy metoda go przekonała.
+- `NextAction:` (1) `.arrow-link` do diagnozy pod sekcją 03; (2) od 1100 px: hero H1 + historia w kolumnach 3–8, zdjęcie w 9–12; mapa obok tekstu metody; (3) kontakt jako `.arrow-link` / link tekstowy, nie `.btn`; (4) nawigację na telefonie rozstrzyga ticket 2026-11-29 „Mobile chrome”.
+- `Effort:` M
+- `Confidence:` medium
+- `OwnerDecisionNeeded:` no
+- `RecommendationState:` prioritize
+- `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
+- `LabelsUsed:` DirectObservation | Hypothesis
+
 ### 2026-12-06 — [Ticket] Wynik diagnozy bez konta znika po zamknięciu przeglądarki
 
 - `Status:` proposed

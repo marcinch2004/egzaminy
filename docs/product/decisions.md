@@ -9,6 +9,18 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-06 — `/o-nas/`: wersja próbna; zaślepki poza oceną, treść i UX w pracy
+
+- **Decision:** `/o-nas/` to próbna wersja strony. Te elementy są świadomymi zaślepkami i do publikacji nie są traktowane jako błędy w przeglądach:
+  - zdjęcie `founders-duo.jpg`: zostanie zastąpione właściwym, gdy będziemy gotowi;
+  - przycisk diagnozy: prowadzi na razie do strony `/diagnoza/`, gdzie kiedyś pojawi się właściwa diagnoza (dotyczy całego prototypu);
+  - kontakt: adres e-mail zostanie dodany w swoim czasie, teraz jest tylko mock-up;
+  - zespół: przed publikacją podamy konkretne osoby (imiona, role);
+  - mapa metody (`method-map-loop.svg`): właściciel nad nią pracuje; propozycja rozwiązania w backlogu.
+- **W pracy (wszystkie uwagi o treści i działaniu strony):** ścieżka rodzica (user journey), budowanie zaufania do produktu, spójność przekazu z homepage, usuwanie zduplikowanej treści, jakość treści, UX i UI.
+- **Context:** Krytyka `/impeccable critique` z 2026-12-06 (`.impeccable/critique/`) zgłosiła m.in. zaślepki jako problemy; właściciel wyjaśnił, które są znane.
+- **Consequences:** Zaślepki są na liście przed publikacją (`prototype/homepage-illustrated/LAUNCH-CHECKLIST.md`). Uwagi o treści i działaniu są ticketami w `docs/product/backlog.md` (2026-12-06, `/o-nas/`). Zmiany treści wchodzą po akceptacji propozycji (decyzja 2026-12-06 o treści).
+
 ### 2026-12-06 — Ilustracja w finale: „Pierwszy punkt” odłożona
 
 - **Decision:** W sekcji 08 zostaje dotychczasowa ilustracja (`illustrations/student-desk-diagnosis.png`). Szkic „Pierwszy punkt” (uczeń na palcach sięga po kobaltowy punkt; ręcznie budowane SVG według `illustration-direction`) właścicielowi się nie podobał — odłożony na później, nie odrzucony.
