@@ -25,7 +25,8 @@
 }
 
 .onas-col .h1 { margin: 0 0 .85rem; }
-.onas-col .h2 { margin: 0 0 .75rem; }
+/* stacked: the heading keeps clear of the text it introduces (same gap as /zakres-materialu/) */
+.onas-col .h2 { margin: 0 0 1.5rem; }
 .onas-col .lead { margin: 0 0 .9rem; }
 .onas-col .lead:last-child { margin-bottom: 0; }
 
@@ -66,15 +67,11 @@
   color: var(--ink-2);
 }
 
-.onas-d-team__grid {
-  grid-column: 1 / -1;
-}
-
 .onas-d-team__copy {
   max-width: 38rem;
 }
 
-.onas-d-team__copy .h2 { margin: 0 0 .85rem; }
+.onas-d-team__copy .h2 { margin: 0 0 1.5rem; }
 .onas-d-team__copy .lead { margin: 0 0 .9rem; }
 
 .onas-d-owner-note {
@@ -92,18 +89,17 @@
   max-width: 40rem;
 }
 
-.onas-d-method__intro .h2 { margin: 0 0 .75rem; }
+.onas-d-method__split .h2 { margin: 0 0 1.5rem; }
 .onas-d-method__intro .lead { margin: 0 0 1rem; }
-.onas-d-method__intro .lead:last-child { margin-bottom: 0; }
 
+/* the map closes the story: it follows the paragraph that names the method */
 .onas-d-method__visual {
-  grid-column: 1 / -1;
-  margin: 1.75rem 0 0;
+  margin: 2rem 0 0;
   padding: 0;
   max-width: 40rem;
 }
 
-.onas-d-method__visual img {
+.onas-d-method__map {
   display: block;
   width: 100%;
   height: auto;
@@ -129,12 +125,8 @@
     grid-column: 3 / 12;
   }
 
-  .onas-d-team__grid {
-    grid-column: 3 / 12;
-  }
-
-  .onas-d-method__intro,
-  .onas-d-method__visual {
+  .onas-d-team__copy,
+  .onas-d-method__split {
     grid-column: 3 / 12;
   }
 }
@@ -142,4 +134,29 @@
 @media (min-width: 1100px) {
   .onas-col { grid-column: 3 / 10; }
   .onas-d-hero__copy { grid-column: 3 / 10; }
+}
+
+/* Desktop split (≥1100px): see .split in ../styles.css. Each half keeps its
+   reading measure; the second half carries the photo, figure, list or action. */
+@media (min-width: 1100px) {
+  .onas-col,
+  .onas-d-hero__copy,
+  .onas-d-team__copy,
+  .onas-d-method__intro { max-width: none; }
+
+  .onas-d-hero__copy .h1 { max-width: 22ch; margin-bottom: 2.5rem; }
+  .onas-d-hero__story { max-width: 38rem; }
+  .onas-d-hero__art { margin: .4rem 0 0; }
+
+  /* body text starts level with the heading's cap line */
+  .onas-d-team__copy .split__body,
+  .onas-d-method__intro,
+  .onas-d-grow .split__body { padding-top: .45rem; }
+
+  .onas-d-principles { margin-top: 0; }
+  .onas-d-principles > div { display: block; padding-block: 22px 24px; }
+  .onas-d-principles > div:first-child { padding-top: 0; border-top: 0; }
+  .onas-d-principles dd { margin-top: 8px; }
+
+  .onas-d-cta__act { align-self: end; }
 }

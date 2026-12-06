@@ -26,7 +26,8 @@ Newest first.
 
 ### 2026-12-06 — [Task] `/zakres-materialu/`: dostępność i błędy CSS
 
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-06 — zrobione: selektor `.zm-steps div > span` (numery 24 px/800 kobalt), `--coral-ink` dla koralowego tekstu (5,7:1), kropka na łuku startuje po wejściu w widok, przechodzi 2 razy i zatrzymuje się na „Procenty” (przy „ogranicz ruch” ukryta), linki źródeł 44 px na telefonie, SVG bez sprzecznych atrybutów, sr-only „(otwiera się w nowej karcie)”, strzałka ↗ bez podkreślenia. Nazwy „PDF Informatora (BIP)” nie zmieniano (tekst).
 - `Audience:` parent
 - `ProblemOrOpportunity:` Numery kroków w okazie są zepsute, koralowy tekst nie spełnia AA, a kilka drobnych rzeczy utrudnia korzystanie z czytnikiem ekranu i na telefonie.
 - `DirectObservation:` Krytyka 2026-12-06 (przegląd i detektor niezależnie): F5 — `.zm-steps span` (0,1,1, `styles.css:332`) nadpisuje `.zm-steps__n` (0,1,0, `:319`), więc numery 1/2/3 to szary szeryf 16 px zamiast kobaltu 24 px/800; F9 — koral #D9573A na tle papieru 3,4–3,7:1 (`.zm-layer__bridge`, krok „2”, napisy łuku), `--coral-ink` daje 5,7:1; F17 — kropka na łuku krąży bez końca (`repeatCount="indefinite"`, WCAG 2.2.2); F18 — linki do źródeł 23 px wysokości; F23 — `<svg role="img" aria-hidden="true">` w podwójnej `figure`; F24 — linki otwierają nową kartę bez uprzedzenia, strzałka ↗ podkreślona.
@@ -40,7 +41,8 @@ Newest first.
 
 ### 2026-12-06 — [Task] `/zakres-materialu/`: okaz i łuk na telefonie
 
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-06 — zrobione: odstęp 32 px i linia między połowami okazu poniżej 700 px; napisy łuku na 390 px mają ok. 12–13 px; napis „← sesja może wrócić” nad szczytem łuku; `text-wrap: pretty` w podpisie.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Na telefonie najważniejsza sekcja strony (05) jest najtrudniejsza do przeczytania.
 - `DirectObservation:` Krytyka 2026-12-06: F6 — poniżej 700 px połowy okazu „Po diagnozie” i „W codziennej sesji” zlewają się (0 px odstępu, „Geometria płaska 71%” wchodzi w „W CODZIENNEJ SESJI”); F7 — przy 390 px napisy łuku mają 7–9 px; F8 — napis „← sesja może wrócić” (y=42) nachodzi na łuk; detektor: przy 390 px słowo „dział.” zostaje samo w ostatniej linii podpisu łuku.

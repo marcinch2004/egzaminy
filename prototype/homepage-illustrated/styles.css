@@ -26,7 +26,7 @@
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
   /* Prototype header chrome; bump +0.01 per commit (0.8 → 0.81 …; 8.50 → 9.0). Quote required for content:. */
-  --proto-ver: "0.99";
+  --proto-ver: "1.0";
 
   /* ——— Layout & type scale ——— */
   --m: clamp(20px, 2.8vw, 40px);
@@ -138,6 +138,39 @@ img, svg { display: block; }
     border-left: 1px solid var(--rule);
     pointer-events: none;
   }
+}
+
+/* Split section (subpages, ≥1100px): the content zone (cols 3–12) halves into
+   a head (cols 3–7) and a body (cols 8–12) on the page grid, so text keeps its
+   measure while the second half carries the list, figure or action that used
+   to stack below. Below 1100px it stacks in source order.
+   .split__full spans both halves; .split--wide-head moves the seam to 3–8 | 9–12;
+   .split__stick keeps a short half in view beside a long one. Auto-flow is
+   dense, so a later head fills the row beside an earlier body. */
+@media (min-width: 1100px) {
+  .grid > .split {
+    grid-column: 3 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-auto-flow: row dense;
+    align-items: start;
+    row-gap: 0;
+  }
+  .split > * { grid-column: 1 / -1; min-width: 0; }
+  .split > .split__head { grid-column: 1 / 6; padding-right: calc(1.5 * var(--g)); }
+  .split > .split__body { grid-column: 6 / -1; }
+  .split--wide-head > .split__head { grid-column: 1 / 7; }
+  .split--wide-head > .split__body { grid-column: 7 / -1; }
+  /* .split--rail: the body runs beside two heads; the second row absorbs its extra height */
+  .split--rail { grid-template-rows: auto 1fr; }
+  .split--rail > .split__body { grid-row: 1 / span 2; }
+  .split__body > :first-child { margin-top: 0; }
+  .split__stick { position: sticky; top: 32px; }
+}
+/* narrow desktop: a 4-column body is too tight for a large button; split evenly */
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .split--wide-head > .split__head { grid-column: 1 / 6; }
+  .split--wide-head > .split__body { grid-column: 6 / -1; }
 }
 
 .sec { border-top: 1px solid var(--rule); }

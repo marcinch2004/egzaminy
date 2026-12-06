@@ -52,6 +52,8 @@ Przygotowanie opieramy o podstawę programową oraz Informator CKE o egzaminie z
 
 Numeracja i nazwy działów nawiązują do podstawy programowej dla klas VII i VIII (w zasięgu egzaminu) oraz do Informatora CKE o egzaminie ósmoklasisty z matematyki.
 
+Spis działów obejmuje cały materiał egzaminu — od potęg po elementy losowości.
+
 *Wizual — spis / pasek działów (bez procentów i bez stanów diagnozy):*
 
 | Nr | Nazwa (dla rodzica) |
@@ -68,14 +70,7 @@ Numeracja i nazwy działów nawiązują do podstawy programowej dla klas VII i V
 
 *Podpis pod spisem:* Wzór redakcyjny na podstawie dokumentów egzaminacyjnych — nie dokument CKE. Numeracja grupuje sąsiednie działy dla czytelności.
 
-*Grupowanie pomocnicze (opcjonalnie pod spisem, nie zamiast) — proposal z research, nie taksonomia CKE:*
-
-**Uporządkowanie dla czytelności** (CKE nie publikuje takiej czwórki):
-
-- **Liczby i rachunek** — potęgi, pierwiastki, procenty, proporcje  
-- **Algebra** — wyrażenia, przekształcenia, równania  
-- **Geometria** — figury, oś i układ, przestrzeń  
-- **Dane i szansa** — odczytywanie danych, elementy losowości  
+*Grupowanie pomocnicze (czwórka „Liczby i rachunek / Algebra / Geometria / Dane i szansa”) usunięte 2026-12-06 decyzją właściciela: własna taksonomia z dopiskiem „CKE nie publikuje takiej czwórki” osłabiała przekaz „zakres jak w oficjalnych dokumentach”; zastąpiona zdaniem pod leadem.*
 
 ---
 

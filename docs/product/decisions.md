@@ -9,6 +9,18 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-06 — Podstrony: celowe wyjście panelu poza siatkę
+
+- **Decision:** Panel „Po diagnozie → sesja” na `/zakres-materialu/` (`.zm-okaz`) świadomie zajmuje całą szerokość kontenera i przecina linię marginesu. Taki zabieg wolno stosować od czasu do czasu (najwyżej raz na podstronę), żeby przełamać monotonię strony.
+- **Context:** Analiza typografii i layoutu (`/impeccable`) wskazała panel jako jedyne miejsce łamiące siatkę; właściciel potwierdził, że to zamierzone wyróżnienie.
+- **Consequences:** Zasada w `docs/design/design-direction.md` §5. Przeglądy nie zgłaszają tego jako błędu, o ile wyjście jest jedno na stronę i dotyczy najważniejszego okazu.
+
+### 2026-12-06 — Podstrony na desktopie: podział sekcji `.split` zamiast wąskiej szpalty
+
+- **Decision:** Od 1100 px sekcje `/o-nas/` i `/zakres-materialu/` dzielą strefę treści (kol. 3–12) na głowę (kol. 3–7: nagłówek, lead) i ciało (kol. 8–12: lista, schemat, zdjęcie, akcja) wspólnym komponentem `.split` w `prototype/homepage-illustrated/styles.css`. Odstęp sekcji na „Zakresie” zmniejszony do `clamp(56px, 6vw, 96px)`. Poniżej 1100 px układ bez zmian (stos w kolejności DOM).
+- **Context:** Test pokazał, że na desktopie podstrony używały ok. połowy szerokości i wymagały długiego przewijania; strona główna już stosuje podziały asymetryczne (`design-direction.md` §5).
+- **Consequences:** Strony krótsze o ok. 27–30% (1920 px: „O nas” 5775 → 4213 px, „Zakres” 7555 → 5265 px). Treść i kolejność czytania bez zmian. Nowe podstrony budować na `.split`; strony prawne zostają w jednej szpalcie.
+
 ### 2026-12-06 — `/o-nas/`: wersja próbna; zaślepki poza oceną, treść i UX w pracy
 
 - **Decision:** `/o-nas/` to próbna wersja strony. Te elementy są świadomymi zaślepkami i do publikacji nie są traktowane jako błędy w przeglądach:

@@ -78,6 +78,8 @@ Strona wygląda jak **starannie złożony zeszyt / katalog akademicki**: ciepły
 - **Separatory sekcji:** `border-top: 1px solid var(--rule)`. Header i footer tak samo.
 - **Grubości linii:** 1 px `--rule` = struktura; 1.5 px `--ink` = akcent / początek bloku (meta zadania, wynik, linia procesu); 2 px `--ink` = góra planu Free; 1.5 px dashed = „jeszcze niedostępne” (Premium).
 - **Asymetria zamiast kart:** treść układa się w nierówne podziały (6/4, 4/6, 3fr/4fr/3fr, 5/7). Nie budować rzędów identycznych kart.
+- **Podział sekcji na podstronach (`.split`, ≥ 1100px):** głowa kol. 3–7 (nagłówek, lead), ciało kol. 8–12 (lista, schemat, zdjęcie, akcja); `.split--wide-head` = 3–8 | 9–12 (od 1280px), `.split--rail` = ciało obok dwóch bloków głowy, `.split__stick` = krótsza połowa zostaje w widoku. Poniżej 1100px stos w kolejności DOM. Strony prawne: jedna szpalta.
+- **Wyjście poza siatkę (`.zm-okaz` na `/zakres-materialu/`, ≥ 1100px):** jeden panel na stronę może zająć całą szerokość kontenera (kol. 1–12) i przeciąć linię marginesu. To celowe przełamanie monotonii długiej strony — dla najważniejszego okazu (przykład z produktu, schemat metody), nie dla zwykłej treści. Stosować oszczędnie: najwyżej raz na podstronę, nigdy w dwóch sąsiednich sekcjach.
 
 ## 6. Kolumna indeksu i glify sekcji [fakt]
 

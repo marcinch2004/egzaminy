@@ -25,14 +25,9 @@
   mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 78%, transparent 100%);
 }
 .zm-hero > .wrap { position: relative; z-index: 1; }
-.zm-hero .idx { padding-top: 40px; }
-.zm-hero__copy { padding-block: 8px 64px; max-width: 40rem; }
-.zm-hero__brand {
-  margin: 0 0 18px;
-  font: 800 clamp(1.35rem, 1rem + 1.2vw, 1.75rem)/1 var(--sans);
-  letter-spacing: -.02em;
-}
-.zm-hero__brand span { font-weight: 600; color: var(--ink-2); }
+/* same top rhythm as every .sec: index and H1 start on one line */
+.zm-hero > .wrap.grid { padding-top: var(--sp); }
+.zm-hero__copy { padding-bottom: 64px; max-width: 40rem; }
 .zm-hero__lead { margin-top: 28px; }
 .zm-hero__meta {
   margin-top: 14px;
@@ -109,46 +104,6 @@
   line-height: 1.35;
 }
 
-.zm-domains__intro {
-  margin-top: 40px;
-  font: 600 .875rem/1.4 var(--sans);
-  letter-spacing: .02em;
-  color: var(--ink);
-}
-.zm-domains__note {
-  font-weight: 500;
-  color: var(--ink-2);
-}
-.zm-domains {
-  margin-top: 16px;
-  display: grid;
-  gap: 0;
-  border-top: 1px solid var(--rule);
-  max-width: 48rem;
-}
-.zm-domains li {
-  display: grid;
-  gap: 4px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--rule);
-}
-.zm-domains strong {
-  font: 700 1.0625rem/1.25 var(--sans);
-  letter-spacing: -.01em;
-}
-.zm-domains span {
-  font: 400 1rem/1.45 var(--serif);
-  color: var(--ink-2);
-}
-@media (min-width: 700px) {
-  .zm-domains {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 32px;
-  }
-  .zm-domains li:nth-child(odd) { padding-right: 12px; }
-  .zm-domains li:nth-child(even) { padding-left: 12px; }
-}
-
 /* ---------- 03 Strata ---------- */
 
 .zm-layers {
@@ -211,7 +166,7 @@
 .zm-layer__bridge {
   margin: 14px 0 0;
   font: 600 .875rem/1.4 var(--sans);
-  color: var(--coral);
+  color: var(--coral-ink); /* coral text fails AA on paper; --coral stays for strokes and fills (ticket 2026-12-06) */
 }
 .zm-strata__diff {
   margin-top: 28px;
@@ -322,18 +277,23 @@
   color: var(--cobalt);
   font-variant-numeric: tabular-nums;
 }
-.zm-steps li.is-return .zm-steps__n { color: var(--coral); }
+.zm-steps li.is-return .zm-steps__n { color: var(--coral-ink); }
 .zm-steps strong {
   display: block;
   font: 700 1.1rem/1.25 var(--sans);
   letter-spacing: -.012em;
   margin-bottom: 4px;
 }
-.zm-steps span {
+/* Step body only: a bare `.zm-steps span` also matched the numeral and overrode .zm-steps__n. */
+.zm-steps div > span {
   color: var(--ink-2);
   font: 400 1rem/1.5 var(--serif);
 }
 
+/* Phone: the two okaz halves need a visible break (ticket 2026-12-06). */
+@media (max-width: 699px) {
+  .zm-okaz__act { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--rule); }
+}
 @media (min-width: 700px) {
   .zm-okaz {
     margin-inline: 0;
@@ -420,20 +380,21 @@
   fill: var(--ink);
   font: 700 16px var(--sans);
 }
-.arc-return__label--focus { fill: var(--coral); }
+.arc-return__label--focus { fill: var(--coral-ink); }
 .arc-return__state {
   fill: var(--ink-2);
   font: 600 11px var(--sans);
   letter-spacing: .07em;
   text-transform: uppercase;
 }
-.arc-return__state--rep { fill: var(--coral); }
+.arc-return__state--rep { fill: var(--coral-ink); }
 .arc-return__call {
-  fill: var(--coral);
+  fill: var(--coral-ink);
   font: 700 14px var(--sans);
   letter-spacing: -.015em;
 }
 .arc-return__cap {
+  text-wrap: pretty;
   margin: 8px auto 0;
   max-width: 34rem;
   text-align: center;
@@ -442,6 +403,13 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .arc-return__runner { display: none; }
+}
+/* Phone: the SVG renders at ~63% of its viewBox, so labels grow in user units to stay >=12px (ticket 2026-12-06). */
+@media (max-width: 699px) {
+  .arc-return { padding-inline: 0; }
+  .arc-return__label { font-size: 21px; }
+  .arc-return__state { font-size: 19px; letter-spacing: .04em; transform: translateY(8px); }
+  .arc-return__call { font-size: 20px; }
 }
 
 /* ---------- 06 Sources ---------- */
@@ -468,6 +436,7 @@
   text-decoration-thickness: 1.5px;
 }
 .zm-ext {
+  display: inline-block; /* keeps the link underline off the arrow */
   font-size: .85em;
   text-decoration: none;
 }
@@ -500,3 +469,26 @@
 /* ---------- 07 Final CTA ---------- */
 
 .zm-final__copy .cta { margin-top: 32px; }
+
+/* Phone: 44px tap targets for the source links (ticket 2026-12-06). */
+@media (max-width: 699px) {
+  .zm-sources__links a { min-height: 44px; }
+}
+
+/* ---------- Desktop split (≥1100px): see .split in ../styles.css ---------- */
+
+/* A page to read, not a stage: tighter section rhythm than the homepage. */
+.page-zakres { --sp: clamp(56px, 6vw, 96px); }
+
+@media (min-width: 1100px) {
+  .zm-hero__copy { max-width: none; padding-bottom: 72px; }
+  .zm-hero__copy .h1 { max-width: 22ch; }
+  /* lead (left) and action (right) start on one line */
+  .zm-hero__copy .cta { margin-top: 32px; }
+  .zm-hero__lead { margin-top: 32px; }
+
+  .zm-method__copy .lead { margin-top: .35rem; }
+
+  .zm-final__act { align-self: end; }
+  .zm-final__copy .h2 { max-width: 14ch; }
+}
