@@ -34,7 +34,7 @@
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
   /* Prototype header chrome; bump +0.01 per commit (0.8 → 0.81 …; 8.50 → 9.0). Quote required for content:. */
-  --proto-ver: "1.11";
+  --proto-ver: "1.12";
 
   /* ——— Layout & type scale ——— */
   --m: clamp(20px, 2.8vw, 40px);
@@ -416,7 +416,7 @@ ol.list { list-style: decimal; }
 /* Phone: 44px tap targets instead of ~29px rows. */
 @media (max-width: 699px) {
   .foot__nav, .foot__meta, .foot__legal { row-gap: 0; }
-  .foot__nav a, .foot__meta a, .foot__legal a { display: inline-flex; align-items: center; min-height: 44px; }
+  .foot__nav a, .foot__meta a, .foot__legal a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
 }
 .foot__meta a:nth-child(n + 3) { color: var(--ink-2); }
 .foot__legal a[aria-current="page"],
