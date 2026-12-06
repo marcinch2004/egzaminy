@@ -71,7 +71,8 @@ Newest first.
 
 ### 2026-12-06 — [Ticket] `/zakres-materialu/`: powtórzenia i nadmiar zastrzeżeń
 
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-06 — zrobione po akceptacji propozycji (17 punktów): „sesja może wrócić” z 9 do 4 (most w 03, lead 04, tytuł kroku 2, napis na łuku; usunięte zdanie pod warstwami i podpis łuku, skrócone opisy kroków 1–2); zastrzeżenie o CKE w pełnym brzmieniu tylko w Źródłach, w hero pozytywnie („Dobór zadań i dopasowanie do dziecka opracowujemy w egzaminy.net.”), z drobnego druku okazu zdanie o CKE usunięte; z listy w Źródłach usunięty punkt powtarzający lead, punkt o „okazach marketingowych” przepisany na język rodzica, nagłówek „Co warto wiedzieć”; pasek okazu tylko z oznaczeniem danych demonstracyjnych. Otwarte: potwierdzenie prawne, że jedno zastrzeżenie o CKE wystarcza.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Strona ma więcej powtórzeń i zastrzeżeń niż treści. Lękliwy rodzic czyta „bez certyfikatu Komisji”, zanim zobaczy jakąkolwiek wartość, a koniec strony zostawia go z wątpliwością.
 - `DirectObservation:` Krytyka 2026-12-06: F2 — „sesja może wrócić” ok. 7 razy (`:146`, `:159`, `:208`, `:258-259`, `:303`, `:306`), przy czym `:159` powtarza zdanie tuż nad nim; F13 — zastrzeżenie, że CKE nie certyfikuje, 5 razy (`:56`, `:89`, `:310`, `:340-341`); F22 — okaz podpisany trzy razy („Diagnoza → sesja”, „Po diagnozie → sesja”, „Po diagnozie”); sekcja 06 kończy się zdaniem o niezweryfikowanych przykładach tuż przed CTA.
@@ -79,7 +80,7 @@ Newest first.
 - `NextAction:` Propozycje tekstu: „sesja może wrócić” zostaje w 03 (tylko linia mostu, usunąć `:159`), w leadzie 05 i w kroku 2; z łuku zostaje napis albo podpis. Zastrzeżenie o CKE zostaje w 06 i w drobnym druku okazu; w hero pozytywnie: „Dobór zadań i dopasowanie do dziecka opracowujemy w egzaminy.net.” (do sprawdzenia prawnego). Figcaption okazu tylko z oznaczeniem danych demonstracyjnych. Do akceptacji.
 - `Effort:` S
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes — akceptacja tekstów i liczby zastrzeżeń (zastrzeżenie o CKE: sprawdzić z prawnikiem)
+- `OwnerDecisionNeeded:` resolved 2026-12-06 — teksty zaakceptowane; zostaje sprawdzenie prawne zastrzeżenia o CKE (przed publikacją)
 - `RecommendationState:` explore
 - `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
 - `LabelsUsed:` DirectObservation | Hypothesis

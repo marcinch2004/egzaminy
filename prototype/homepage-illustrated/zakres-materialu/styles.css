@@ -197,12 +197,6 @@
   font: 600 .875rem/1.4 var(--sans);
   color: var(--coral-ink); /* coral text fails AA on paper; --coral stays for strokes and fills (ticket 2026-12-06) */
 }
-.zm-strata__diff {
-  margin-top: 28px;
-  max-width: 38rem;
-  font: 600 1.125rem/1.45 var(--sans);
-  letter-spacing: -.01em;
-}
 
 /* ---------- 04 Method okaz (variant D) ---------- */
 
@@ -393,14 +387,6 @@
   fill: var(--coral-ink);
   font: 700 14px var(--sans);
   letter-spacing: -.015em;
-}
-.arc-return__cap {
-  text-wrap: pretty;
-  margin: 8px auto 0;
-  max-width: 34rem;
-  text-align: center;
-  font: 500 .92rem/1.45 var(--serif);
-  color: var(--ink-2);
 }
 @media (prefers-reduced-motion: reduce) {
   .arc-return__runner { display: none; }

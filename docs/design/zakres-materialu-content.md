@@ -34,7 +34,7 @@ Przechowuje draft copy podstrony zaufania merytorycznego: oficjalny zakres (pods
 
 Przygotowanie opieramy o podstawę programową oraz Informator CKE o egzaminie z matematyki.
 
-*Meta (drobna):* Dobór zadań i adaptacja należą do egzaminy.net — bez certyfikatu Komisji.
+*Meta (drobna):* Dobór zadań i dopasowanie do dziecka opracowujemy w egzaminy.net. *(Pełne zastrzeżenie o CKE tylko w sekcji 05; do potwierdzenia prawnego.)*
 
 **BUTTON: [Rozpocznij bezpłatną diagnozę]**
 
@@ -99,8 +99,6 @@ Potęgi i pierwiastki · Procenty · Równania · Figury · Dane i szansa
 **Fundament · klasy IV–VI**  
 Liczby naturalne i działania · Ułamki · Pola i obwody · Bryły · Obliczenia praktyczne
 
-Dlatego przy trudnościach sesja może wrócić do podstaw zamiast kazać „wszystko od zera”.
-
 *Most różnicujący (jeden przykład w warstwach lub podpis):* Ułamki → Procenty.
 
 ---
@@ -134,19 +132,19 @@ Liczby i działania · Geometria płaska
 Nie musicie sami układać planu. Sesja reaguje na wynik i wybiera, co ćwiczyć dalej.
 
 1. **Nie każe zaczynać całego działu od zera**  
-   Skupia się na tym, co blokuje postęp — bez przerabiania wszystkiego po kolei.
+   Skupia się na tym, co blokuje postęp.
 
 2. **Gdy procenty się sypią, może wrócić do ułamków**  
-   Trudności często biorą się z podstaw. Sesja wraca do powiązanego tematu zamiast kazać „wszystko od początku”.
+   Trudności często biorą się z podstaw, więc sesja sięga po powiązany temat.
 
 3. **Potem znów idzie wyżej**  
    Po wzmocnieniu podstaw trudniejszy temat wraca do codziennych ćwiczeń.
 
 *Winieta łuków (plastyczna): Procenty ← sesja może wrócić — Ułamki.*
 
-**Podpis pod łukiem:** Przy trudnościach sesja może wrócić po zależności — zamiast kazać przerabiać cały dział.
+**Podpis pod łukiem:** brak (usunięty 2026-12-06 — powtarzał napis „← sesja może wrócić” i lead sekcji; łuk ukryty przed czytnikami, bo powtarza kroki).
 
-*Fine print przy okazie:* To orientacyjny przykład metody — nie prognoza wyniku egzaminacyjnego. Dobór zadań należy do egzaminy.net, nie do CKE.
+*Fine print przy okazie:* To orientacyjny przykład metody — nie prognoza wyniku egzaminu.
 
 *Nie powielać pełnej mapy łukowej z homepage §03.*
 
@@ -163,12 +161,11 @@ Dla absolwentów 2027 obowiązuje dotychczasowa podstawa (linia 2017, z późnie
 *Link / wskazanie źródła:* Informator CKE — matematyka: https://cke.gov.pl/egzamin-osmoklasisty/informatory/  
 *PDF BIP (tekst Informatora):* https://bip.cke.gov.pl/attachments/download/9817
 
-**Ważne zastrzeżenia**
+**Co warto wiedzieć**
 
-- Zakres przygotowania = podstawa programowa + materiały egzaminacyjne CKE.  
 - Dobór zadań i algorytm adaptacyjny = egzaminy.net — bez certyfikatu, zatwierdzenia ani „pieczątki” CKE.  
 - Wskaźniki przygotowania są orientacyjne — nie są prognozą wyniku na egzaminie CKE.  
-- Relacje zależności na okazach marketingowych są ilustracyjne, dopóki nie zostaną zweryfikowane z danymi aplikacji.
+- Przykład z procentami i ułamkami pokazuje zasadę działania — nie opisuje konkretnego ucznia.
 
 ---
 
