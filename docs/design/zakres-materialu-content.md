@@ -32,7 +32,7 @@ Przechowuje draft copy podstrony zaufania merytorycznego: oficjalny zakres (pods
 
 # Zakres jak w oficjalnych dokumentach — nie jak w losowym zbiorze kart.
 
-Przygotowanie opieramy o podstawę programową oraz Informator CKE o egzaminie z matematyki.
+Przygotowanie opieramy na podstawie programowej oraz Informatorze CKE o egzaminie z matematyki.
 
 *Meta (drobna):* Dobór zadań i dopasowanie do dziecka opracowujemy w egzaminy.net. *(Pełne zastrzeżenie o CKE tylko w sekcji 05; do potwierdzenia prawnego.)*
 
@@ -154,7 +154,7 @@ Nie musicie sami układać planu. Sesja reaguje na wynik i wybiera, co ćwiczyć
 
 # Skąd bierzemy zakres
 
-Opieramy się o **podstawę programową** obowiązującą kohortę egzaminu 2027 oraz o **Informator CKE** o egzaminie ósmoklasisty z matematyki (od roku szkolnego 2024/2025).
+Opieramy się na dwóch oficjalnych dokumentach, które obowiązują rocznik egzaminu 2027. *(Na stronie dokumenty jako lista: Podstawa programowa — linia 2017 z późniejszymi zmianami; Informator CKE · matematyka — od roku szkolnego 2024/2025, z linkami.)*
 
 Dla absolwentów 2027 obowiązuje dotychczasowa podstawa (linia 2017, z późniejszymi zmianami) — nie nowa struktura Reforma26.
 

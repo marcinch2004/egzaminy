@@ -26,7 +26,7 @@
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
   /* Prototype header chrome; bump +0.01 per commit (0.8 → 0.81 …; 8.50 → 9.0). Quote required for content:. */
-  --proto-ver: "1.04";
+  --proto-ver: "1.05";
 
   /* ——— Layout & type scale ——— */
   --m: clamp(20px, 2.8vw, 40px);
@@ -323,6 +323,8 @@ ol.list { list-style: decimal; }
   content: ""; position: absolute; right: 9px; top: 11.5px; width: 7px; height: 7px;
   border-top: 1.5px solid var(--paper); border-right: 1.5px solid var(--paper); transform: rotate(45deg);
 }
+/* --down: a jump to a section further down the same page (arrow right = another page) */
+.arrow-link--down .arrow-link__icon { transform: rotate(90deg); }
 .arrow-link:hover { color: var(--cobalt-deep); }
 .arrow-link:hover .arrow-link__icon {
   background: var(--cobalt-deep); border-color: var(--cobalt-deep);
@@ -427,26 +429,26 @@ ol.list { list-style: decimal; }
 
 .hero .idx { padding-top: 40px; }
 /* The hero label names the subject and the exam year for the whole page (critique F26). */
-.hero .idx__label { color: var(--ink); font-size: .8125rem; }
-.hero .idx__label > span { white-space: nowrap; }
+.hero .idx__label, .zm-hero .idx__label { color: var(--ink); font-size: .8125rem; }
+.hero .idx__label > span, .zm-hero .idx__label > span { white-space: nowrap; }
 /* Phone: the one-line label is wider than the screen and pans the page sideways (critique F1). */
 @media (max-width: 699px) {
-  .hero .idx__label { min-width: 0; }
-  .hero .idx__label > span { display: block; }
-  .hero .idx__label .idx__sep { display: none; }
-  .hero .idx__label > span + span { margin-top: 4px; }
+  .hero .idx__label, .zm-hero .idx__label { min-width: 0; }
+  .hero .idx__label > span, .zm-hero .idx__label > span { display: block; }
+  .hero .idx__label .idx__sep, .zm-hero .idx__label .idx__sep { display: none; }
+  .hero .idx__label > span + span, .zm-hero .idx__label > span + span { margin-top: 4px; }
 }
 @media (min-width: 1100px) {
-  .hero .idx__label > span { display: block; }
-  .hero .idx__label .idx__sep { display: none; }
-  .hero .idx__label > span + span { margin-top: 4px; }
+  .hero .idx__label > span, .zm-hero .idx__label > span { display: block; }
+  .hero .idx__label .idx__sep, .zm-hero .idx__label .idx__sep { display: none; }
+  .hero .idx__label > span + span, .zm-hero .idx__label > span + span { margin-top: 4px; }
   /* Desktop: the exam name wraps inside the index column instead of crossing the margin rule (critique F2). */
-  .hero .idx__label { max-width: none; }
-  .hero .idx__label > span { white-space: normal; }
+  .hero .idx__label, .zm-hero .idx__label { max-width: none; }
+  .hero .idx__label > span, .zm-hero .idx__label > span { white-space: normal; }
 }
 /* Narrow desktop: one step smaller so the label stays at three lines in the narrow index column. */
 @media (min-width: 1100px) and (max-width: 1279px) {
-  .hero .idx__label { font-size: .75rem; letter-spacing: .04em; }
+  .hero .idx__label, .zm-hero .idx__label { font-size: .75rem; letter-spacing: .04em; }
 }
 .hero__copy { padding-block: 8px 56px; }
 .h1__a, .h1__b { display: block; }

@@ -88,13 +88,14 @@ Newest first.
 ### 2026-12-06 — [Ticket] `/zakres-materialu/`: jedna nazwa materiału i spójny przykład
 
 - `Status:` proposed
+- `Progress:` 2026-12-06 — cztery obszary usunięte (decyzja: propozycja A, zastąpione zdaniem pod leadem 02). Fakty sprawdzone w PDF Informatora (BIP `/attachments/download/9817`, „od roku szkolnego 2024/2025”, CKE 2025; link działa 06.12): w klasach VII–VIII dział XII to „Wprowadzenie do kombinatoryki i rachunku prawdopodobieństwa”, XIII „Odczytywanie danych i elementy statystyki opisowej” — wiersz XII–XIII „Dane, statystyka, elementy losowości” pomija kombinatorykę; propozycja: „Kombinatoryka, prawdopodobieństwo i statystyka” (do akceptacji). Zostaje: nazwy w przykładzie, Ułamki w przykładzie, dopisek IV–VI w leadzie 02.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Ten sam materiał ma na stronie kilka różnych nazw, a przykład w sekcji 05 ma dziurę: sesja wraca do ułamków, których diagnoza nie pokazała.
 - `DirectObservation:` Krytyka 2026-12-06: F3 — spis działów (`:78-88`), cztery obszary (`:92-109`), warstwy (`:130-155`) i przykład („Liczby i działania”, „Geometria płaska”, „Twierdzenie Pitagorasa”, `:228-236`) nazywają materiał inaczej; F4 — półpełny symbol Ułamków znaczy w systemie „Warto utrwalić”, a podpis brzmi „podstawa”; F26 — lead 02 (`:76`) mówi tylko o klasach VII–VIII, a sekcja 03 o fundamencie IV–VI; F25 — wiersz XII–XIII pomija kombinatorykę (plik badawczy: XII „Wprowadzenie do kombinatoryki i rachunku prawdopodobieństwa”), link do załącznika BIP `/attachments/download/9817` może się zdezaktualizować.
 - `NextAction:` W przykładzie grupa „Warto utrwalić” z „Ułamkami” (`data-state="mid"`), podpis łuku „warto utrwalić”; wiersze przykładu z nazwami ze spisu działów; cztery obszary jako nagłówki grup nad spisem albo usunięte (draft oznacza je „opcjonalnie”); lead 02 uzupełniony o IV–VI. Sprawdzić fakty: nazwa XII–XIII i link BIP (`/research`, `research/cke-math-skill-taxonomy-for-map.md`).
 - `Effort:` M
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes — los czterech obszarów (grupy czy usunąć) i akceptacja tekstów
+- `OwnerDecisionNeeded:` yes — nazwy w przykładzie (ze spisu czy z aplikacji), Ułamki w przykładzie, dopisek IV–VI, nazwa wiersza XII–XIII
 - `RecommendationState:` explore
 - `NoExperimentBecause:` spójność i poprawność faktów; nie wymaga testu
 - `LabelsUsed:` DirectObservation | ResearchFinding | OpenQuestion
@@ -102,13 +103,14 @@ Newest first.
 ### 2026-12-06 — [Ticket] `/zakres-materialu/`: żargon i język wewnętrzny
 
 - `Status:` proposed
+- `Progress:` 2026-12-06 — „opieramy o” → „opieramy na” (hero i Źródła); zdanie o niezweryfikowanych „okazach marketingowych” zastąpione w tickecie o powtórzeniach. Zostaje: H1, „Wzór redakcyjny”, „Reforma26” (sprawdzić przepis przejściowy), rozwinięcie CKE.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Część tekstu jest zrozumiała dla zespołu, a nie dla rodzica. Niektóre zdania brzmią, jakby produkt jeszcze nie działał.
 - `DirectObservation:` Krytyka 2026-12-06: F10 — H1 „nie jak w losowym zbiorze kart” (karty = fiszki? karty pracy?) i przytyk do nienazwanej konkurencji; F11 — „Wzór redakcyjny” (`:89`), „Reforma26” i „linia 2017” (`:327`), „okazach marketingowych … dopóki nie zostaną zweryfikowane z danymi aplikacji” (`:343`), skrót CKE nigdzie nierozwinięty; F12 — „opieramy o” (`:55`, `:326`) zamiast „opieramy na”.
 - `NextAction:` Propozycje: H1 „Zakres jak w oficjalnych dokumentach — nie przypadkowy zbiór zadań.”; „Nasze zestawienie na podstawie dokumentów CKE — nie oficjalny dokument.”; „Nowa podstawa programowa (reforma od 2026 r.) nie obejmuje egzaminu 2027 — dziecko zdaje według dotychczasowej.” (sprawdzić z przepisem przejściowym); zdanie o niezweryfikowanych przykładach przenieść do wewnętrznej listy albo: „Przykłady powiązań między tematami na tej stronie są poglądowe.”; „Centralnej Komisji Egzaminacyjnej (CKE)” raz w hero; „opieramy na”. Do akceptacji.
 - `Effort:` S
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes — akceptacja tekstów; czy zdanie o weryfikacji zostaje publiczne
+- `OwnerDecisionNeeded:` yes — akceptacja tekstów (H1, „Wzór redakcyjny”, zdanie o Reforma26, rozwinięcie CKE)
 - `RecommendationState:` explore
 - `NoExperimentBecause:` jakość języka; ocenić w rundzie z rodzicami
 - `LabelsUsed:` DirectObservation | Opinion
@@ -116,6 +118,7 @@ Newest first.
 ### 2026-12-06 — [Ticket] `/zakres-materialu/`: ścieżka rodzica i spójność z resztą serwisu
 
 - `Status:` proposed
+- `Progress:` 2026-12-06 — zrobione: drugi napis marki usunięty, sekcja końcowa z treścią, „Wróć do strony głównej” → `../`, etykieta hero w dwóch blokach jak na homepage, skok „Jak z tego korzysta sesja” ze strzałką w dół (`.arrow-link--down` w `styles.css`), stopka wspólna (`site-footer.js`, z `aria-current`). Zostaje: kolejność sekcji / przycisk pod sekcją 04, nazwa przycisku w nagłówku `/o-nas/`.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Najmocniejsza odpowiedź na pytanie rodzica („co gdy utknie w procentach?”) leży w sekcji 05, pod trzema sekcjami spisów. Na telefonie przycisk diagnozy jest na górze i dopiero po ok. 7000 px. Nawigacja i nazwy różnią się od sąsiednich stron.
 - `DirectObservation:` Krytyka 2026-12-06: F15 — nawigacja w nagłówku pomija `#wymagania` i ma wewnętrzne „Warstwy”; stopka bez „O nas” i bez `aria-current`; F16 — „Wróć do strony głównej” prowadzi do `../#jak-to-dziala`, a skok w hero używa strzałki w prawo zamiast w dół; F27 — przycisk w nagłówku „Rozpocznij bezpłatną diagnozę”, na `/o-nas/` „Rozpocznij diagnozę”; F19 — drugi napis „egzaminy.net” 8 px pod logo; F21 — etykieta w hero łamie się z „· EGZAMIN” na początku linii (ten sam problem co F1/F2 na homepage); F20 — pusta prawa połowa hero na desktopie; F28 — goła sekcja końcowa.
@@ -123,7 +126,7 @@ Newest first.
 - `NextAction:` (1) Rozważyć kolejność: hero → 05 → 02–04 → 06 → CTA, albo przycisk diagnozy pod 05; (2) nawigacja: Zakres · Wymagania · Metoda · Źródła; stopka jak na `/o-nas/` z `aria-current`; (3) „Zobacz, jak działa egzaminy.net” albo link do `../`; strzałka w dół dla skoków na stronie; (4) jedna nazwa przycisku: „Rozpocznij bezpłatną diagnozę” (K2, także na `/o-nas/`); (5) usunąć drugi napis marki; (6) etykieta hero jako dwa bloki jak na homepage; (7) cichy element wizualny w prawej połowie hero i w finale.
 - `Effort:` M
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes — czy przestawiamy kolejność sekcji
+- `OwnerDecisionNeeded:` yes — kolejność sekcji albo przycisk pod sekcją 04; nazwa przycisku na `/o-nas/`
 - `RecommendationState:` explore
 - `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
 - `LabelsUsed:` DirectObservation | Hypothesis
