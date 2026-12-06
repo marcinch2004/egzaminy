@@ -58,35 +58,49 @@ import {
     hints.forEach((li, i) => li.setAttribute("data-n", `Podpowiedź ${i + 1}`));
     let shown = 0;
 
+    // Like the rest of the prototype, this ignores prefers-reduced-motion while motion is
+    // being reviewed. Before launch set taskReduce from the media query (LAUNCH-CHECKLIST.md).
+    const taskReduce = false;
+
     form.addEventListener("change", () => {
       aside.classList.add("is-touched");
-      aside.classList.remove("is-bob", "is-sweep");
+      aside.classList.remove("is-nudge", "is-sweep");
       msg.textContent = "";
     });
 
-    // One-off sweep A→D the first time the card is mostly in view.
+    // A→D sweep: on first view and when "Sprawdź" is pressed with nothing picked.
     let swept = false;
     function sweep() {
+      if (taskReduce) return;
       aside.classList.remove("is-sweep");
       void aside.offsetWidth; // restart the animation if it is already set
       aside.classList.add("is-sweep");
       clearTimeout(sweep.t);
       sweep.t = setTimeout(() => aside.classList.remove("is-sweep"), 2700); // last option: 1.35s delay + 1.2s
     }
-    if ("IntersectionObserver" in window) {
+    // One sequence the first time all four options are on screen: the bubble
+    // pops in and bobs, then the options light up A→D once. Without
+    // IntersectionObserver or with reduced motion the bubble is simply visible.
+    if ("IntersectionObserver" in window && !taskReduce) {
+      aside.classList.add("js-nudge"); // bubble hidden until the sequence starts
+      const target = options[options.length - 1];
+      // Desktop: card already in first viewport — wait for parent to settle.
+      // Narrow: user just scrolled to the options — shorter delay.
+      const settleMs = window.matchMedia("(max-width: 1099px)").matches ? 400 : 1500;
       const io = new IntersectionObserver((entries) => {
-        if (swept || !entries.some((e) => e.isIntersecting)) return;
+        if (swept || !entries.some((e) => e.intersectionRatio >= 0.9)) return;
         swept = true;
         io.disconnect();
-        // Wait 1.5 s so a parent has settled on the card, then the bubble bobs while the
-        // options light up A→D once. Motion ends ~5 s after the card appears (WCAG 2.2.2).
+        // Motion ends ~3.5 s after it starts (WCAG 2.2.2: under 5 s).
         setTimeout(() => {
           if (aside.classList.contains("is-touched")) return;
-          aside.classList.add("is-bob");
-          sweep();
-        }, 1500);
-      }, { threshold: 0.6 });
-      io.observe(form);
+          aside.classList.add("is-nudge");
+          setTimeout(() => {
+            if (!aside.classList.contains("is-touched")) sweep();
+          }, 350);
+        }, settleMs);
+      }, { threshold: 0.9 });
+      io.observe(target);
     }
 
     hintBtn.addEventListener("click", () => {

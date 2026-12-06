@@ -256,3 +256,43 @@ See `research/o-nas-about-page-practices.md`.
 - `EvidenceType:` ResearchFinding
 - `VerificationNotes:` Also meet-user-needs and clear-language pages under same guidance hub; primary for section/job count vs homepage overlap.
 
+
+## Hero task nudge — motion visibility (2026-12-06)
+
+Decision context: make the "Spróbuj — kliknij odpowiedź" cue in the hero task more visible; whether to slide the whole panel in.
+
+### NN/g — The Role of Animation and Motion in UX
+- `URL:` https://www.nngroup.com/articles/animation-purpose-ux/
+- `PublisherOrOwner:` Nielsen Norman Group
+- `ResearchDate:` 2026-12-06
+- `Area:` UX
+- `KeyClaimsUsed:` Motion in peripheral vision draws attention; many simultaneous animations weaken each one.
+- `EvidenceType:` ResearchFinding
+- `VerificationNotes:` Seen via search excerpts; full article not re-read.
+
+### NN/g — Animation for Attention and Comprehension / Distracting animations
+- `URL:` https://www.nngroup.com/articles/animation-usability/ ; https://www.nngroup.com/videos/distracting-animations/
+- `PublisherOrOwner:` Nielsen Norman Group
+- `ResearchDate:` 2026-12-06
+- `Area:` UX
+- `KeyClaimsUsed:` Use animation with a light touch; moving elements can distract from the primary goal.
+- `EvidenceType:` ResearchFinding
+- `VerificationNotes:` Search excerpts.
+
+### NN/g — Scroll animations
+- `URL:` https://www.nngroup.com/articles/scroll-animations/
+- `PublisherOrOwner:` Nielsen Norman Group
+- `ResearchDate:` 2026-12-06
+- `Area:` UX
+- `KeyClaimsUsed:` Use scroll-triggered animation for secondary content, not main content, and only once. Basis for not sliding the task panel in.
+- `EvidenceType:` ResearchFinding
+- `VerificationNotes:` Search excerpts.
+
+### LCP and opacity-hidden elements
+- `URL:` https://debugbear.com/blog/opacity-animation-poor-lcp ; https://shopify.dev/docs/storefronts/themes/best-practices/performance/dont-hide-lcp-image-behind-animations ; https://web.dev/articles/css-web-vitals
+- `PublisherOrOwner:` DebugBear; Shopify; Google (web.dev)
+- `ResearchDate:` 2026-12-06
+- `Area:` other (performance)
+- `KeyClaimsUsed:` Chrome does not count `opacity: 0` paints toward LCP; JS-gated reveals of first-viewport content delay LCP. web.dev: avoid layout-triggering animations.
+- `EvidenceType:` ResearchFinding
+- `VerificationNotes:` The opacity claim comes from DebugBear/Shopify, not from web.dev itself.
