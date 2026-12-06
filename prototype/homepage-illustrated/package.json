@@ -1,10 +1,12 @@
 {
-    "name": "homepage-illustrated",
-    "private": true,
-    "scripts": {
-      "watch": "live-server --watch=*.html,*.css,*.js"
-    },
-    "devDependencies": {
-      "live-server": "^1.2.2"
-    }
+  "name": "homepage-illustrated",
+  "private": true,
+  "scripts": {
+    "watch": "live-server --watch=*.html,*.css,*.js",
+    "footer": "node site-footer.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
   }
+}

@@ -378,8 +378,12 @@ papier.
   1100 px) i `btn--small` z CTA diagnozy (od 700 px). Na mobile jest tylko
   marka. Hover podkreśla link. Bieżąca strona ma dolną linię
   (`aria-current="page"`).
-- **Footer** (`site-footer.js`, wspólny dla wszystkich stron): marka, kotwice
-  sekcji, linki podstron zaufania i linki prawne. Grotesk 500 .9375rem.
+- **Footer** (wspólny dla wszystkich stron): marka, kotwice sekcji, linki
+  podstron zaufania i linki prawne. Grotesk 500 .9375rem. Jedno źródło to
+  `site-footer.mjs`. Skrypt wpisuje statyczny HTML do każdej strony
+  (`npm run footer`), więc stopka działa bez JavaScriptu. Test
+  `site-footer.test.mjs` sprawdza, czy żadna strona nie ma nieaktualnej
+  stopki.
 - **Znak marki:** otwarty łuk ¾ okręgu w kolorze tekstu z kobaltowym punktem
   w środku. Wordmark to „egzaminy” w wadze 800 i „.net” w `ink-2`.
   Favicona (`favicon.svg`) to ten sam znak na papierowym kwadracie z
