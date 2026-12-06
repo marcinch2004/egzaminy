@@ -1,6 +1,6 @@
 # Treść homepage
 
-> **Status:** zatwierdzone przez właściciela · 2026-12-05
+> **Status:** zatwierdzone przez właściciela · 2026-12-05 · zmiany K1–K10 zatwierdzone 2026-12-06 (`docs/design/homepage-copy-proposals.md`)
 
 ## Cel dokumentu
 
@@ -16,7 +16,7 @@ Przechowuje zatwierdzoną treść strony głównej, nagłówki, CTA i kolejnoś�
 
 **Matematyka · Egzamin ósmoklasisty 2027**
 
-# Sprawdź, co Twoje dziecko już umie. Pokażemy, co warto ćwiczyć dalej.
+# Sprawdź, co Twoje dziecko już umie. Pokażemy, co warto ćwiczyć dalej
 
 Zacznijcie od bezpłatnej diagnozy, która pokaże orientacyjny poziom przygotowania do egzaminu ósmoklasisty z matematyki. Potem możecie wypróbować zadania dopasowane do potrzeb ucznia i zobaczyć, jak działa nasza metoda nauki.
 
@@ -50,13 +50,13 @@ Dziecko rozwiązuje bezpłatną diagnozę, bez zakładania konta. Zobaczycie ori
 
 ### 2. Dziecko uczy się na swoim poziomie
 
-Krótkie sesje, zadania dobrane do umiejętności i podpowiedzi, kiedy pojawią się trudności. Po założeniu konta rodzica możesz wypróbować jedną sesję zadań — bezpłatnie.
+Krótkie sesje, zadania dobrane do umiejętności i podpowiedzi, kiedy pojawią się trudności. Po założeniu konta rodzica dziecko może przejść jedną bezpłatną sesję próbną.
 
 ### 3. Ty widzisz postępy
 
 Dziecko wraca do trudniejszych zagadnień i rozwiązuje kolejne sprawdziany. Porównujesz wyniki i widzisz, co już opanowało.
 
-**BUTTON: [Wypróbuj bezpłatną diagnozę]**
+**BUTTON: [Rozpocznij bezpłatną diagnozę]**
 
 ---
 
@@ -64,7 +64,7 @@ Dziecko wraca do trudniejszych zagadnień i rozwiązuje kolejne sprawdziany. Por
 
 ### 03. Mapa umiejętności
 
-# Nie zgaduj, co trzeba powtórzyć. Zobacz to na mapie.
+# Nie zgaduj, co trzeba powtórzyć. Zobacz to na mapie
 
 Diagnoza daje pierwszy, orientacyjny obraz przygotowania do egzaminu. To punkt startowy, od którego możesz obserwować postępy w nauce.
 
@@ -86,7 +86,7 @@ Od liczb i procentów po równania i geometrię. Zamiast przerabiać wszystko od
 
 ### 04. Dla rodzica i ucznia
 
-# Dziecko ćwiczy samodzielnie. Ty widzisz, jak mu idzie.
+# Dziecko ćwiczy samodzielnie. Ty widzisz, jak mu idzie
 
 *(dwa boksy z wyjaśnieniem)*
 
@@ -108,7 +108,7 @@ Widzisz, nad czym dziecko pracuje i gdzie potrzebuje wsparcia.
 
 **Masz wgląd w postępy**
 
-Możesz sprawdzić, nad czym dziecko pracuje i co udało mu się poprawić.
+Widzisz, czy dziecko ćwiczy regularnie i jak zmienia się jego przygotowanie w czasie.
 
 ---
 
@@ -134,9 +134,9 @@ Po założeniu konta rodzica:
 
 - Zachowanie wyniku diagnozy
 - Link dostępu dla dziecka
-- Jedna bezpłatna jednodniowa sesja nauki
+- Jedna bezpłatna sesja próbna dla dziecka
 
-**BUTTON: [Rozpocznij diagnozę za darmo]**
+**BUTTON: [Rozpocznij bezpłatną diagnozę]**
 
 ### PREMIUM — wkrótce
 
@@ -149,7 +149,7 @@ Po założeniu konta rodzica:
 - Sprawdziany i obserwowanie postępów
 - Dostęp do nauki w okresie przygotowań do egzaminu 2027
 
-*Przygotowujemy uruchomienie sprzedaży. Już teraz możesz bezpłatnie sprawdzić, jak działa [egzaminy.net](http://egzaminy.net).*
+*Przygotowujemy uruchomienie sprzedaży. Planujemy jednorazową opłatę za dostęp do dnia egzaminu — bez subskrypcji i automatycznego odnawiania. Już teraz możesz bezpłatnie sprawdzić, jak działa [egzaminy.net](http://egzaminy.net).*
 
 ---
 
@@ -157,7 +157,7 @@ Po założeniu konta rodzica:
 
 ### 06. Dlaczego [egzaminy.net](http://egzaminy.net)?
 
-# Stworzyliśmy aplikację, której sami potrzebowaliśmy jako rodzice.
+# Stworzyliśmy aplikację, której sami potrzebowaliśmy jako rodzice
 
 Wiemy, jak wyglądają przygotowania do egzaminu ósmoklasisty. Powtórki, sprawdziany, korepetycje i pytanie: czy dziecko naprawdę jest gotowe?
 
@@ -171,7 +171,7 @@ Nie wystarczy pokazać poprawną odpowiedź. Pokazujemy również, na czym poleg
 
 Krótkie sesje i powroty do trudniejszych zadań pomagają utrwalać wiedzę bez wielogodzinnych powtórek.
 
-**Gotowość to ocena przygotowania do egzaminu**
+**Wynik pokazuje kierunek, nie prognozę**
 
 Diagnoza jest punktem startowym, a postępy pokazują kierunek nauki. Nie zastępują jednak rzeczywistego wyniku egzaminacyjnego.
 
@@ -185,7 +185,7 @@ Diagnoza jest punktem startowym, a postępy pokazują kierunek nauki. Nie zastę
 
 ### Czy diagnoza jest darmowa i bez rejestracji?
 
-Tak. Możesz rozpocząć i ukończyć diagnozę bez zakładania konta oraz zobaczyć swój wynik.
+Tak. Dziecko może rozpocząć i ukończyć diagnozę bez zakładania konta, a wynik zobaczycie od razu.
 
 ### Co oznacza procent przygotowania do egzaminu?
 
@@ -199,13 +199,17 @@ Konto pozwoli zachować wynik diagnozy i udostępnić dziecku link do bezpłatne
 
 Nie. Konto zakłada rodzic, a dziecko otrzymuje od niego link dostępu.
 
+### Co dzieje się z wynikiem i danymi dziecka?
+
+Diagnoza nie wymaga konta ani adresu e-mail dziecka. Bez konta wynik zostaje tylko w przeglądarce i znika po jej zamknięciu. Żeby go zachować, załóż konto rodzica — dziecko dostanie wtedy od Ciebie link dostępu. Szczegóły opisujemy w polityce prywatności.
+
 ### Czy można wypróbować naukę za darmo?
 
-Tak. Po założeniu konta rodzica dziecko może przejść jedną bezpłatną jednodniową sesję i zobaczyć, jak działają zadania, podpowiedzi i wyjaśnienia.
+Tak. Po założeniu konta rodzica dziecko może przejść jedną bezpłatną sesję próbną i zobaczyć, jak działają zadania, podpowiedzi i wyjaśnienia.
 
 ### Kiedy będzie dostępna wersja Premium?
 
-Przygotowujemy uruchomienie płatnego dostępu. W międzyczasie możesz skorzystać z bezpłatnej diagnozy i sesji próbnej.
+Przygotowujemy uruchomienie płatnego dostępu. Planujemy jednorazową opłatę za dostęp do dnia egzaminu — bez subskrypcji i automatycznego odnawiania. W międzyczasie możesz skorzystać z bezpłatnej diagnozy i sesji próbnej.
 
 ---
 
@@ -215,8 +219,8 @@ Przygotowujemy uruchomienie płatnego dostępu. W międzyczasie możesz skorzyst
 
 # Zacznij od diagnozy. Resztę zaplanujemy krok po kroku
 
-Sprawdź orientacyjny poziom przygotowania Twojego dziecka do egzaminu ósmoklasisty z matematyki. Pierwszy krok zajmie około kwadransa.
+Sprawdź orientacyjny poziom przygotowania Twojego dziecka do egzaminu ósmoklasisty z matematyki. Diagnozę rozwiązuje dziecko — zajmie mu to około kwadransa.
 
 **BUTTON: [Rozpocznij bezpłatną diagnozę]**
 
-*Bez konta. Bez płatności. Wynik po zakończeniu diagnozy.*
+*Bez rejestracji · Bez opłat · Wynik od razu po diagnozie*

@@ -9,6 +9,24 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-06 — Animacje tarczy w finale (0 → 88) i pierścienia wyniku zostają
+
+- **Decision:** Końcowa tarcza (sekcja 08) zostaje w wersji animowanej: punkt na 0, potem łuk i liczba rosną do 88. Opis w `design-direction.md` §8 („pusty okrąg, jeszcze bez wartości”) był nieaktualny i został poprawiony do stanu prototypu.
+- **Context:** Krytyka `/impeccable` (F2) uznała liczbę 88 za możliwą obietnicę wyniku i etap 1 zastąpił animację pustym okręgiem. Właściciel ocenił, że wcześniejsza animacja była dobra.
+- **Consequences:** Przywrócona animacja z wersji 0.93. Zostaje przesunięcie okręgu w prawo przy ≥ 1100 px, żeby podziałka nie dotykała nagłówka. F2 zamknięte decyzją właściciela. Tak samo przywrócono animację pierścienia i pasków w okazie „Wynik diagnozy” (sekcja 02): rysuje się od 0 przy każdym wejściu w widok; zmiana F4 (wartości na stałe w HTML, animacja tylko raz) wycofana.
+
+### 2026-12-06 — Premium: jednorazowa opłata za dostęp do dnia egzaminu
+
+- **Decision:** Premium to jednorazowy zakup dostępu ważnego do dnia egzaminu ósmoklasisty w wybranym roku, bez subskrypcji i automatycznego odnawiania. Homepage zapowiada ten model bez podawania ceny.
+- **Context:** Krytyka homepage (koszt to pierwsza obawa rodzica) i propozycja K9. Dostęp „rok od zakupu” nie pasuje do terminu egzaminu.
+- **Consequences:** Treść K9 w `homepage-content.md` i na stronie. Otwarte: oferta dla 7. klasy (ticket w `docs/product/backlog.md`). Cena 199 zł nadal tylko wewnętrzna.
+
+### 2026-12-06 — Treść strony głównej można zmieniać po akceptacji propozycji
+
+- **Decision:** Zatwierdzoną treść homepage (`docs/design/homepage-content.md`) wolno zmieniać, jeśli zmiana pomaga konwersji, marketingowi lub spójności przekazu. Agent najpierw przedstawia propozycję (obecny tekst → nowy tekst → uzasadnienie), a wprowadza ją dopiero po akceptacji właściciela.
+- **Context:** Krytyka `/impeccable critique` z 2026-12-06 wskazała niespójności i braki w treści (nazwy CTA i sesji, obietnice o wyniku, kto rozwiązuje diagnozę).
+- **Consequences:** Propozycje zbiera `docs/design/homepage-copy-proposals.md`. Po akceptacji zmieniamy razem `homepage-content.md` i `prototype/homepage-illustrated/`. Nadal obowiązują ograniczenia faktów: bez ceny Premium, bez prognoz wyniku CKE (`design-direction.md` §12).
+
 ### 2026-12-05 — Strona główna mówi do rodzica
 
 - **Decision:** Strona główna zwraca się do rodzica w całości, także w krokach „Jak to działa?”, bo to rodzic decyduje o zakupie i o korzystaniu z aplikacji. Uczeń występuje w trzeciej osobie („dziecko”, „uczeń”).

@@ -24,17 +24,47 @@ Rule: when `Status` is `completed`, `deferred` or `rejected`, `OwnerDecisionNeed
 
 Newest first.
 
-### 2026-12-05 — [Ticket] Homepage layout review with the „impeccable” skill
+### 2026-12-06 — [Ticket] Wynik diagnozy bez konta znika po zamknięciu przeglądarki
 
 - `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Bez konta wynik diagnozy jest trzymany tylko w sesji przeglądarki. Rodzic, który nie założy konta od razu (np. rozwiązuje z dzieckiem wieczorem, a decyduje następnego dnia), traci wynik i musi zaczynać od nowa.
+- `DirectObservation:` Właściciel 2026-12-06: dane diagnozy bez konta żyją tylko w sesji przeglądarki.
+- `Hypothesis:` Jasna informacja o utracie wyniku i lekka opcja zachowania go (e-mail) zwiększą liczbę rodziców, którzy wrócą i założą konto.
+- `NextAction:` Propozycja dla aplikacji, do decyzji: (1) na ekranie wyniku komunikat „Wynik zniknie po zamknięciu przeglądarki”; (2) akcja główna „Załóż konto rodzica — zachowasz wynik i dostaniesz sesję próbną”, akcja druga „Wyślij wynik na mój e-mail” (podsumowanie + link do założenia konta z przypiętym wynikiem, ważny np. 14 dni); (3) opcjonalnie wynik w `localStorage` przez np. 7 dni. Wariant (2) wymaga zgody przy polu e-mail i opisu w polityce prywatności (wiadomość usługowa, por. decyzja 2026-11-15). Po wdrożeniu e-maila zaktualizować FAQ homepage (wersja docelowa w `docs/design/homepage-copy-proposals.md`, K8).
+- `Effort:` M
+- `Confidence:` medium
+- `OwnerDecisionNeeded:` yes — czy wprowadzamy wysyłkę wyniku e-mailem i/lub dłuższe przechowywanie w przeglądarce
+- `RecommendationState:` explore
+- `NoExperimentBecause:` decyzja zakresu aplikacji; skuteczność zmierzyć po wdrożeniu (odsetek wyników zachowanych przez konto lub e-mail)
+- `LabelsUsed:` DirectObservation | Hypothesis
+
+### 2026-12-06 — [Ticket] Model dostępu Premium: do dnia egzaminu, a co z 7. klasą?
+
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Premium to jednorazowa opłata. Dostęp „na rok od zakupu” rozjeżdża się z celem (egzamin w maju 8. klasy): kupujący w styczniu płaci za miesiące po egzaminie, kupujący w czerwcu 7. klasy traci dostęp tuż przed egzaminem.
+- `Decision:` 2026-12-06 — właściciel zatwierdził model „dostęp do dnia egzaminu w wybranym roku” (`docs/product/decisions.md`); homepage zapowiada „jednorazową opłatę za dostęp do dnia egzaminu — bez subskrypcji i automatycznego odnawiania”.
+- `NextAction:` Zdecydować ofertę dla 7. klasy: (a) „dostęp do egzaminu 2028” obejmujący 7. i 8. klasę za wyższą cenę albo (b) dostęp roczny z tańszym przedłużeniem na 8. klasę. Sprawdzić, czy aplikacja ma treści na zakres 7. klasy. Cena pozostaje niepubliczna.
+- `Effort:` S
+- `Confidence:` medium
+- `OwnerDecisionNeeded:` yes — oferta dla siódmoklasistów (a/b) i jej cena
+- `RecommendationState:` explore
+- `NoExperimentBecause:` decyzja biznesowa; można ją później sprawdzić w rozmowach z rodzicami 7. klasy
+- `LabelsUsed:` DirectObservation | Hypothesis | OpenQuestion
+
+### 2026-12-05 — [Ticket] Homepage layout review with the „impeccable” skill
+
+- `Status:` completed
 - `Audience:` both
 - `ProblemOrOpportunity:` Owner wants a layout improvement proposal for the illustrated homepage, run through the „impeccable” design skill. On 2026-12-05 that skill was not installed (not in repo `.claude/skills`, `~/.claude/skills` or plugins), so the review was postponed.
 - `Hypothesis:` A structured layout pass (hierarchy, grid and spacing rhythm, mobile, generic-looking sections) against `docs/design/design-direction.md` will surface concrete, prioritized fixes.
 - `NextAction:` Install the „impeccable” skill, then run it on `prototype/homepage-illustrated/` and return a prioritized list of proposals. Proposals only: no code changes and no edits to approved copy without owner approval. Fallback if the skill stays unavailable: the same review done manually.
 - `Effort:` M
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes — install the skill, or approve the manual review instead
-- `RecommendationState:` explore
+- `OwnerDecisionNeeded:` no
+- `Decision:` 2026-12-06 — skill zainstalowany; `/impeccable critique` wykonany (25/36, 31 ustaleń; raport w `.impeccable/critique/`). Plan etapów i zmiany treści K1–K10 uzgodnione z właścicielem; etap 1 (zgodność ze specyfikacją + K1–K10) wprowadzony. Dalsze etapy: nowe ilustracje, poprawki po Rundzie 1, lista przed publikacją.
+- `RecommendationState:` prioritize
 - `NoExperimentBecause:` review produces proposals only; any change it leads to gets its own ticket and test
 - `LabelsUsed:` DirectObservation | Hypothesis
 

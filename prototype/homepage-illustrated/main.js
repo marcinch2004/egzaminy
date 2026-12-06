@@ -137,6 +137,11 @@ import {
       check.disabled = true;
       hintBtn.disabled = true;
       explain.focus({ preventScroll: true });
+      // On narrow screens the explanation can open below the fold: bring it into view.
+      const box = explain.getBoundingClientRect();
+      if (box.top > window.innerHeight - 80) {
+        explain.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+      }
     });
 
     reset.addEventListener("click", () => {

@@ -1,0 +1,87 @@
+# Propozycje zmian treści — strona główna
+
+> **Status:** propozycje do akceptacji · 2026-12-06
+> **Źródło:** krytyka `/impeccable critique` z 2026-12-06 (`.impeccable/critique/`), numery F w nawiasach.
+> **Zasada:** zmiany treści są dozwolone, jeśli pomagają konwersji, marketingowi lub spójności przekazu — ale wchodzą dopiero po akceptacji właściciela (`docs/product/decisions.md`, 2026-12-06). Po akceptacji zmieniamy jednocześnie `homepage-content.md` i `prototype/homepage-illustrated/`.
+> **Fakty** pochodzą z `docs/product/product-context.md` (numer sekcji przy propozycji). Nie dodajemy ceny Premium (§10, design-direction §12).
+
+Akceptacja: wpisz przy numerze **tak**, **nie** albo własną wersję.
+
+**Stan 2026-12-06:** K1–K10 zaakceptowane i wprowadzone (w `homepage-content.md` i na stronie). K4 w wersji „jedna sesja próbna”, K8 w wersji na dziś, K9 z modelem „do dnia egzaminu”. **K10 rozstrzygnięte odwrotnie niż propozycja:** właściciel wybrał nagłówki **bez kropki na końcu** — usunięto końcowe kropki z H1 i nagłówków 03, 04, 06; 05 i 08 bez zmian.
+
+---
+
+## K1. Most od zadania w hero do diagnozy (F1) — konwersja
+
+- **Gdzie:** blok wyjaśnienia po sprawdzeniu odpowiedzi w zadaniu demo (mikrocopy spoza `homepage-content.md`).
+- **Teraz:** blok kończy się przyciskiem „Spróbuj ponownie”.
+- **Propozycja:** pod wyjaśnieniem dodać linię i link:
+  > Tak działają zadania w egzaminy.net. Zacznij od sprawdzenia, co dziecko już umie.
+  > **[Rozpocznij bezpłatną diagnozę →]**
+- **Dlaczego:** zadanie to najmocniejszy moment strony; dziś zaangażowanie kończy się ślepą uliczką.
+
+## K2. Jedna nazwa przycisku diagnozy (F21) — spójność, konwersja
+
+- **Teraz:** „Rozpocznij bezpłatną diagnozę” (01, 08) · „Wypróbuj bezpłatną diagnozę” (02) · „Rozpocznij diagnozę za darmo” (05).
+- **Propozycja:** wszędzie **„Rozpocznij bezpłatną diagnozę”**.
+- **Dlaczego:** jedna akcja = jedna nazwa; rodzic rozpoznaje ten sam krok w każdym miejscu.
+
+## K3. Jedna obietnica o wyniku (F6) — spójność
+
+- **Teraz:** hero „Bez rejestracji · Około 15 minut · Wynik od razu”; finał „Bez konta. Bez płatności. Wynik po zakończeniu diagnozy.”
+- **Propozycja:**
+  - hero: bez zmian,
+  - finał: **„Bez rejestracji · Bez opłat · Wynik od razu po diagnozie”**.
+- **Dlaczego:** dwie różne obietnice o tym samym momencie. Fakt: „wynik jest dostępny od razu po ukończeniu” (§10).
+
+## K4. Jedna nazwa darmowej sesji (F5) — spójność
+
+- **Teraz:** „jedną sesję zadań” (02) · „jedna bezpłatna jednodniowa sesja nauki” (05) · „bezpłatnej sesji próbnej” (FAQ 3) · „jedną bezpłatną jednodniową sesję” (FAQ 5) · „sesji próbnej” (FAQ 6).
+- **Propozycja (zaakceptowana):** wszędzie **„jedna bezpłatna sesja próbna”** (w aplikacji jedna sesja = jeden dzień, więc „jednodniowa” nic nie dodaje):
+  - 02, krok 2: „Po założeniu konta rodzica dziecko może przejść jedną bezpłatną sesję próbną.”
+  - 05, Free: „Jedna bezpłatna sesja próbna dla dziecka”
+  - FAQ 3: „…udostępnić dziecku link do bezpłatnej sesji próbnej.” (bez zmian)
+  - FAQ 5: „Tak. Po założeniu konta rodzica dziecko może przejść jedną bezpłatną sesję próbną i zobaczyć, jak działają zadania, podpowiedzi i wyjaśnienia.”
+- **Dlaczego:** pięć nazw jednej rzeczy; „jednodniowa” brzmi niejasno przy krótkiej sesji.
+
+## K5. Kto rozwiązuje diagnozę (F12, F15) — konwersja, zapobieganie błędom
+
+- **FAQ 1, teraz:** „Tak. Możesz rozpocząć i ukończyć diagnozę bez zakładania konta oraz zobaczyć swój wynik.”
+- **Propozycja:** „Tak. Dziecko może rozpocząć i ukończyć diagnozę bez zakładania konta, a wynik zobaczycie od razu.”
+- **08, lead, teraz:** „…Pierwszy krok zajmie około kwadransa.”
+- **Propozycja:** „Sprawdź orientacyjny poziom przygotowania Twojego dziecka do egzaminu ósmoklasisty z matematyki. Diagnozę rozwiązuje dziecko — zajmie mu to około kwadransa.”
+- **Dlaczego:** „swój wynik” sugeruje, że test robi rodzic; rodzic klikający w pracy może zacząć diagnozę za dziecko. Fakt: „Uczeń wykonuje diagnozę” (§10).
+
+## K6. Druga korzyść dla rodzica (F17) — marketing
+
+- **04, „Masz wgląd w postępy”, teraz:** „Możesz sprawdzić, nad czym dziecko pracuje i co udało mu się poprawić.” (prawie to samo co punkt wyżej)
+- **Propozycja:** „Widzisz, czy dziecko ćwiczy regularnie i jak zmienia się jego przygotowanie w czasie.”
+- **Dlaczego:** jedyna sekcja wprost dla kupującego daje dziś jeden powód zamiast dwóch. Fakt: rodzic widzi, czy dziecko wykonało sesję, i zmiany przygotowania w czasie (§9).
+
+## K7. Uczciwość wyniku — czytelny nagłówek (F13) — spójność
+
+- **06, teraz:** „Gotowość to ocena przygotowania do egzaminu” (słowo „Gotowość” nie pada nigdzie indziej).
+- **Propozycja:** **„Wynik pokazuje kierunek, nie prognozę”** (treść pod spodem bez zmian).
+
+## K8. Dane dziecka — nowe pytanie w FAQ (F19) — zaufanie
+
+- **Fakt (właściciel, 2026-12-06):** bez konta wynik diagnozy żyje tylko w sesji przeglądarki; po jej zamknięciu przepada.
+- **Propozycja, wersja na dziś** (zgodna z obecnym działaniem aplikacji) — nowe pytanie po „Czy dziecko potrzebuje własnego adresu e-mail?”:
+  > **Co dzieje się z wynikiem i danymi dziecka?**
+  > Diagnoza nie wymaga konta ani adresu e-mail dziecka. Bez konta wynik zostaje tylko w przeglądarce i znika po jej zamknięciu. Żeby go zachować, załóż konto rodzica — dziecko dostanie wtedy od Ciebie link dostępu. Szczegóły opisujemy w [polityce prywatności](/polityka-prywatnosci/).
+- **Wersja docelowa** (jeśli aplikacja doda wysyłkę wyniku e-mailem): drugie zdanie → „Bez konta wynik zostaje w przeglądarce — możesz też wysłać go na swój e-mail albo założyć konto rodzica, żeby go zachować.”
+- **Zależność:** polityka prywatności (wersja robocza) musi opisać przechowywanie wyniku i ewentualny e-mail bez konta.
+
+## K9. Premium bez ceny, ale z modelem płatności (F3) — konwersja
+
+- **05, notka Premium, teraz:** „Przygotowujemy uruchomienie sprzedaży. Już teraz możesz bezpłatnie sprawdzić, jak działa egzaminy.net.”
+- **Propozycja:** „Przygotowujemy uruchomienie sprzedaży. Planujemy jednorazową opłatę za dostęp do dnia egzaminu — bez subskrypcji i automatycznego odnawiania. Już teraz możesz bezpłatnie sprawdzić, jak działa egzaminy.net.”
+- **FAQ 6:** dopisać to samo zdanie o jednorazowej opłacie.
+- **Zależność:** brzmienie „do dnia egzaminu” zakłada model dostępu powiązany z rokiem egzaminu (propozycja w rozmowie 2026-12-06). Przy innym modelu zostaje sama część „jednorazowa opłata, bez subskrypcji”.
+- **Dlaczego:** koszt to pierwsza obawa rodzica; „bez subskrypcji” odpowiada na nią bez podawania ceny. Fakt: „jednorazowy zakup dostępu, a nie subskrypcja” (§10).
+
+## K10. Kropki w nagłówkach (F22) — spójność
+
+- **05:** „Zacznij za darmo. O dalszej nauce zdecydujesz później**.**”
+- **08:** „Zacznij od diagnozy. Resztę zaplanujemy krok po kroku**.**”
+- **Dlaczego:** pozostałe nagłówki z dwóch zdań kończą się kropką.
