@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>egzaminy.net — prototyp strony głównej · wariant konwersja</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<header class="top">
+  <div class="wrap grid">
+    <a class="brand" href="./" aria-label="egzaminy.net — strona główna">
+      <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M14 3 A11 11 0 1 1 3 14" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <circle cx="14" cy="14" r="3.6" fill="var(--cobalt)"/>
+      </svg>
+      <span>egzaminy<span class="brand__tld">.net</span><span class="top__ver" aria-hidden="true"></span></span>
+    </a>
+    <nav class="top__nav" aria-label="Sekcje strony">
+      <a href="#jak-to-dziala">Jak to działa?</a>
+      <a href="#mapa">Mapa umiejętności</a>
+      <a href="#free-premium">Free i Premium</a>
+      <a href="#pytania">Najczęstsze pytania</a>
+    </nav>
+    <a class="btn btn--small top__cta" href="diagnoza/">Rozpocznij bezpłatną diagnozę</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 01 · Hero -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap grid ruled">
+    <div class="idx">
+      <span class="idx__num">01</span>
+      <p class="idx__label"><span>Matematyka</span><span class="idx__sep"> · </span><span>Egzamin ósmoklasisty 2027</span></p>
+      <span class="g g--point" aria-hidden="true"></span>
+    </div>
+
+    <div class="hero__copy">
+      <h1 id="hero-title" class="h1">
+        <span class="h1__a">Sprawdź, co Twoje dziecko już umie.</span>
+        <span class="h1__b">Pokażemy, co warto ćwiczyć dalej</span>
+      </h1>
+      <p class="lead hero__lead">Zacznij od bezpłatnej diagnozy, która pokaże orientacyjny poziom przygotowania dziecka do egzaminu ósmoklasisty z matematyki. Potem dziecko może wypróbować zadania dopasowane do swoich potrzeb, a Ty zobaczysz, jak działa nasza metoda nauki.</p>
+      <div class="cta">
+        <a class="btn" href="diagnoza/">Rozpocznij bezpłatną diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
+        <p class="cta__note">Bez rejestracji · Około 15 minut · Wynik od razu</p>
+      </div>
+      <p class="hero__peek"><a class="arrow-link arrow-link--down" href="#wynik">Zobacz przykładowy wynik diagnozy<span class="arrow-link__icon" aria-hidden="true"></span></a></p>
+    </div>
+
+    <aside class="task" aria-labelledby="task-title">
+      <h2 id="task-title" class="task__title">Sprawdź, jak pomagamy zrozumieć błędy</h2>
+
+      <form class="task__card" id="task" novalidate>
+        <div class="task__meta">
+          <span>Rozwiąż przykładowe zadanie</span>
+          <span class="task__topic">Procenty</span>
+        </div>
+
+        <fieldset class="task__q">
+          <legend>Cena roweru wzrosła z 800&nbsp;zł do 1000&nbsp;zł. O&nbsp;ile procent wzrosła cena?</legend>
+          <div class="nudge" aria-hidden="true"><svg class="nudge__arrow" viewBox="0 0 30 34" width="32" height="36"><path d="M26 5C13 5 7 14 8 30M8 30l-4.5-7M8 30l6-5.5"/></svg><span class="nudge__text">Spróbuj — kliknij odpowiedź</span></div>
+          <label class="opt" data-key="A"><input type="radio" name="ans" value="A"><span class="opt__key">A</span><span class="opt__val">20%</span><span class="opt__flag"></span></label>
+          <label class="opt" data-key="B"><input type="radio" name="ans" value="B"><span class="opt__key">B</span><span class="opt__val">25%</span><span class="opt__flag"></span></label>
+          <label class="opt" data-key="C"><input type="radio" name="ans" value="C"><span class="opt__key">C</span><span class="opt__val">80%</span><span class="opt__flag"></span></label>
+          <label class="opt" data-key="D"><input type="radio" name="ans" value="D"><span class="opt__key">D</span><span class="opt__val">200%</span><span class="opt__flag"></span></label>
+        </fieldset>
+
+        <ol class="hints" id="hints" aria-live="polite">
+          <li hidden>Najpierw policz, o ile złotych wzrosła cena.</li>
+          <li hidden>Procent podwyżki liczymy względem ceny sprzed zmiany, czyli 800&nbsp;zł.</li>
+          <li hidden>Cena wzrosła o 200&nbsp;zł. Jaką częścią 800&nbsp;zł jest 200&nbsp;zł?</li>
+        </ol>
+
+        <div class="task__actions">
+          <button class="btn btn--ink" type="submit" id="task-check">Sprawdź odpowiedź</button>
+          <button class="link-btn" type="button" id="task-hint" aria-controls="hints">Podpowiedź <span id="hint-count">1/3</span></button>
+        </div>
+        <p class="task__msg" id="task-msg" role="status"></p>
+
+        <div class="explain" id="explain" hidden tabindex="-1">
+          <h3 class="explain__title" id="explain-title"></h3>
+          <p class="explain__text" id="explain-text"></p>
+          <figure class="bar" aria-label="800 zł podzielone na cztery części po 200 zł; wzrost o 200 zł to jedna czwarta, czyli 25%">
+            <div class="bar__row" aria-hidden="true">
+              <span class="bar__seg"></span><span class="bar__seg"></span><span class="bar__seg"></span><span class="bar__seg"></span><span class="bar__seg bar__seg--plus"></span>
+            </div>
+            <div class="bar__legend" aria-hidden="true">
+              <span class="bar__base">800&nbsp;zł</span>
+              <span class="bar__plus">+200&nbsp;zł = 25%</span>
+            </div>
+          </figure>
+          <button class="link-btn" type="button" id="task-reset">Spróbuj ponownie</button>
+          <div class="explain__next">
+            <p>Tak działają zadania w egzaminy.net. Zacznij od sprawdzenia, co dziecko już umie.</p>
+            <a class="arrow-link" href="diagnoza/">Rozpocznij bezpłatną diagnozę<span class="arrow-link__icon" aria-hidden="true"></span></a>
+          </div>
+        </div>
+      </form>
+    </aside>
+  </div>
+</section>
+
+<!-- 02 · Jak to działa? -->
+<section class="sec how" id="jak-to-dziala" aria-labelledby="how-title">
+  <div class="wrap grid ruled">
+    <div class="idx">
+      <span class="idx__num">02</span>
+      <p class="idx__label">Jak to działa?</p>
+      <span class="g g--line" aria-hidden="true"></span>
+    </div>
+
+    <div class="how__head">
+      <div class="how__copy">
+        <h2 id="how-title" class="h2 how__title">Plan na egzamin ósmoklasisty — krok po kroku</h2>
+        <p class="lead how__intro">Od pierwszej diagnozy do ostatnich powtórek. Uczeń wie, co powinien ćwiczyć, a rodzic może obserwować jego postępy.</p>
+      </div>
+      <figure class="how__art" aria-label="Ilustracja: uczeń siedzi i planuje; obok rosnące słupki planu.">
+        <div class="how__plan-scene">
+          <div class="how__plan" aria-hidden="true">
+            <span class="how__plan-bar how__plan-bar--1"></span>
+            <span class="how__plan-bar how__plan-bar--2"></span>
+            <span class="how__plan-bar how__plan-bar--3"></span>
+            <span class="how__plan-star" aria-hidden="true"></span>
+          </div>
+          <img
+            class="how__art-img"
+            src="illustrations/animated/student-sitting-floor.svg"
+            loading="lazy"
+            width="672"
+            height="852"
+            alt=""
+            decoding="async"
+          >
+        </div>
+      </figure>
+    </div>
+
+    <div class="how__process">
+      <ol class="steps">
+        <li class="step step--1">
+          <div class="station station--point" aria-hidden="true"></div>
+          <h3 class="step__title"><span class="step__num">1.</span> Sprawdź, co dziecko już umie</h3>
+          <p>Dziecko rozwiązuje bezpłatną diagnozę, bez zakładania konta. Zobaczysz orientacyjny poziom przygotowania i tematy, które warto powtórzyć.</p>
+        </li>
+        <li class="step step--2">
+          <div class="station station--ticks" aria-hidden="true">
+            <svg class="station__loop" viewBox="0 0 64 30"><path d="M60 4 A28 22 0 0 1 4 4" fill="none"/><path class="station__arrow" d="M4 4 l7 -1 M4 4 l2 7" fill="none"/></svg>
+          </div>
+          <h3 class="step__title"><span class="step__num">2.</span> Dziecko uczy się na swoim poziomie</h3>
+          <p>Krótkie sesje, zadania dobrane do umiejętności i podpowiedzi, kiedy pojawią się trudności. Po założeniu konta rodzica dziecko może przejść jedną bezpłatną sesję próbną.</p>
+        </li>
+        <li class="step step--3">
+          <div class="station station--ring" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" class="station__track"/><path d="M24 6 A18 18 0 1 1 6 24" class="station__arc"/></svg>
+          </div>
+          <h3 class="step__title"><span class="step__num">3.</span> Ty widzisz postępy</h3>
+          <p>Dziecko wraca do trudniejszych zagadnień i rozwiązuje kolejne sprawdziany. Porównujesz wyniki i widzisz, co już opanowało.</p>
+        </li>
+      </ol>
+    </div>
+
+    <figure class="result" id="wynik" aria-labelledby="result-cap">
+      <figcaption class="result__head">
+        <span id="result-cap" class="label">Wynik diagnozy</span>
+        <span class="tag">Przykład — dane demonstracyjne</span>
+      </figcaption>
+
+      <div class="result__score">
+        <div class="ring" data-value="55">
+          <svg class="ring__svg" viewBox="0 0 320 320" aria-hidden="true">
+            <g class="ring__ticks"></g>
+            <circle class="ring__track" cx="160" cy="160" r="128"/>
+            <circle class="ring__arc" cx="160" cy="160" r="128" pathLength="100"/>
+            <circle class="ring__end" cx="160" cy="32" r="7"/>
+          </svg>
+          <p class="ring__value"><span class="ring__num"></span><span class="ring__label">orientacyjny poziom przygotowania</span></p>
+        </div>
+        <div class="result__read">
+          <p class="result__verdict">Dobry punkt startowy</p>
+          <p class="result__text">Część zagadnień idzie już dobrze. Poniżej widać, co warto utrwalić, a&nbsp;co powtórzyć.</p>
+          <p class="result__fine">To orientacyjny wskaźnik, nie prognoza wyniku egzaminacyjnego.</p>
+        </div>
+      </div>
+
+      <div class="result__areas">
+        <section class="group" aria-label="Dobrze poszło">
+          <h3 class="group__title"><span class="glyph glyph--good" aria-hidden="true"></span>Dobrze poszło</h3>
+          <ul class="areas">
+            <li style="--v:82" data-state="good"><span>Liczby i działania</span><i></i><b></b></li>
+            <li style="--v:74" data-state="good"><span>Wyrażenia algebraiczne</span><i></i><b></b></li>
+            <li style="--v:71" data-state="good"><span>Geometria płaska</span><i></i><b></b></li>
+          </ul>
+        </section>
+        <section class="group" aria-label="Warto utrwalić">
+          <h3 class="group__title"><span class="glyph glyph--mid" aria-hidden="true"></span>Warto utrwalić</h3>
+          <ul class="areas">
+            <li style="--v:58" data-state="mid"><span>Ułamki</span><i></i><b></b></li>
+            <li style="--v:55" data-state="mid"><span>Potęgi i pierwiastki</span><i></i><b></b></li>
+            <li style="--v:52" data-state="mid"><span>Równania</span><i></i><b></b></li>
+          </ul>
+        </section>
+        <section class="group" aria-label="Warto powtórzyć">
+          <h3 class="group__title"><span class="glyph glyph--rep" aria-hidden="true"></span>Warto powtórzyć</h3>
+          <ul class="areas">
+            <li style="--v:38" data-state="rep"><span>Procenty</span><i></i><b></b></li>
+            <li style="--v:34" data-state="rep"><span>Twierdzenie Pitagorasa</span><i></i><b></b></li>
+            <li style="--v:31" data-state="rep"><span>Bryły</span><i></i><b></b></li>
+          </ul>
+        </section>
+      </div>
+    </figure>
+
+    <div class="how__cta">
+      <a class="btn" href="diagnoza/">Rozpocznij bezpłatną diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · Dla rodzica i ucznia -->
+<section class="sec duo" id="rodzic-uczen" aria-labelledby="duo-title">
+  <div class="wrap grid ruled">
+    <div class="idx">
+      <span class="idx__num">03</span>
+      <p class="idx__label">Dla rodzica i ucznia</p>
+      <span class="g g--pair" aria-hidden="true"></span>
+    </div>
+
+    <h2 id="duo-title" class="h2 duo__title">
+      <span class="duo__h-a">Dziecko ćwiczy samodzielnie.</span>
+      <span class="duo__h-b">Ty widzisz, jak mu idzie</span>
+    </h2>
+
+    <div class="duo__col duo__col--student">
+      <h3 class="label duo__who">Dla ucznia</h3>
+      <svg class="duo__fig" viewBox="0 0 240 72" aria-hidden="true">
+        <line x1="0" y1="71" x2="240" y2="71" class="fig-rule"/>
+        <rect x="0"   y="50" width="64" height="21" class="fig-step fig-step--1"/>
+        <rect x="80"  y="30" width="64" height="41" class="fig-step fig-step--2"/>
+        <rect x="160" y="6"  width="64" height="65" class="fig-step fig-step--3"/>
+        <text x="10"  y="65" class="fig-num">1</text>
+        <text x="90"  y="65" class="fig-num">2</text>
+        <text x="170" y="65" class="fig-num fig-num--on">3</text>
+      </svg>
+      <dl class="points">
+        <div><dt>Kilka minut ćwiczeń</dt><dd>Krótkie sesje łatwiej włączyć w codzienny plan nauki.</dd></div>
+        <div><dt>Podpowiedź zamiast gotowej odpowiedzi</dt><dd>Kiedy zadanie sprawia trudność, aplikacja pomaga zrozumieć rozwiązanie.</dd></div>
+      </dl>
+    </div>
+
+    <div class="duo__col duo__col--parent">
+      <h3 class="label duo__who">Dla rodzica</h3>
+      <svg class="duo__fig" viewBox="0 0 240 72" aria-hidden="true">
+        <polyline points="8,52 40,48 72,50 104,40 136,36 168,30 200,22 232,16" class="fig-trend"/>
+        <circle cx="232" cy="16" r="4" class="fig-dot"/>
+        <g class="fig-days">
+          <circle cx="8"   cy="66" r="4.5"/><circle cx="40"  cy="66" r="4.5"/><circle cx="72"  cy="66" r="4.5" class="off"/><circle cx="104" cy="66" r="4.5"/>
+          <circle cx="136" cy="66" r="4.5"/><circle cx="168" cy="66" r="4.5" class="off"/><circle cx="200" cy="66" r="4.5"/><circle cx="232" cy="66" r="4.5"/>
+        </g>
+      </svg>
+      <dl class="points">
+        <div><dt>Wiesz, co wymaga uwagi</dt><dd>Widzisz, nad czym dziecko pracuje i gdzie potrzebuje wsparcia.</dd></div>
+        <div><dt>Masz wgląd w postępy</dt><dd>Widzisz, czy dziecko ćwiczy regularnie i jak zmienia się jego przygotowanie w czasie.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · Mapa umiejętności -->
+<section class="sec map" id="mapa" aria-labelledby="map-title">
+  <div class="wrap grid">
+    <div class="idx">
+      <span class="idx__num">04</span>
+      <p class="idx__label">Mapa umiejętności</p>
+      <span class="g g--arc" aria-hidden="true"></span>
+    </div>
+
+    <h2 id="map-title" class="h2 map__title">Nie zgaduj, co trzeba powtórzyć. Zobacz to na mapie</h2>
+    <p class="lead map__intro">Diagnoza daje pierwszy, orientacyjny obraz przygotowania do egzaminu. To punkt startowy, od którego możesz obserwować postępy w nauce.</p>
+
+    <ul class="legend">
+      <li><span class="glyph glyph--good" aria-hidden="true"></span><p><strong>Dobrze poszło</strong> — zadania, z którymi uczeń radzi sobie dobrze.</p></li>
+      <li><span class="glyph glyph--mid" aria-hidden="true"></span><p><strong>Warto utrwalić</strong> — zagadnienia, które warto jeszcze poćwiczyć.</p></li>
+      <li><span class="glyph glyph--rep" aria-hidden="true"></span><p><strong>Warto powtórzyć</strong> — obszary wymagające więcej uwagi.</p></li>
+    </ul>
+  </div>
+
+  <figure class="map__figure">
+    <div class="wrap map__figmeta">
+      <span class="tag tag--dark">Przykład — dane demonstracyjne</span>
+    </div>
+    <div class="map__canvas" id="skill-map"></div>
+    <ul class="sr-only" id="skill-map-list"></ul>
+  </figure>
+
+  <div class="wrap grid">
+    <p class="map__outro">Od liczb i procentów po równania i geometrię. Zamiast przerabiać wszystko od początku, możesz skupić się na tym, co wymaga pracy.</p>
+    <p class="map__link"><a class="arrow-link" href="zakres-materialu/">Zobacz zakres materiału<span class="arrow-link__icon" aria-hidden="true"></span></a></p>
+  </div>
+</section>
+
+<!-- 05 · Free i Premium -->
+<section class="sec offer" id="free-premium" aria-labelledby="offer-title">
+  <div class="wrap grid ruled">
+    <div class="idx">
+      <span class="idx__num">05</span>
+      <p class="idx__label">Free i Premium</p>
+      <span class="g g--chain" aria-hidden="true"></span>
+    </div>
+
+    <h2 id="offer-title" class="h2 offer__title">Zacznij za darmo. O dalszej nauce zdecydujesz później</h2>
+
+    <article class="plan plan--free" aria-labelledby="free-title">
+      <h3 class="plan__name" id="free-title"><span class="plan__tier">FREE —</span> <span class="plan__big">0 zł</span></h3>
+      <p class="plan__lead">Sprawdź poziom i poznaj aplikację.</p>
+      <div class="chain">
+        <div class="chain__step">
+          <p class="chain__when">Bez zakładania konta:</p>
+          <ul class="ticks">
+            <li>Bezpłatna diagnoza z matematyki</li>
+            <li>Orientacyjny wynik przygotowania do egzaminu</li>
+            <li>Pierwszy obraz mocnych i słabszych obszarów</li>
+          </ul>
+        </div>
+        <div class="chain__step">
+          <p class="chain__when">Po założeniu konta rodzica:</p>
+          <ul class="ticks">
+            <li>Zachowanie wyniku diagnozy</li>
+            <li>Link dostępu dla dziecka</li>
+            <li>Jedna bezpłatna sesja próbna dla dziecka</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cta plan__cta">
+        <a class="btn" href="diagnoza/">Rozpocznij bezpłatną diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
+        <p class="cta__note">Bez rejestracji · Około 15 minut · Wynik od razu</p>
+      </div>
+    </article>
+
+    <article class="plan plan--premium" aria-labelledby="premium-title">
+      <h3 class="plan__name" id="premium-title"><span class="plan__tier">PREMIUM —</span> <span class="plan__big plan__big--soon">wkrótce</span></h3>
+      <p class="plan__lead">Przygotuj się do egzaminu krok po kroku.</p>
+      <ul class="ticks ticks--dashed">
+        <li>Wszystko z wersji Free</li>
+        <li>Regularne sesje zadań dopasowanych do poziomu</li>
+        <li>Powtórki trudniejszych zagadnień</li>
+        <li>Podpowiedzi i wyjaśnienia błędów</li>
+        <li>Sprawdziany i obserwowanie postępów</li>
+        <li>Dostęp do nauki w okresie przygotowań do egzaminu 2027</li>
+      </ul>
+      <p class="plan__note">Przygotowujemy uruchomienie sprzedaży. Planujemy jednorazową opłatę za dostęp do dnia egzaminu, bez subskrypcji i automatycznego odnawiania. Już teraz możesz bezpłatnie sprawdzić, jak działa egzaminy.net.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 06 · Dlaczego egzaminy.net? -->
+<section class="sec why" id="dlaczego" aria-labelledby="why-title">
+  <div class="wrap grid ruled">
+    <div class="idx">
+      <span class="idx__num">06</span>
+      <p class="idx__label">Dlaczego egzaminy.net?</p>
+      <span class="g g--ring" aria-hidden="true"></span>
+    </div>
+
+    <h2 id="why-title" class="h2 h2--xl why__title">Stworzyliśmy aplikację, której sami potrzebowaliśmy jako rodzice</h2>
+    <div class="why__essay">
+      <div class="why__copy">
+        <p class="lead">Wiemy, jak wyglądają przygotowania do egzaminu ósmoklasisty. Powtórki, sprawdziany, korepetycje i pytanie: czy dziecko naprawdę jest gotowe?</p>
+        <p class="lead">Dlatego tworzymy egzaminy.net — narzędzie, które pomaga uporządkować naukę, rozpoznać trudności i ćwiczyć je bez zbędnej presji.</p>
+        <p class="lead">Jesteśmy małym zespołem, który łączy perspektywę rodziców z zainteresowaniem edukacją i technologią.</p>
+      </div>
+      <figure class="why__art" aria-label="Ilustracja: uczennica wspina się po trzech stopniach nauki — od postępu, przez pytania, do celu z flagą.">
+        <img
+          class="why__art-img"
+          src="illustrations/animated/girl-learning-steps-animated.svg"
+            loading="lazy"
+          width="1011"
+          height="720"
+          alt=""
+          decoding="async"
+        >
+      </figure>
+    </div>
+
+    <dl class="principles">
+      <div><dt>Zadania, które pomagają zrozumieć błąd</dt><dd>Nie wystarczy pokazać poprawną odpowiedź. Pokazujemy również, na czym polegała pomyłka i jak można jej uniknąć.</dd></div>
+      <div><dt>Stawiamy na regularną naukę</dt><dd>Krótkie sesje i powroty do trudniejszych zadań pomagają utrwalać wiedzę bez wielogodzinnych powtórek.</dd></div>
+      <div><dt>Wynik pokazuje kierunek, nie prognozę</dt><dd>Diagnoza jest punktem startowym, a postępy pokazują kierunek nauki. Nie zastępują jednak rzeczywistego wyniku egzaminacyjnego.</dd></div>
+    </dl>
+
+    <p class="why__link"><a class="arrow-link" href="o-nas/">Poznaj nas i naszą metodę nauki<span class="arrow-link__icon" aria-hidden="true"></span></a></p>
+  </div>
+</section>
+
+<!-- 07 · Najczęstsze pytania -->
+<section class="sec faq" id="pytania" aria-labelledby="faq-title">
+  <div class="wrap grid ruled">
+    <div class="idx">
+      <span class="idx__num">07</span>
+    </div>
+
+    <h2 id="faq-title" class="h2 faq__title">Najczęstsze pytania</h2>
+
+    <dl class="qa">
+      <div><dt>Czy diagnoza jest darmowa i bez rejestracji?</dt><dd>Tak. Dziecko może rozpocząć i ukończyć diagnozę bez zakładania konta, a wynik zobaczycie od razu.</dd></div>
+      <div><dt>Co oznacza procent przygotowania do egzaminu?</dt><dd>To orientacyjny wskaźnik obliczony na podstawie odpowiedzi w diagnozie. Pokazuje punkt startowy i pomaga zaplanować dalszą naukę. Nie jest prognozą wyniku egzaminacyjnego.</dd></div>
+      <div><dt>Dlaczego warto założyć konto rodzica?</dt><dd>Konto pozwoli zachować wynik diagnozy i udostępnić dziecku link do bezpłatnej sesji próbnej.</dd></div>
+      <div><dt>Czy dziecko potrzebuje własnego adresu e-mail?</dt><dd>Nie. Konto zakłada rodzic, a dziecko otrzymuje od niego link dostępu.</dd></div>
+      <div><dt>Co dzieje się z wynikiem i danymi dziecka?</dt><dd>Diagnoza nie wymaga konta ani adresu e-mail dziecka. Bez konta wynik zostaje tylko w przeglądarce i znika po jej zamknięciu. Żeby go zachować, załóż konto rodzica. Dziecko dostanie wtedy od Ciebie link dostępu. Szczegóły opisujemy w <a href="polityka-prywatnosci/">polityce prywatności</a>.</dd></div>
+      <div><dt>Czy można wypróbować naukę za darmo?</dt><dd>Tak. Po założeniu konta rodzica dziecko może przejść jedną bezpłatną sesję próbną i zobaczyć, jak działają zadania, podpowiedzi i wyjaśnienia.</dd></div>
+      <div><dt>Kiedy będzie dostępna wersja Premium?</dt><dd>Przygotowujemy uruchomienie płatnego dostępu. Planujemy jednorazową opłatę za dostęp do dnia egzaminu, bez subskrypcji i automatycznego odnawiania. W międzyczasie możesz skorzystać z bezpłatnej diagnozy i sesji próbnej.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 08 · Końcowe CTA -->
+<section class="sec final" id="start" aria-labelledby="final-title">
+  <div class="final__visual" aria-hidden="true">
+    <svg class="final__circle" viewBox="0 0 600 600">
+      <g class="final__ticks"></g>
+      <circle cx="300" cy="300" r="250" class="final__track"/>
+      <!-- Start at 12 o'clock, grow clockwise (pathLength dash). -->
+      <g transform="rotate(-90 300 300)">
+        <circle cx="300" cy="300" r="250" class="final__arc" pathLength="100"/>
+      </g>
+      <g class="final__tip" transform="translate(300 50)">
+        <g class="final__tip-bounce">
+          <circle class="final__point" cx="0" cy="0" r="21"/>
+          <text class="final__value" x="0" y="0" text-anchor="middle" dominant-baseline="central">0</text>
+        </g>
+      </g>
+    </svg>
+    <figure class="final__art">
+      <span class="final__star final__star--1" aria-hidden="true"></span>
+      <span class="final__star final__star--2" aria-hidden="true"></span>
+      <span class="final__star final__star--3" aria-hidden="true"></span>
+      <img
+        class="final__art-img"
+        src="illustrations/student-desk-diagnosis.png"
+            loading="lazy"
+        width="824"
+        height="960"
+        alt=""
+        decoding="async"
+      >
+    </figure>
+  </div>
+  <div class="wrap grid ruled">
+    <div class="idx">
+      <span class="idx__num">08</span>
+      <span class="g g--start" aria-hidden="true"></span>
+    </div>
+    <div class="final__copy">
+      <h2 id="final-title" class="h2 h2--xl">Zacznij od diagnozy. Resztę zaplanujemy krok po kroku</h2>
+      <p class="lead">Sprawdź orientacyjny poziom przygotowania Twojego dziecka do egzaminu ósmoklasisty z matematyki. Diagnozę rozwiązuje dziecko. Zajmie mu to około kwadransa.</p>
+      <div class="cta">
+        <a class="btn btn--large" href="diagnoza/">Rozpocznij bezpłatną diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
+        <p class="cta__note">Bez rejestracji · Bez opłat · Wynik od razu po diagnozie</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <a class="btn dock__btn" href="diagnoza/" tabindex="-1">Rozpocznij bezpłatną diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
+  <p class="dock__note">Bez rejestracji · Około 15 minut</p>
+</div>
+
+<footer class="foot" data-site-footer>
+  <div class="wrap grid">
+    <a class="brand" href="#top" aria-label="egzaminy.net — do góry strony">
+      <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M14 3 A11 11 0 1 1 3 14" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <circle cx="14" cy="14" r="3.6" fill="var(--cobalt)"/>
+      </svg>
+      <span>egzaminy<span class="brand__tld">.net</span></span>
+    </a>
+    <nav class="foot__nav" aria-label="Sekcje strony — stopka">
+      <a href="#jak-to-dziala">Jak to działa?</a>
+      <a href="#rodzic-uczen">Dla rodzica i ucznia</a>
+      <a href="#mapa">Mapa umiejętności</a>
+      <a href="#free-premium">Free i Premium</a>
+      <a href="#dlaczego">Dlaczego egzaminy.net?</a>
+      <a href="#pytania">Najczęstsze pytania</a>
+    </nav>
+    <nav class="foot__meta" aria-label="Podstrony i dokumenty">
+      <a href="zakres-materialu/">Zakres materiału</a>
+      <a href="o-nas/">O nas</a>
+      <a href="polityka-prywatnosci/">Polityka prywatności</a>
+      <a href="regulamin/">Regulamin</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

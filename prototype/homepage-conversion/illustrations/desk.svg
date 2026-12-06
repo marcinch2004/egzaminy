@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="400" height="250">
+  <defs>
+    <pattern id="ht" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <circle cx="2.3" cy="2.3" r="1.05" fill="#2B2238"/>
+    </pattern>
+  </defs>
+
+  <!-- floor + shadows -->
+  <path d="M14 234 H 386" fill="none" stroke="#2B2238" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="120" cy="235" rx="104" ry="5" fill="url(#ht)"/>
+  <ellipse cx="320" cy="235" rx="36" ry="4.5" fill="url(#ht)"/>
+
+  <g fill="none" stroke="#2B2238" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- desk -->
+    <path d="M36 146 V 234 M 184 146 V 234"/>
+    <path d="M36 196 H 184" stroke-width="2"/>
+    <path d="M22 138 H 198 V 146 H 22 Z" fill="#FFFCF6"/>
+    <path d="M36 146 H 184 V 160 H 36 Z" fill="url(#ht)" stroke="none" opacity=".55"/>
+
+    <!-- laptop (side view, screen facing the student) -->
+    <path d="M42 133 H 104 V 138 H 42 Z" fill="#2B2238"/>
+    <path d="M45 133 L 31 86 L 37 84 L 51 132 Z" fill="#2B2238"/>
+    <path d="M58 98 l 9 -3 M 61 109 h 10 M 58 120 l 9 3" stroke-width="2"/>
+
+    <!-- notebook + pencil -->
+    <path d="M112 134 L 156 131 L 158 135 L 114 138 Z" fill="#FFFCF6" stroke-width="2"/>
+
+    <!-- stool -->
+    <path d="M200 180 L 194 234 M 234 180 L 240 234"/>
+    <path d="M190 176 H 244 V 182 H 190 Z" fill="#FFFCF6"/>
+
+    <!-- student legs -->
+    <path d="M240 170 C 218 170 194 170 172 172 L 170 190 C 192 190 216 190 240 186 Z" fill="#FFFCF6"/>
+    <path d="M240 170 C 218 170 194 170 172 172 L 170 190 C 192 190 216 190 240 186 Z" fill="url(#ht)" stroke="none" opacity=".6"/>
+    <path d="M170 176 L 166 226 L 180 226 L 186 190 Z" fill="#FFFCF6"/>
+    <path d="M170 176 L 166 226 L 180 226 L 186 190 Z" fill="url(#ht)" stroke="none" opacity=".6"/>
+    <path d="M158 234 C 158 228 162 224 168 224 L 182 225 L 184 234 Z" fill="#2B2238"/>
+
+    <!-- student torso (hoodie) -->
+    <path d="M204 100 C 218 94 238 102 244 116 C 248 140 246 158 242 174 L 206 176 C 198 154 196 122 204 100 Z" fill="#FFFCF6"/>
+    <path d="M206 176 L 242 174 L 245 156 C 234 164 216 164 202 158 Z" fill="url(#ht)" stroke="none" opacity=".6"/>
+    <path d="M208 102 C 214 112 228 114 236 106"/>
+
+    <!-- student arm resting on desk, writing -->
+    <path d="M214 112 C 204 124 196 130 186 133 L 152 131 L 152 139 L 188 141 C 202 138 216 128 224 118" fill="#FFFCF6"/>
+    <path d="M152 131 C 144 130 140 134 141 137 C 142 140 146 141 152 139"/>
+    <path d="M144 132 L 132 122" stroke-width="3"/>
+
+    <!-- student head with headphones, facing the laptop -->
+    <path d="M196 92 L 198 100 M 206 90 L 208 98"/>
+    <circle cx="198" cy="76" r="17" fill="#FFFCF6"/>
+    <path d="M181 72 C 182 60 192 54 202 56 C 212 58 216 66 215 76 C 210 72 206 70 200 70 C 194 69 188 66 185 62 C 184 66 182 69 181 72 Z" fill="#2B2238"/>
+    <path d="M184 66 C 182 46 214 44 216 68" stroke-width="4"/>
+    <ellipse cx="212" cy="78" rx="6" ry="9" fill="#2B2238"/>
+    <path d="M181 79 L 175 84 L 182 86"/>
+    <circle cx="188" cy="77" r="1.6" fill="#2B2238" stroke="none"/>
+    <path d="M185 90 C 188 91 191 90 193 88"/>
+
+    <!-- parent: standing apart, mug in one hand, phone in the other -->
+    <path d="M302 178 L 306 228 L 318 228 L 320 188 L 324 228 L 336 228 L 342 178 Z" fill="#FFFCF6"/>
+    <path d="M302 178 L 306 228 L 318 228 L 320 188 L 324 228 L 336 228 L 342 178 Z" fill="url(#ht)" stroke="none" opacity=".6"/>
+    <path d="M300 234 C 300 229 304 226 310 226 L 318 227 L 318 234 Z M 324 234 L 324 227 L 334 226 C 340 226 346 229 346 234 Z" fill="#2B2238"/>
+
+    <path d="M302 78 C 314 72 330 72 340 80 C 348 108 350 150 346 180 L 298 180 C 294 150 294 108 302 78 Z" fill="#A9C2A0"/>
+    <path d="M298 180 L 346 180 L 348 162 C 332 170 312 170 296 164 Z" fill="url(#ht)" stroke="none" opacity=".55"/>
+    <path d="M323 82 L 320 178"/>
+
+    <!-- arm with mug -->
+    <path d="M304 86 C 296 106 294 124 296 138 L 308 138 C 306 124 308 106 312 94" fill="#A9C2A0"/>
+    <path d="M284 134 H 304 V 152 C 304 157 300 160 296 160 H 292 C 288 160 284 157 284 152 Z" fill="#FFFCF6"/>
+    <path d="M284 139 C 277 139 277 150 284 150"/>
+    <path d="M290 126 c -3 -4 3 -6 0 -10 M 298 126 c -3 -4 3 -6 0 -10" stroke-width="2"/>
+
+    <!-- arm with phone -->
+    <path d="M336 86 C 348 98 350 116 348 128 C 352 122 356 116 360 110 L 352 104 C 348 110 345 114 343 118 C 343 104 340 94 336 88" fill="#A9C2A0"/>
+    <path d="M352 88 L 364 92 L 358 112 L 346 108 Z" fill="#2B2238"/>
+    <path d="M356 96 a 4 4 0 1 1 -2 6" stroke="#F6D77A" stroke-width="1.8"/>
+
+    <!-- parent head, looking down at the phone -->
+    <path d="M314 72 L 314 64 M 326 72 L 326 64"/>
+    <circle cx="320" cy="50" r="16" fill="#FFFCF6"/>
+    <path d="M304 52 C 302 38 312 30 324 32 C 334 34 338 42 336 48 C 328 46 320 44 314 40 C 312 46 308 52 304 58 Z" fill="#2B2238"/>
+    <circle cx="328" cy="53" r="4.4" stroke-width="2"/>
+    <path d="M323 53 L 314 51" stroke-width="2"/>
+    <path d="M336 52 L 341 58 L 336 60"/>
+    <path d="M330 63 C 332 64 334 63 335 62"/>
+  </g>
+</svg>

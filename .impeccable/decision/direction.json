@@ -1,0 +1,41 @@
+{
+  "title": "Wybierz świat wizualny wariantu konwersji",
+  "question": "Losowanie (tryb ograniczony, bez challengerów) przydzieliło Polską Szkołę Plakatu. Zostawić, wziąć alternatywę czy losować ponownie?",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Plakat do egzaminu",
+      "kicker": "THE ROLL",
+      "lineage": "Polska Szkoła Plakatu, lata 50–70 (Tomaszewski, Lenica, Młodożeniec)",
+      "thesis": "Strona jako plakat, który rodzic rozumie w jedno spojrzenie: jedna metafora, odręczny napis, jedna akcja. Ciepło i inteligencja zamiast SaaS-owego chłodu.",
+      "palette": ["#E5452A", "#17140F", "#F7F1E4", "#F0B429"],
+      "materials": ["wycinany papier (cut paper)", "pędzlowy, ręczny liternictwo", "płaska farba sitodruku z lekkim przesunięciem"],
+      "viewport": "Pełne cynobrowe pole. Ogromny ręczny napis „Co Twoje dziecko już umie?”. Wycinankowa głowa ucznia, z której znak zapytania zamienia się w strzałkę „co dalej”. Przykładowe zadanie naklejone jak papierowy pasek, który naprawdę da się rozwiązać. Czarny przycisk-stempel „Rozpocznij bezpłatną diagnozę”.",
+      "risk": "Może czytać się jak plakat teatralny zamiast narzędzia, jeśli części robocze (zadanie, wynik, cennik) nie będą czytelne jak na zwykłej stronie."
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Plansza dydaktyczna",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "szkolne plansze ścienne z PRL (sitodruk, schematy z opisami)",
+      "thesis": "Każda sekcja to plansza, która tłumaczy jeden mechanizm: diagnoza, mapa umiejętności, sesja, panel rodzica.",
+      "palette": ["#EDE6D3", "#1C3F94", "#D8432B", "#E3B23C", "#1B1B1B"],
+      "materials": ["sitodruk na kartonie", "schematy z numerowanymi opisami", "grube kontury"],
+      "viewport": "Duża plansza „Jak egzaminy.net układa naukę” ze schematem diagnoza → mapa → sesja, obok CTA.",
+      "risk": "Najbardziej przewidywalny z moich kierunków; blisko „edytorialnego” wyglądu, od którego odchodzimy."
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "Standard kategorii",
+    "thesis": "Typowa strona platformy edukacyjnej, wykonana bez zarzutu.",
+    "palette": ["#FFFFFF", "#111827", "#2563EB"],
+    "materials": ["czysta siatka", "zrzuty aplikacji"],
+    "viewport": "Nagłówek i przycisk po lewej, zrzut aplikacji po prawej, rząd korzyści poniżej.",
+    "risk": "Właściciel wskazał, że wygląd „korporacyjny / SaaS” byłby chybiony."
+  }
+}

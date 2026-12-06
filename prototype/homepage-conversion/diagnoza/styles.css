@@ -1,0 +1,32 @@
+/* /diagnoza/ — "before you start" bridge (wariant konwersja).
+   Every homepage CTA lands here, so the page keeps the parent moving:
+   who solves it, how long, what happens to the result, what comes next.
+   Built only from homepage-illustrated components (.split, .points, .chain, .ticks, .glyph). */
+
+.dg-start .h1 { margin-bottom: 28px; }
+.dg-start__lead { margin-bottom: 32px; }
+.dg-start__proto {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  max-width: 30rem;
+  font: 500 .9375rem/1.4 var(--sans); color: var(--ink-2);
+}
+.dg-start__proto.is-on { color: var(--ink); }
+.dg-start__label { display: block; margin: 40px 0 6px; }
+.dg-points > div:last-child { border-bottom: 1px solid var(--rule); }
+
+.dg-after__lead { margin-top: 20px; }
+.dg-states { display: grid; gap: 14px; margin-top: 28px; }
+.dg-states li { display: flex; gap: 14px; align-items: baseline; }
+.dg-states .glyph { transform: translateY(1px); }
+.dg-states p { font-size: 1.0625rem; line-height: 1.45; color: var(--ink-2); }
+.dg-states strong { font-family: var(--sans); font-weight: 700; color: var(--ink); }
+.dg-chain { margin-top: 36px; }
+.dg-after__back { margin-top: 36px; }
+
+@media (min-width: 1100px) {
+  .dg-start__label { margin-top: 8px; }
+  .dg-chain { margin-top: 0; }
+}
+
+/* The page itself is the start: no second CTA in the header. */
+.page-diagnoza .top__cta { display: none; }

@@ -1,0 +1,165 @@
+/* /o-nas/ — wariant D (zespół + metoda); copy: docs/design/o-nas-content-d.md */
+
+.onas-draft {
+  margin: 0;
+  padding: .65rem var(--g);
+  font: 500 .8125rem/1.35 var(--sans);
+  color: var(--ink-2);
+  background: var(--raised, #ebe7dc);
+  border-bottom: 1px solid var(--rule);
+  text-align: center;
+}
+
+.onas-draft code {
+  font-size: .78em;
+  color: var(--ink);
+}
+
+.page-onas-d {
+  --sp: clamp(48px, 5.5vw, 88px);
+}
+
+.onas-col {
+  grid-column: 1 / -1;
+  max-width: 40rem;
+}
+
+.onas-col .h1 { margin: 0 0 .85rem; }
+/* stacked: the heading keeps clear of the text it introduces (same gap as /zakres-materialu/) */
+.onas-col .h2 { margin: 0 0 1.5rem; }
+.onas-col .lead { margin: 0 0 .9rem; }
+.onas-col .lead:last-child { margin-bottom: 0; }
+
+.cta__note--honest {
+  max-width: 28rem;
+}
+
+.onas-d-hero__copy {
+  grid-column: 1 / -1;
+  max-width: 38rem;
+}
+
+.onas-d-hero__copy .h1 { margin: 0 0 1rem; }
+.onas-d-hero__copy .lead { margin: 0 0 1rem; }
+.onas-d-hero__copy .lead:last-child { margin-bottom: 0; }
+
+.onas-d-hero__art {
+  margin: 0 0 1.35rem;
+  padding: 0;
+  max-width: 36rem;
+}
+
+.onas-d-hero__art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 28%;
+  background: var(--raised);
+  border: 1px solid var(--rule);
+}
+
+.onas-d-hero__art figcaption,
+.onas-d-method__visual figcaption {
+  margin-top: .65rem;
+  font: 500 .8125rem/1.4 var(--sans);
+  color: var(--ink-2);
+}
+
+.onas-d-team__copy {
+  max-width: 38rem;
+}
+
+.onas-d-team__copy .h2 { margin: 0 0 1.5rem; }
+.onas-d-team__copy .lead { margin: 0 0 .9rem; }
+
+.onas-d-owner-note {
+  margin: 1.25rem 0 0;
+  padding: .85rem 1rem;
+  border-left: 3px solid var(--cobalt);
+  background: var(--raised);
+  font: 500 .9375rem/1.45 var(--sans);
+  color: var(--ink-2);
+  max-width: 36rem;
+}
+
+.onas-d-method__intro {
+  grid-column: 1 / -1;
+  max-width: 40rem;
+}
+
+.onas-d-method__split .h2 { margin: 0 0 1.5rem; }
+.onas-d-method__intro .lead { margin: 0 0 1rem; }
+
+/* the map closes the story: it follows the paragraph that names the method */
+.onas-d-method__visual {
+  margin: 2rem 0 0;
+  padding: 0;
+  max-width: 40rem;
+}
+
+.onas-d-method__map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* first diagnosis action on the page: right where the method has made its case (ticket 2026-12-06) */
+.onas-d-method__next { margin-top: 28px; }
+
+.onas-d-principles {
+  margin-top: 1.5rem;
+  max-width: 42rem;
+}
+
+.onas-d-grow .cta {
+  margin-top: 1.35rem;
+}
+
+.onas-d-grow .onas-d-owner-note {
+  margin-top: .85rem;
+}
+
+@media (min-width: 700px) {
+  .onas-col { grid-column: 3 / 11; }
+
+  .onas-d-hero__copy {
+    grid-column: 3 / 12;
+  }
+
+  .onas-d-team__copy,
+  .onas-d-method__split {
+    grid-column: 3 / 12;
+  }
+}
+
+@media (min-width: 1100px) {
+  .onas-col { grid-column: 3 / 10; }
+  .onas-d-hero__copy { grid-column: 3 / 10; }
+}
+
+/* Desktop split (≥1100px): see .split in ../styles.css. Each half keeps its
+   reading measure; the second half carries the photo, figure, list or action. */
+@media (min-width: 1100px) {
+  .onas-col,
+  .onas-d-hero__copy,
+  .onas-d-team__copy,
+  .onas-d-method__intro { max-width: none; }
+
+  .onas-d-hero__copy .h1 { max-width: 22ch; margin-bottom: 2.5rem; }
+  .onas-d-hero__story { max-width: 38rem; }
+  .onas-d-hero__art { margin: .4rem 0 0; }
+
+  /* body text starts level with the heading's cap line */
+  .onas-d-team__copy .split__body,
+  .onas-d-method__intro,
+  .onas-d-grow .split__body { padding-top: .45rem; }
+
+  .onas-d-principles { margin-top: 0; }
+  .onas-d-principles > div { display: block; padding-block: 22px 24px; }
+  .onas-d-principles > div:first-child { padding-top: 0; border-top: 0; }
+  .onas-d-principles dd { margin-top: 8px; }
+
+  .onas-d-cta__act { align-self: end; }
+}

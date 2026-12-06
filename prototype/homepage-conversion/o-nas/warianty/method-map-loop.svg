@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="mapTitle mapDesc">
+  <title id="mapTitle">Animacja mapy umiejętności</title>
+  <desc id="mapDesc">Gdy wyższy węzeł ma trudność, sygnał wraca do bazy, wzmacnia ją i wraca wyżej.</desc>
+  <style><![CDATA[
+    .label { font-family: "Schibsted Grotesk", system-ui, sans-serif; font-size: 13px; font-weight: 600; fill: #4A4E57; }
+    .label-strong { font-family: "Schibsted Grotesk", system-ui, sans-serif; font-size: 14px; font-weight: 700; fill: #16181D; }
+    .edge { fill: none; stroke: #CDC8BD; stroke-width: 2; stroke-linecap: round; }
+    .edge-pulse { fill: none; stroke: #2B3FD6; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 8 10; animation: dash 2.8s linear infinite; }
+    .node-ink { fill: #16181D; }
+    .node-paper { fill: #F3F0E8; stroke: #16181D; stroke-width: 2; }
+    .node-cobalt { fill: #2B3FD6; }
+    .node-soft { fill: #B7BBE3; }
+    .ring { fill: none; stroke: #2B3FD6; stroke-width: 2; opacity: 0; transform-origin: 400px 250px; animation: ring 2.8s ease-in-out infinite; }
+    .glow { fill: #2B3FD6; opacity: 0; animation: glow 2.8s ease-in-out infinite; }
+    .caption { font-family: "Schibsted Grotesk", system-ui, sans-serif; font-size: 12px; font-weight: 500; fill: #4A4E57; }
+    .phase { font-family: "Schibsted Grotesk", system-ui, sans-serif; font-size: 12px; font-weight: 700; fill: #2B3FD6; letter-spacing: 0.04em; text-transform: uppercase; }
+    @keyframes dash { to { stroke-dashoffset: -36; } }
+    @keyframes ring {
+      0%, 18% { opacity: 0; transform: scale(0.7); }
+      28%, 42% { opacity: 1; transform: scale(1.15); }
+      55%, 100% { opacity: 0; transform: scale(1.35); }
+    }
+    @keyframes glow {
+      0%, 45% { opacity: 0; }
+      55%, 70% { opacity: 0.35; }
+      85%, 100% { opacity: 0; }
+    }
+    .base-boost { transform-origin: 160px 250px; animation: boost 2.8s ease-in-out infinite; }
+    @keyframes boost {
+      0%, 48% { transform: scale(1); }
+      58%, 72% { transform: scale(1.12); }
+      82%, 100% { transform: scale(1); }
+    }
+    .phase-text { animation: phaseSwap 2.8s ease-in-out infinite; }
+    .phase-text-2 { animation: phaseSwap2 2.8s ease-in-out infinite; }
+    .phase-text-3 { animation: phaseSwap3 2.8s ease-in-out infinite; }
+    @keyframes phaseSwap { 0%, 24% { opacity: 1; } 28%, 100% { opacity: 0; } }
+    @keyframes phaseSwap2 { 0%, 28% { opacity: 0; } 35%, 72% { opacity: 1; } 80%, 100% { opacity: 0; } }
+    @keyframes phaseSwap3 { 0%, 72% { opacity: 0; } 80%, 95% { opacity: 1; } 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .edge-pulse, .ring, .glow, .base-boost, .phase-text, .phase-text-2, .phase-text-3 { animation: none !important; }
+      .edge-pulse { stroke-dasharray: none; }
+      .ring { opacity: 0.5; }
+      .glow { opacity: 0.2; }
+      .phase-text { opacity: 1; }
+      .phase-text-2, .phase-text-3 { opacity: 0; }
+    }
+  ]]></style>
+  <rect x="8" y="8" width="624" height="344" fill="#FBFAF6" stroke="#CDC8BD" stroke-width="1"/>
+  <path class="edge" d="M160 250 L280 170"/>
+  <path class="edge" d="M280 170 L400 250"/>
+  <path class="edge" d="M280 170 L280 90"/>
+  <path class="edge-pulse" d="M400 250 L280 170 L160 250"/>
+  <g class="base-boost">
+    <circle class="glow" cx="160" cy="250" r="28"/>
+    <circle class="node-soft" cx="160" cy="250" r="18"/>
+    <circle class="node-ink" cx="160" cy="250" r="7"/>
+  </g>
+  <text class="label" x="160" y="290" text-anchor="middle">Baza</text>
+  <circle class="node-paper" cx="280" cy="170" r="18"/>
+  <circle class="node-cobalt" cx="280" cy="170" r="7"/>
+  <text class="label" x="280" y="210" text-anchor="middle">Powiązanie</text>
+  <circle class="ring" cx="400" cy="250" r="26"/>
+  <circle class="node-paper" cx="400" cy="250" r="18"/>
+  <circle class="node-ink" cx="400" cy="250" r="7"/>
+  <text class="label" x="400" y="290" text-anchor="middle">Trudniejsze</text>
+  <circle cx="280" cy="90" r="22" fill="none" stroke="#2B3FD6" stroke-width="2"/>
+  <circle class="node-cobalt" cx="280" cy="90" r="7"/>
+  <text class="label-strong" x="280" y="58" text-anchor="middle">Sesja dziś</text>
+  <text class="phase phase-text" x="32" y="40">1. Potknięcie wyżej</text>
+  <text class="phase phase-text-2" x="32" y="40">2. Wróć do bazy</text>
+  <text class="phase phase-text-3" x="32" y="40">3. Wróć wyżej pewniej</text>
+  <text class="caption" x="32" y="330">Punkt = umiejętność · Linia = zależność · Okrąg = cykl nauki</text>
+</svg>
