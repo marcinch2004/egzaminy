@@ -56,14 +56,15 @@ Newest first.
 
 ### 2026-12-06 — [Ticket] `/zakres-materialu/`: warstwy szkoły do góry nogami
 
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-06 — zrobione (wariant: połączenie sekcji 03 i 04, decyzja właściciela): warstwy od góry Egzamin → Rozszerzenie → Fundament, także w DOM; warstwa „Egzamin” ma cztery wymagania ogólne w pełnym brzmieniu z numeracją I–IV i podpisem; nagłówek dawnej sekcji 04 usunięty, jej lead w głowie sekcji 03; kotwica `#wymagania` na warstwie „Egzamin”; sekcje przenumerowane (01–06). Strona krótsza o ok. 300 px na 1440.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Nagłówek mówi „Pod egzaminem leży cała szkoła podstawowa”, a rysunek stawia Fundament (IV–VI) na górze i Egzamin na dole. Obraz przeczy metaforze.
 - `DirectObservation:` Krytyka 2026-12-06: F1 — kolejność `.zm-layers` w `index.html:126-157`; F14 — warstwa „Egzamin” skraca wymagania do „Informacje” i „Reprezentacje”, a sekcja 04 zaraz potem podaje je w pełnym brzmieniu (draft sam zastrzega „nie skróty-pill alone”).
 - `NextAction:` Kolejność od góry: Egzamin → Rozszerzenie → Fundament (`flex-direction: column-reverse` przy zachowaniu kolejności w DOM od dołu albo zmiana DOM). Zamiast skróconych wymagań w warstwie Egzamin jedna linia: „Cztery wymagania ogólne — niżej” z linkiem do `#wymagania`; albo połączyć sekcję 04 z górną warstwą.
 - `Effort:` S
 - `Confidence:` high
-- `OwnerDecisionNeeded:` yes — linia odsyłająca czy połączenie sekcji 03 i 04
+- `OwnerDecisionNeeded:` resolved 2026-12-06 — połączenie sekcji 03 i 04
 - `RecommendationState:` explore
 - `NoExperimentBecause:` sprzeczność obrazu z nagłówkiem; nie wymaga testu
 - `LabelsUsed:` DirectObservation

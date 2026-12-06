@@ -48,7 +48,6 @@
 }
 .zm-scope__copy,
 .zm-strata__copy,
-.zm-general__copy,
 .zm-method__copy,
 .zm-sources__copy,
 .zm-final__copy {
@@ -59,14 +58,12 @@
 
 .zm-scope__copy .h2,
 .zm-strata__copy .h2,
-.zm-general__copy .h2,
 .zm-method__copy .h2,
 .zm-sources__copy .h2,
 .zm-final__copy .h2 { max-width: 18ch; }
 
 .zm-scope__copy .lead,
 .zm-strata__copy .lead,
-.zm-general__copy .lead,
 .zm-method__copy .lead,
 .zm-sources__copy .lead,
 .zm-final__copy .lead { margin-top: 20px; }
@@ -106,6 +103,9 @@
 
 /* ---------- 03 Strata ---------- */
 
+/* class ranges (IV–VI, VII–VIII) never break at the dash */
+.nowrap { white-space: nowrap; }
+
 .zm-layers {
   margin-top: 40px;
   display: grid;
@@ -136,6 +136,35 @@
   letter-spacing: -.01em;
 }
 .zm-layer--top .zm-layer__title { color: #C4C8DA; }
+/* the exam layer names the four general requirements in full (merged from the old section 04) */
+.zm-layer__reqs {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(243, 240, 232, .2);
+}
+.zm-layer__reqs li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(243, 240, 232, .2);
+  font: 600 1rem/1.35 var(--sans);
+  letter-spacing: -.01em;
+  color: var(--paper);
+}
+.zm-layer__n {
+  font: 800 .9375rem/1 var(--sans);
+  color: var(--cobalt-30);
+  font-variant-numeric: tabular-nums;
+}
+.zm-layer__note {
+  margin: 14px 0 0;
+  font: 500 .875rem/1.45 var(--sans);
+  color: #C4C8DA;
+  text-wrap: pretty;
+}
 .zm-layer__topics {
   margin: 14px 0 0;
   display: flex;
@@ -175,35 +204,7 @@
   letter-spacing: -.01em;
 }
 
-/* ---------- 04 General requirements ---------- */
-
-.zm-general__list {
-  margin-top: 36px;
-  padding: 0;
-  list-style: none;
-  max-width: 40rem;
-  border-top: 1px solid var(--rule);
-}
-.zm-general__list li {
-  display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  gap: 14px;
-  align-items: baseline;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--rule);
-}
-.zm-general__n {
-  font: 800 1.25rem/1 var(--sans);
-  letter-spacing: -.03em;
-  color: var(--cobalt);
-  font-variant-numeric: tabular-nums;
-}
-.zm-general__list strong {
-  font: 700 1.1875rem/1.3 var(--sans);
-  letter-spacing: -.015em;
-}
-
-/* ---------- 05 Method okaz (variant D) ---------- */
+/* ---------- 04 Method okaz (variant D) ---------- */
 
 .zm-method > .wrap.grid { padding-bottom: calc(var(--sp) * .45); }
 .zm-method > .wrap:not(.grid) { padding-bottom: var(--sp); }

@@ -109,20 +109,22 @@
     <div class="zm-strata__copy split">
       <div class="split__head split__stick">
       <h2 id="zm-strata-title" class="h2">Pod egzaminem leży cała szkoła podstawowa</h2>
-      <p class="lead">Fundament klas IV–VI, rozszerzenie VII–VIII, a&nbsp;egzamin sprawdza sprawność na tym materiale.</p>
+      <p class="lead">Fundament klas <span class="nowrap">IV–VI</span>, rozszerzenie <span class="nowrap">VII–VIII</span>, a&nbsp;egzamin sprawdza sprawność na tym materiale.</p>
+      <p class="lead">Informator CKE wyróżnia cztery wymagania ogólne — nie tylko listę działów.</p>
       </div>
 
       <div class="split__body">
+      <!-- top to bottom, like the building: the exam rests on VII–VIII, which rests on IV–VI -->
       <div class="zm-layers" role="list">
-        <div class="zm-layer zm-layer--base" role="listitem">
-          <h3 class="zm-layer__title">Fundament · klasy IV–VI</h3>
-          <ul class="zm-layer__topics">
-            <li>Liczby naturalne i&nbsp;działania</li>
-            <li class="is-bridge">Ułamki</li>
-            <li>Pola i&nbsp;obwody</li>
-            <li>Bryły</li>
-            <li>Obliczenia praktyczne</li>
-          </ul>
+        <div class="zm-layer zm-layer--top" id="wymagania" role="listitem">
+          <h3 class="zm-layer__title">Egzamin · cztery wymagania ogólne</h3>
+          <ol class="zm-layer__reqs">
+            <li><span class="zm-layer__n" aria-hidden="true">I</span>Sprawność rachunkowa</li>
+            <li><span class="zm-layer__n" aria-hidden="true">II</span>Wykorzystanie i&nbsp;tworzenie informacji</li>
+            <li><span class="zm-layer__n" aria-hidden="true">III</span>Wykorzystanie i&nbsp;interpretowanie reprezentacji</li>
+            <li><span class="zm-layer__n" aria-hidden="true">IV</span>Rozumowanie i&nbsp;argumentacja</li>
+          </ol>
+          <p class="zm-layer__note">Zadania w&nbsp;aplikacji ćwiczą te sprawności w&nbsp;ramach działów z&nbsp;zakresu powyżej.</p>
         </div>
         <div class="zm-layer zm-layer--mid" role="listitem">
           <h3 class="zm-layer__title">Rozszerzenie · klasy VII–VIII</h3>
@@ -135,13 +137,14 @@
           </ul>
           <p class="zm-layer__bridge">Ułamki → Procenty · przy trudnościach sesja może wrócić do podstaw</p>
         </div>
-        <div class="zm-layer zm-layer--top" role="listitem">
-          <h3 class="zm-layer__title">Egzamin</h3>
+        <div class="zm-layer zm-layer--base" role="listitem">
+          <h3 class="zm-layer__title">Fundament · klasy IV–VI</h3>
           <ul class="zm-layer__topics">
-            <li>Sprawność rachunkowa</li>
-            <li>Informacje</li>
-            <li>Reprezentacje</li>
-            <li>Rozumowanie i&nbsp;argumentacja</li>
+            <li>Liczby naturalne i&nbsp;działania</li>
+            <li class="is-bridge">Ułamki</li>
+            <li>Pola i&nbsp;obwody</li>
+            <li>Bryły</li>
+            <li>Obliczenia praktyczne</li>
           </ul>
         </div>
       </div>
@@ -152,49 +155,11 @@
   </div>
 </section>
 
-<!-- 04 · Cztery wymagania ogólne -->
-<section class="sec zm-general" id="wymagania" aria-labelledby="zm-general-title">
-  <div class="wrap grid ruled">
-    <div class="idx">
-      <span class="idx__num">04</span>
-      <p class="idx__label">Wymagania ogólne</p>
-      <span class="g g--ring" aria-hidden="true"></span>
-    </div>
-    <div class="zm-general__copy split">
-      <div class="split__head">
-      <h2 id="zm-general-title" class="h2">Egzamin sprawdza też sposób myślenia</h2>
-      <p class="lead">Informator CKE wyróżnia cztery wymagania ogólne — nie tylko listę działów.</p>
-      </div>
-      <div class="split__body">
-      <ol class="zm-general__list">
-        <li>
-          <span class="zm-general__n" aria-hidden="true">I</span>
-          <strong>Sprawność rachunkowa</strong>
-        </li>
-        <li>
-          <span class="zm-general__n" aria-hidden="true">II</span>
-          <strong>Wykorzystanie i&nbsp;tworzenie informacji</strong>
-        </li>
-        <li>
-          <span class="zm-general__n" aria-hidden="true">III</span>
-          <strong>Wykorzystanie i&nbsp;interpretowanie reprezentacji</strong>
-        </li>
-        <li>
-          <span class="zm-general__n" aria-hidden="true">IV</span>
-          <strong>Rozumowanie i&nbsp;argumentacja</strong>
-        </li>
-      </ol>
-      <p class="zm-fine">Zadania w&nbsp;aplikacji ćwiczą te sprawności w&nbsp;ramach działów z&nbsp;zakresu powyżej.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 05 · Okaz metody D -->
+<!-- 04 · Okaz metody D -->
 <section class="sec zm-method" id="metoda" aria-labelledby="zm-method-title">
   <div class="wrap grid ruled">
     <div class="idx">
-      <span class="idx__num">05</span>
+      <span class="idx__num">04</span>
       <p class="idx__label">Diagnoza → sesja</p>
       <span class="g g--chain" aria-hidden="true"></span>
     </div>
@@ -308,11 +273,11 @@
   </div>
 </section>
 
-<!-- 06 · Źródła -->
+<!-- 05 · Źródła -->
 <section class="sec zm-sources" id="zrodla" aria-labelledby="zm-sources-title">
   <div class="wrap grid ruled">
     <div class="idx">
-      <span class="idx__num">06</span>
+      <span class="idx__num">05</span>
       <p class="idx__label">Źródła i&nbsp;zastrzeżenia</p>
       <span class="g g--ring" aria-hidden="true"></span>
     </div>
@@ -345,11 +310,11 @@
   </div>
 </section>
 
-<!-- 07 · CTA -->
+<!-- 06 · CTA -->
 <section class="sec zm-final" id="start" aria-labelledby="zm-final-title">
   <div class="wrap grid ruled">
     <div class="idx">
-      <span class="idx__num">07</span>
+      <span class="idx__num">06</span>
       <span class="g g--start" aria-hidden="true"></span>
     </div>
     <div class="zm-final__copy split split--wide-head">

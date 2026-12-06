@@ -76,20 +76,28 @@ Spis działów obejmuje cały materiał egzaminu — od potęg po elementy losow
 
 ### 03. Warstwy szkoły
 
+*Sekcje 03 i 04 połączone 2026-12-06 decyzją właściciela: rysunek warstw stoi od góry (Egzamin → Rozszerzenie → Fundament), a warstwa „Egzamin” podaje cztery wymagania ogólne w pełnym brzmieniu zamiast skrótów. Nagłówek dawnej sekcji 04 („Egzamin sprawdza też sposób myślenia”) usunięty; jej lead, lista i podpis przeszły tutaj. Kotwica `#wymagania` zostaje na warstwie „Egzamin”.*
+
 # Pod egzaminem leży cała szkoła podstawowa
 
 Fundament klas IV–VI, rozszerzenie VII–VIII, a egzamin sprawdza sprawność na tym materiale.
 
-*Wizual — 3 warstwy (bez chipów diagnostycznych); max 4–5 tematów na warstwę:*
+Informator CKE wyróżnia cztery wymagania ogólne — nie tylko listę działów.
 
-**Fundament · klasy IV–VI**  
-Liczby naturalne i działania · Ułamki · Pola i obwody · Bryły · Obliczenia praktyczne
+*Wizual — 3 warstwy od góry (bez chipów diagnostycznych); max 4–5 tematów na warstwę:*
+
+**Egzamin · cztery wymagania ogólne**  
+I. Sprawność rachunkowa  
+II. Wykorzystanie i tworzenie informacji  
+III. Wykorzystanie i interpretowanie reprezentacji  
+IV. Rozumowanie i argumentacja  
+*Podpis w warstwie:* Zadania w aplikacji ćwiczą te sprawności w ramach działów z zakresu powyżej.
 
 **Rozszerzenie · klasy VII–VIII**  
 Potęgi i pierwiastki · Procenty · Równania · Figury · Dane i szansa
 
-**Egzamin**  
-Sprawność rachunkowa · Informacje · Reprezentacje · Rozumowanie i argumentacja
+**Fundament · klasy IV–VI**  
+Liczby naturalne i działania · Ułamki · Pola i obwody · Bryły · Obliczenia praktyczne
 
 Dlatego przy trudnościach sesja może wrócić do podstaw zamiast kazać „wszystko od zera”.
 
@@ -97,24 +105,7 @@ Dlatego przy trudnościach sesja może wrócić do podstaw zamiast kazać „wsz
 
 ---
 
-### 04. Cztery wymagania ogólne
-
-# Egzamin sprawdza też sposób myślenia
-
-Informator CKE wyróżnia cztery wymagania ogólne — nie tylko listę działów.
-
-1. **Sprawność rachunkowa**
-2. **Wykorzystanie i tworzenie informacji**
-3. **Wykorzystanie i interpretowanie reprezentacji**
-4. **Rozumowanie i argumentacja**
-
-Zadania w aplikacji ćwiczą te sprawności w ramach działów z zakresu powyżej.
-
-*Bez macierzy heat-map. Pełne nazwy widoczne od razu — nie skróty-pill alone.*
-
----
-
-### 05. Okaz metody (diagnoza → sesja)
+### 04. Okaz metody (diagnoza → sesja)
 
 # Jak zakres staje się planem dnia
 
@@ -161,7 +152,7 @@ Nie musicie sami układać planu. Sesja reaguje na wynik i wybiera, co ćwiczyć
 
 ---
 
-### 06. Źródła i zastrzeżenia
+### 05. Źródła i zastrzeżenia
 
 # Skąd bierzemy zakres
 
@@ -181,7 +172,7 @@ Dla absolwentów 2027 obowiązuje dotychczasowa podstawa (linia 2017, z późnie
 
 ---
 
-### 07. CTA zamykające
+### 06. CTA zamykające
 
 # Sprawdź, gdzie jest Wasze dziecko w tym zakresie
 
