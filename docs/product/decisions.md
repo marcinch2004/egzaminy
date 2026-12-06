@@ -9,11 +9,11 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
-### 2026-12-06 — Animacje tarczy w finale (0 → 88) i pierścienia wyniku zostają
+### 2026-12-06 — Ilustracja w finale: „Pierwszy punkt” odłożona
 
-- **Decision:** Końcowa tarcza (sekcja 08) zostaje w wersji animowanej: punkt na 0, potem łuk i liczba rosną do 88. Opis w `design-direction.md` §8 („pusty okrąg, jeszcze bez wartości”) był nieaktualny i został poprawiony do stanu prototypu.
-- **Context:** Krytyka `/impeccable` (F2) uznała liczbę 88 za możliwą obietnicę wyniku i etap 1 zastąpił animację pustym okręgiem. Właściciel ocenił, że wcześniejsza animacja była dobra.
-- **Consequences:** Przywrócona animacja z wersji 0.93. Zostaje przesunięcie okręgu w prawo przy ≥ 1100 px, żeby podziałka nie dotykała nagłówka. F2 zamknięte decyzją właściciela. Tak samo przywrócono animację pierścienia i pasków w okazie „Wynik diagnozy” (sekcja 02): rysuje się od 0 przy każdym wejściu w widok; zmiana F4 (wartości na stałe w HTML, animacja tylko raz) wycofana.
+- **Decision:** W sekcji 08 zostaje dotychczasowa ilustracja (`illustrations/student-desk-diagnosis.png`). Szkic „Pierwszy punkt” (uczeń na palcach sięga po kobaltowy punkt; ręcznie budowane SVG według `illustration-direction`) właścicielowi się nie podobał — odłożony na później, nie odrzucony.
+- **Context:** Etap 2 planu po krytyce `/impeccable` (F27: generyczne ilustracje). Koncepcja A wybrana przez właściciela, ale wynik nie przekonał.
+- **Consequences:** Szkic w `prototype/homepage-illustrated/illustrations/drafts/`: `student-first-point.svg`, wariant mobilny `student-first-point-small.svg` oraz `final-first-point.patch` (podmiana w `index.html` + rozmiary w `styles.css`; `git apply` z katalogu głównego repo). Przed kolejną ilustracją ustalić z właścicielem, co nie zagrało.
 
 ### 2026-12-06 — Premium: jednorazowa opłata za dostęp do dnia egzaminu
 

@@ -1,0 +1,57 @@
+diff --git a/prototype/homepage-illustrated/index.html b/prototype/homepage-illustrated/index.html
+index 9761d7a..22e05c3 100644
+--- a/prototype/homepage-illustrated/index.html
++++ b/prototype/homepage-illustrated/index.html
+@@ -434,19 +434,23 @@
+         </g>
+       </g>
+     </svg>
+-    <figure class="final__art">
++    <!-- Previous art (restore: swap src back and drop final__art--reach): illustrations/student-desk-diagnosis.png, width 824 height 960 -->
++    <figure class="final__art final__art--reach">
+       <span class="final__star final__star--1" aria-hidden="true"></span>
+       <span class="final__star final__star--2" aria-hidden="true"></span>
+       <span class="final__star final__star--3" aria-hidden="true"></span>
++      <picture>
++      <source media="(max-width: 699px)" srcset="illustrations/drafts/student-first-point-small.svg">
+       <img
+         class="final__art-img"
+-        src="illustrations/student-desk-diagnosis.png"
++        src="illustrations/drafts/student-first-point.svg"
+             loading="lazy"
+-        width="824"
+-        height="960"
++        width="284"
++        height="916"
+         alt=""
+         decoding="async"
+       >
++      </picture>
+     </figure>
+   </div>
+   <div class="wrap grid ruled">
+diff --git a/prototype/homepage-illustrated/styles.css b/prototype/homepage-illustrated/styles.css
+index fea11bf..407e029 100644
+--- a/prototype/homepage-illustrated/styles.css
++++ b/prototype/homepage-illustrated/styles.css
+@@ -1339,6 +1339,12 @@ svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacit
+   50% { transform: translate(-50%, -8%); }
+   75% { transform: translate(-50%, -20%); }
+ }
++/* „Pierwszy punkt”: standing student reaching for the start point (narrow, tall art). */
++.final__art--reach { width: 21%; margin-bottom: 12%; }
++.final__art--reach .final__star { width: 46%; }
++.final__art--reach .final__star--1 { left: 20%; top: -14%; }
++.final__art--reach .final__star--2 { left: 44%; top: -21%; }
++.final__art--reach .final__star--3 { left: 60%; top: -8%; }
+ .final__art-img {
+   display: block;
+   width: 100%;
+@@ -1371,6 +1377,7 @@ svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacit
+     width: 36%;
+     margin-bottom: 18%;
+   }
++  .final__art--reach { width: 19%; margin-bottom: 15%; }
+ }
+ @media (min-width: 1100px) {
+   .final__copy { grid-column: 3 / 9; }

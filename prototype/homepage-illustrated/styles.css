@@ -26,7 +26,7 @@
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
   /* Prototype header chrome; bump +0.01 per commit (0.8 → 0.81 …; 8.50 → 9.0). Quote required for content:. */
-  --proto-ver: "0.95";
+  --proto-ver: "0.96";
 
   /* ——— Layout & type scale ——— */
   --m: clamp(20px, 2.8vw, 40px);
@@ -386,6 +386,14 @@ ol.list { list-style: decimal; }
 /* ---------- 01 Hero ---------- */
 
 .hero .idx { padding-top: 40px; }
+/* The hero label names the subject and the exam year for the whole page (critique F26). */
+.hero .idx__label { color: var(--ink); font-size: .8125rem; }
+.hero .idx__label > span { white-space: nowrap; }
+@media (min-width: 1100px) {
+  .hero .idx__label > span { display: block; }
+  .hero .idx__label .idx__sep { display: none; }
+  .hero .idx__label > span + span { margin-top: 4px; }
+}
 .hero__copy { padding-block: 8px 56px; }
 .h1__a, .h1__b { display: block; }
 .h1__b { color: var(--cobalt); }
@@ -1248,6 +1256,11 @@ svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacit
 .final__tip-bounce {
   transform-box: fill-box;
   transform-origin: center;
+}
+/* Small dial on phones: enlarge the point so its number stays readable (critique F24).
+   `scale` composes with the bounce animation's `transform`. */
+@media (max-width: 699px) {
+  .final__tip-bounce { scale: 1.9; }
 }
 .final__tip.is-bounce .final__tip-bounce {
   animation: final-tip-bounce var(--final-bounce-ms, .75s) cubic-bezier(.34, 1.56, .64, 1) both;

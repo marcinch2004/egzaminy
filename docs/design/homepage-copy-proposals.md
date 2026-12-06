@@ -85,3 +85,32 @@ Akceptacja: wpisz przy numerze **tak**, **nie** albo własną wersję.
 - **05:** „Zacznij za darmo. O dalszej nauce zdecydujesz później**.**”
 - **08:** „Zacznij od diagnozy. Resztę zaplanujemy krok po kroku**.**”
 - **Dlaczego:** pozostałe nagłówki z dwóch zdań kończą się kropką.
+
+---
+
+# Runda 2 — propozycje z 2026-12-06 (F14, F31)
+
+**Stan:** K11–K13 zaakceptowane i wprowadzone 2026-12-06.
+
+## K11. Hero: jedna forma zwracania się do rodzica (F14) — spójność
+
+- **Teraz:** H1 „Sprawdź…” (ty), a zaraz pod nim lead „Zacznijcie… Potem możecie…” (wy).
+- **Propozycja:** „Zacznij od bezpłatnej diagnozy, która pokaże orientacyjny poziom przygotowania dziecka do egzaminu ósmoklasisty z matematyki. Potem dziecko może wypróbować zadania dopasowane do swoich potrzeb, a Ty zobaczysz, jak działa nasza metoda nauki.”
+- **Dlaczego:** decyzja z 2026-12-05 — strona mówi do rodzica. W jednym ekranie H1 i lead używają dziś różnych form; nowa wersja mówi też jasno, kto co robi.
+
+## K12. Krok 1 „Jak to działa?” w liczbie pojedynczej (F14) — spójność
+
+- **Teraz:** „1. Sprawdźcie, co dziecko już umie” · „…Zobaczycie orientacyjny poziom przygotowania i tematy, które warto powtórzyć.”
+- **Propozycja:** „1. Sprawdź, co dziecko już umie” · „…Zobaczysz orientacyjny poziom przygotowania i tematy, które warto powtórzyć.”
+- **Dlaczego:** krok 3 to „Ty widzisz postępy” (ty); krok 1 w liczbie mnogiej wybija z rytmu.
+- **Bez zmian:** FAQ 1 „…a wynik zobaczycie od razu” — tu rodzic i dziecko naprawdę oglądają wynik razem.
+
+## K13. Mniej pauz w zdaniach (F31) — czytelność
+
+Pauzy w etykietach („FREE — 0 zł”, „Przykład — dane demonstracyjne”, legenda mapy, „Plan… — krok po kroku”) to element systemu typograficznego i zostają. Zmieniam tylko pauzy w środku zdań:
+
+- **Premium (notka i FAQ 6):** „…dostęp do dnia egzaminu — bez subskrypcji…” → „…dostęp do dnia egzaminu, bez subskrypcji i automatycznego odnawiania.”
+- **FAQ „Co dzieje się z wynikiem…”:** „…załóż konto rodzica — dziecko dostanie wtedy od Ciebie link dostępu.” → „…załóż konto rodzica. Dziecko dostanie wtedy od Ciebie link dostępu.”
+- **Finał, lead:** „Diagnozę rozwiązuje dziecko — zajmie mu to około kwadransa.” → „Diagnozę rozwiązuje dziecko. Zajmie mu to około kwadransa.”
+- **Bez zmian:** „Dlatego tworzymy egzaminy.net — narzędzie, które…” (wtrącenie, pauza jest tu naturalna) i dymek „Spróbuj — kliknij odpowiedź”.
+- **Uwaga:** reguła detektora („em-dash overuse”) jest pisana pod angielski; w polszczyźnie pauza jest poprawna. Po zmianach w zdaniach zostaje jedna pauza.

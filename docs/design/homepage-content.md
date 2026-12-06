@@ -1,6 +1,6 @@
 # Treść homepage
 
-> **Status:** zatwierdzone przez właściciela · 2026-12-05 · zmiany K1–K10 zatwierdzone 2026-12-06 (`docs/design/homepage-copy-proposals.md`)
+> **Status:** zatwierdzone przez właściciela · 2026-12-05 · zmiany K1–K13 zatwierdzone 2026-12-06 (`docs/design/homepage-copy-proposals.md`)
 
 ## Cel dokumentu
 
@@ -18,7 +18,7 @@ Przechowuje zatwierdzoną treść strony głównej, nagłówki, CTA i kolejnoś�
 
 # Sprawdź, co Twoje dziecko już umie. Pokażemy, co warto ćwiczyć dalej
 
-Zacznijcie od bezpłatnej diagnozy, która pokaże orientacyjny poziom przygotowania do egzaminu ósmoklasisty z matematyki. Potem możecie wypróbować zadania dopasowane do potrzeb ucznia i zobaczyć, jak działa nasza metoda nauki.
+Zacznij od bezpłatnej diagnozy, która pokaże orientacyjny poziom przygotowania dziecka do egzaminu ósmoklasisty z matematyki. Potem dziecko może wypróbować zadania dopasowane do swoich potrzeb, a Ty zobaczysz, jak działa nasza metoda nauki.
 
  
 
@@ -44,9 +44,9 @@ interaktywne zadanie z procentów, z możliwością sprawdzenia odpowiedzi i zob
 
 Od pierwszej diagnozy do ostatnich powtórek. Uczeń wie, co powinien ćwiczyć, a rodzic może obserwować jego postępy.
 
-### 1. Sprawdźcie, co dziecko już umie
+### 1. Sprawdź, co dziecko już umie
 
-Dziecko rozwiązuje bezpłatną diagnozę, bez zakładania konta. Zobaczycie orientacyjny poziom przygotowania i tematy, które warto powtórzyć.
+Dziecko rozwiązuje bezpłatną diagnozę, bez zakładania konta. Zobaczysz orientacyjny poziom przygotowania i tematy, które warto powtórzyć.
 
 ### 2. Dziecko uczy się na swoim poziomie
 
@@ -149,7 +149,7 @@ Po założeniu konta rodzica:
 - Sprawdziany i obserwowanie postępów
 - Dostęp do nauki w okresie przygotowań do egzaminu 2027
 
-*Przygotowujemy uruchomienie sprzedaży. Planujemy jednorazową opłatę za dostęp do dnia egzaminu — bez subskrypcji i automatycznego odnawiania. Już teraz możesz bezpłatnie sprawdzić, jak działa [egzaminy.net](http://egzaminy.net).*
+*Przygotowujemy uruchomienie sprzedaży. Planujemy jednorazową opłatę za dostęp do dnia egzaminu, bez subskrypcji i automatycznego odnawiania. Już teraz możesz bezpłatnie sprawdzić, jak działa [egzaminy.net](http://egzaminy.net).*
 
 ---
 
@@ -201,7 +201,7 @@ Nie. Konto zakłada rodzic, a dziecko otrzymuje od niego link dostępu.
 
 ### Co dzieje się z wynikiem i danymi dziecka?
 
-Diagnoza nie wymaga konta ani adresu e-mail dziecka. Bez konta wynik zostaje tylko w przeglądarce i znika po jej zamknięciu. Żeby go zachować, załóż konto rodzica — dziecko dostanie wtedy od Ciebie link dostępu. Szczegóły opisujemy w polityce prywatności.
+Diagnoza nie wymaga konta ani adresu e-mail dziecka. Bez konta wynik zostaje tylko w przeglądarce i znika po jej zamknięciu. Żeby go zachować, załóż konto rodzica. Dziecko dostanie wtedy od Ciebie link dostępu. Szczegóły opisujemy w polityce prywatności.
 
 ### Czy można wypróbować naukę za darmo?
 
@@ -209,7 +209,7 @@ Tak. Po założeniu konta rodzica dziecko może przejść jedną bezpłatną ses
 
 ### Kiedy będzie dostępna wersja Premium?
 
-Przygotowujemy uruchomienie płatnego dostępu. Planujemy jednorazową opłatę za dostęp do dnia egzaminu — bez subskrypcji i automatycznego odnawiania. W międzyczasie możesz skorzystać z bezpłatnej diagnozy i sesji próbnej.
+Przygotowujemy uruchomienie płatnego dostępu. Planujemy jednorazową opłatę za dostęp do dnia egzaminu, bez subskrypcji i automatycznego odnawiania. W międzyczasie możesz skorzystać z bezpłatnej diagnozy i sesji próbnej.
 
 ---
 
@@ -219,7 +219,7 @@ Przygotowujemy uruchomienie płatnego dostępu. Planujemy jednorazową opłatę 
 
 # Zacznij od diagnozy. Resztę zaplanujemy krok po kroku
 
-Sprawdź orientacyjny poziom przygotowania Twojego dziecka do egzaminu ósmoklasisty z matematyki. Diagnozę rozwiązuje dziecko — zajmie mu to około kwadransa.
+Sprawdź orientacyjny poziom przygotowania Twojego dziecka do egzaminu ósmoklasisty z matematyki. Diagnozę rozwiązuje dziecko. Zajmie mu to około kwadransa.
 
 **BUTTON: [Rozpocznij bezpłatną diagnozę]**
 
