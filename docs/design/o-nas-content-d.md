@@ -61,7 +61,7 @@ Dlatego gdy trudności z procentami się powtarzają, sesja może skierować ucz
 
 ---
 
-## 04. W co wierzymy
+## 04. Wartości
 
 ### Edukacja, która daje przestrzeń na popełnianie błędów.
 
