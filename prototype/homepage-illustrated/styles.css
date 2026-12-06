@@ -26,7 +26,7 @@
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
   /* Prototype header chrome; bump +0.01 per commit (0.8 → 0.81 …; 8.50 → 9.0). Quote required for content:. */
-  --proto-ver: "0.96";
+  --proto-ver: "0.97";
 
   /* ——— Layout & type scale ——— */
   --m: clamp(20px, 2.8vw, 40px);
@@ -295,6 +295,13 @@ ol.list { list-style: decimal; }
   background: var(--cobalt-deep); border-color: var(--cobalt-deep);
 }
 /* Navy plane: light cobalt action (same role as --cobalt on paper) */
+/* Phone: 44px tap targets for the skip link, text buttons and arrow links (critique F19). */
+@media (max-width: 699px) {
+  .skip { padding-block: 13px; }
+  .brand { min-height: 44px; }
+  .link-btn { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+  .arrow-link { min-height: 44px; }
+}
 .map .arrow-link { color: var(--c-good); }
 .map .arrow-link__icon {
   background: var(--c-good); border-color: var(--c-good);
@@ -389,10 +396,24 @@ ol.list { list-style: decimal; }
 /* The hero label names the subject and the exam year for the whole page (critique F26). */
 .hero .idx__label { color: var(--ink); font-size: .8125rem; }
 .hero .idx__label > span { white-space: nowrap; }
+/* Phone: the one-line label is wider than the screen and pans the page sideways (critique F1). */
+@media (max-width: 699px) {
+  .hero .idx__label { min-width: 0; }
+  .hero .idx__label > span { display: block; }
+  .hero .idx__label .idx__sep { display: none; }
+  .hero .idx__label > span + span { margin-top: 4px; }
+}
 @media (min-width: 1100px) {
   .hero .idx__label > span { display: block; }
   .hero .idx__label .idx__sep { display: none; }
   .hero .idx__label > span + span { margin-top: 4px; }
+  /* Desktop: the exam name wraps inside the index column instead of crossing the margin rule (critique F2). */
+  .hero .idx__label { max-width: none; }
+  .hero .idx__label > span { white-space: normal; }
+}
+/* Narrow desktop: one step smaller so the label stays at three lines in the narrow index column. */
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .hero .idx__label { font-size: .75rem; letter-spacing: .04em; }
 }
 .hero__copy { padding-block: 8px 56px; }
 .h1__a, .h1__b { display: block; }

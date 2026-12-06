@@ -114,3 +114,20 @@ Pauzy w etykietach („FREE — 0 zł”, „Przykład — dane demonstracyjne�
 - **Finał, lead:** „Diagnozę rozwiązuje dziecko — zajmie mu to około kwadransa.” → „Diagnozę rozwiązuje dziecko. Zajmie mu to około kwadransa.”
 - **Bez zmian:** „Dlatego tworzymy egzaminy.net — narzędzie, które…” (wtrącenie, pauza jest tu naturalna) i dymek „Spróbuj — kliknij odpowiedź”.
 - **Uwaga:** reguła detektora („em-dash overuse”) jest pisana pod angielski; w polszczyźnie pauza jest poprawna. Po zmianach w zdaniach zostaje jedna pauza.
+
+---
+
+# Runda 3 — propozycje z 2026-12-06 (F23)
+
+**Stan:** K14 zaakceptowane 2026-12-06 w wariancie A i wprowadzone. Wariant B czeka na imiona, rok i zdjęcie.
+
+## K14. „Dlaczego egzaminy.net?” — konkret zamiast anonimowego „my” (F23) — zaufanie
+
+- **Gdzie:** sekcja 06, pod esejem (`.why__copy`), przed zasadami.
+- **Teraz:** jedyny dowód zaufania to „Stworzyliśmy aplikację, której sami potrzebowaliśmy jako rodzice”. Nie wiadomo, kim są „my”.
+- **Ograniczenia:** bez opinii, statystyk i logotypów (design-direction §12). Nie wymyślamy faktów: imiona, role i rok egzaminu dziecka podaje właściciel.
+- **Wariant A (na dziś, bez nowych faktów):** jedno zdanie przeniesione z wersji D strony `/o-nas/` (`o-nas-content-d.md`, sekcja 02):
+  > Jesteśmy małym zespołem, który łączy perspektywę rodziców z zainteresowaniem edukacją i technologią.
+- **Wariant B (gdy będą imiona i zdjęcie):** podpis pod esejem, z małym zdjęciem `founders-duo.jpg` planowanym dla `/o-nas/`:
+  > **[Imię] i [Imię]** — rodzice [ucznia / uczennicy], która zdawała egzamin ósmoklasisty w [rok]. Twórcy egzaminy.net.
+- **Rekomendacja:** A teraz, B przed publikacją. Strona `/o-nas/` i tak potrzebuje tych samych danych (decyzja 2026-12-05).

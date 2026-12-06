@@ -163,6 +163,8 @@ Wiemy, jak wyglądają przygotowania do egzaminu ósmoklasisty. Powtórki, spraw
 
 Dlatego tworzymy [egzaminy.net](http://egzaminy.net) — narzędzie, które pomaga uporządkować naukę, rozpoznać trudności i ćwiczyć je bez zbędnej presji.
 
+Jesteśmy małym zespołem, który łączy perspektywę rodziców z zainteresowaniem edukacją i technologią.
+
 **Zadania, które pomagają zrozumieć błąd**
 
 Nie wystarczy pokazać poprawną odpowiedź. Pokazujemy również, na czym polegała pomyłka i jak można jej uniknąć.
