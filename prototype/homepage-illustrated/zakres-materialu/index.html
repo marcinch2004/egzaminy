@@ -312,13 +312,28 @@
       <span class="g g--start" aria-hidden="true"></span>
     </div>
     <div class="zm-final__copy split split--wide-head">
-      <h2 id="zm-final-title" class="h2 h2--xl split__head">Sprawdź, gdzie jest Wasze dziecko w&nbsp;tym zakresie</h2>
+      <div class="split__head">
+        <h2 id="zm-final-title" class="h2 h2--xl">Sprawdź, gdzie jest Wasze dziecko w&nbsp;tym zakresie</h2>
+        <!-- the nine sections from 01, still unknown: the diagnosis fills them in -->
+        <ol class="zm-map" aria-hidden="true">
+          <li class="is-start" style="--i:0"><span class="zm-map__dot"></span><span class="zm-map__num">I–II</span></li>
+          <li style="--i:1"><span class="zm-map__dot"></span><span class="zm-map__num">III–IV</span></li>
+          <li style="--i:2"><span class="zm-map__dot"></span><span class="zm-map__num">V</span></li>
+          <li style="--i:3"><span class="zm-map__dot"></span><span class="zm-map__num">VI</span></li>
+          <li style="--i:4"><span class="zm-map__dot"></span><span class="zm-map__num">VII</span></li>
+          <li style="--i:5"><span class="zm-map__dot"></span><span class="zm-map__num">VIII–IX</span></li>
+          <li style="--i:6"><span class="zm-map__dot"></span><span class="zm-map__num">X</span></li>
+          <li style="--i:7"><span class="zm-map__dot"></span><span class="zm-map__num">XI</span></li>
+          <li style="--i:8"><span class="zm-map__dot"></span><span class="zm-map__num">XII–XIII</span></li>
+        </ol>
+        <p class="zm-fine zm-map__caption">9 działów · stan nieznany do diagnozy</p>
+      </div>
       <div class="split__body zm-final__act">
       <p class="lead">Zacznijcie od bezpłatnej diagnozy — orientacyjny obraz przygotowania do egzaminu ósmoklasisty z&nbsp;matematyki.</p>
       <div class="cta">
         <a class="btn btn--large" href="../diagnoza/">Rozpocznij bezpłatną diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
         <p class="cta__note">Bez rejestracji · Około 15 minut · Wynik od razu</p>
-        <a class="arrow-link" href="../#jak-to-dziala">Wróć do strony głównej<span class="arrow-link__icon" aria-hidden="true"></span></a>
+        <a class="arrow-link" href="../">Wróć do strony głównej<span class="arrow-link__icon" aria-hidden="true"></span></a>
       </div>
       </div>
     </div>
@@ -356,11 +371,29 @@
     const anim = document.getElementById("arc-run");
     const fig = document.querySelector(".arc-return");
     if (!anim || !fig || !("IntersectionObserver" in window) || typeof anim.beginElement !== "function") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Ignores prefers-reduced-motion while motion is being reviewed, like the rest of the
+    // prototype. Before launch set arcReduce from the media query (LAUNCH-CHECKLIST.md).
+    const arcReduce = false;
+    if (arcReduce) return;
     const io = new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting)) { anim.parentElement.setAttribute("r", "6"); anim.beginElement(); io.disconnect(); }
     }, { threshold: 0.5 });
     io.observe(fig);
+  })();
+
+  // Trace the nine unknown sections once when the final CTA comes into view.
+  (() => {
+    const map = document.querySelector(".zm-map");
+    if (!map) return;
+    // Like the rest of the prototype, this ignores prefers-reduced-motion while motion is
+    // being reviewed. Before launch set mapReduce from the media query (LAUNCH-CHECKLIST.md).
+    const mapReduce = false;
+    if (mapReduce || !("IntersectionObserver" in window)) return; // static: rings stay as drawn
+    map.classList.add("js-trace");
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { map.classList.add("is-traced"); io.disconnect(); }
+    }, { threshold: 0.6 });
+    io.observe(map);
   })();
 </script>
 
