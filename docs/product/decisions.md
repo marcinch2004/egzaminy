@@ -89,7 +89,7 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ### 2026-12-05 — `/o-nas/` = wariant D (zespół + metoda)
 
-- **Decision:** Kanoniczna podstrona `/o-nas/` w prototypie to **wariant D** (H1 „Mały zespół / jasna metoda”, sekcje zespół → metoda z mapą → granice → CTA). Copy draft: `docs/design/o-nas-content-d.md`. Mocki A/B/C/D zostają w `o-nas/warianty/` do porównania.
+- **Decision:** Kanoniczna podstrona `/o-nas/` w prototypie to **wariant D** (H1 na stronie: „Zaczęło się od prostego pytania: co ćwiczyć dalej?” — poprawione 2026-12-06, wcześniej błędnie „Mały zespół / jasna metoda”; sekcje zespół → metoda z mapą → granice → CTA). Copy draft: `docs/design/o-nas-content-d.md`. Mocki A/B/C/D zostają w `o-nas/warianty/` do porównania.
 - **Context:** Research About + review starego draftu; owner wybrał D jako żywą stronę zamiast poprzedniego 6-sekcyjnego layoutu.
 - **Consequences:** `prototype/homepage-illustrated/o-nas/index.html` + `styles.css` + `method-map-loop.svg`; hero: placeholder `founders-duo.jpg` pod H1. Nadal potrzebne: approve copy, prawdziwe zdjęcie, imiona/role.
 

@@ -3,7 +3,8 @@
 > **Status:** draft treści właściciela · 2026-12-05  
 > **Cel strony:** historia powstania, zespół, podejście, wartości, kontakt, CTA diagnozy.  
 > **Prototyp (kanoniczny):** `prototype/homepage-illustrated/o-nas/`  
-> **Nie jest** jeszcze formalnie „zatwierdzonym” copy w sensie homepage — to bieżąca treść strony.
+> **Nie jest** jeszcze formalnie „zatwierdzonym” copy w sensie homepage — to bieżąca treść strony.  
+> **Zmiany 2026-12-06** (zaakceptowane przez właściciela; tickety „zduplikowana treść”, „zaufanie przez konkret”, „jakość treści”, „spójność z homepage”): forma „Ty” jak na homepage, konkret zamiast deklaracji, bez zdań powtórzonych ze strony głównej. Nawigacja: Zespół · Podejście · Wartości · Kontakt; przycisk w nagłówku „Rozpocznij bezpłatną diagnozę”.
 
 ## Art (bez zmian layoutu)
 
@@ -28,17 +29,15 @@ Trudniej było znaleźć odpowiedź na pytanie, które z tych zadań warto rozwi
 
 Czy powtórzyć ułamki? Przejść do równań? A może wrócić do czegoś, co dziecko powinno już umieć?
 
-Z tej potrzeby powstało egzaminy.net.
+Z tej potrzeby powstało egzaminy.net: po diagnozie aplikacja sama dobiera codzienne zadania, więc nie musisz zgadywać, co ćwiczyć dalej.
 
 ---
 
 ## 02. Zespół
 
-### Tworzymy coś, z czego sami chcielibyśmy korzystać.
+### Budujemy to, czego brakowało nam przy własnych dzieciach.
 
-Jesteśmy małym zespołem, który łączy perspektywę rodziców z zainteresowaniem edukacją i technologią.
-
-Chcemy tworzyć rozwiązania, które odpowiadają na rzeczywiste problemy, zamiast dodawać kolejne narzędzia do i tak już wymagającej codzienności uczniów i rodziców.
+Nie chcemy dokładać rodzinie kolejnego obowiązku. Chcemy, żeby każdego dnia było jasne, co ćwiczyć — bez szukania i planowania.
 
 Egzaminy.net jest naszym niezależnym projektem edukacyjnym.
 
@@ -56,9 +55,9 @@ Rozwiązywanie kolejnych zadań z procentów może wtedy prowadzić do tych samy
 
 Interesuje nas nie tylko to, czy odpowiedź jest poprawna, ale przede wszystkim to, skąd bierze się trudność.
 
-To właśnie ta perspektywa leży u podstaw naszej metody nauki.
+Dlatego gdy trudności z procentami się powtarzają, sesja może skierować ucznia do ćwiczeń z ułamków, a po ich wzmocnieniu wraca do procentów.
 
-*(Wizual: mapa zależności — `method-map-loop.svg`.)*
+*(Wizual: mapa zależności — SVG wstawione w HTML; pod sekcją link „Rozpocznij bezpłatną diagnozę”.)*
 
 ---
 
@@ -70,27 +69,23 @@ To właśnie ta perspektywa leży u podstaw naszej metody nauki.
 Nie powinien być powodem do wstydu ani zniechęcenia. Jest wskazówką, która pomaga lepiej zrozumieć, czego jeszcze trzeba się nauczyć.
 
 **Każdy uczeń ma własną drogę.**  
-Nie wszyscy muszą zaczynać w tym samym miejscu, uczyć się w tym samym tempie i mieć trudności z tymi samymi zagadnieniami.
+Diagnoza pokazuje, od czego zacząć, a codzienne zadania dobieramy do wyników konkretnego dziecka — nie do jednego planu dla całej klasy.
 
 **Technologia ma wspierać, nie zastępować.**  
-Szkoła, nauczyciele, rodzice i korepetytorzy odgrywają ważną rolę w edukacji. Chcemy dostarczyć im użyteczne narzędzie, które uzupełnia ich pracę.
+Aplikacja nie zastąpi nauczyciela ani korepetytora. Pokazuje, co dziecko już umie i nad czym pracuje, więc łatwiej uzupełnić ich pracę.
 
 **Zaufanie jest ważniejsze niż obietnice.**  
-Nie obiecujemy określonego wyniku egzaminu. Wolimy rzetelnie pokazywać możliwości naszego narzędzia i jego ograniczenia.
+Nie obiecujemy określonego wyniku egzaminu. Wynik diagnozy to orientacyjny wskaźnik przygotowania, nie prognoza. Około 15 minut dziennie to założenie, nie gwarancja — czas zależy od dziecka i zadań.
 
 ---
 
 ## 05. Rozwijamy się
 
-### Dobry produkt powstaje w rozmowie z użytkownikami.
+### Napisz nam, co działa, a co nie.
 
-Chcemy rozwijać egzaminy.net w oparciu o doświadczenia uczniów, rodziców i nauczycieli.
+Czytamy wiadomości od rodziców, uczniów i nauczycieli. Twoje uwagi pomagają nam zdecydować, co poprawić najpierw.
 
-Interesuje nas nie tylko to, czy aplikacja działa poprawnie, ale również to, czy jest zrozumiała, czy pomaga w codziennej nauce i czy odpowiada na rzeczywiste potrzeby.
-
-Jeśli masz uwagi, pytania lub pomysł na to, co moglibyśmy zrobić lepiej — napisz do nas.
-
-**BUTTON:** [Skontaktuj się z nami]  
+**LINK:** [Skontaktuj się z nami]  
 *(Adres e-mail — do uzupełnienia.)*
 
 ---
@@ -99,7 +94,7 @@ Jeśli masz uwagi, pytania lub pomysł na to, co moglibyśmy zrobić lepiej — 
 
 ### Najlepiej poznać naszą metodę w praktyce.
 
-Zacznijcie od bezpłatnej diagnozy i zobaczcie, czy nasze podejście do nauki odpowiada Waszym potrzebom.
+Zacznij od bezpłatnej diagnozy i zobacz, czy nasze podejście odpowiada potrzebom Twojego dziecka.
 
 **BUTTON:** [Rozpocznij bezpłatną diagnozę]  
 *Bez rejestracji · Około 15 minut*

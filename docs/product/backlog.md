@@ -156,56 +156,60 @@ Newest first.
 
 ### 2026-12-06 — [Ticket] `/o-nas/`: zduplikowana treść z homepage
 
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-06 — teksty zaakceptowane i wdrożone: §02: H2 „Budujemy to, czego brakowało nam przy własnych dzieciach.”; zdanie powtórzone z homepage (K14) usunięte; „Nie chcemy dokładać rodzinie kolejnego obowiązku…” zamiast ogólników. Imiona i role przed publikacją (zaślepka). Dwa podpisy mapy zostają w tickecie o mapie.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Rodzic klika na homepage „Poznaj nas i naszą metodę nauki” i na `/o-nas/` czyta to, co już zna. Strona zaufania nie dodaje nowej informacji.
 - `DirectObservation:` Krytyka 2026-12-06: F10 — zdanie „Jesteśmy małym zespołem, który łączy perspektywę rodziców z zainteresowaniem edukacją i technologią.” jest słowo w słowo w homepage §06 (po K14) i w `/o-nas/` §02; F11 — H2 §02 „Tworzymy coś, z czego sami chcielibyśmy korzystać.” powtarza homepage „Stworzyliśmy aplikację, której sami potrzebowaliśmy”; F17 — mapa ma dwa podpisy.
 - `NextAction:` Zostawić zdanie na homepage (zatwierdzone K14). Na `/o-nas/` §02 zamiast niego: kim jesteśmy konkretnie (przed publikacją imiona i role, decyzja 2026-12-06); do tego czasu jedno zdanie, które dodaje nowy fakt, nie powtarza strony głównej. Przepisać H2 §02 (propozycja: „Budujemy to, czego brakowało nam przy własnych dzieciach.”). Propozycje tekstu do akceptacji.
 - `Effort:` S
 - `Confidence:` high
-- `OwnerDecisionNeeded:` yes — akceptacja tekstu §02
+- `OwnerDecisionNeeded:` resolved 2026-12-06 — teksty zaakceptowane
 - `RecommendationState:` explore
 - `NoExperimentBecause:` higiena treści; nie wymaga testu
 - `LabelsUsed:` DirectObservation | Opinion
 
 ### 2026-12-06 — [Ticket] `/o-nas/`: zaufanie przez konkret, nie deklaracje
 
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-06 — teksty zaakceptowane i wdrożone: koniec hero mówi, co robi produkt; §03 kończy się mechanizmem powrotu procenty → ułamki („może skierować”, product-context §6.2); §04 „Zaufanie…” podaje dwa konkretne ograniczenia (wskaźnik nie jest prognozą — §8; 15 minut to założenie — §7).
 - `Audience:` parent
 - `ProblemOrOpportunity:` Strona deklaruje uczciwość i metodę, ale ich nie pokazuje. Lękliwy rodzic dostaje obietnice bez dowodu.
 - `DirectObservation:` Krytyka 2026-12-06: F14 — §04 obiecuje „rzetelnie pokazywać możliwości naszego narzędzia i jego ograniczenia”, a strona nie podaje żadnego ograniczenia; F15 — §03 kończy się „To właśnie ta perspektywa leży u podstaw naszej metody” bez mechanizmu (diagnoza → sesja → powrót do podstaw); F22 — hero kończy „Z tej potrzeby powstało egzaminy.net.” bez jednego zdania, co produkt robi.
 - `NextAction:` Propozycje tekstu: (1) 2–3 konkretne ograniczenia w §04, np. „Wynik diagnozy to orientacyjny wskaźnik, nie prognoza wyniku egzaminu.”; (2) w §03 jedno zdanie o mechanizmie: „Dlatego diagnoza sprawdza też umiejętności, na których opiera się dany temat, a sesja zaczyna od nich, zanim wróci do procentów.”; (3) koniec hero: „Z tej potrzeby powstało egzaminy.net: narzędzie, które po krótkiej diagnozie podpowiada, co ćwiczyć dalej.” Fakty sprawdzić z `product-context.md`.
 - `Effort:` S
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes — akceptacja tekstów
+- `OwnerDecisionNeeded:` resolved 2026-12-06 — teksty zaakceptowane
 - `RecommendationState:` prioritize
 - `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
 - `LabelsUsed:` DirectObservation | Hypothesis
 
 ### 2026-12-06 — [Ticket] `/o-nas/`: jakość treści i język do rodzica
 
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-06 — teksty zaakceptowane i wdrożone: §04 przekonania 2–3 opisują zachowanie produktu; §05 H2 „Napisz nam, co działa, a co nie.” i jedno zdanie „Czytamy wiadomości… Twoje uwagi pomagają nam zdecydować, co poprawić najpierw.” (obietnica do dotrzymania po uruchomieniu kontaktu).
 - `Audience:` parent
 - `ProblemOrOpportunity:` Część tekstu brzmi jak strona dowolnej firmy technologicznej albo jak notatka zespołu produktowego, nie jak rozmowa z rodzicem.
 - `DirectObservation:` Krytyka 2026-12-06: F12 — §05 „Dobry produkt powstaje w rozmowie z użytkownikami”, „czy aplikacja działa poprawnie”; F11 — §02 ogólniki („coś”, „rozwiązania”, „rzeczywiste problemy”, „kolejne narzędzia”); przekonania 2–3 w §04 pasowałyby do każdej strony „O nas”.
 - `NextAction:` Propozycje: §05 H2 „Napisz nam, co działa, a co nie.”, treść „Czytamy każdą wiadomość od rodziców, uczniów i nauczycieli. Twoje uwagi decydują, co poprawimy najpierw.”; §02 treść „Nie chcemy dokładać dziecku kolejnej aplikacji. Chcemy, żeby wieczorem było jasne, co ćwiczyć.”; przekonania 2–3 przepisać na konkretne zachowania produktu. Do akceptacji.
 - `Effort:` S
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes — akceptacja tekstów
+- `OwnerDecisionNeeded:` resolved 2026-12-06 — teksty zaakceptowane
 - `RecommendationState:` explore
 - `NoExperimentBecause:` jakość tekstu; ocenić w rundzie z rodzicami razem z ticketem o zaufaniu
 - `LabelsUsed:` DirectObservation | Opinion
 
 ### 2026-12-06 — [Ticket] `/o-nas/`: spójność przekazu z homepage
 
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-06 — teksty zaakceptowane i wdrożone: forma „Ty” w finale; nawigacja „Wartości”; przycisk w nagłówku „Rozpocznij bezpłatną diagnozę” (K2); glify: hero `g--point`, zespół `g--pair`, metoda `g--arc`, wartości `g--ring`, kontakt `g--line`; wpis w `decisions.md` o H1 wariantu D poprawiony.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Po przejściu z homepage rodzic trafia na inną formę zwracania się, inne nazwy i inną symbolikę. Strona wygląda na część innego serwisu.
 - `DirectObservation:` Krytyka 2026-12-06: F8 — „masz” (:164) obok „Zacznijcie… zobaczcie… Waszym” (:184), a homepage mówi do rodzica w liczbie pojedynczej (K11); F16 — symbole sekcji niezgodne ze znaczeniem w systemie (hero `g--ring`, metoda `g--point`, trzy razy `g--line`); F20 — „Wierzymy” w nawigacji to czasownik obok rzeczowników; przycisk w nagłówku „Rozpocznij diagnozę” zamiast „Rozpocznij bezpłatną diagnozę” (K2); F21 — `decisions.md` (2026-12-05) podaje H1 „Mały zespół / jasna metoda”, którego na stronie nie ma.
 - `NextAction:` Liczba pojedyncza w całej stronie (np. finał: „Zacznij od bezpłatnej diagnozy i zobacz, czy nasze podejście odpowiada potrzebom Twojego dziecka.”); symbole: hero `g--point`, zespół `g--pair`, metoda `g--arc`, przekonania `g--ring`, kontakt `g--line`; nawigacja „Wartości”; nazwa przycisku jak K2; poprawić wpis w `decisions.md`. Tekst do akceptacji, reszta to kod.
 - `Effort:` S
 - `Confidence:` high
-- `OwnerDecisionNeeded:` yes — akceptacja tekstów (forma „Ty”, „Wartości”)
+- `OwnerDecisionNeeded:` resolved 2026-12-06 — teksty zaakceptowane
 - `RecommendationState:` explore
 - `NoExperimentBecause:` spójność z zatwierdzonymi decyzjami K2 i K11; nie wymaga testu
 - `LabelsUsed:` DirectObservation
