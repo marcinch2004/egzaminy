@@ -17,7 +17,9 @@ colors:
   navy-good: "#9DAAFF"
   navy-mid: "#E3A83E"
   navy-rep: "#F27D5E"
+  navy-text: "#E4E2DB"
   navy-text-2: "#C4C8DA"
+  navy-axis: "#AEB3C9"
   white: "#FFFFFF"
 typography:
   display:
@@ -204,8 +206,9 @@ Ochra i koral pojawiają się wyłącznie jako kolory stanu na grafikach.
   graficzny, nigdy tekst.
 - **Granat** (`navy`): tło jedynej ciemnej sekcji (mapa). Na granacie role
   przejmują `navy-good`, `navy-mid` i `navy-rep`. Tekst jest w `paper`,
-  `#E4E2DB` albo `navy-text-2`, osie w `#AEB3C9`, a linie w papierze o
-  krycie 0.2–0.42.
+  `navy-text` albo `navy-text-2`, osie w `navy-axis`, a linie w papierze o
+  kryciu 0.2–0.42 (podstawowa: token CSS `--navy-rule`, 0.2). Wszystkie
+  są tokenami w `:root` i sekcja `.map` przemapowuje na nie `--c-*`.
 
 **Kontrast WCAG** (policzony 15.11.2026): ink/paper 15.6 · ink-2/paper 7.3 ·
 cobalt/paper 6.6 · biały/cobalt 7.5 · coral-ink/raised 5.7 · paper/navy 14.9 ·
@@ -379,6 +382,8 @@ papier.
   sekcji, linki podstron zaufania i linki prawne. Grotesk 500 .9375rem.
 - **Znak marki:** otwarty łuk ¾ okręgu w kolorze tekstu z kobaltowym punktem
   w środku. Wordmark to „egzaminy” w wadze 800 i „.net” w `ink-2`.
+  Favicona (`favicon.svg`) to ten sam znak na papierowym kwadracie z
+  zaokrągleniem, żeby był czytelny także na ciemnym pasku kart.
 
 ### Lists
 - **`.list`** to jedyny wzorzec listy w prozie (`ul` = disc, `ol` = decimal,

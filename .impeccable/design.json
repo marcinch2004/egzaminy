@@ -258,6 +258,36 @@
           "#D5D5D5",
           "#F2F2F2"
         ]
+      },
+      "navy-text": {
+        "role": "neutral",
+        "displayName": "Tekst na granacie",
+        "canonical": "#E4E2DB",
+        "tonalRamp": [
+          "#2A2823",
+          "#4B483C",
+          "#6D6754",
+          "#90886C",
+          "#A8A28E",
+          "#C0BCB0",
+          "#D9D7D1",
+          "#F3F3F1"
+        ]
+      },
+      "navy-axis": {
+        "role": "neutral",
+        "displayName": "Osie na granacie",
+        "canonical": "#AEB3C9",
+        "tonalRamp": [
+          "#21232B",
+          "#393D4E",
+          "#4F5672",
+          "#656E97",
+          "#898FAD",
+          "#ADB1C3",
+          "#CFD1DB",
+          "#F1F1F4"
+        ]
       }
     },
     "typographyMeta": {

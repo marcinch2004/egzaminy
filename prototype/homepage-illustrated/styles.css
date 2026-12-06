@@ -15,6 +15,14 @@
   --coral: #D9573A;
   --coral-ink: #B03C22;
   --navy: #111A3B;
+  /* Navy plane (03 Mapa, /zakres-materialu/ top layer): light variants of the same roles */
+  --navy-good: #9DAAFF;
+  --navy-mid: #E3A83E;
+  --navy-rep: #F27D5E;
+  --navy-text: #E4E2DB;
+  --navy-text-2: #C4C8DA;
+  --navy-axis: #AEB3C9;
+  --navy-rule: rgba(243, 240, 232, .2);
 
   /* ——— Status (paper default; .map remaps for the navy plane) ——— */
   --c-good: var(--cobalt);
@@ -26,7 +34,7 @@
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
   /* Prototype header chrome; bump +0.01 per commit (0.8 → 0.81 …; 8.50 → 9.0). Quote required for content:. */
-  --proto-ver: "1.09";
+  --proto-ver: "1.1";
 
   /* ——— Layout & type scale ——— */
   --m: clamp(20px, 2.8vw, 40px);
@@ -231,7 +239,7 @@ ol.list { list-style: decimal; }
 /* Temporary: unfinished draft gaps (“[… — do uzupełnienia]”). Remove before public launch. */
 .todo-fill {
   background: #F0C4B6; /* ~38% --coral on --paper, opaque */
-  color: var(--coral-ink);
+  color: var(--ink); /* --coral-ink on this tint is 3.8:1; ink keeps the marker readable (10.5:1) */
   padding: .05em .2em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
@@ -352,6 +360,8 @@ ol.list { list-style: decimal; }
 
 .cta { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .cta__note { font: 500 .9375rem/1.4 var(--sans); color: var(--ink-2); }
+/* Status line right under a page title (legal drafts): keep it a caption, not part of the H1 block. */
+.h1 + .cta__note { margin-top: 20px; }
 
 /* ---------- Header / footer ---------- */
 
@@ -1021,29 +1031,29 @@ ol.list { list-style: decimal; }
 
 .map {
   /* Remap status + rule tokens for the navy plane (defaults live in :root). */
-  --c-good: #9DAAFF;
-  --c-mid: #E3A83E;
-  --c-rep: #F27D5E;
-  --rule: rgba(243, 240, 232, .2);
+  --c-good: var(--navy-good);
+  --c-mid: var(--navy-mid);
+  --c-rep: var(--navy-rep);
+  --rule: var(--navy-rule);
   background: var(--navy);
   color: var(--paper);
   border-top: 0;
 }
 .map > .wrap.grid:first-child { padding-bottom: 0; }
 .map > .wrap.grid:last-child { padding-top: 48px; }
-.map .idx, .map .idx__num { color: #C4C8DA; }
+.map .idx, .map .idx__num { color: var(--navy-text-2); }
 .map .idx__num { color: var(--paper); }
 .map :focus-visible { outline-color: var(--paper); }
-.map__intro { margin-top: 24px; color: #E4E2DB; }
+.map__intro { margin-top: 24px; color: var(--navy-text); }
 
 .legend { margin-top: 36px; display: grid; gap: 14px; }
 .legend li { display: flex; gap: 14px; align-items: baseline; }
 .legend .glyph { transform: translateY(1px); }
-.legend p { font-size: 1.0625rem; line-height: 1.45; color: #E4E2DB; }
+.legend p { font-size: 1.0625rem; line-height: 1.45; color: var(--navy-text); }
 .legend strong { font-family: var(--sans); font-weight: 700; color: var(--paper); }
 
 .map__figure { margin-top: 56px; }
-.tag--dark { border-color: rgba(243, 240, 232, .32); color: #C4C8DA; }
+.tag--dark { border-color: rgba(243, 240, 232, .32); color: var(--navy-text-2); }
 .map__figmeta { display: flex; }
 .map__canvas { margin-top: 12px; max-width: 1680px; margin-inline: auto; }
 .map__canvas svg { width: 100%; height: auto; overflow: visible; }
@@ -1052,7 +1062,7 @@ ol.list { list-style: decimal; }
   .map__canvas svg { max-width: 460px; }
 }
 
-.map__outro { font-size: 1.0625rem; color: #E4E2DB; max-width: 34rem; text-wrap: pretty; }
+.map__outro { font-size: 1.0625rem; color: var(--navy-text); max-width: 34rem; text-wrap: pretty; }
 .map__link { margin-top: 24px; }
 
 /* map drawing */
@@ -1072,12 +1082,12 @@ ol.list { list-style: decimal; }
 .sm-node[data-state="mid"] .half { fill: var(--c-mid); }
 .sm-node[data-state="rep"] .disc { fill: var(--navy); stroke: var(--c-rep); }
 .sm-label { fill: var(--paper); font: 500 15px var(--sans); }
-.sm-axis { fill: #AEB3C9; font: 600 11.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.sm-axis { fill: var(--navy-axis); font: 600 11.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; }
 @media (min-width: 1100px) {
   .sm-label { font-size: 17px; }
   .sm-axis { font-size: 13px; }
 }
-.sm-axis-line { stroke: #AEB3C9; stroke-width: 1; fill: none; }
+.sm-axis-line { stroke: var(--navy-axis); stroke-width: 1; fill: none; }
 svg.has-focus .sm-edge { opacity: .22; }
 svg.has-focus .sm-edge.is-on { opacity: 1; stroke: var(--paper); stroke-width: 2.25; }
 svg.has-focus .sm-label { opacity: .55; }
