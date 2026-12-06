@@ -30,9 +30,9 @@ Przechowuje draft copy podstrony zaufania merytorycznego: oficjalny zakres (pods
 
 **Matematyka · Egzamin ósmoklasisty 2027**
 
-# Zakres jak w oficjalnych dokumentach — nie jak w losowym zbiorze kart.
+# Zakres jak w oficjalnych dokumentach — nie przypadkowy zbiór zadań.
 
-Przygotowanie opieramy na podstawie programowej oraz Informatorze CKE o egzaminie z matematyki.
+Przygotowanie opieramy na podstawie programowej oraz Informatorze Centralnej Komisji Egzaminacyjnej (CKE) o egzaminie z matematyki.
 
 *Meta (drobna):* Dobór zadań i dopasowanie do dziecka opracowujemy w egzaminy.net. *(Pełne zastrzeżenie o CKE tylko w sekcji 05; do potwierdzenia prawnego.)*
 
@@ -68,7 +68,7 @@ Spis działów obejmuje cały materiał egzaminu — od potęg po elementy losow
 | XI | Geometria przestrzenna |
 | XII–XIII | Dane, statystyka, elementy losowości |
 
-*Podpis pod spisem:* Wzór redakcyjny na podstawie dokumentów egzaminacyjnych — nie dokument CKE. Numeracja grupuje sąsiednie działy dla czytelności.
+*Podpis pod spisem:* Nasze zestawienie na podstawie dokumentów CKE — nie oficjalny dokument. Numeracja grupuje sąsiednie działy dla czytelności.
 
 *Grupowanie pomocnicze (czwórka „Liczby i rachunek / Algebra / Geometria / Dane i szansa”) usunięte 2026-12-06 decyzją właściciela: własna taksonomia z dopiskiem „CKE nie publikuje takiej czwórki” osłabiała przekaz „zakres jak w oficjalnych dokumentach”; zastąpiona zdaniem pod leadem.*
 
@@ -156,7 +156,7 @@ Nie musicie sami układać planu. Sesja reaguje na wynik i wybiera, co ćwiczyć
 
 Opieramy się na dwóch oficjalnych dokumentach, które obowiązują rocznik egzaminu 2027. *(Na stronie dokumenty jako lista: Podstawa programowa — linia 2017 z późniejszymi zmianami; Informator CKE · matematyka — od roku szkolnego 2024/2025, z linkami.)*
 
-Dla absolwentów 2027 obowiązuje dotychczasowa podstawa (linia 2017, z późniejszymi zmianami) — nie nowa struktura Reforma26.
+*Podstawa programowa:* Dotychczasowa, z 2017 r. z późniejszymi zmianami. Nowa podstawa (reforma od 2026 r.) nie obejmuje egzaminu 2027 — dziecko zdaje według dotychczasowej. *(Źródło: rozp. MEN z 11.03.2026, §4 ust. 2 — `research/cke-math-skill-taxonomy-for-map.md`.)*
 
 *Link / wskazanie źródła:* Informator CKE — matematyka: https://cke.gov.pl/egzamin-osmoklasisty/informatory/  
 *PDF BIP (tekst Informatora):* https://bip.cke.gov.pl/attachments/download/9817

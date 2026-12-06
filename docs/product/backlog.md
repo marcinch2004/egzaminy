@@ -102,7 +102,8 @@ Newest first.
 
 ### 2026-12-06 — [Ticket] `/zakres-materialu/`: żargon i język wewnętrzny
 
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-06 — teksty wprowadzone po akceptacji: H1 „…— nie przypadkowy zbiór zadań.”; podpis spisu „Nasze zestawienie na podstawie dokumentów CKE — nie oficjalny dokument.”; podstawa programowa „Dotychczasowa, z 2017 r. z późniejszymi zmianami” + „Nowa podstawa (reforma od 2026 r.) nie obejmuje egzaminu 2027 — dziecko zdaje według dotychczasowej” (źródło: rozp. MEN z 11.03.2026, §4 ust. 2, w `research/cke-math-skill-taxonomy-for-map.md`); „Centralnej Komisji Egzaminacyjnej (CKE)” raz w leadzie hero; „opieramy na”.
 - `Progress:` 2026-12-06 — „opieramy o” → „opieramy na” (hero i Źródła); zdanie o niezweryfikowanych „okazach marketingowych” zastąpione w tickecie o powtórzeniach. Zostaje: H1, „Wzór redakcyjny”, „Reforma26” (sprawdzić przepis przejściowy), rozwinięcie CKE.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Część tekstu jest zrozumiała dla zespołu, a nie dla rodzica. Niektóre zdania brzmią, jakby produkt jeszcze nie działał.
@@ -110,7 +111,7 @@ Newest first.
 - `NextAction:` Propozycje: H1 „Zakres jak w oficjalnych dokumentach — nie przypadkowy zbiór zadań.”; „Nasze zestawienie na podstawie dokumentów CKE — nie oficjalny dokument.”; „Nowa podstawa programowa (reforma od 2026 r.) nie obejmuje egzaminu 2027 — dziecko zdaje według dotychczasowej.” (sprawdzić z przepisem przejściowym); zdanie o niezweryfikowanych przykładach przenieść do wewnętrznej listy albo: „Przykłady powiązań między tematami na tej stronie są poglądowe.”; „Centralnej Komisji Egzaminacyjnej (CKE)” raz w hero; „opieramy na”. Do akceptacji.
 - `Effort:` S
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes — akceptacja tekstów (H1, „Wzór redakcyjny”, zdanie o Reforma26, rozwinięcie CKE)
+- `OwnerDecisionNeeded:` resolved 2026-12-06 — teksty zaakceptowane
 - `RecommendationState:` explore
 - `NoExperimentBecause:` jakość języka; ocenić w rundzie z rodzicami
 - `LabelsUsed:` DirectObservation | Opinion
@@ -211,7 +212,8 @@ Newest first.
 
 ### 2026-12-06 — [Ticket] `/o-nas/`: ścieżka rodzica i układ (UX/UI)
 
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-06 — (1) link „Rozpocznij bezpłatną diagnozę” (`.arrow-link`) pod mapą metody w sekcji 03: na 390 px pierwsza akcja diagnozy na ok. 2850 px z 5681 (wcześniej ok. 5000); (2) układ desktopowy zrobiony wcześniej przez `.split` (historia obok zdjęcia, mapa przy tekście metody); (3) „Skontaktuj się z nami” jako `.arrow-link` zamiast `.btn`, więc jedynym przyciskiem pozostaje diagnoza; (4) nawigacja na telefonie zostaje w tickecie 2026-11-29 „Mobile chrome”.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Na telefonie rodzic czyta ok. 5000 px bez żadnego przycisku diagnozy i bez nawigacji. Na desktopie cała treść stoi w jednej wąskiej kolumnie, a zdjęcie spycha historię pod pierwszy ekran. Kontakt i diagnoza wyglądają na równie ważne.
 - `DirectObservation:` Krytyka 2026-12-06: F4 — na 390 px pierwszy przycisk diagnozy po ok. 5000 px (strona 5512 px); F6 — brak nawigacji na telefonie; F5 — treść w kolumnach 3–9/10, prawe ~35% puste, 434 słowa na 5662 px, pierwsza linia historii na y≈880 przy 1440×900 (kierunek §5: „asymetria zamiast kart”); F3 — „Skontaktuj się z nami” i „Rozpocznij bezpłatną diagnozę” to dwa jednakowe `.btn`.

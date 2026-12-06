@@ -105,6 +105,9 @@
   height: auto;
 }
 
+/* first diagnosis action on the page: right where the method has made its case (ticket 2026-12-06) */
+.onas-d-method__next { margin-top: 28px; }
+
 .onas-d-principles {
   margin-top: 1.5rem;
   max-width: 42rem;
