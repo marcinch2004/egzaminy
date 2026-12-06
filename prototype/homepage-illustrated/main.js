@@ -137,9 +137,9 @@ import {
       check.disabled = true;
       hintBtn.disabled = true;
       explain.focus({ preventScroll: true });
-      // On narrow screens the explanation can open below the fold: bring it into view.
+      // The explanation (and its diagnosis link) can end below the fold: bring all of it into view.
       const box = explain.getBoundingClientRect();
-      if (box.top > window.innerHeight - 80) {
+      if (box.bottom > window.innerHeight) {
         explain.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
       }
     });
