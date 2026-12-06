@@ -24,6 +24,20 @@ Rule: when `Status` is `completed`, `deferred` or `rejected`, `OwnerDecisionNeed
 
 Newest first.
 
+### 2026-12-05 — [Ticket] Homepage layout review with the „impeccable” skill
+
+- `Status:` proposed
+- `Audience:` both
+- `ProblemOrOpportunity:` Owner wants a layout improvement proposal for the illustrated homepage, run through the „impeccable” design skill. On 2026-12-05 that skill was not installed (not in repo `.claude/skills`, `~/.claude/skills` or plugins), so the review was postponed.
+- `Hypothesis:` A structured layout pass (hierarchy, grid and spacing rhythm, mobile, generic-looking sections) against `docs/design/design-direction.md` will surface concrete, prioritized fixes.
+- `NextAction:` Install the „impeccable” skill, then run it on `prototype/homepage-illustrated/` and return a prioritized list of proposals. Proposals only: no code changes and no edits to approved copy without owner approval. Fallback if the skill stays unavailable: the same review done manually.
+- `Effort:` M
+- `Confidence:` medium
+- `OwnerDecisionNeeded:` yes — install the skill, or approve the manual review instead
+- `RecommendationState:` explore
+- `NoExperimentBecause:` review produces proposals only; any change it leads to gets its own ticket and test
+- `LabelsUsed:` DirectObservation | Hypothesis
+
 ### 2026-12-05 — [Ticket] Mock `/o-nas/` layout variants A vs B (density + job split)
 
 - `Status:` completed
