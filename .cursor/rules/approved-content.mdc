@@ -9,6 +9,6 @@ alwaysApply: false
 - `docs/design/homepage-content.md` is the only authoritative source for approved homepage texts, CTAs, and section order.
 - Never modify approved homepage copy without explicit permission.
 - `docs/product/product-context.md` is product truth for design and UX. It is not a license to rewrite homepage copy.
-- Follow `docs/design/design-direction.md` and `docs/design/visual-references.md`. Do not invent product features, stats, partnerships, or screens.
+- Follow `DESIGN.md`, `docs/design/design-direction.md` and `docs/design/visual-references.md`. Do not invent product features, stats, partnerships, or screens.
 - Build new public views on the design system in `prototype/homepage-illustrated/` (shared `styles.css` components, e.g. prose lists → `class="list"`). Extend the system before inventing local styles.
 - Design variants must preserve copy 1:1. Do not shorten or “improve” wording to fit layout.

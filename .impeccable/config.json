@@ -1,0 +1,53 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototype/homepage-illustrated/index.html"
+        ],
+        "createdAt": "2026-12-06T18:16:29.640Z",
+        "reason": "user confirmed 2026-12-06; critique Assessment B: .sec border-top is a full-width hairline, content inset by .sec > .wrap.grid padding-block (styles.css:143-144)"
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "prototype/homepage-illustrated/index.html"
+        ],
+        "createdAt": "2026-12-06T18:16:29.692Z",
+        "reason": "user confirmed 2026-12-06; geometric 10-point stars (.how__plan-star, .final__star), not organic masks"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "prototype/homepage-illustrated/index.html"
+        ],
+        "createdAt": "2026-12-06T18:16:29.746Z",
+        "reason": "user confirmed 2026-12-06; timeline tick marks (.station--ticks::after), functional ruler"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "prototype/homepage-illustrated/index.html"
+        ],
+        "createdAt": "2026-12-06T18:16:29.796Z",
+        "reason": "user confirmed 2026-12-06; no tiled grid, triggered by timeline tick gradients"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototype/homepage-illustrated/o-nas/index.html"
+        ],
+        "createdAt": "2026-12-06T19:19:10.063Z",
+        "reason": "agent triage: findings are .sec border-top section separators (design-direction.md §5 'Separatory sekcji'); inset comes from .sec > .wrap.grid padding-block var(--sp), verified in renders 2026-12-06"
+      }
+    ]
+  }
+}

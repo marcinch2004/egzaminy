@@ -9,6 +9,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-06 — `DESIGN.md` głównym dokumentem systemu wizualnego
+
+- **Decision:** Zasady systemu wizualnego „Punkt, linia, okrąg” są teraz w `DESIGN.md` w katalogu głównym, w formacie impeccable: tokeny w YAML plus opis po polsku. Plik obejmuje kolor, typografię, siatkę, kształty, komponenty, wizualizacje, ruch, dostępność i ilustracje. `docs/design/design-direction.md` (v5.0) opisuje już tylko konkretne strony: układ sekcji homepage (§8), prawdziwość treści (§12), luki prototypu (§13), instrukcję (§15) i kryteria (§16). Przeniesione paragrafy zostały jako odsyłacze, więc stare odwołania „§N” nadal działają. Hierarchia źródeł: prototyp → `DESIGN.md` → `design-direction.md`.
+- **Context:** `/impeccable init` + `document` (2026-12-06). Właściciel wybrał `DESIGN.md` jako główny dokument i podział starego pliku. Obok powstał `PRODUCT.md`, czyli skrót `product-context.md`, który pozostaje źródłem prawdy o produkcie.
+- **Consequences:** Zmiana kierunku wizualnego: najpierw `DESIGN.md` i wpis tutaj, potem kod. Sidecar `.impeccable/design.json` regenerujemy razem z `DESIGN.md`. Zaktualizowano odwołania w `AGENTS.md`, `docs/agents/workflow-by-area.md`, `.cursor/rules/approved-content.mdc` i `PRODUCT.md`. Pozostałe dokumenty odwołują się do `design-direction.md` §N i trafiają przez odsyłacze.
+
 ### 2026-12-06 — Podstrony: celowe wyjście panelu poza siatkę
 
 - **Decision:** Panel „Po diagnozie → sesja” na `/zakres-materialu/` (`.zm-okaz`) świadomie zajmuje całą szerokość kontenera i przecina linię marginesu. Taki zabieg wolno stosować od czasu do czasu (najwyżej raz na podstronę), żeby przełamać monotonię strony.

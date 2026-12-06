@@ -17,14 +17,14 @@ Label unclear claims as **fact / assumption / proposal**.
 
 | | |
 |---|---|
-| **Open** | `docs/design/design-direction.md`, then `visual-references.md` only if needed |
+| **Open** | `DESIGN.md` (system), `docs/design/design-direction.md` (homepage section layout), then `visual-references.md` only if needed |
 | **Write** | Direction updates in those files; assets under `docs/design/references/` |
 | **Do not** | Rewrite `docs/design/homepage-content.md` without explicit permission |
 | **Skill** | Usually none; grill or prototype only if exploring a layout question |
 
-**New views:** Build every new public page/view on the design system — `prototype/homepage-illustrated/styles.css` + components in `design-direction.md` §7 (e.g. prose bullets/numbers → `class="list"`). Extend the system first; do not invent a parallel style sheet.
+**New views:** Build every new public page/view on the design system — `prototype/homepage-illustrated/styles.css` + components in `DESIGN.md` → Components (e.g. prose bullets/numbers → `class="list"`). Extend the system first; do not invent a parallel style sheet.
 
-**Decision tip:** If it changes visual language, update design-direction first. If it only changes wording users see, that is copy—not design direction.
+**Decision tip:** If it changes visual language, update `DESIGN.md` first. If it only changes wording users see, that is copy—not design direction.
 
 ---
 

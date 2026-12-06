@@ -21,7 +21,9 @@ Do not invent empty stubs.
 | Backlog (tickets/tasks) | `docs/product/backlog.md` |
 | Roadmap (when written) | `docs/product/roadmap.md` |
 | Approved homepage copy | `docs/design/homepage-content.md` |
-| Design direction | `docs/design/design-direction.md` |
+| Design system (visual rules, tokens) | `DESIGN.md` |
+| Product summary for impeccable | `PRODUCT.md` |
+| Homepage section layout spec | `docs/design/design-direction.md` |
 | Visual references | `docs/design/visual-references.md` |
 | UX decisions (when written) | `docs/design/ux-decisions.md` |
 | Design assets | `docs/design/references/` |
@@ -150,8 +152,9 @@ AI output as professional legal clearance.
 When reviewing policies or terms, use
 `/legal-document-review`.
 
-Design: follow approved art direction in
-`docs/design/design-direction.md`; build new
+Design: follow the design system in
+`DESIGN.md` (homepage section layout:
+`docs/design/design-direction.md` §8); build new
 public views on the design system in
 `prototype/homepage-illustrated/` (tokens,
 grid, components in `styles.css`—e.g. prose
