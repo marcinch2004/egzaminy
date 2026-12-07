@@ -23,8 +23,8 @@ Tryb pracy: etapami, każdy etap pokazany i zaakceptowany przed następnym.
 | 0 | Błędy bez zmian tekstu: wynik 55% (F1), pasek CTA na telefonie (F2), przyciski 44 px (F23), linia na mapie (F19) | zatwierdzone 2026-12-07 |
 | 1 | Typografia: H1 krótszy i szersza kolumna (F8), etykieta „Matematyka · Egzamin ósmoklasisty 2027” przy logo, nie nad H1 (F6; reguła impeccable zabrania etykiet nad nagłówkiem), „wkrótce” jako mała etykieta (F5), myślniki przy Free/Premium tylko dla czytników ekranu (F17), cyfry w Barlow Condensed (F18), etykiety min. 14 px | zatwierdzone 2026-12-07 |
 | 2 | Kolor i spójność: musztarda tylko jako stan „utrwalić”, punkt startu i akcent grafik/ilustracji oraz marker w H1 (F13), przyciski i kontrolki z narożnikiem 3 px i strzałką (F15), cieńsze linie schematu i tarcza bez skali kresek (F14), zamknięcie na kobaltowej płaszczyźnie z papierową tarczą (F25) | zatwierdzone 2026-12-07 |
-| 3 | Teksty z plansza-2 do akceptacji: lead hero (F7), nagłówek zadania (F11), sekcja wyniku (F10), widok rodzica + Premium (F4, F9), cennik krokami (F16), FAQ (F12), zamknięcie (F25), lista mikrocopy spoza `homepage-content.md` (F24) | |
-| 4 | Struktura: schemat zastępuje sekcję „Plan…” (F3), wynik we własnej sekcji (F10, F20), nawigacja Zadanie/Wynik (F22), wersja przy logo (F21), polish, ponowna krytyka, decyzja o `DESIGN.md` | |
+| 3 | Teksty z plansza-2 do akceptacji: lead hero (F7), nagłówek zadania (F11), sekcja wyniku (F10), widok rodzica + Premium (F4, F9), cennik krokami (F16), FAQ (F12), zamknięcie (F25), lista mikrocopy spoza `homepage-content.md` (F24) | zatwierdzone 2026-12-07 |
+| 4 | Struktura: schemat zastępuje sekcję „Plan…” (F3), wynik we własnej sekcji (F10, F20), nawigacja Zadanie/Wynik (F22), wersja przy logo (F21), polish, ponowna krytyka, decyzja o `DESIGN.md` | zrobione (bez ponownej pełnej krytyki i bez `DESIGN.md`), zatwierdzone 2026-12-07 |
 
 ## Decyzje właściciela (2026-12-07)
 
@@ -35,3 +35,21 @@ Tryb pracy: etapami, każdy etap pokazany i zaakceptowany przed następnym.
 ## Teksty spoza `homepage-content.md` (do akceptacji)
 
 Z plansza-2: podpis schematu „Jak egzaminy.net układa naukę”, legenda 1–4 (w tym „Premium, wkrótce.”), „Najpierw rozwiąż przykładowe zadanie”, „Rozwiąż zadanie tak, jak rozwiązuje je dziecko w aplikacji. Podpowiedzi są trzy, każda mówi trochę więcej.”, „Jak działa pomoc” i opisy drabinki.
+
+## Etapy 3–4: co zmieniono w treści (2026-12-07)
+
+| Gdzie | Było (zatwierdzone) | Jest |
+|---|---|---|
+| Lead hero | „Zacznij od bezpłatnej diagnozy… a Ty zobaczysz, jak działa nasza metoda nauki.” | „Bezpłatna diagnoza pokaże orientacyjny poziom przygotowania do egzaminu ósmoklasisty 2027 z matematyki i tematy, które warto ćwiczyć dalej. Po założeniu konta rodzica dziecko wypróbuje jedną bezpłatną sesję nauki.” (plansza-2) |
+| Zadanie, H2 | „Sprawdź, jak pomagamy zrozumieć błędy” | „Jak pomagamy zrozumieć błąd” (plansza-2) |
+| Sekcja „Plan na egzamin… krok po kroku” | 3 kroki | usunięta (decyzja właściciela); metodę opisuje schemat w hero, kotwica `#jak-to-dziala` wskazuje schemat |
+| Nowa sekcja `#wynik` | wynik bez nagłówka w „Plan…” | „Co zobaczysz po diagnozie” + „Nie tylko wynik. Mapę tematów: co idzie, co utrwalić, do czego wrócić.” (plansza-2) |
+| Dla rodzica | dwa ogólne punkty + wykres bez podpisu | lead z plansza-2, etykieta „Przykład · dane demonstracyjne”, „Widok rodzica jest częścią Premium (wkrótce).”, trzy pytania z odpowiedziami. Dane demonstracyjne bez oparcia w dokumentacji: „5 z 7 dni z sesją”, „55% → 63% w 6 tygodni”, „Procenty, Bryły”. |
+| Dla ucznia | wykres schodków bez znaczenia | usunięty wykres; punkty bez zmian |
+| Cennik | „Link dostępu dla dziecka”; brak notki pod przyciskiem; Premium jako równorzędna kolumna | „…, bez jego adresu e-mail”; notka „Bez rejestracji · Około 15 minut · Wynik od razu”; Premium pod Free jako blok drugorzędny |
+| FAQ | „Dlaczego warto założyć konto rodzica?”, „Czy dziecko potrzebuje własnego adresu e-mail?”, „Czy można wypróbować naukę za darmo?” | połączone w „Czy trzeba zakładać konto? A e-mail dziecka?”; nowe „Czy to zastępuje korepetycje?” (product-context: aplikacja uzupełnia) i „Skąd są zadania?” (product-context: materiały CKE, bez certyfikatu) |
+| Zamknięcie, lead | „…Zajmie mu to około kwadransa.” | „…około kwadransa, a Ty od razu zobaczysz, co ćwiczyć dalej.” (plansza-2) |
+| Nawigacja | 4 linki | dodany „Wynik” |
+
+Celowo pominięte teksty plansza-2 bez oparcia w dokumentacji: „Wracają rzadziej”, „Mały zespół rodziców, którzy sami przygotowywali dziecko do egzaminu”.
+Nadal otwarte: numer wersji przy logo (F21, wymagany w prototypie), aktualizacja `DESIGN.md` po wyborze wariantu, ponowna pełna krytyka.

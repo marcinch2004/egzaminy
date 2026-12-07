@@ -130,22 +130,26 @@ html:has(.home) { scroll-padding-top: 84px; }
   .part--task .part__aside { order: 3; }
 }
 
-/* ---------- 03 How ---------- */
-.how .part__aside { padding-top: 8px; }
-.how .how__art { justify-self: start; margin: 0; }
-.how .how__process { margin-top: 0; }
+/* ---------- 03 Outcome: what the parent gets after the diagnosis ---------- */
+.outcome .part__aside { padding-top: 8px; }
+.outcome .how__art { justify-self: start; margin: 0; }
 .how__plan-bar--2 { background: var(--mustard); border-color: var(--ink); }
 .how__plan-star { background: var(--mustard); }
-.step__num { font-family: var(--cond); font-weight: 600; color: var(--cobalt); }
-.step__title { font-family: var(--sans); font-weight: 600; letter-spacing: 0; }
-.station--point::after { background: var(--mustard); box-shadow: 0 0 0 5px var(--paper), 0 0 0 6.5px var(--ink); }
-.how .result { grid-column: 1 / -1; margin: 24px 0 0; }
-.how .how__cta { margin-top: 0; }
-@media (min-width: 960px) {
-  .how .result { margin-top: 40px; }
+.outcome .result { margin: 0; }
+.outcome__cta { margin-top: 32px; }
+@media (max-width: 959px) {
+  .outcome .part__grid { display: flex; flex-direction: column; }
+  .outcome .part__body { order: 2; }
+  .outcome .part__aside { order: 3; }
 }
-@media (min-width: 700px) and (max-width: 959px) {
-  .how .how__art { justify-self: start; }
+@media (min-width: 960px) {
+  /* the result card sits in the 8/12 column: score and areas side by side from here */
+  .outcome .result { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); padding: 0; }
+  .outcome .result__head { grid-column: 1 / -1; padding: 16px 28px; }
+  .outcome .result__score { padding: 32px 28px; }
+  .outcome .result__areas { padding: 32px 28px; gap: 28px; }
+  .outcome .ring { width: min(100%, 260px); }
+  .outcome .areas li { grid-template-columns: minmax(0, 1fr) 30% 3em; }
 }
 .ring__num { font-family: var(--cond); font-weight: 600; letter-spacing: -.01em; }
 .ring__end { fill: var(--mustard); stroke: var(--ink); stroke-width: 2; }
@@ -328,3 +332,41 @@ html:has(.home) { scroll-padding-top: 84px; }
 .home .final__ticks line.is-on { stroke: var(--mustard); opacity: 1; }
 .home .final__point { fill: var(--mustard); stroke: var(--ink); stroke-width: 2; }
 .home .final__value { fill: var(--ink); }
+
+/* ---------- Etap 3–4: content from Plansza 2 and the shorter structure ---------- */
+
+/* 05 parent column: three answers with labelled demo data (from Plansza 2) */
+.duo__note { margin: 14px 0 6px; font: 500 .9375rem/1.5 var(--sans); color: var(--ink-2); }
+.duo__note .tag { display: table; margin-bottom: 8px; }
+.parent__q { display: grid; gap: 10px; padding: 18px 0 20px; border-top: 1px solid var(--rule); }
+.parent__q:first-child { border-top: 0; }
+.parent__q h4 { margin: 0; font: 600 1.1875rem/1.25 var(--sans); }
+.parent__q > p:last-child { font: 600 1rem/1.3 var(--cond); text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); }
+.days { display: flex; gap: 5px; }
+.days li { width: 34px; height: 34px; display: grid; place-items: center; border: 1.5px dashed var(--ink-2); border-radius: 3px; font: 600 .875rem/1 var(--cond); color: var(--ink-2); }
+.days li.on { background: var(--cobalt); border: 1.5px solid var(--cobalt); color: #fff; }
+.trend { width: 100%; max-width: 300px; height: auto; }
+.trend__axis { stroke: var(--rule); stroke-width: 2; }
+.trend__line { fill: none; stroke: var(--cobalt); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.trend__end { fill: var(--mustard); stroke: var(--ink); stroke-width: 2; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags span { padding: 6px 12px; border: 1.5px dashed var(--coral); border-radius: 3px; font: 600 1rem/1 var(--cond); text-transform: uppercase; letter-spacing: .04em; }
+@media (max-width: 420px) { .days { gap: 3px; } .days li { width: 30px; height: 30px; } }
+
+/* 06 pricing: Free leads; Premium follows as a secondary block, not a rival column */
+.offer__plans { grid-template-columns: 1fr !important; }
+.offer__plans .plan--free .cta { margin-top: 36px; }
+.offer__plans .plan--free .btn { margin-top: 0; }
+.offer__plans > .plan--premium { padding: 28px 0 0 !important; border: 0; border-top: 1px solid var(--ink); }
+.plan--premium .plan__name { flex-direction: row; align-items: center; gap: 12px; }
+.plan--premium .plan__big--soon { margin-top: 0; }
+.plan--premium .plan__lead { font-size: 1.1875rem; }
+@media (min-width: 700px) {
+  .plan--free .chain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; padding-left: 0; }
+  .plan--free .chain::before { display: none; }
+  .plan--free .chain__step { padding-left: 34px; }
+  .plan--free .chain__step + .chain__step { margin-top: 0; }
+  .plan--free .chain__step::before { left: 0; }
+  .plan--premium .ticks--dashed { max-width: 36rem; }
+}
+.plan--premium .plan__note { max-width: 40rem; }
