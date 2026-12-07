@@ -21,7 +21,7 @@ Tryb pracy: etapami, każdy etap pokazany i zaakceptowany przed następnym.
 | Etap | Zakres | Stan |
 |---|---|---|
 | 0 | Błędy bez zmian tekstu: wynik 55% (F1), pasek CTA na telefonie (F2), przyciski 44 px (F23), linia na mapie (F19) | zatwierdzone 2026-12-07 |
-| 1 | Typografia: H1 krótszy i szersza kolumna (F8), etykieta „Matematyka · Egzamin ósmoklasisty 2027” (F6), „wkrótce” jako mała etykieta (F5), myślniki przy Free/Premium (F17), cyfry (F18), etykiety min. 14 px | |
+| 1 | Typografia: H1 krótszy i szersza kolumna (F8), etykieta „Matematyka · Egzamin ósmoklasisty 2027” przy logo, nie nad H1 (F6; reguła impeccable zabrania etykiet nad nagłówkiem), „wkrótce” jako mała etykieta (F5), myślniki przy Free/Premium tylko dla czytników ekranu (F17), cyfry w Barlow Condensed (F18), etykiety min. 14 px | zatwierdzone 2026-12-07 |
 | 2 | Kolor i spójność: musztarda tylko jako stan „utrwalić” i akcent grafik (F13), przyciski 3 px ze strzałką (F15), jedna grubość linii w schematach (F14), zamknięcie na kobaltowej płaszczyźnie (F25) | |
 | 3 | Teksty z plansza-2 do akceptacji: lead hero (F7), nagłówek zadania (F11), sekcja wyniku (F10), widok rodzica + Premium (F4, F9), cennik krokami (F16), FAQ (F12), zamknięcie (F25), lista mikrocopy spoza `homepage-content.md` (F24) | |
 | 4 | Struktura: schemat zastępuje sekcję „Plan…” (F3), wynik we własnej sekcji (F10, F20), nawigacja Zadanie/Wynik (F22), wersja przy logo (F21), polish, ponowna krytyka, decyzja o `DESIGN.md` | |

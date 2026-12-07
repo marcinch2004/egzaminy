@@ -251,3 +251,47 @@ html:has(.home) { scroll-padding-top: 84px; }
 .map .part__grid::before { display: none; }
 .map > .part__grid:first-child { padding-top: 0; }
 @media (min-width: 960px) { .map__foot .map__link { align-self: start; } }
+
+/* ---------- Etap 1: typography (critique F5, F6, F8, F17, F18) ----------
+   Roles: display + section headings = Source Serif 4 600; small headings + UI = Barlow 600;
+   labels = Barlow Condensed 600 caps ≥14px; every figure (%, 0 zł, step numbers) = Barlow Condensed tabular. */
+
+/* F6 subject + exam year, set by the logo on every width */
+.top__id { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding-block: 8px; }
+.top__subject {
+  margin: 0 0 0 36px; /* aligns under the wordmark, past the 26px mark + 10px gap */
+  font: 600 .875rem/1.2 var(--cond); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2);
+}
+.top__subject > span { white-space: nowrap; }
+@media (max-width: 699px) { .home .top__id { grid-column: 1 / -1; } .home .top .brand { min-height: 36px; } }
+@media (min-width: 700px) { .home .top__id { grid-column: 1 / 7; } }
+@media (min-width: 1100px) {
+  .home .top__id { grid-column: 1 / 4; }
+  .home .top__nav { grid-column: 4 / 10; }
+}
+
+/* F8 headline: wider copy column, capped size; the mustard marker under the promise now spans two lines, not three */
+.opening__title { font-size: clamp(2.375rem, 1.35rem + 3.2vw, 4rem); line-height: 1.04; }
+@media (min-width: 1080px) {
+  .opening__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+}
+
+/* F18 figures share one voice: Barlow Condensed, tabular */
+.plan__big {
+  font-family: var(--cond); font-weight: 600; letter-spacing: -.01em; line-height: .9;
+  font-size: clamp(4.5rem, 3rem + 5vw, 7rem); font-variant-numeric: tabular-nums;
+}
+/* F5 + F17: tier as a label, "wkrótce" as a small tag; the free "0 zł" stays the loudest */
+.plan__tier { font-size: 1rem; letter-spacing: .1em; }
+.plan__big--soon {
+  align-self: flex-start;
+  margin-top: 6px; padding: 6px 10px 5px;
+  border: 1px solid var(--mustard-ink); border-radius: 3px;
+  font: 600 .9375rem/1 var(--cond); letter-spacing: .1em; text-transform: uppercase; font-style: normal;
+  color: var(--mustard-ink);
+}
+.plan--premium .plan__lead { margin-top: 16px; }
+
+/* label floor: nothing below 14px */
+.home .tag, .home .tag--dark { font-size: .875rem; }
+.home .nudge__text { font-size: .875rem; }
