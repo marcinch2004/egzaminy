@@ -467,3 +467,9 @@ html:has(.home) { scroll-padding-top: 84px; }
 .home .link-btn:has(.link-btn__t) { text-decoration: none; }
 .home .link-btn__t { text-decoration: underline 1.5px; text-underline-offset: 4px; }
 .home .link-btn:disabled .link-btn__t { text-decoration: none; }
+
+/* T12 the map's state legend shrinks to names in one row next to the example tag and the arcs key
+   (the result section above already explains what each state means) */
+.home .map__states { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 600 .9375rem/1.2 var(--sans); color: var(--paper); }
+.home .map__states > span { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.home .map__figmeta .map__key { flex-basis: 100%; }

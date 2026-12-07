@@ -99,3 +99,17 @@ Zrobione (zatwierdzone 2026-12-07):
 - podkreślenie „Pokaż podpowiedź (1 z 3)” jest jedną linią (F14).
 
 Następny etap (7): propozycje tekstów do akceptacji: F5 (powtórzenia), F16 (Premium a demo), F17 („Poznaj nas”), F18 (zachowanie wyniku). F4 `prefers-reduced-motion`: właściciel zdecydował, że nie robimy (2026-12-07). Nadal odłożone: P3.
+
+## Etap 7 — teksty po trzeciej krytyce (zatwierdzone i wprowadzone 2026-12-07)
+
+| # | Gdzie | Teraz | Propozycja |
+|---|---|---|---|
+| T9 (F18) | notka pod przyciskiem w sekcji „Co zobaczysz po diagnozie” | „Bez rejestracji · Bez opłat · Około 15 minut” | „Wynik zobaczysz od razu. Zachowasz go, zakładając bezpłatne konto rodzica.” |
+| T10 (F16) | lista Premium | „Podpowiedzi i wyjaśnienia błędów” | „Podpowiedzi i wyjaśnienia błędów we wszystkich zadaniach” |
+| T11 (F5) | wstęp do mapy | „Diagnoza daje pierwszy, orientacyjny obraz przygotowania do egzaminu. To punkt startowy, od którego możesz obserwować postępy w nauce.” (powtarza sekcję wyniku) | „Mapa pokazuje więcej niż sam wynik: które tematy opierają się na innych i od czego zacząć, gdy coś nie wychodzi.” |
+| T12 (F5) | legenda mapy | trzy stany z opisami (te same znaczenia co w wyniku) | same nazwy z glifami w jednym rzędzie nad wykresem, obok klucza łuków; opisy usunięte |
+| T13 (F5) | FAQ „Kiedy będzie dostępna wersja Premium?” | dosłownie ta sama nota co w cenniku | „Przygotowujemy uruchomienie sprzedaży: jednorazowa opłata, bez subskrypcji. W międzyczasie możesz skorzystać z bezpłatnej diagnozy i sesji próbnej.” |
+| T14 (F5) | pierwsza zasada w „Dlaczego” | „Zadania, które pomagają zrozumieć błąd” (powtarza tytuł sekcji zadania) | „Błąd też uczy” |
+| T15 (F17) | FAQ, nowe pytanie przed pytaniem o dane | brak | „Kto stoi za egzaminy.net?” — „Rodzice, którzy szukali takiej pomocy dla własnych dzieci. Więcej o nas i naszej metodzie: Poznaj nas.” (link do `o-nas/`) |
+| T16 (F12, opcjonalnie) | tekst w karcie wyniku | „Poniżej widać, co warto utrwalić, a co powtórzyć.” (na desktopie lista stoi obok) | „Lista tematów pokazuje, co warto utrwalić, a co powtórzyć.” |
+| T17 (F15, opcjonalnie) | kolumna „Dla ucznia” | „Kilka minut ćwiczeń” — „Krótkie sesje łatwiej włączyć w codzienny plan nauki.” | „Krótkie sesje ćwiczeń” — „Łatwo je włączyć w codzienny plan nauki.” (bez podawania długości sesji) |
