@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T20:27:30+00:00",
+  "generatedAt": "2026-12-07T20:13:03+00:00",
   "title": "Design System: egzaminy.net",
   "extensions": {
     "colorMeta": {
@@ -9,14 +9,14 @@
         "displayName": "Papier",
         "canonical": "#F3F0E8",
         "tonalRamp": [
-          "#2E2A1E",
-          "#544B33",
-          "#7C6D46",
-          "#A59056",
-          "#B7A87E",
-          "#CAC0A6",
-          "#DED9CC",
-          "#F5F3F0"
+          "#12110F",
+          "#2D2B27",
+          "#494842",
+          "#68665F",
+          "#88867F",
+          "#AAA7A2",
+          "#CCCAC6",
+          "#F0EEEB"
         ]
       },
       "raised": {
@@ -24,14 +24,29 @@
         "displayName": "Podniesiony papier",
         "canonical": "#FBFAF6",
         "tonalRamp": [
-          "#302C1C",
-          "#58502F",
-          "#82743F",
-          "#AE9A4E",
-          "#BEB078",
-          "#CEC5A2",
-          "#E0DCCA",
-          "#F5F4EF"
+          "#121210",
+          "#2C2B29",
+          "#484845",
+          "#676663",
+          "#878683",
+          "#A8A8A5",
+          "#CBCAC8",
+          "#EFEEED"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Papier drugi",
+        "canonical": "#E8E3D6",
+        "tonalRamp": [
+          "#13110D",
+          "#2E2B25",
+          "#4B473F",
+          "#6A665B",
+          "#8A867B",
+          "#ABA79E",
+          "#CDCAC3",
+          "#F0EEE9"
         ]
       },
       "ink": {
@@ -39,14 +54,14 @@
         "displayName": "Tusz",
         "canonical": "#16181D",
         "tonalRamp": [
-          "#23252A",
-          "#3C404B",
-          "#555B6C",
-          "#6D768F",
-          "#8E95A7",
-          "#B0B5C0",
-          "#D1D3D9",
-          "#F1F2F3"
+          "#111214",
+          "#2A2B2F",
+          "#46484C",
+          "#64666C",
+          "#84868C",
+          "#A5A8AD",
+          "#C9CACE",
+          "#EDEEF1"
         ]
       },
       "ink-2": {
@@ -54,14 +69,14 @@
         "displayName": "Tusz drugorzędny",
         "canonical": "#4A4E57",
         "tonalRamp": [
-          "#242528",
-          "#3F4248",
-          "#5A5E67",
-          "#747A88",
-          "#9498A2",
-          "#B3B6BD",
-          "#D3D4D7",
-          "#F2F2F3"
+          "#101215",
+          "#292B30",
+          "#45484F",
+          "#62666F",
+          "#82868F",
+          "#A4A8AF",
+          "#C8CAD1",
+          "#ECEEF3"
         ]
       },
       "rule": {
@@ -69,104 +84,149 @@
         "displayName": "Linia",
         "canonical": "#CDC8BD",
         "tonalRamp": [
-          "#2A2823",
-          "#4B463C",
-          "#6C6555",
-          "#8F846C",
-          "#A7A08E",
-          "#C0BBB0",
-          "#D9D7D1",
-          "#F3F3F1"
+          "#13110E",
+          "#2D2B26",
+          "#4B4740",
+          "#6A665C",
+          "#8A867D",
+          "#ABA79F",
+          "#CDCAC4",
+          "#F0EEE9"
         ]
       },
       "cobalt": {
         "role": "primary",
-        "displayName": "Kobalt",
-        "canonical": "#2B3FD6",
+        "displayName": "Kobalt ultramarynowy",
+        "canonical": "#2847A6",
         "tonalRamp": [
-          "#151938",
-          "#202867",
-          "#26349B",
-          "#293DD2",
-          "#5E6CD8",
-          "#929BDE",
-          "#C1C6E9",
-          "#EDEEF7"
+          "#040D31",
+          "#14265B",
+          "#284289",
+          "#3E5FBA",
+          "#5E81DB",
+          "#86A5F1",
+          "#AFCAFF",
+          "#DAEEFF"
         ]
       },
       "cobalt-30": {
         "role": "primary",
         "displayName": "Jasny kobalt",
-        "canonical": "#B7BBE3",
+        "canonical": "#B6BDD4",
         "tonalRamp": [
-          "#1B1D32",
-          "#2C305B",
-          "#3B4286",
-          "#4751B5",
-          "#737AC3",
-          "#9FA3D1",
-          "#C8CBE2",
-          "#EFF0F6"
+          "#0F1119",
+          "#282B36",
+          "#434756",
+          "#606579",
+          "#808599",
+          "#A2A7B8",
+          "#C6CAD8",
+          "#EBEEF8"
         ]
       },
       "cobalt-deep": {
         "role": "primary",
         "displayName": "Głęboki kobalt",
-        "canonical": "#1E2EA6",
+        "canonical": "#1D3683",
         "tonalRamp": [
-          "#141838",
-          "#1F2768",
-          "#25339C",
-          "#273BD4",
-          "#5C6BDA",
-          "#909ADF",
-          "#C1C6E9",
-          "#EDEEF8"
+          "#050F2C",
+          "#182854",
+          "#2D447F",
+          "#4462AD",
+          "#6483CE",
+          "#8BA6E6",
+          "#B3CAFE",
+          "#DDEFFF"
         ]
       },
-      "ochre": {
-        "role": "secondary",
-        "displayName": "Ochra",
-        "canonical": "#B27A14",
+      "on-cobalt": {
+        "role": "primary",
+        "displayName": "Tekst na kobalcie",
+        "canonical": "#E3E8F6",
         "tonalRamp": [
-          "#3B2C11",
-          "#6E5019",
-          "#A5751C",
-          "#E19B1A",
-          "#E3B053",
-          "#E5C58B",
-          "#ECDCBE",
-          "#F8F4EC"
+          "#101116",
+          "#292B32",
+          "#444750",
+          "#626671",
+          "#828691",
+          "#A4A7B1",
+          "#C7CAD2",
+          "#ECEEF4"
+        ]
+      },
+      "mustard": {
+        "role": "secondary",
+        "displayName": "Musztarda",
+        "canonical": "#E0B04A",
+        "tonalRamp": [
+          "#1E0E00",
+          "#3E2600",
+          "#624100",
+          "#875E00",
+          "#A87F20",
+          "#C5A25E",
+          "#E2C792",
+          "#FFECC6"
+        ]
+      },
+      "mustard-30": {
+        "role": "secondary",
+        "displayName": "Jasna musztarda",
+        "canonical": "#EDDDB9",
+        "tonalRamp": [
+          "#161106",
+          "#322A19",
+          "#51462F",
+          "#726546",
+          "#928567",
+          "#B2A78E",
+          "#D3CAB6",
+          "#F5EEDF"
+        ]
+      },
+      "mustard-ink": {
+        "role": "secondary",
+        "displayName": "Musztarda do tekstu",
+        "canonical": "#8E600C",
+        "tonalRamp": [
+          "#1E0D00",
+          "#3E2500",
+          "#624001",
+          "#875C12",
+          "#A87D3F",
+          "#C5A16F",
+          "#E3C59E",
+          "#FFEBCE"
         ]
       },
       "coral": {
-        "role": "secondary",
+        "role": "tertiary",
         "displayName": "Koral",
         "canonical": "#D9573A",
         "tonalRamp": [
-          "#381B15",
-          "#672D1F",
-          "#9B3C26",
-          "#D24829",
-          "#D8745E",
-          "#DEA091",
-          "#E9C9C1",
-          "#F7EFED"
+          "#2B0000",
+          "#540C00",
+          "#80210B",
+          "#AE371C",
+          "#D15E44",
+          "#EB8972",
+          "#FFB4A0",
+          "#FFDECF"
         ]
       },
       "coral-ink": {
-        "role": "secondary",
+        "role": "tertiary",
         "displayName": "Koral do tekstu",
         "canonical": "#B03C22",
         "tonalRamp": [
-          "#381B15",
-          "#672D1F",
-          "#9B3C26",
-          "#D24829",
-          "#D8745E",
-          "#DEA092",
-          "#E9C9C1",
-          "#F7EFED"
+          "#2A0100",
+          "#511104",
+          "#7C2714",
+          "#AA3D25",
+          "#CC624A",
+          "#E68C77",
+          "#FFB6A4",
+          "#FFE0D2"
         ]
       },
       "navy": {
@@ -174,89 +234,44 @@
         "displayName": "Granat",
         "canonical": "#111A3B",
         "tonalRamp": [
-          "#181E35",
-          "#263361",
-          "#314590",
-          "#3956C3",
-          "#697ECD",
-          "#99A6D7",
-          "#C5CCE5",
-          "#EEF0F6"
+          "#0C111F",
+          "#232A40",
+          "#3D4763",
+          "#58658A",
+          "#7885AA",
+          "#9BA7C7",
+          "#C1CAE4",
+          "#E7EEFF"
         ]
       },
       "navy-good": {
         "role": "primary",
         "displayName": "Kobalt na granacie",
-        "canonical": "#9DAAFF",
+        "canonical": "#A9B8EE",
         "tonalRamp": [
-          "#0C1340",
-          "#0E1C78",
-          "#0B21B7",
-          "#0122FB",
-          "#4058F5",
-          "#7F8EF1",
-          "#B8C0F2",
-          "#EBEDFA"
-        ]
-      },
-      "navy-mid": {
-        "role": "secondary",
-        "displayName": "Ochra na granacie",
-        "canonical": "#E3A83E",
-        "tonalRamp": [
-          "#3A2C13",
-          "#6B4F1C",
-          "#A17320",
-          "#DB9820",
-          "#DEAE57",
-          "#E2C48D",
-          "#EBDBBF",
-          "#F8F4ED"
+          "#0C1022",
+          "#232944",
+          "#3C4569",
+          "#576391",
+          "#7784B1",
+          "#9BA6CD",
+          "#C0C9E9",
+          "#E7EEFF"
         ]
       },
       "navy-rep": {
-        "role": "secondary",
+        "role": "tertiary",
         "displayName": "Koral na granacie",
         "canonical": "#F27D5E",
         "tonalRamp": [
-          "#3D1910",
-          "#712916",
-          "#AA3617",
-          "#E84013",
-          "#E86E4E",
-          "#E89C88",
-          "#EEC7BC",
-          "#F9EFEC"
-        ]
-      },
-      "navy-text-2": {
-        "role": "neutral",
-        "displayName": "Tekst drugorzędny na granacie",
-        "canonical": "#C4C8DA",
-        "tonalRamp": [
-          "#20222C",
-          "#373C50",
-          "#4D5474",
-          "#616B9A",
-          "#868EB0",
-          "#ABB0C5",
-          "#CED1DC",
-          "#F1F1F4"
-        ]
-      },
-      "white": {
-        "role": "neutral",
-        "displayName": "Biel",
-        "canonical": "#FFFFFF",
-        "tonalRamp": [
-          "#262626",
-          "#434343",
-          "#616161",
-          "#7E7E7E",
-          "#9B9B9B",
-          "#B8B8B8",
-          "#D5D5D5",
-          "#F2F2F2"
+          "#290200",
+          "#501303",
+          "#7A2913",
+          "#A74025",
+          "#CA644A",
+          "#E48E76",
+          "#FEB7A3",
+          "#FFE0D2"
         ]
       },
       "navy-text": {
@@ -264,14 +279,29 @@
         "displayName": "Tekst na granacie",
         "canonical": "#E4E2DB",
         "tonalRamp": [
-          "#2A2823",
-          "#4B483C",
-          "#6D6754",
-          "#90886C",
-          "#A8A28E",
-          "#C0BCB0",
-          "#D9D7D1",
-          "#F3F3F1"
+          "#12120F",
+          "#2C2B28",
+          "#494843",
+          "#686660",
+          "#888680",
+          "#A9A8A3",
+          "#CCCAC6",
+          "#EFEEEB"
+        ]
+      },
+      "navy-text-2": {
+        "role": "neutral",
+        "displayName": "Tekst drugorzędny na granacie",
+        "canonical": "#C4C8DA",
+        "tonalRamp": [
+          "#101117",
+          "#292B33",
+          "#444753",
+          "#626574",
+          "#828594",
+          "#A4A7B4",
+          "#C8CAD4",
+          "#ECEEF6"
         ]
       },
       "navy-axis": {
@@ -279,49 +309,72 @@
         "displayName": "Osie na granacie",
         "canonical": "#AEB3C9",
         "tonalRamp": [
-          "#21232B",
-          "#393D4E",
-          "#4F5672",
-          "#656E97",
-          "#898FAD",
-          "#ADB1C3",
-          "#CFD1DB",
-          "#F1F1F4"
+          "#101118",
+          "#282B35",
+          "#444755",
+          "#616578",
+          "#818598",
+          "#A3A7B7",
+          "#C7CAD7",
+          "#ECEEF8"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Biel",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#121212",
+          "#2B2B2B",
+          "#484848",
+          "#666666",
+          "#868686",
+          "#A8A8A8",
+          "#CACACA",
+          "#EEEEEE"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "H1",
-        "purpose": "Jeden na stronę; dwa zdania, drugie kobaltowe."
+        "purpose": "Jeden na stronę; dwa bloki, drugi kobaltowy z markerem musztardy."
       },
       "headline": {
-        "displayName": "H2",
-        "purpose": "Nagłówki sekcji."
+        "displayName": "H2 części",
+        "purpose": "Nagłówek lewej kolumny części, max 18ch."
       },
       "headline-xl": {
         "displayName": "H2 XL",
-        "purpose": "„Głos” strony: Dlaczego i końcowe CTA."
+        "purpose": "Tylko kobaltowe zamknięcie."
       },
       "title": {
-        "displayName": "Tytuł elementu",
-        "purpose": "Kroki, zasady, pytania FAQ."
+        "displayName": "Mały nagłówek",
+        "purpose": "Barlow 600: pytania FAQ i rodzica, punkty, zasady."
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "Akapity otwierające, max 38rem."
+        "purpose": "Akapit pod nagłówkiem, max 34–38rem."
       },
       "body": {
         "displayName": "Tekst",
-        "purpose": "Domyślny krój body."
+        "purpose": "Domyślny krój body, szeryf do czytania."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Nawigacja, stopka, notki pod CTA."
+      },
+      "button": {
+        "displayName": "Przycisk",
+        "purpose": "Tekst przycisków i arrow-link."
       },
       "label": {
         "displayName": "Etykieta",
-        "purpose": "Indeks, tagi, meta; jedyne wersaliki."
+        "purpose": "Barlow Condensed w wersalikach, min. 14 px: tagi, podpisy figur, kroki."
       },
       "numeral": {
-        "displayName": "Liczba-bohater",
-        "purpose": "62%, 0 zł, numery kroków; tabular-nums."
+        "displayName": "Liczba",
+        "purpose": "Barlow Condensed tabular: 0 zł, %, numery kroków."
       }
     },
     "shadows": [
@@ -329,42 +382,69 @@
         "name": "disabled-outline",
         "value": "inset 0 0 0 1.5px #CDC8BD",
         "purpose": "Obrys nieaktywnego btn--ink; system nie ma cieni elewacji."
+      },
+      {
+        "name": "point-halo",
+        "value": "0 0 0 4px #F3F0E8",
+        "purpose": "Papierowa otoczka punktu łańcucha w cenniku; nie jest elewacją."
       }
     ],
     "motion": [
       {
         "name": "hover",
         "value": ".15s ease",
-        "purpose": "Zmiana tła przycisków i koloru arrow-link."
+        "purpose": "Tło przycisków, kolor arrow-link, obrys opcji."
       },
       {
-        "name": "dot-shift",
+        "name": "arrow-shift",
         "value": ".2s ease",
-        "purpose": "Przesunięcie kropki .btn__dot o 3px."
+        "purpose": "Strzałka przycisku przesuwa się o 3 px."
+      },
+      {
+        "name": "dock",
+        "value": ".22s cubic-bezier(.2,.8,.2,1)",
+        "purpose": "Wjazd paska CTA na telefonie."
       },
       {
         "name": "ring-draw",
         "value": "1.1s",
-        "purpose": "Jednorazowe rysowanie pierścienia wyniku po wejściu w widok."
+        "purpose": "Jednorazowe rysowanie tarczy wyniku i pasków obszarów."
       },
       {
         "name": "map-loop",
         "value": "7s infinite",
-        "purpose": "Punkt na pętli powrotu w mapie; jedyna ciągła animacja."
+        "purpose": "Punkt na pętli powrotu w mapie."
+      },
+      {
+        "name": "nudge",
+        "value": ".35s pop + .7s bob ×3",
+        "purpose": "Dymek nad opcjami; kończy się po ~2.5 s."
       }
     ],
     "breakpoints": [
+      {
+        "name": "legend-2col",
+        "value": "640px"
+      },
       {
         "name": "tablet",
         "value": "700px"
       },
       {
-        "name": "desktop",
-        "value": "1100px"
+        "name": "pricing",
+        "value": "760px"
       },
       {
-        "name": "desktop-wide",
-        "value": "1280px"
+        "name": "part",
+        "value": "960px"
+      },
+      {
+        "name": "hero",
+        "value": "1080px"
+      },
+      {
+        "name": "desktop",
+        "value": "1100px"
       }
     ]
   },
@@ -373,114 +453,137 @@
       "name": "Przycisk główny",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "CTA diagnozy: kobaltowa pigułka z kropką, która przesuwa się przy hover.",
-      "html": "<a class=\"ds-btn\" href=\"#\">Rozpocznij bezpłatną diagnozę <span class=\"ds-btn__dot\"></span></a>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;gap:16px;padding:17px 22px 17px 28px;border:0;border-radius:999px;background:#2B3FD6;color:#fff;font-family:\"Schibsted Grotesk\",\"Helvetica Neue\",Arial,sans-serif;font-weight:600;font-size:1.0625rem;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .15s ease}.ds-btn:hover{background:#1E2EA6}.ds-btn:focus-visible{outline:3px solid #2B3FD6;outline-offset:3px}.ds-btn__dot{width:10px;height:10px;border-radius:50%;background:currentColor;transition:transform .2s ease}.ds-btn:hover .ds-btn__dot{transform:translateX(3px)}"
+      "description": "Kobaltowy prostokąt 3 px ze strzałką; prowadzi do diagnozy.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Rozpocznij bezpłatną diagnozę<span class=\"ds-btn__arrow\" aria-hidden=\"true\"></span></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:16px;padding:17px 22px 17px 28px;border:0;border-radius:3px;background:var(--cobalt, #2847A6);color:#fff;font:600 1.0625rem/1.2 \"Barlow\",\"Segoe UI\",Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .15s ease}.ds-btn:hover{background:var(--cobalt-deep,#1D3683)}.ds-btn:focus-visible{outline:3px solid var(--cobalt, #2847A6);outline-offset:3px}.ds-btn__arrow{width:20px;height:14px;background:currentColor;clip-path:polygon(0 40%,60% 40%,60% 0,100% 50%,60% 100%,60% 60%,0 60%);transition:transform .2s ease}.ds-btn:hover .ds-btn__arrow{transform:translateX(3px)}"
+    },
+    {
+      "name": "Przycisk na kobalcie",
+      "kind": "button",
+      "refersTo": "button-on-cobalt",
+      "description": "Biały przycisk na kobaltowej płaszczyźnie zamknięcia.",
+      "html": "<div class=\"ds-plane\"><a class=\"ds-btn-oc\" href=\"#\">Rozpocznij bezpłatną diagnozę<span class=\"ds-btn-oc__arrow\" aria-hidden=\"true\"></span></a></div>",
+      "css": ".ds-plane{background:var(--cobalt, #2847A6);padding:32px}.ds-btn-oc{display:inline-flex;align-items:center;gap:16px;padding:21px 26px 21px 34px;border-radius:3px;background:#fff;color:var(--cobalt, #2847A6);font:600 1.1875rem/1.2 \"Barlow\",\"Segoe UI\",Arial,sans-serif;text-decoration:none;transition:background-color .15s ease}.ds-btn-oc:hover{background:#E3E8F6}.ds-btn-oc:focus-visible{outline:3px solid #fff;outline-offset:3px}.ds-btn-oc__arrow{width:20px;height:14px;background:currentColor;clip-path:polygon(0 40%,60% 40%,60% 0,100% 50%,60% 100%,60% 60%,0 60%);transition:transform .2s ease}.ds-btn-oc:hover .ds-btn-oc__arrow{transform:translateX(3px)}"
     },
     {
       "name": "Przycisk tuszowy",
       "kind": "button",
       "refersTo": "button-ink",
-      "description": "Akcja w okazie produktu, np. „Sprawdź odpowiedź”, która nie konkuruje z CTA.",
-      "html": "<button class=\"ds-btn-ink\">Sprawdź odpowiedź</button> <button class=\"ds-btn-ink\" disabled>Sprawdź odpowiedź</button>",
-      "css": ".ds-btn-ink{display:inline-flex;align-items:center;padding:14px 22px;border:0;border-radius:999px;background:#16181D;color:#fff;font-family:\"Schibsted Grotesk\",\"Helvetica Neue\",Arial,sans-serif;font-weight:600;font-size:1rem;line-height:1.2;cursor:pointer;transition:background-color .15s ease}.ds-btn-ink:hover{background:#000}.ds-btn-ink:focus-visible{outline:3px solid #2B3FD6;outline-offset:3px}.ds-btn-ink:disabled{background:transparent;color:#4A4E57;box-shadow:inset 0 0 0 1.5px #CDC8BD;cursor:default}"
+      "description": "„Sprawdź odpowiedź”; nieaktywny czeka na wybór.",
+      "html": "<button class=\"ds-btn-ink\" type=\"button\">Sprawdź odpowiedź</button> <button class=\"ds-btn-ink\" type=\"button\" disabled>Sprawdź odpowiedź</button>",
+      "css": ".ds-btn-ink{padding:14px 22px;border:0;border-radius:3px;background:var(--ink, #16181D);color:#fff;font:600 1rem/1.2 \"Barlow\",\"Segoe UI\",Arial,sans-serif;cursor:pointer;transition:background-color .15s ease}.ds-btn-ink:hover{background:#000}.ds-btn-ink:focus-visible{outline:3px solid var(--cobalt, #2847A6);outline-offset:3px}.ds-btn-ink:disabled{background:transparent;color:var(--ink-2, #4A4E57);box-shadow:inset 0 0 0 1.5px var(--rule, #CDC8BD);cursor:not-allowed}"
     },
     {
       "name": "Arrow link",
       "kind": "custom",
       "refersTo": "arrow-link",
-      "description": "Link drugorzędny do podstrony zaufania; ikona jest wypełniona już w spoczynku.",
-      "html": "<a class=\"ds-arrow\" href=\"#\">Zobacz zakres materiału <svg width=\"34\" height=\"34\" viewBox=\"0 0 34 34\" aria-hidden=\"true\"><circle cx=\"17\" cy=\"17\" r=\"16.25\" fill=\"#2B3FD6\" stroke=\"#2B3FD6\" stroke-width=\"1.5\"/><path d=\"M9 17h16M20 12.5l4.5 4.5-4.5 4.5\" fill=\"none\" stroke=\"#F3F0E8\" stroke-width=\"1.5\"/></svg></a>",
-      "css": ".ds-arrow{display:inline-flex;align-items:center;gap:14px;color:#2B3FD6;font-family:\"Schibsted Grotesk\",\"Helvetica Neue\",Arial,sans-serif;font-weight:600;font-size:1.0625rem;line-height:1.3;text-decoration:none}.ds-arrow svg circle{transition:fill .15s,stroke .15s}.ds-arrow:hover{color:#1E2EA6}.ds-arrow:hover svg circle{fill:#1E2EA6;stroke:#1E2EA6}.ds-arrow:focus-visible{outline:3px solid #2B3FD6;outline-offset:3px;border-radius:2px}"
-    },
-    {
-      "name": "Link-przycisk",
-      "kind": "button",
-      "refersTo": "link-button",
-      "description": "Tekstowa akcja w okazie: podpowiedź, ponowna próba.",
-      "html": "<button class=\"ds-link-btn\">Podpowiedź 1/3</button>",
-      "css": ".ds-link-btn{padding:8px 0;border:0;background:none;color:#2B3FD6;font-family:\"Schibsted Grotesk\",\"Helvetica Neue\",Arial,sans-serif;font-weight:600;font-size:1rem;line-height:1.2;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;cursor:pointer}.ds-link-btn:focus-visible{outline:3px solid #2B3FD6;outline-offset:3px;border-radius:2px}"
+      "description": "Link drugorzędny z kwadratową kobaltową ikoną strzałki.",
+      "html": "<a class=\"ds-al\" href=\"#\">Zobacz zakres materiału<span class=\"ds-al__i\" aria-hidden=\"true\"></span></a>",
+      "css": ".ds-al{display:inline-flex;align-items:center;gap:14px;color:var(--cobalt, #2847A6);font:600 1.0625rem/1.3 \"Barlow\",\"Segoe UI\",Arial,sans-serif;text-decoration:none}.ds-al__i{position:relative;width:34px;height:34px;border-radius:3px;background:var(--cobalt, #2847A6)}.ds-al__i::before{content:\"\";position:absolute;left:9px;right:9px;top:16px;border-top:1.5px solid var(--paper, #F3F0E8)}.ds-al__i::after{content:\"\";position:absolute;right:9px;top:12px;width:7px;height:7px;border-top:1.5px solid var(--paper, #F3F0E8);border-right:1.5px solid var(--paper, #F3F0E8);transform:rotate(45deg)}.ds-al:hover{color:var(--cobalt-deep,#1D3683)}.ds-al:hover .ds-al__i{background:var(--cobalt-deep,#1D3683)}.ds-al:focus-visible{outline:3px solid var(--cobalt, #2847A6);outline-offset:3px}"
     },
     {
       "name": "Tag",
       "kind": "chip",
       "refersTo": "tag",
-      "description": "Etykieta danych demonstracyjnych i statusów.",
+      "description": "Etykieta danych demonstracyjnych.",
       "html": "<span class=\"ds-tag\">Przykład — dane demonstracyjne</span>",
-      "css": ".ds-tag{display:inline-block;padding:5px 10px 4px;border:1px solid #CDC8BD;border-radius:999px;color:#4A4E57;font-family:\"Schibsted Grotesk\",\"Helvetica Neue\",Arial,sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.06em;line-height:1.35;text-transform:uppercase}"
+      "css": ".ds-tag{display:inline-block;padding:5px 10px 4px;border:1px solid var(--rule, #CDC8BD);border-radius:3px;background:var(--raised, #FBFAF6);color:var(--ink-2, #4A4E57);font:600 .875rem/1.35 \"Barlow Condensed\",\"Arial Narrow\",sans-serif;letter-spacing:.06em;text-transform:uppercase}"
     },
     {
       "name": "Opcja odpowiedzi",
       "kind": "input",
       "refersTo": "answer-option",
-      "description": "Wiersz radio z okrągłym kluczem A–D w okazie zadania.",
-      "html": "<label class=\"ds-opt\"><input type=\"radio\" name=\"ds-q\"><span class=\"ds-opt__key\">A</span>600 zł</label><label class=\"ds-opt\"><input type=\"radio\" name=\"ds-q\"><span class=\"ds-opt__key\">B</span>800 zł</label>",
-      "css": ".ds-opt{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 14px;margin-bottom:8px;border:1.5px solid #CDC8BD;border-radius:10px;background:#FBFAF6;color:#16181D;font-family:\"Source Serif 4\",Georgia,serif;font-size:1.0625rem;cursor:pointer}.ds-opt input{position:absolute;opacity:0}.ds-opt:hover{border-color:#16181D}.ds-opt:has(input:focus-visible){outline:3px solid #2B3FD6;outline-offset:2px}.ds-opt__key{display:grid;place-items:center;width:30px;height:30px;border:1.5px solid #16181D;border-radius:50%;font-family:\"Schibsted Grotesk\",\"Helvetica Neue\",Arial,sans-serif;font-weight:700;font-size:.875rem}.ds-opt:has(input:checked){border-color:#2B3FD6}.ds-opt:has(input:checked) .ds-opt__key{background:#2B3FD6;border-color:#2B3FD6;color:#fff}"
+      "description": "Radio z okrągłym kluczem A–D; wybrana w tuszu, poprawna kobaltowa.",
+      "html": "<label class=\"ds-opt\"><input type=\"radio\" name=\"ds\"><span class=\"ds-opt__k\">A</span><span class=\"ds-opt__v\">20%</span></label><label class=\"ds-opt\"><input type=\"radio\" name=\"ds\" checked><span class=\"ds-opt__k\">B</span><span class=\"ds-opt__v\">25%</span></label>",
+      "css": ".ds-opt{position:relative;display:grid;grid-template-columns:30px 1fr;align-items:center;gap:14px;min-height:56px;padding:10px 14px;border:1.5px solid var(--rule, #CDC8BD);border-radius:3px;background:var(--raised, #FBFAF6);cursor:pointer;transition:background-color .15s,border-color .15s}.ds-opt+.ds-opt{margin-top:8px}.ds-opt input{position:absolute;opacity:0;width:1px;height:1px}.ds-opt:hover{border-color:var(--ink, #16181D)}.ds-opt:has(input:focus-visible){outline:3px solid var(--cobalt, #2847A6);outline-offset:2px}.ds-opt__k{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink-2, #4A4E57);background:var(--paper, #F3F0E8);font:600 .9375rem/1 \"Barlow Condensed\",\"Arial Narrow\",sans-serif}.ds-opt__v{font:600 1.375rem/1 \"Barlow Condensed\",\"Arial Narrow\",sans-serif;font-variant-numeric:tabular-nums}.ds-opt:has(input:checked){border-color:var(--ink, #16181D);background:var(--paper, #F3F0E8)}.ds-opt:has(input:checked) .ds-opt__k{background:var(--ink, #16181D);border-color:var(--ink, #16181D);color:var(--paper, #F3F0E8)}"
     },
     {
-      "name": "Indeks sekcji",
-      "kind": "nav",
-      "refersTo": null,
-      "description": "Kolumna indeksu: numer, nazwa sekcji i glif geometrii.",
-      "html": "<div class=\"ds-idx\"><span class=\"ds-idx__num\">02</span><span>Jak to działa?</span><span class=\"ds-g\"></span></div>",
-      "css": ".ds-idx{display:flex;align-items:center;gap:12px;color:#4A4E57;font-family:\"Schibsted Grotesk\",\"Helvetica Neue\",Arial,sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding-top:14px;border-top:1px solid #CDC8BD}.ds-idx__num{color:#16181D;font-variant-numeric:tabular-nums}.ds-g{position:relative;width:30px;height:14px;margin-left:auto}.ds-g::before{content:\"\";position:absolute;left:0;top:2px;width:10px;height:10px;border-radius:50%;background:#2B3FD6}.ds-g::after{content:\"\";position:absolute;left:10px;right:0;top:6.5px;border-top:1.5px solid currentColor}"
+      "name": "Nagłówek części",
+      "kind": "card",
+      "description": "Linia tuszu, nagłówek 4/12, treść 8/12.",
+      "html": "<section class=\"ds-part\"><div class=\"ds-part__head\"><h2 class=\"ds-part__t\">Jak pomagamy zrozumieć błąd</h2><p class=\"ds-part__dek\">Rozwiąż zadanie tak, jak rozwiązuje je dziecko w aplikacji.</p></div><div class=\"ds-part__body\"><p>Treść części: okaz, lista albo schemat.</p></div></section>",
+      "css": ".ds-part{display:grid;grid-template-columns:4fr 8fr;column-gap:56px;padding-top:36px;border-top:1px solid var(--ink, #16181D);font:400 1.0625rem/1.6 \"Source Serif 4\",Georgia,\"Times New Roman\",serif;color:var(--ink, #16181D)}.ds-part__t{margin:0;font:600 2.4rem/1.08 \"Source Serif 4\",Georgia,\"Times New Roman\",serif;letter-spacing:-.02em}.ds-part__dek{margin:18px 0 0;color:var(--ink-2, #4A4E57);font-size:1.125rem}.ds-part__body p{margin:0}"
     },
     {
-      "name": "Pasek obszaru",
+      "name": "Numerowane objaśnienie",
       "kind": "custom",
-      "refersTo": null,
-      "description": "Poziom obszaru: kolor stanu, glif kształtu, nazwa i procent.",
-      "html": "<div class=\"ds-area\"><span class=\"ds-area__g ds-area__g--good\"></span><span>Procenty</span><b>78%</b><i><s style=\"width:78%;background:#2B3FD6\"></s></i></div><div class=\"ds-area\"><span class=\"ds-area__g ds-area__g--rep\"></span><span>Ułamki</span><b>34%</b><i><s style=\"width:34%;background:#D9573A\"></s></i></div>",
-      "css": ".ds-area{display:grid;grid-template-columns:14px 1fr auto;align-items:center;gap:4px 10px;margin-bottom:12px;font-family:\"Schibsted Grotesk\",\"Helvetica Neue\",Arial,sans-serif;font-size:1rem;font-weight:500;color:#16181D}.ds-area b{font-variant-numeric:tabular-nums}.ds-area i{grid-column:1/-1;height:6px;border-radius:3px;background:rgba(22,24,29,.09);overflow:hidden}.ds-area s{display:block;height:100%;border-radius:3px}.ds-area__g{width:12px;height:12px;border-radius:50%}.ds-area__g--good{background:#2B3FD6}.ds-area__g--rep{border:1.5px solid #D9573A}"
+      "refersTo": "callout",
+      "description": "Kobaltowy punkt z cyfrą Condensed w legendzie schematu.",
+      "html": "<p class=\"ds-call-row\"><span class=\"ds-call\">1</span><span><strong>Diagnoza.</strong> Około 15 minut.</span></p>",
+      "css": ".ds-call-row{display:flex;gap:12px;align-items:flex-start;margin:0;font:400 1rem/1.5 \"Source Serif 4\",Georgia,\"Times New Roman\",serif;color:var(--ink, #16181D)}.ds-call-row strong{font:600 .9375rem/1.5 \"Barlow\",\"Segoe UI\",Arial,sans-serif}.ds-call{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--cobalt, #2847A6);color:#fff;font:600 1rem/1 \"Barlow Condensed\",\"Arial Narrow\",sans-serif}"
+    },
+    {
+      "name": "Glify i pasek obszaru",
+      "kind": "custom",
+      "description": "Stany Dobrze poszło / Warto utrwalić / Warto powtórzyć.",
+      "html": "<ul class=\"ds-areas\"><li><i class=\"ds-g ds-g--good\"></i><span>Liczby i działania</span><b>78%</b></li><li><i class=\"ds-g ds-g--mid\"></i><span>Ułamki</span><b>58%</b></li><li><i class=\"ds-g ds-g--rep\"></i><span>Procenty</span><b>31%</b></li></ul>",
+      "css": ".ds-areas{list-style:none;margin:0;padding:0;font:500 1rem/1.3 \"Barlow\",\"Segoe UI\",Arial,sans-serif;color:var(--ink, #16181D)}.ds-areas li{display:grid;grid-template-columns:14px 1fr 3em;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--rule, #CDC8BD)}.ds-areas b{font:600 1.0625rem/1 \"Barlow Condensed\",\"Arial Narrow\",sans-serif;text-align:right;color:var(--ink-2, #4A4E57);font-variant-numeric:tabular-nums}.ds-g{width:14px;height:14px;border-radius:50%;box-sizing:border-box}.ds-g--good{background:var(--cobalt, #2847A6)}.ds-g--mid{border:2px solid var(--mustard-ink,#8E600C);background:linear-gradient(0deg,var(--mustard,#E0B04A) 50%,transparent 50%)}.ds-g--rep{border:2.25px solid var(--coral,#D9573A)}"
+    },
+    {
+      "name": "Nawigacja",
+      "kind": "nav",
+      "description": "Header: znak, wordmark, etykieta przedmiotu, kotwice, mały przycisk.",
+      "html": "<header class=\"ds-top\"><div><a class=\"ds-brand\" href=\"#\">egzaminy<span>.net</span></a><p class=\"ds-subj\">Matematyka · Egzamin ósmoklasisty 2027</p></div><nav class=\"ds-nav\"><a href=\"#\">Jak to działa?</a><a href=\"#\">Wynik</a><a href=\"#\">Free i Premium</a></nav><a class=\"ds-btn-s\" href=\"#\">Rozpocznij bezpłatną diagnozę</a></header>",
+      "css": ".ds-top{display:flex;align-items:center;gap:32px;min-height:68px;padding:0 24px;background:var(--paper, #F3F0E8);border-bottom:1px solid var(--rule, #CDC8BD);color:var(--ink, #16181D)}.ds-brand{font:600 1.375rem/1 \"Barlow Condensed\",\"Arial Narrow\",sans-serif;text-decoration:none;color:inherit}.ds-brand span{color:var(--ink-2, #4A4E57)}.ds-subj{margin:2px 0 0;font:600 .875rem/1.2 \"Barlow Condensed\",\"Arial Narrow\",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2, #4A4E57)}.ds-nav{display:flex;gap:30px;font:500 .9375rem/1 \"Barlow\",\"Segoe UI\",Arial,sans-serif}.ds-nav a{color:inherit;text-decoration:none;padding:6px 0;border-bottom:1.5px solid transparent}.ds-nav a:hover{border-color:currentColor}.ds-btn-s{margin-left:auto;padding:10px 18px;border-radius:3px;background:var(--cobalt, #2847A6);color:#fff;font:600 .9375rem/1.2 \"Barlow\",\"Segoe UI\",Arial,sans-serif;text-decoration:none}.ds-btn-s:hover{background:var(--cobalt-deep,#1D3683)}"
     }
   ],
   "narrative": {
-    "northStar": "Punkt, linia, okrąg",
-    "overview": "**Creative North Star: \"Punkt, linia, okrąg\"**\n\nStrona wygląda jak starannie złożony zeszyt albo katalog akademicki. Ma ciepły papier, czarny tusz, cienkie linie siatki, kolumnę indeksu z numerem sekcji i jeden kolor działania: kobalt. Grafika nie jest dekoracją. Każda forma to **punkt** (start, stan umiejętności), **linia** (proces, zależność, postęp) albo **okrąg** (wynik, cykl, cel). Ciepło daje papierowe tło, szeryfowy tekst do czytania i spokojny rytm, a nie pastelowe pola czy maskotki.\n\nStrukturę zainspirowała strona ASP w Warszawie (`docs/design/references/asp.waw.pl__*`). Treść wizualizacji opiera się na ekranach produktu (`wynik_diagnozy.png`, `egzaminy.net - przykladowe zadanie.png`). Pozostałe inspiracje są w `docs/design/visual-references.md`; to inspiracje, a nie wzorce do kopiowania. Rodzic ma pomyśleć: „to rzetelne, przemyślane narzędzie; wiem, co dostanę i co zrobić dalej”. Uczeń: „to nie szkolny formularz ani gra dla dzieci”.\n\nOdrzucony kierunek: v3.0 „Warm Editorial Learning” oraz referencje Easy Study, Twin i E-lab (archiwum: `docs/design/archive/`). Nie wracamy do nich.",
+    "northStar": "Plansza: punkt, linia, okrąg",
+    "overview": "**Creative North Star: \"Plansza: punkt, linia, okrąg\"**\n\nStrona wygląda jak plansza dydaktyczna złożona w układzie artykułu. Każda sekcja zaczyna się cienką linią tuszu; po lewej stoi szeryfowy nagłówek, po prawej treść: schemat, okaz produktu, lista albo odpowiedź. Na ciepłym papierze pracują trzy kolory o rozdzielonych rolach: tusz niesie tekst i rysunek, kobalt działanie i stan, musztarda akcent wewnątrz grafiki. Geometria zostaje z poprzedniego systemu: każda forma to **punkt** (start, stan umiejętności, krok), **linia** (proces, droga, zależność) albo **okrąg** (wynik, cel). Schematy rysujemy grubą linią tuszu, jak na szkolnej planszy, a figuratywne ilustracje ucznia i rodzica mają tę samą grubość linii i tę samą paletę.\n\nTon ma być rzetelny i spokojny. Rodzic ma pomyśleć: „to przemyślane narzędzie; wiem, co dostanę i co zrobić dalej”. Uczeń: „to nie szkolny formularz ani gra dla dzieci”. Układ pochodzi z `prototype/homepage-conversion/warianty/plansza-2/`; strukturę i treść okazów nadal opieramy na ekranach produktu (`wynik_diagnozy.png`, `egzaminy.net - przykladowe zadanie.png`).\n\n**Zasięg:** system opisuje stronę główną wariantu „plansza”. Podstrony w `prototype/homepage-plansza/` (`o-nas/`, `zakres-materialu/`, `diagnoza/`, strony prawne) mają już nowe kolory i fonty, ale **stary układ** z kolumną indeksu i pigułkowymi przyciskami. `prototype/homepage-illustrated/` w całości używa archiwalnego systemu. Odrzucony kierunek v3.0 „Warm Editorial Learning” (archiwum: `docs/design/archive/`) nadal nie wraca.",
     "keyCharacteristics": [
-      "widoczna siatka 12 kolumn z kolumną indeksu i linią marginesu jak w zeszycie;",
-      "tusz na ciepłym papierze; kobalt to jedyny kolor działania;",
+      "sekcja jako fragment artykułu: linia tuszu, nagłówek 4/12, treść 8/12;",
+      "tusz na ciepłym papierze; kobalt to działanie i stan, musztarda tylko w grafice;",
       "geometria punktu, linii i okręgu, w której każdy kształt coś znaczy;",
-      "grotesk do skanowania, szeryf do czytania;",
-      "prostokątne panele bez cieni; zaokrąglone są tylko pigułki i koła;",
-      "jedna ciemna, granatowa płaszczyzna na stronie (mapa umiejętności);",
+      "szeryf do nagłówków i czytania, Barlow do UI, Barlow Condensed do etykiet i liczb;",
+      "płasko, bez cieni; narożniki 3 px na kontrolkach, koła tylko dla punktów;",
+      "dwie kolorowe płaszczyzny: granatowa mapa (jedyna ciemna) i kobaltowe zamknięcie;",
       "okazy produktu (zadanie, wynik diagnozy) zamiast kart z ikonami;",
-      "figuratywne ilustracje w tuszu i kobalcie, bez maskotek i stocku."
+      "figuratywne ilustracje w tuszu i kobalcie z akcentem musztardy, bez maskotek i stocku."
     ],
     "rules": [
       {
-        "name": "The One Voice Rule",
-        "body": "Kobalt oznacza wyłącznie działanie albo stan „Dobrze poszło”. Nigdy nie służy do dekoracji.",
+        "name": "The Action Colour Rule",
+        "body": "Kobalt oznacza działanie albo stan („Dobrze poszło”, poprawna odpowiedź, wybrany dzień). Nigdy nie jest dekoracją.",
         "section": "colors"
       },
       {
-        "name": "The Intensity Ladder Rule",
-        "body": "Intensywność rośnie w kolejności: papier (większość strony) → raised (okazy) → granat (mapa) → kobalt (działanie). Nie dodajemy kolejnych kolorowych teł sekcji.",
+        "name": "The Mustard Is Graphic Rule",
+        "body": "Musztarda żyje w grafice: stan „utrwalić”, punkt startu, akcent schematu lub ilustracji, marker H1. Nigdy nie jest stanem UI (wybrana odpowiedź, panel, Premium, przycisk, tło sekcji).",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Outline Rule",
+        "body": "Musztardowy kształt na papierze ma obrys tuszem (2–2.5 px); sam kolor nie przenosi informacji.",
         "section": "colors"
       },
       {
         "name": "The Graphic-Only Rule",
-        "body": "Ochra i koral nie mogą być kolorem tekstu na papierze. `rule` (kontrast 1.5:1) nigdy nie jest tekstem ani jedynym nośnikiem informacji.",
+        "body": "Musztarda (`mustard`) i koral (`coral`) nie są kolorem tekstu na papierze; do tekstu służą `mustard-ink` i `coral-ink`. `rule` nigdy nie jest tekstem ani jedynym nośnikiem informacji.",
         "section": "colors"
       },
       {
         "name": "The Opaque Tint Rule",
-        "body": "Odcienie kobaltu to kryjące hexy spłaszczone na papier, a nie przezroczystości.",
+        "body": "Jasne odcienie (`cobalt-30`, `mustard-30`) to kryjące hexy spłaszczone na papier, a nie przezroczystości.",
         "section": "colors"
       },
       {
-        "name": "The Scan/Read Rule",
-        "body": "Grotesk służy temu, co się skanuje (nagłówki, UI, liczby, etykiety), a szeryf temu, co się czyta (lead, body, odpowiedzi). Nie zamieniamy tych ról.",
+        "name": "The Three Voices Rule",
+        "body": "Szeryf mówi (nagłówki, czytanie), Barlow obsługuje (UI, małe nagłówki), Barlow Condensed podpisuje i liczy (etykiety, wszystkie liczby). Nie zamieniamy tych ról.",
         "section": "typography"
       },
       {
-        "name": "The No-Shout Rule",
-        "body": "Nie używamy wag poniżej 400 ani wersalików w nagłówkach.",
+        "name": "The Label Floor Rule",
+        "body": "Etykieta w wersalikach ma co najmniej 14 px (`.875rem`). Wersaliki tylko w Barlow Condensed.",
         "section": "typography"
       },
       {
-        "name": "The Visible Grid Rule",
-        "body": "Linie siatki i kolumna indeksu są elementem marki, a nie rusztowaniem do ukrycia.",
+        "name": "The No Kicker Rule",
+        "body": "Nad nagłówkami nie ma etykiet-kickerów. Przedmiot i rok egzaminu („Matematyka · Egzamin ósmoklasisty 2027”) stoją przy logo w headerze, na każdej szerokości.",
+        "section": "typography"
+      },
+      {
+        "name": "The Article Part Rule",
+        "body": "Każda sekcja to linia tuszu, nagłówek po lewej i treść po prawej. Nie wracamy do kolumny indeksu ani nie centrujemy sekcji.",
         "section": "layout"
       },
       {
@@ -495,32 +598,49 @@
       },
       {
         "name": "The One Dark Plane Rule",
-        "body": "Na stronie jest najwyżej jedna ciemna płaszczyzna (na homepage: mapa umiejętności).",
+        "body": "Na stronie jest najwyżej jedna ciemna płaszczyzna (na stronie głównej: granatowa mapa umiejętności).",
+        "section": "elevation"
+      },
+      {
+        "name": "The Two Planes Rule",
+        "body": "Poza papierem strona ma najwyżej dwie kolorowe płaszczyzny: granatową mapę i kobaltowe zamknięcie. Nie dodajemy kolejnych kolorowych teł sekcji.",
         "section": "elevation"
       },
       {
         "name": "The Meaningful Geometry Rule",
         "body": "Zanim dodasz kształt, odpowiedz, czy to punkt, linia czy okrąg i co mówi o produkcie. Jeśli nic nie mówi, nie dodawaj go.",
         "section": "shapes"
+      },
+      {
+        "name": "The Circles Are Points Rule",
+        "body": "Koło znaczy punkt (stan, krok, wynik). Kontrolka nigdy nie jest pigułką ani kołem.",
+        "section": "shapes"
       }
     ],
     "dos": [
-      "**Do** buduj każdy nowy widok publiczny na `prototype/homepage-illustrated/styles.css`: na tych tokenach, tej siatce i tych komponentach. Brakujący komponent najpierw dodaj do systemu (CSS i ten plik), a dopiero potem go użyj.",
-      "**Do** dawaj każdej sekcji indeks z numerem i glifem oraz separator 1 px `rule`.",
-      "**Do** rozróżniaj stan umiejętności kształtem, tekstem i procentem, nigdy samym kolorem.",
-      "**Do** oznaczaj każde dane demonstracyjne tagiem „Przykład — dane demonstracyjne”.",
-      "**Do** w prozie używaj wyłącznie `.list`.",
-      "**Do** zapewnij, że każda informacja jest dostępna bez ruchu i bez hovera."
+      "Do buduj nowe widoki publiczne na `prototype/homepage-plansza/styles.css` i `home.css`: tych tokenach, układzie części i komponentach. Brakujący komponent najpierw dodaj do systemu (CSS i ten plik), dopiero potem go użyj.",
+      "Do zaczynaj każdą sekcję linią 1 px `ink`, z nagłówkiem w lewej kolumnie (4/12) i treścią w prawej (8/12) od 960 px.",
+      "Do dawaj każdemu przyciskowi narożnik 3 px i strzałkę.",
+      "Do obrysowuj tuszem każdy musztardowy kształt na papierze.",
+      "Do składaj każdą liczbę (%, „0 zł”, numery kroków, dni) w Barlow Condensed z `tabular-nums`.",
+      "Do rozróżniaj stan umiejętności kształtem, tekstem i procentem, nigdy samym kolorem.",
+      "Do oznaczaj każde dane demonstracyjne tagiem („Przykład — dane demonstracyjne”) i pisz, że wynik to orientacyjny poziom, nie prognoza.",
+      "Do w prozie używaj wyłącznie `.list`.",
+      "Do zapewnij, że każda informacja jest dostępna bez ruchu i bez hovera."
     ],
     "donts": [
-      "**Don't** wprowadzaj nowych kolorów, fontów, promieni, cieni ani teł sekcji bez decyzji zapisanej w tym pliku.",
-      "**Don't** używaj cieni, gradientów dekoracyjnych, glassmorphismu, zdjęć stockowych, maskotek ani emoji.",
-      "**Don't** używaj kobaltu do dekoracji ani ochry i koralu jako koloru tekstu na papierze.",
-      "**Don't** dodawaj drugiej ciemnej płaszczyzny ani kolorowych teł sekcji.",
-      "**Don't** buduj rzędów identycznych kart z ikonami.",
-      "**Don't** używaj zieleni, żółci i czerwieni z ekranu aplikacji ani jego etykiet („do powtórki”, „Gotowość”) jako stanów.",
-      "**Don't** łącz mapy zależności z pierścieniem i paskami poziomów w jeden obraz.",
-      "**Don't** używaj wersalików poza etykietami ani wag poniżej 400."
+      "Don't wprowadzaj nowych kolorów, fontów, promieni, cieni ani teł sekcji bez decyzji zapisanej w tym pliku.",
+      "Don't używaj musztardy jako stanu UI (wybrana odpowiedź, panel, Premium, przycisk) ani jako koloru tekstu; do tekstu jest `mustard-ink`.",
+      "Don't używaj kobaltu do dekoracji ani koralu jako koloru tekstu na papierze.",
+      "Don't dodawaj drugiej ciemnej płaszczyzny ani trzeciej kolorowej płaszczyzny poza granatową mapą i kobaltowym zamknięciem.",
+      "Don't stawiaj etykiet-kickerów nad nagłówkami ani nie wracaj do kolumny indeksu z numerami sekcji.",
+      "Don't używaj pigułek ani kropek w kontrolkach; koło jest tylko punktem.",
+      "Don't dodawaj skali kresek do tarczy wyniku.",
+      "Don't używaj cieni, gradientów dekoracyjnych, glassmorphismu, zdjęć stockowych, maskotek ani emoji.",
+      "Don't buduj rzędów identycznych kart z ikonami ani nie stawiaj Premium jako równorzędnej kolumny obok Free.",
+      "Don't używaj zieleni, żółci i czerwieni z ekranu aplikacji ani jego etykiet („do powtórki”, „Gotowość”) jako stanów.",
+      "Don't łącz mapy zależności z tarczą i paskami poziomów w jeden obraz.",
+      "Don't używaj wersalików poza etykietami Barlow Condensed, etykiet poniżej 14 px ani wag poniżej 400."
     ]
   }
 }

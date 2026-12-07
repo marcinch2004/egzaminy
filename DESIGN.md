@@ -1,21 +1,24 @@
 ---
 name: egzaminy.net
-description: "Punkt, linia, okrąg": starannie złożony zeszyt z widoczną siatką, tuszem na ciepłym papierze i jednym kolorem działania.
+description: '„Plansza: punkt, linia, okrąg”: plansza dydaktyczna złożona jak artykuł, tusz na ciepłym papierze, kobalt do działania i musztarda w grafice.'
 colors:
   paper: "#F3F0E8"
   raised: "#FBFAF6"
+  paper-2: "#E8E3D6"
   ink: "#16181D"
   ink-2: "#4A4E57"
   rule: "#CDC8BD"
-  cobalt: "#2B3FD6"
-  cobalt-30: "#B7BBE3"
-  cobalt-deep: "#1E2EA6"
-  ochre: "#B27A14"
+  cobalt: "#2847A6"
+  cobalt-30: "#B6BDD4"
+  cobalt-deep: "#1D3683"
+  on-cobalt: "#E3E8F6"
+  mustard: "#E0B04A"
+  mustard-30: "#EDDDB9"
+  mustard-ink: "#8E600C"
   coral: "#D9573A"
   coral-ink: "#B03C22"
   navy: "#111A3B"
-  navy-good: "#9DAAFF"
-  navy-mid: "#E3A83E"
+  navy-good: "#A9B8EE"
   navy-rep: "#F27D5E"
   navy-text: "#E4E2DB"
   navy-text-2: "#C4C8DA"
@@ -23,29 +26,31 @@ colors:
   white: "#FFFFFF"
 typography:
   display:
-    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(2.45rem, 1rem + 5.2vw, 4.4rem)"
-    fontWeight: 700
-    lineHeight: 1.02
-    letterSpacing: "-0.028em"
+    fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
+    fontSize: "clamp(2.375rem, 1.35rem + 3.2vw, 4rem)"
+    fontWeight: 600
+    lineHeight: 1.04
+    letterSpacing: "-0.025em"
+    fontVariation: "\"opsz\" 60"
   headline:
-    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(2rem, 1.25rem + 2.5vw, 3.5rem)"
-    fontWeight: 700
-    lineHeight: 1.05
-    letterSpacing: "-0.028em"
+    fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
+    fontSize: "clamp(1.9rem, 1.3rem + 2vw, 3rem)"
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: "-0.02em"
+    fontVariation: "\"opsz\" 60"
   headline-xl:
-    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
     fontSize: "clamp(2.25rem, 1.2rem + 3.6vw, 4.6rem)"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.02
-    letterSpacing: "-0.028em"
+    letterSpacing: "-0.022em"
+    fontVariation: "\"opsz\" 60"
   title:
-    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Barlow, Segoe UI, Arial, sans-serif"
     fontSize: "1.1875rem"
-    fontWeight: 700
-    lineHeight: 1.3
-    letterSpacing: "-0.01em"
+    fontWeight: 600
+    lineHeight: 1.25
   lead:
     fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
     fontSize: "clamp(1.1875rem, 1.05rem + .45vw, 1.375rem)"
@@ -56,35 +61,46 @@ typography:
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.6
+  ui:
+    fontFamily: "Barlow, Segoe UI, Arial, sans-serif"
+    fontSize: ".9375rem"
+    fontWeight: 500
+    lineHeight: 1.4
+  button:
+    fontFamily: "Barlow, Segoe UI, Arial, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 600
+    lineHeight: 1.2
   label:
-    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
-    fontSize: ".75rem"
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: ".875rem"
     fontWeight: 600
     lineHeight: 1.35
     letterSpacing: ".08em"
   numeral:
-    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
-    fontSize: "5rem"
-    fontWeight: 800
-    lineHeight: 1
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "clamp(4.5rem, 3rem + 5vw, 7rem)"
+    fontWeight: 600
+    lineHeight: 0.9
+    letterSpacing: "-0.01em"
     fontFeature: "tnum"
 rounded:
   focus: "2px"
-  bar: "3px"
-  option: "10px"
-  pill: "999px"
+  control: "3px"
   circle: "50%"
 spacing:
   margin: "clamp(20px, 2.8vw, 40px)"
   gutter: "clamp(16px, 1.7vw, 24px)"
   section: "clamp(72px, 8.5vw, 132px)"
+  part-gap: "clamp(40px, 5vw, 88px)"
+  part-top: "clamp(28px, 3vw, 44px)"
   container: "1440px"
 components:
   button-primary:
     backgroundColor: "{colors.cobalt}"
     textColor: "{colors.white}"
-    typography: "{typography.title}"
-    rounded: "{rounded.pill}"
+    typography: "{typography.button}"
+    rounded: "{rounded.control}"
     padding: "17px 22px 17px 28px"
   button-primary-hover:
     backgroundColor: "{colors.cobalt-deep}"
@@ -92,369 +108,505 @@ components:
   button-primary-small:
     backgroundColor: "{colors.cobalt}"
     textColor: "{colors.white}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.control}"
     padding: "10px 18px"
   button-primary-large:
     backgroundColor: "{colors.cobalt}"
     textColor: "{colors.white}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.control}"
     padding: "21px 26px 21px 34px"
+  button-on-cobalt:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.cobalt}"
+    typography: "{typography.button}"
+    rounded: "{rounded.control}"
+    padding: "21px 26px 21px 34px"
+  button-on-cobalt-hover:
+    backgroundColor: "{colors.on-cobalt}"
+    textColor: "{colors.cobalt}"
   button-ink:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.white}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.control}"
     padding: "14px 22px"
   link-button:
     textColor: "{colors.cobalt}"
-    padding: "8px 0"
+    height: "44px"
   arrow-link:
     textColor: "{colors.cobalt}"
+    typography: "{typography.button}"
   arrow-link-hover:
     textColor: "{colors.cobalt-deep}"
   tag:
+    backgroundColor: "{colors.raised}"
     textColor: "{colors.ink-2}"
     typography: "{typography.label}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.control}"
     padding: "5px 10px 4px"
-  tag-dark:
-    textColor: "{colors.navy-text-2}"
-    typography: "{typography.label}"
-    rounded: "{rounded.pill}"
-    padding: "5px 10px 4px"
+  callout:
+    backgroundColor: "{colors.cobalt}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.circle}"
+    size: "30px"
+  task-card:
+    backgroundColor: "{colors.raised}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
+    padding: "clamp(20px, 3vw, 40px)"
   answer-option:
     backgroundColor: "{colors.raised}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.option}"
+    rounded: "{rounded.control}"
     padding: "10px 14px"
     height: "56px"
+  result-card:
+    backgroundColor: "{colors.raised}"
+    textColor: "{colors.ink}"
+    padding: "32px 28px"
+  map-plane:
+    backgroundColor: "{colors.navy}"
+    textColor: "{colors.paper}"
+  closing-plane:
+    backgroundColor: "{colors.cobalt}"
+    textColor: "{colors.white}"
+  phone-dock:
+    backgroundColor: "{colors.paper}"
+    padding: "10px 20px"
 ---
 
 # Design System: egzaminy.net
 
-> **Status:** główny dokument systemu wizualnego publicznych widoków egzaminy.net
-> (decyzja z 2026-12-06 w `docs/product/decisions.md`). Zastąpił paragrafy
-> systemowe w `docs/design/design-direction.md`. Tamten plik opisuje teraz już
-> tylko konkretne strony: układ sekcji homepage (§8), prawdziwość treści (§12)
-> i luki prototypu (§13).
+> **Status:** główny dokument systemu wizualnego publicznych widoków egzaminy.net.
+> Od 2026-12-07 opisuje wariant „plansza” strony głównej
+> (`prototype/homepage-plansza/`). Poprzedni system „Punkt, linia, okrąg”
+> (z kolumną indeksu) jest w archiwum:
+> `docs/design/archive/DESIGN-punkt-linia-okrag-2026-12-07.md`
+> (sidecar: `design-punkt-linia-okrag-2026-12-07.json`).
 >
 > **Hierarchia źródeł:** implementacja referencyjna
-> `prototype/homepage-illustrated/` (`styles.css` `:root`, komponenty) →
-> ten plik → `design-direction.md`. Jeśli prototyp i ten plik się różnią,
+> `prototype/homepage-plansza/` (`styles.css` `:root` i komponenty wspólne,
+> `home.css` układ strony głównej i nadpisania „plansza”) → ten plik →
+> `docs/design/design-direction.md`. Jeśli prototyp i ten plik się różnią,
 > rozstrzyga prototyp, a różnicę trzeba zgłosić i poprawić tutaj.
 > **Zmiana kierunku wizualnego:** najpierw aktualizujemy ten plik i dodajemy
 > wpis w `decisions.md`, dopiero potem zmieniamy kod.
 
 ## Overview
 
-**Creative North Star: "Punkt, linia, okrąg"**
+**Creative North Star: "Plansza: punkt, linia, okrąg"**
 
-Strona wygląda jak starannie złożony zeszyt albo katalog akademicki. Ma ciepły
-papier, czarny tusz, cienkie linie siatki, kolumnę indeksu z numerem sekcji
-i jeden kolor działania: kobalt. Grafika nie jest dekoracją. Każda forma to
-**punkt** (start, stan umiejętności), **linia** (proces, zależność, postęp)
-albo **okrąg** (wynik, cykl, cel). Ciepło daje papierowe tło, szeryfowy tekst
-do czytania i spokojny rytm, a nie pastelowe pola czy maskotki.
+Strona wygląda jak plansza dydaktyczna złożona w układzie artykułu. Każda
+sekcja zaczyna się cienką linią tuszu; po lewej stoi szeryfowy nagłówek, po
+prawej treść: schemat, okaz produktu, lista albo odpowiedź. Na ciepłym
+papierze pracują trzy kolory o rozdzielonych rolach: tusz niesie tekst i
+rysunek, kobalt działanie i stan, musztarda akcent wewnątrz grafiki.
+Geometria zostaje z poprzedniego systemu: każda forma to **punkt** (start,
+stan umiejętności, krok), **linia** (proces, droga, zależność) albo
+**okrąg** (wynik, cel). Schematy rysujemy grubą linią tuszu, jak na
+szkolnej planszy, a figuratywne ilustracje ucznia i rodzica mają tę samą
+grubość linii i tę samą paletę.
 
-Strukturę zainspirowała strona ASP w Warszawie
-(`docs/design/references/asp.waw.pl__*`). Treść wizualizacji opiera się na
-ekranach produktu (`wynik_diagnozy.png`,
-`egzaminy.net - przykladowe zadanie.png`). Pozostałe inspiracje są w
-`docs/design/visual-references.md`; to inspiracje, a nie wzorce do kopiowania.
-Rodzic ma pomyśleć: „to rzetelne, przemyślane narzędzie; wiem, co dostanę i
-co zrobić dalej”. Uczeń: „to nie szkolny formularz ani gra dla dzieci”.
+Ton ma być rzetelny i spokojny. Rodzic ma pomyśleć: „to przemyślane
+narzędzie; wiem, co dostanę i co zrobić dalej”. Uczeń: „to nie szkolny
+formularz ani gra dla dzieci”. Układ pochodzi z
+`prototype/homepage-conversion/warianty/plansza-2/`; strukturę i treść
+okazów nadal opieramy na ekranach produktu (`wynik_diagnozy.png`,
+`egzaminy.net - przykladowe zadanie.png`).
 
-Odrzucony kierunek: v3.0 „Warm Editorial Learning” oraz referencje Easy
-Study, Twin i E-lab (archiwum: `docs/design/archive/`). Nie wracamy do nich.
+**Zasięg:** system opisuje stronę główną wariantu „plansza”. Podstrony w
+`prototype/homepage-plansza/` (`o-nas/`, `zakres-materialu/`, `diagnoza/`,
+strony prawne) mają już nowe kolory i fonty, ale **stary układ** z kolumną
+indeksu i pigułkowymi przyciskami. `prototype/homepage-illustrated/` w
+całości używa archiwalnego systemu. Odrzucony kierunek v3.0 „Warm Editorial
+Learning” (archiwum: `docs/design/archive/`) nadal nie wraca.
 
 **Key Characteristics:**
-- widoczna siatka 12 kolumn z kolumną indeksu i linią marginesu jak w zeszycie;
-- tusz na ciepłym papierze; kobalt to jedyny kolor działania;
+- sekcja jako fragment artykułu: linia tuszu, nagłówek 4/12, treść 8/12;
+- tusz na ciepłym papierze; kobalt to działanie i stan, musztarda tylko w grafice;
 - geometria punktu, linii i okręgu, w której każdy kształt coś znaczy;
-- grotesk do skanowania, szeryf do czytania;
-- prostokątne panele bez cieni; zaokrąglone są tylko pigułki i koła;
-- jedna ciemna, granatowa płaszczyzna na stronie (mapa umiejętności);
+- szeryf do nagłówków i czytania, Barlow do UI, Barlow Condensed do etykiet i liczb;
+- płasko, bez cieni; narożniki 3 px na kontrolkach, koła tylko dla punktów;
+- dwie kolorowe płaszczyzny: granatowa mapa (jedyna ciemna) i kobaltowe zamknięcie;
 - okazy produktu (zadanie, wynik diagnozy) zamiast kart z ikonami;
-- figuratywne ilustracje w tuszu i kobalcie, bez maskotek i stocku.
+- figuratywne ilustracje w tuszu i kobalcie z akcentem musztardy, bez maskotek i stocku.
 
 ## Colors
 
-Paleta jest papierowa i atramentowa. Jeden mocny kobalt oznacza działanie.
-Ochra i koral pojawiają się wyłącznie jako kolory stanu na grafikach.
+Paleta jest papierowa i atramentowa, z dwoma kolorami o twardo rozdzielonych
+rolach. Kobalt działa, musztarda podkreśla w grafice, koral ostrzega.
 
 ### Primary
-- **Kobalt** (`cobalt`): jedyny kolor działania. Oznacza CTA, linki, focus,
-  wyróżnioną część nagłówka, stan „Dobrze poszło” i punkt startu.
+- **Kobalt ultramarynowy** (`cobalt`): działanie i stan. CTA, linki, focus,
+  druga część H1, numerowane objaśnienia, stan „Dobrze poszło”, poprawna
+  odpowiedź, wybrane dni w widoku rodzica. Odcień przestrojony z
+  `#2B3FD6` na głębszy i cieplejszy, żeby stał obok musztardy.
 - **Głęboki kobalt** (`cobalt-deep`): hover przycisków i `arrow-link`.
-- **Jasny kobalt** (`cobalt-30`): 30% kobaltu spłaszczone na papier jako
-  kryjący hex, bez alpha i bez `color-mix`. Służy do wypełnień ilustracji i
-  półtonów figur.
+- **Jasny kobalt** (`cobalt-30`): 30% kobaltu spłaszczone na papier (kryjący
+  hex). Wypełnienia ilustracji, pierwsza podpowiedź.
+- **Tekst na kobalcie** (`on-cobalt`): lead i notki na płaszczyźnie
+  zamknięcia; hover papierowego przycisku.
 
 ### Secondary
-- **Ochra** (`ochre`): stan „Warto utrwalić” (paski, glif). Tylko grafika.
-- **Koral** (`coral`): stan „Warto powtórzyć”, pętla powrotu do podstaw i
-  obrys błędnej odpowiedzi. Tylko grafika.
-- **Koral do tekstu** (`coral-ink`): tekst przy błędnej odpowiedzi.
+- **Musztarda** (`mustard`): akcent wyłącznie w grafice. Znaczy cztery
+  rzeczy: stan „Warto utrwalić”, punkt startu (pierwszy krok drabinki i
+  łańcucha, węzeł podstaw w schemacie, koniec linii trendu i tarczy),
+  akcenty wewnątrz schematów i ilustracji (słupki, gwiazdki) oraz pas
+  markera pod drugą częścią H1 (w odcieniu `mustard-30`). Na płaszczyźnie
+  granatowej i kobaltowej używamy tego samego tonu (`--navy-mid` to
+  musztarda).
+- **Jasna musztarda** (`mustard-30`): pas markera w H1, kryjący hex.
+- **Musztarda do tekstu** (`mustard-ink`): jedyna musztarda w tekście i
+  obrysach na papierze (obrys glifu „Warto utrwalić”). W CSS `--ochre` to
+  alias tego tokenu.
+
+### Tertiary
+- **Koral** (`coral`): stan „Warto powtórzyć”, pętla powrotu do podstaw
+  (linia przerywana), obrys błędnej odpowiedzi, tagi tematów do pracy w
+  widoku rodzica (obrys przerywany). Tylko grafika.
+- **Koral do tekstu** (`coral-ink`): tekst przy błędnej odpowiedzi i
+  komunikat zadania.
 
 ### Neutral
-- **Papier** (`paper`): tło strony, czyli większość powierzchni.
-- **Podniesiony papier** (`raised`): powierzchnia okazów produktu (zadanie
-  w hero, wynik diagnozy).
-- **Tusz** (`ink`): tekst główny, linie akcentujące 1.5 px, przycisk
+- **Papier** (`paper`): tło strony, sticky headera i paska CTA na telefonie.
+- **Podniesiony papier** (`raised`): okazy produktu (karta zadania, karta
+  wyniku), tło tagów i wnętrze tarcz schematu.
+- **Papier drugi** (`paper-2`): tor tarcz i pasków podpowiedzi (definiowany
+  w `home.css`).
+- **Tusz** (`ink`): tekst, linie sekcji, linie i obrysy schematów,
   `btn--ink`.
-- **Tusz drugorzędny** (`ink-2`): opisy, metadane, wordmark „.net”.
-- **Linia** (`rule`): linie siatki, separatory i obrysy tagów. To element
-  graficzny, nigdy tekst.
-- **Granat** (`navy`): tło jedynej ciemnej sekcji (mapa). Na granacie role
-  przejmują `navy-good`, `navy-mid` i `navy-rep`. Tekst jest w `paper`,
-  `navy-text` albo `navy-text-2`, osie w `navy-axis`, a linie w papierze o
-  kryciu 0.2–0.42 (podstawowa: token CSS `--navy-rule`, 0.2). Wszystkie
-  są tokenami w `:root` i sekcja `.map` przemapowuje na nie `--c-*`.
+- **Tusz drugorzędny** (`ink-2`): leady części, opisy, metadane, „.net”,
+  etykieta przedmiotu przy logo.
+- **Linia** (`rule`): separatory wierszy, obrys opcji, osie. Nigdy tekst.
+- **Granat** (`navy`): tło jedynej ciemnej płaszczyzny (mapa). Role
+  przejmują `navy-good`, musztarda i `navy-rep`; tekst w `paper`,
+  `navy-text`, `navy-text-2`; osie `navy-axis`; linie w papierze o kryciu
+  0.2 (`--navy-rule`). Sekcja `.map` przemapowuje na nie `--c-*`.
+- **Biel** (`white`): tekst na kobalcie, tło przycisku na kobaltowej
+  płaszczyźnie.
 
-**Kontrast WCAG** (policzony 15.11.2026): ink/paper 15.6 · ink-2/paper 7.3 ·
-cobalt/paper 6.6 · biały/cobalt 7.5 · coral-ink/raised 5.7 · paper/navy 14.9 ·
-navy-text-2/navy 10.2 · navy-good/navy 7.8. Grafika: coral/raised 3.7,
-ochre/paper 3.2 (próg dla elementów nietekstowych to 3:1).
+**Kontrast WCAG** (policzony 2026-12-07): ink/paper 15.6 · ink-2/paper 7.3 ·
+cobalt/paper 7.3 · biały/cobalt 8.3 · on-cobalt/cobalt 6.7 · mustard-ink/paper
+4.8 · coral-ink/raised 5.7 · paper/navy 14.9 · navy-good/navy 8.7 ·
+navy-text-2/navy 10.2 · ink/mustard-30 13.2 · cobalt/mustard-30 6.2.
+Grafika: coral/raised 3.7, mustard/navy 8.5, mustard/cobalt 4.1;
+**mustard/paper tylko 1.8**, dlatego musztarda na papierze zawsze ma obrys
+tuszem.
 
 ### Named Rules
-**The One Voice Rule.** Kobalt oznacza wyłącznie działanie albo stan
-„Dobrze poszło”. Nigdy nie służy do dekoracji.
-**The Intensity Ladder Rule.** Intensywność rośnie w kolejności: papier
-(większość strony) → raised (okazy) → granat (mapa) → kobalt (działanie).
-Nie dodajemy kolejnych kolorowych teł sekcji.
-**The Graphic-Only Rule.** Ochra i koral nie mogą być kolorem tekstu na
-papierze. `rule` (kontrast 1.5:1) nigdy nie jest tekstem ani jedynym nośnikiem
-informacji.
-**The Opaque Tint Rule.** Odcienie kobaltu to kryjące hexy spłaszczone na
-papier, a nie przezroczystości.
+**The Action Colour Rule.** Kobalt oznacza działanie albo stan („Dobrze
+poszło”, poprawna odpowiedź, wybrany dzień). Nigdy nie jest dekoracją.
+**The Mustard Is Graphic Rule.** Musztarda żyje w grafice: stan „utrwalić”,
+punkt startu, akcent schematu lub ilustracji, marker H1. Nigdy nie jest
+stanem UI (wybrana odpowiedź, panel, Premium, przycisk, tło sekcji).
+**The Ink Outline Rule.** Musztardowy kształt na papierze ma obrys tuszem
+(2–2.5 px); sam kolor nie przenosi informacji.
+**The Graphic-Only Rule.** Musztarda (`mustard`) i koral (`coral`) nie są
+kolorem tekstu na papierze; do tekstu służą `mustard-ink` i `coral-ink`.
+`rule` nigdy nie jest tekstem ani jedynym nośnikiem informacji.
+**The Opaque Tint Rule.** Jasne odcienie (`cobalt-30`, `mustard-30`) to
+kryjące hexy spłaszczone na papier, a nie przezroczystości.
 
 ## Typography
 
-**Display Font:** Schibsted Grotesk (z Helvetica Neue, Arial)
-**Body Font:** Source Serif 4 (z Georgia, Times New Roman)
+**Display Font:** Source Serif 4 (z Georgia, Times New Roman)
+**Body Font:** Source Serif 4
+**UI Font:** Barlow (z Segoe UI, Arial)
+**Label/Numeral Font:** Barlow Condensed (z Arial Narrow)
 
-**Character:** Rzeczowy grotesk z ciasnym trackingiem niesie nagłówki, UI i
-liczby. Spokojny szeryf niesie tekst do czytania. Razem dają ton notatek
-starannego nauczyciela, a nie broszury.
+Wszystkie fonty są hostowane lokalnie (`fonts/`, `fonts.css`), bez CDN.
+
+**Character:** Szeryf w wadze 600 z optycznym rozmiarem 60 daje nagłówkom
+głos podręcznika, a w wadze 400 niesie tekst do czytania. Barlow obsługuje
+interfejs i małe nagłówki. Wąski Barlow Condensed w wersalikach podpisuje
+planszę jak legenda mapy i niesie każdą liczbę.
 
 ### Hierarchy
-- **Display** (H1): dwa zdania w dwóch blokach, drugie kobaltowe;
-  `text-wrap: balance`.
-- **Headline** (H2) i **Headline XL** (`.h2--xl`): Headline XL to „głos”
-  strony, używany w sekcjach „Dlaczego” i w końcowym CTA.
-- **Title** (1.1875–1.375rem, 700, tracking −0.01…−0.015em): tytuły kroków,
-  zasad, pytań FAQ i punktów.
-- **Lead** (max 38rem, `text-wrap: pretty`): akapity otwierające.
+- **Display** (H1, jeden na stronę): dwa bloki; drugi kobaltowy z pasem
+  markera `mustard-30` (68–94% wysokości linii). `text-wrap: balance`.
+- **Headline** (H2 części, max 18ch): nagłówek lewej kolumny.
+- **Headline XL** (`.h2--xl`): tylko kobaltowe zamknięcie.
+- **Title** (Barlow 600): pytania FAQ, pytania widoku rodzica, punkty,
+  zasady, pytanie zadania (1.25–1.5rem), lead planu.
+- **Lead** (max 34–38rem, w `ink-2` w hero i częściach): akapit pod
+  nagłówkiem. Dek części ma 1.125rem i max 30rem.
 - **Body**: domyślny krój `body`. Rytm akapitów:
   `p:not(:last-of-type) { margin-bottom: 1rem }`.
-- **Label** (UPPERCASE, +0.08em): indeks, tagi, meta zadania i etykiety. To
-  jedyne miejsce na wersaliki.
-- **Numeral** (800, `tabular-nums`, ciasny tracking): liczby-bohaterowie,
-  np. „62%” do 5rem, „0 zł” do 7.5rem i numery kroków do 4.25rem.
+- **UI** (Barlow 500): nawigacja, stopka, notki pod CTA.
+- **Label** (Barlow Condensed 600, UPPERCASE, +0.04…0.1em, min. 14 px):
+  tagi, podpisy figur (`.fig`, podpis schematu 1.25rem), etykieta
+  przedmiotu przy logo, nazwy kolumn, kroki drabinki, nazwy planów.
+- **Numeral** (Barlow Condensed 600, `tabular-nums`): „0 zł” do 7rem, „55%”
+  w tarczach, numery objaśnień, wartości opcji, dni tygodnia, procenty
+  obszarów.
 
 ### Named Rules
-**The Scan/Read Rule.** Grotesk służy temu, co się skanuje (nagłówki, UI,
-liczby, etykiety), a szeryf temu, co się czyta (lead, body, odpowiedzi). Nie
-zamieniamy tych ról.
-**The No-Shout Rule.** Nie używamy wag poniżej 400 ani wersalików w
-nagłówkach.
-
-Fonty ładują się teraz z Google Fonts CDN. W produkcji powinny być hostowane
-lokalnie, żeby nie przekazywać adresu IP do Google (luka otwarta,
-`design-direction.md` §13).
+**The Three Voices Rule.** Szeryf mówi (nagłówki, czytanie), Barlow
+obsługuje (UI, małe nagłówki), Barlow Condensed podpisuje i liczy (etykiety,
+wszystkie liczby). Nie zamieniamy tych ról.
+**The Label Floor Rule.** Etykieta w wersalikach ma co najmniej 14 px
+(`.875rem`). Wersaliki tylko w Barlow Condensed.
+**The No Kicker Rule.** Nad nagłówkami nie ma etykiet-kickerów. Przedmiot i
+rok egzaminu („Matematyka · Egzamin ósmoklasisty 2027”) stoją przy logo w
+headerze, na każdej szerokości.
 
 ## Layout
 
-- **Kontener** ma maksymalnie `container`, margines `margin` i gutter
-  `gutter`. **Rytm pionowy** wyznacza padding sekcji `section`; końcowe CTA
-  ma go ×1.15/×1.25.
-- **Breakpointy:** poniżej 700 px jedna kolumna, a indeks jest poziomym
-  paskiem nad treścią. 700–1099 px: 12 kolumn, indeks nad treścią. Od
-  1100 px: 12 kolumn, **kolumny 1–2 to indeks**, **kolumny 3–12 to treść**.
-- **Linia marginesu** (`.ruled`, od 1100 px) to pionowa linia `rule` między
-  indeksem a treścią, jak margines w zeszycie. Ciemna sekcja jej nie ma.
-- **Separatory sekcji** to `border-top: 1px solid rule`; tak samo w
-  headerze i footerze.
-- **Asymetria zamiast kart:** treść układa się w nierówne podziały (6/4,
-  4/6, 3fr/4fr/3fr, 5/7).
-- **Podział sekcji na podstronach** (`.split`, od 1100 px): głowa w
-  kolumnach 3–7 (nagłówek, lead), ciało w kolumnach 8–12 (lista, schemat,
-  zdjęcie, akcja). `.split--wide-head` daje 3–8 | 9–12 (od 1280 px),
-  `.split--rail` stawia ciało obok dwóch bloków głowy, a `.split__stick`
-  trzyma krótszą połowę w widoku. Poniżej 1100 px elementy układają się w
-  kolejności DOM. Strony prawne mają jedną szpaltę.
-- **Wyjście poza siatkę** (np. `.zm-okaz`, od 1100 px): jeden panel na stronę
-  może zająć kolumny 1–12 i przeciąć linię marginesu. To tylko dla
-  najważniejszego okazu. Najwyżej raz na podstronę i nigdy w dwóch
-  sąsiednich sekcjach.
-
-### Kolumna indeksu
-Każda sekcja ma `.idx`: numer `01–08`, nazwę sekcji i **glif**, czyli
-miniaturę geometrii, która mówi o sekcji. Glify to: `g--point` (start),
-`g--line` (proces), `g--arc` (zależność), `g--pair` (dwie perspektywy),
-`g--chain` (dwa etapy), `g--ring` (całość) i `g--start` (pusty wynik z
-punktem na szczycie). Przypisanie glifów do sekcji homepage opisuje
-`design-direction.md` §8.
+- **Kontener** ma maksymalnie `container`, margines `margin`, gutter
+  `gutter`. Header, stopka i zamknięcie nadal stoją na siatce 12 kolumn
+  (`.wrap.grid`, od 700 px).
+- **Brak kolumny indeksu.** Strona główna nie ma `.idx`, glifów sekcji ani
+  pionowej linii marginesu.
+- **Część** (`.part`): na górze linia 1 px `ink` od marginesu do marginesu,
+  potem `part-top` odstępu. Od 960 px siatka `4fr | 8fr` z odstępem
+  `part-gap`: w lewej kolumnie nagłówek (`part__head`) i pod nim dodatek
+  (`part__aside`: drabinka pomocy, ilustracja), w prawej treść
+  (`part__body`) na dwa wiersze; `part__full` zajmuje całą szerokość.
+  Poniżej 960 px jedna kolumna, a w zadaniu i wyniku treść idzie przed
+  dodatkiem. Odstęp pod częścią to `section`.
+- **Hero** (`.opening`): kopia i schemat. Od 1080 px `6fr | 5fr` z odstępem
+  clamp(40px, 5vw, 80px); poniżej schemat stoi pod kopią. Hero nie ma
+  linii na górze.
+- **Płaszczyzny:** mapa to pełnoszeroka granatowa sekcja bez linii (sama
+  jest separatorem); zamknięcie to pełnoszeroka kobaltowa sekcja z kopią w
+  kolumnach 1–6 (od 1100 px) i tarczą wychodzącą za prawą krawędź.
+- **Wewnątrz części** wiersze oddzielamy linią 1 px `rule`; pierwszy wiersz
+  listy FAQ ma linię `ink`. Listy definicji dzielą się 5/7 od 700 px.
+- **Header** jest sticky na papierze z dolną linią `rule` (min. 68 px);
+  `scroll-padding-top: 84px`.
+- **Breakpointy:** 640 (legenda schematu w dwóch kolumnach), 700 (siatka
+  12 kolumn, CTA w headerze, koniec paska na telefonie), 760, 960 (układ
+  części), 1080 (hero), 1100 (nawigacja w headerze).
 
 ### Named Rules
-**The Visible Grid Rule.** Linie siatki i kolumna indeksu są elementem marki,
-a nie rusztowaniem do ukrycia.
+**The Article Part Rule.** Każda sekcja to linia tuszu, nagłówek po lewej i
+treść po prawej. Nie wracamy do kolumny indeksu ani nie centrujemy sekcji.
 **The No Card Row Rule.** Nie budujemy rzędów identycznych kart.
 
 ## Elevation & Depth
 
-System jest płaski. Nie ma cieni, gradientów dekoracyjnych ani
-glassmorphismu. Głębię dają trzy rzeczy: **tonalne warstwy** (papier →
-raised → granat), **grubość linii** i **wyjście panelu do krawędzi okna**.
-Linie mają stałe znaczenia: 1 px `rule` to struktura; 1.5 px `ink` to akcent
-albo początek bloku (meta zadania, wynik, linia procesu); 2 px `ink` to góra
-planu Free; 1.5 px linia przerywana oznacza „jeszcze niedostępne” (Premium).
-Jedyny „cień” w kodzie to `inset 0 0 0 1.5px rule` na nieaktywnym
-`btn--ink`, który pełni rolę obrysu.
+System jest płaski: bez cieni elewacji, gradientów dekoracyjnych i
+glassmorphismu. Głębię dają **tonalne warstwy** (papier → raised → granat
+lub kobalt) i **grubość linii**. Linie mają stałe znaczenia: 1 px `ink` to
+początek części i podkreślenie podpisu figury; 1 px `rule` to separator
+wiersza; 1.5 px `ink` to początek okazu (wynik, wyjaśnienie); 2 px `ink` to
+kręgosłup drabinki i obrysy jej punktów; 2.5–3.5 px `ink` to rysunek
+schematu (drogi, węzły, słupki); linia przerywana oznacza „jeszcze
+niedostępne” albo „do powtórki”. Dwa wyjątki techniczne z `box-shadow`, oba
+bez rozmycia: obrys nieaktywnego `btn--ink` i papierowa otoczka punktu
+łańcucha.
 
 ### Named Rules
 **The Flat Paper Rule.** Powierzchnie leżą na papierze. Wyróżnia je ton i
 linia, nigdy cień.
 **The One Dark Plane Rule.** Na stronie jest najwyżej jedna ciemna
-płaszczyzna (na homepage: mapa umiejętności).
+płaszczyzna (na stronie głównej: granatowa mapa umiejętności).
+**The Two Planes Rule.** Poza papierem strona ma najwyżej dwie kolorowe
+płaszczyzny: granatową mapę i kobaltowe zamknięcie. Nie dodajemy kolejnych
+kolorowych teł sekcji.
 
 ## Shapes
 
-Panele są prostokątne. Zaokrąglone są tylko pigułki (`pill`: przyciski,
-tagi) i koła (`circle`: punkty, glify, ikona `arrow-link`, pierścień). Są
-trzy wyjątki funkcjonalne: opcja odpowiedzi w zadaniu (`option`), pasek
-obszaru (`bar`) i obrys focusa (`focus`). Kształty nie mają organicznych
-masek. Gwiazdki w ilustracjach są geometryczne (10 punktów).
+Kontrolki i powierzchnie mają małe, stałe narożniki `control` (3 px):
+przyciski, ikona `arrow-link`, tagi, opcje odpowiedzi, karta zadania, dni w
+widoku rodzica, tagi tematów, etykieta „wkrótce”. Karta wyniku jest
+prostokątna. Koło (`circle`) jest zarezerwowane dla **punktów**: klucze
+A–D, numerowane objaśnienia, glify stanów, punkty drabinki i łańcucha,
+węzły mapy i schematu, tarcze wyniku. Obrys focusa ma `focus`. Strzałka
+zastąpiła kropkę: przycisk kończy się strzałką, `arrow-link` ma kwadratową
+ikonę ze strzałką.
 
 ### Named Rules
 **The Meaningful Geometry Rule.** Zanim dodasz kształt, odpowiedz, czy to
 punkt, linia czy okrąg i co mówi o produkcie. Jeśli nic nie mówi, nie
 dodawaj go.
+**The Circles Are Points Rule.** Koło znaczy punkt (stan, krok, wynik).
+Kontrolka nigdy nie jest pigułką ani kołem.
 
 ## Components
 
 ### Buttons
-- **Główny `.btn`** (`button-primary`) to kobaltowa pigułka z białym tekstem
-  (grotesk 600, 1.0625rem). Na końcu ma **kropkę** (`.btn__dot`, 10 px),
-  która przy hover przesuwa się o 3 px. Hover to `cobalt-deep`, przejście
-  trwa .15 s. Warianty: `--small` (header), `--large` (końcowe CTA) i
-  `--ink` (czarny, np. „Sprawdź odpowiedź”, żeby nie konkurował z CTA
-  diagnozy). Nieaktywny `--ink` jest przezroczysty z obrysem `rule` i
-  wygląda jak „czekam na wybór”, a nie jak martwa szara pigułka.
-- **`.link-btn`** to tekstowy kobaltowy przycisk z podkreśleniem 1.5 px
-  (offset 4 px). Służy np. do „Podpowiedź 1/3” i „Spróbuj ponownie”.
-- **Hierarchia:** `.btn` to diagnoza (primary). `.arrow-link` prowadzi do
-  zaufania albo podstrony (secondary). Kontakt i inne akcje drugorzędne
-  nie dostają pigułki.
+- **Główny `.btn`** (`button-primary`): kobaltowy prostokąt z narożnikiem
+  3 px, biały tekst Barlow 600 i **strzałka** (`.btn__dot` przycięty do
+  strzałki 20×14 px), która przy hover przesuwa się o 3 px. Hover
+  `cobalt-deep` w .15 s. Warianty: `--small` (header), `--large`
+  (zamknięcie), `--ink` (czarny, „Sprawdź odpowiedź”, żeby nie
+  konkurował z CTA diagnozy; nieaktywny jest przezroczysty z obrysem
+  `rule`).
+- **Na kobalcie** (`button-on-cobalt`): biały przycisk z kobaltowym tekstem,
+  hover `on-cobalt`, focus biały.
+- **`.link-btn`**: kobaltowy tekst z podkreśleniem 1.5 px (offset 4 px),
+  min. 44 px wysokości. „Podpowiedź 1/3”, „Spróbuj ponownie”.
+- **Hierarchia:** `.btn` prowadzi do diagnozy. `.arrow-link` prowadzi niżej
+  na stronie albo na podstronę. Inne akcje nie dostają przycisku.
 
 ### Arrow link
-Kobaltowy tekst (grotesk 600) i okrągła ikona 34 px **wypełniona kobaltem
-już w spoczynku**, ze strzałką w kolorze papieru. Hover zmienia kolor na
-`cobalt-deep`. `--down` obraca strzałkę o 90° i oznacza skok w dół tej samej
-strony; strzałka w prawo prowadzi na inną stronę. Na granacie rolę kobaltu
-przejmuje `navy-good`, strzałka jest granatowa, a hover zmienia kolor na
-papier.
+Kobaltowy tekst Barlow 600 i ikona 34 px z narożnikiem 3 px, **wypełniona
+kobaltem w spoczynku**, ze strzałką w kolorze papieru. Hover zmienia kolor na
+`cobalt-deep`. `--down` obraca strzałkę o 90° (skok w dół tej samej strony);
+strzałka w prawo prowadzi na inną stronę. Na granacie rolę kobaltu przejmuje
+`navy-good`, a hover zmienia kolor na papier.
 
 ### Chips
-- **`.tag`** to pigułka z obrysem `rule` i etykietą uppercase w `ink-2`,
-  np. „Przykład — dane demonstracyjne”. `--dark` jest wersją na granat.
+- **`.tag`**: etykieta Barlow Condensed na `raised`, obrys `rule`, narożnik
+  3 px, tekst `ink-2`. Oznacza dane demonstracyjne („Przykład — dane
+  demonstracyjne”, „Schemat · liczby przykładowe”). `--dark` jest
+  przezroczysty na granacie.
+- **Etykieta „wkrótce”** przy Premium: obrys 1 px `ink-2`, narożnik 3 px,
+  Condensed. W legendzie schematu „Premium, wkrótce.” to kursywa Barlow
+  w `ink-2`.
+
+### Callout
+- **`.call`**: kobaltowe koło 30 px z białą cyfrą Condensed. Numeruje
+  elementy schematu i jego legendę (1–4). W SVG ten sam punkt łączy cienka
+  linia 1.5 px `ink` z miejscem na rysunku.
 
 ### Cards / Containers
-- **Okaz produktu** (`raised`) to prostokąt bez promienia i bez cienia, z
-  górną linią 1.5 px `ink`. Może dochodzić do krawędzi okna.
-- **Wiersze definicji** (`dl`) mają tytuł groteskiem 700 i opis szeryfem
-  w `ink-2`, oddzielone liniami `rule`. Od 700 px dzielą się 5/7, od 1100 px
-  4/6. Używamy ich do punktów, zasad i FAQ. Wszystkie odpowiedzi FAQ są
-  widoczne, bez akordeonu.
+- **Karta zadania**: `raised`, obrys 1 px `rule`, narożnik 3 px, padding
+  `clamp(20px, 3vw, 40px)`, max 680 px.
+- **Karta wyniku**: `raised`, prostokątna, górna linia 1.5 px `ink`. Od
+  960 px dzieli się `5fr | 7fr` (tarcza | obszary) z pionową linią `rule`.
+- **Listy definicji** (`dl`, punkty, zasady, FAQ): tytuł Barlow 600, opis
+  szeryfem w `ink-2`, wiersze oddzielone `rule`. Wszystkie odpowiedzi FAQ
+  są widoczne, bez akordeonu.
 
 ### Inputs / Fields
-- **Opcja odpowiedzi** (`answer-option`) to prawdziwe `radio` w `fieldset`.
-  Ma obrys 1.5 px `rule`, okrągły klucz A–D i minimum 56 px wysokości. Hover
-  daje obrys `ink`. Focus to obrys 3 px kobalt na całym wierszu. Poprawna
-  odpowiedź jest kobaltowa z dopiskiem „poprawna”, błędna ma koralowy obrys i
-  dopisek „wybrana”.
+- **Opcja odpowiedzi** (`answer-option`): prawdziwe `radio` w `fieldset`,
+  obrys 1.5 px `rule`, narożnik 3 px, okrągły klucz A–D (Condensed),
+  wartość Condensed 600 1.375rem, min. 56 px. Hover: obrys `ink`. Wybrana:
+  obrys `ink`, tło papieru, klucz w tuszu. Focus: 3 px kobalt na całym
+  wierszu. Poprawna: kobaltowy obrys i klucz z dopiskiem „poprawna”;
+  błędna: koralowy obrys i dopisek „wybrana” w `coral-ink`.
+- **Podpowiedzi** (`.hints`): lewa linia 3 px, coraz pełniejsza: `cobalt-30`
+  → pośredni kobalt → `cobalt`. `aria-live="polite"`.
 
 ### Navigation
-- **Header:** marka w kolumnach 1–2, kotwice sekcji w kolumnach 3–9 (tylko od
-  1100 px) i `btn--small` z CTA diagnozy (od 700 px). Na mobile jest tylko
-  marka. Hover podkreśla link. Bieżąca strona ma dolną linię
-  (`aria-current="page"`).
-- **Footer** (wspólny dla wszystkich stron): marka, kotwice sekcji, linki
-  podstron zaufania i linki prawne. Grotesk 500 .9375rem. Jedno źródło to
-  `site-footer.mjs`. Skrypt wpisuje statyczny HTML do każdej strony
-  (`npm run footer`), więc stopka działa bez JavaScriptu. Test
-  `site-footer.test.mjs` sprawdza, czy żadna strona nie ma nieaktualnej
-  stopki.
-- **Znak marki:** otwarty łuk ¾ okręgu w kolorze tekstu z kobaltowym punktem
-  w środku. Wordmark to „egzaminy” w wadze 800 i „.net” w `ink-2`.
-  Favicona (`favicon.svg`) to ten sam znak na papierowym kwadracie z
-  zaokrągleniem, żeby był czytelny także na ciemnym pasku kart.
+- **Header** (sticky): znak, wordmark „egzaminy” Condensed 600 + „.net” w
+  `ink-2`, pod nim etykieta przedmiotu. Od 1100 px nawigacja Barlow 500
+  (Jak to działa?, Wynik, Mapa umiejętności, Free i Premium, Najczęstsze
+  pytania); od 700 px `btn--small`. Bieżąca strona ma dolną linię.
+- **Pasek CTA na telefonie** (`.dock`, poniżej 700 px): przypięty u dołu
+  pełnoszeroki `.btn` na papierze z linią `rule`, wjeżdża w .22 s
+  (`cubic-bezier(.2,.8,.2,1)`), szanuje `safe-area-inset-bottom`. Jest
+  `aria-hidden` i poza tabulacją, bo duplikuje CTA ze strony.
+- **Footer** (wspólny dla wszystkich stron): jedno źródło `site-footer.mjs`,
+  statyczny HTML wpisywany do stron (`npm run footer`), test
+  `site-footer.test.mjs`. Na telefonie linki mają 44 px.
+- **Znak marki:** otwarty łuk ¾ okręgu w kolorze tekstu z kobaltowym punktem.
+
+### Schemat w hero (signature)
+`figure.scheme`: podpis Condensed 1.25rem z linią `ink`, tag „Schemat ·
+liczby przykładowe”, SVG (max 560 px) i legenda 1–4. Cztery etapy połączone
+drogą tuszu 3.5 px: tarcza diagnozy (tor `paper-2` 14 px, łuk kobaltu,
+liczba Condensed), trójkąt mapy (kobaltowy węzeł, musztardowy węzeł podstaw,
+pusty koralowy węzeł z przerywaną pętlą powrotu), tydzień sesji (kobaltowe
+prostokąty, dzień bez sesji przerywany), postępy (musztardowe słupki,
+ostatni kobaltowy). Każdy kształt ma obrys tuszem 2.5–3 px.
+
+### Drabinka pomocy
+`.ladder`: pionowa linia 2 px `ink`, punkty 16 px z obrysem tuszem. Pierwszy
+(zadanie) musztardowy, ostatni (wyjaśnienie) kobaltowy, podpowiedzi z
+paskiem `paper-2`/kobalt pokazującym, ile mówią. Kroki Condensed w
+wersalikach, opis szeryfem w `ink-2`.
+
+### Wynik i obszary
+- **Tarcza wyniku:** tor `paper-2` 11 px, kobaltowy łuk 11 px, musztardowy
+  punkt końcowy z obrysem tuszem, liczba Condensed i podpis „orientacyjny
+  poziom przygotowania”. **Bez skali kresek.** Zawsze tag demo i dopisek,
+  że to nie prognoza wyniku egzaminacyjnego.
+- **Paski obszarów:** 6 px, narożnik 3 px, kolor stanu na torze z tuszu
+  9%, nazwa Barlow i procent Condensed.
+- **Glify stanu:** `good` pełne koło kobaltu, `mid` koło z obrysem
+  `mustard-ink` wypełnione w połowie musztardą, `rep` pusty koralowy okrąg.
+  Jedyne etykiety stanów: „Dobrze poszło”, „Warto utrwalić”, „Warto
+  powtórzyć”.
+
+### Mapa umiejętności
+Granatowa płaszczyzna. Łuki pokazują zależność, nie procent. Powrót do
+podstaw to zawsze koralowa linia przerywana ze strzałką. Mapa pokazuje
+**zależności**, tarcza i paski **poziomy**; nie łączymy ich w jeden obraz.
+Węzły można wybrać z klawiatury.
+
+### Pytania rodzica
+Trzy pytania (Barlow 600) z odpowiedzią-figurą i podpisem Condensed w
+`ink-2`: **dni** (siedem kwadratów 34 px z narożnikiem 3 px; dzień z sesją
+kobaltowy, bez sesji z przerywanym obrysem), **trend** (kobaltowa linia
+3.5 px na osi `rule`, musztardowy punkt końcowy), **tagi tematów**
+(przerywany koralowy obrys, Condensed). Całość pod tagiem danych
+demonstracyjnych i dopiskiem, że widok rodzica jest częścią Premium.
+
+### Cennik
+Free prowadzi: linia 2 px `ink`, nazwa planu jako etykieta, „0 zł” jako
+Numeral w kobalcie, łańcuch dwóch kroków (pierwszy punkt musztardowy w
+otoczce, drugi kobaltowy; od 700 px obok siebie), `.btn` i notka. Premium
+idzie **pod** Free jako blok drugorzędny: linia 1 px `ink`, etykieta
+„wkrótce”, lista `.ticks--dashed` i kursywna notka. Nigdy jako równorzędna
+kolumna.
+
+### Zamknięcie
+Kobaltowa płaszczyzna z H2 XL, leadem w `on-cobalt` i białym przyciskiem.
+Tarcza to papierowy dysk niosący ilustrację; musztardowy łuk 6 px, białe
+kreski skali (krycie .45/.75, włączone musztardowe), musztardowy punkt z
+obrysem tuszem i wartość w tuszu.
 
 ### Lists
-- **`.list`** to jedyny wzorzec listy w prozie (`ul` = disc, `ol` = decimal,
-  wcięcie 1.35em, odstęp .35em). Globalny reset zostaje, więc w prozie
-  **zawsze** dodajemy `class="list"`.
-- **`.ticks`** to listy korzyści i planów: krótka kreska zamiast punktora, a
-  w Premium kreski i separatory są przerywane.
-
-### Wizualizacje danych (signature)
-- **Pierścień wyniku:** kobaltowy łuk 11 px na cienkim torze `rule`, 50
-  znaczników (co piąty dłuższy), punkt końcowy, liczba w środku i podpis
-  „orientacyjny poziom przygotowania”. Zawsze ma tag demo i dopisek, że to
-  nie prognoza wyniku egzaminacyjnego.
-- **Paski obszarów:** 6 px, promień `bar`, kolor stanu na tle tuszu z
-  kryciem 9%, a obok nazwa i %.
-- **Glify stanu:** `good` to pełne kobaltowe koło, `mid` to koło z obrysem
-  ochry wypełnione w połowie, `rep` to pusty koralowy okrąg. Jedyne
-  etykiety stanów to „Dobrze poszło”, „Warto utrwalić” i „Warto powtórzyć”.
-- **Mapa zależności:** łuki pokazują relację, a nie procent. Powrót do podstaw
-  jest zawsze koralową linią przerywaną ze strzałką. Mapa pokazuje
-  **zależności**, a pierścień i paski pokazują **poziomy**. Nie łączymy tych
-  obrazów w jeden.
-- Każda wizualizacja ma alternatywę tekstową (`sr-only`, `aria-label` albo
-  `figcaption`).
+- **`.list`** to jedyny wzorzec listy w prozie (`ul` disc, `ol` decimal,
+  wcięcie 1.35em). Globalny reset zostaje, więc w prozie **zawsze**
+  dodajemy `class="list"`.
+- **`.ticks`**: krótka kreska zamiast punktora; w Premium przerywana.
 
 ### Ilustracje figuratywne
-Postaci ucznia i rodzica oraz sceny biurka i planu nauki są częścią
-systemu. Rysujemy je według skilla `.cursor/skills/illustration-direction/`
-w palecie tusz, kobalt i jasny kobalt; skóra ma kolor tła. Wspierają sekcje,
-ale nie zastępują okazów produktu. Wzorzec:
-`prototype/homepage-illustrated/illustrations/`.
+Postaci ucznia i rodzica są częścią systemu. Rysujemy je według
+`.cursor/skills/illustration-direction/`: kontur tuszem, wypełnienia
+kobaltem (`#2847A6`) i jasnym kobaltem, skóra w kolorze tła, musztarda
+(`#E0B04A`) tylko jako mały akcent (gwiazdka, słupek, przedmiot). Grubość
+linii ilustracji i schematów ma być ta sama. Wspierają części, nie
+zastępują okazów produktu. Wzorzec: `prototype/homepage-plansza/illustrations/`
+(używane: `animated/student-sitting-floor.svg`,
+`animated/girl-learning-steps-animated.svg`).
 
 ### Ruch
-- Pierścień rysuje się raz (1.1 s) po wejściu w widok, a punkt końcowy
-  pojawia się po 0.9 s. Okrąg końcowego CTA odtwarza animację przy każdym
-  wejściu w widok.
-- Hover zmienia tło w .15 s i przesuwa kropkę przycisku.
-- Mapa: punkt krąży po pętli powrotu (7 s) i to jedyna ciągła animacja.
-- **Stan faktyczny (2026-12-06):** globalne wyłączenie animacji przy
-  `prefers-reduced-motion` jest zdjęte na czas testów prototypu (decyzja z
-  2026-11-17). Trzeba je przywrócić przed publikacją
-  (`LAUNCH-CHECKLIST.md`).
+- Tarcza wyniku rysuje się raz (1.1 s) po wejściu w widok, paski obszarów
+  kolejno za nią.
+- Hover: tło w .15 s, strzałka przycisku przesuwa się o 3 px.
+- Ciągłe animacje: punkt na pętli powrotu mapy (7 s), słupki planu przy
+  ilustracji wyniku, unosząca się gwiazdka zamknięcia.
+- Dymek „Spróbuj — kliknij odpowiedź” podskakuje trzy razy i kończy po
+  ~2.5 s (WCAG 2.2.2).
+- **Stan faktyczny (2026-12-07):** globalne wyłączenie animacji przy
+  `prefers-reduced-motion` jest zdjęte na czas testów prototypu. Trzeba je
+  przywrócić przed publikacją (`LAUNCH-CHECKLIST.md`).
 
 ### Dostępność
-Na stronie jest skip link „Przejdź do treści” i jeden H1. Sekcje to `section`
-z `aria-labelledby`. Focus to `3px solid` kobalt z offsetem 3 px (na granacie
-papier). Podpowiedzi mają `aria-live="polite"`. Węzły mapy można wybrać z
-klawiatury, a dekoracyjne SVG mają `aria-hidden`. Na telefonie cele dotyku
-mają co najmniej 44 px. Render sprawdzamy w szerokościach około 1440, 1000
-i 390 px.
+Skip link „Przejdź do treści”, jeden H1, sekcje z `aria-labelledby`. Focus
+`3px solid` kobalt z offsetem 3 px (na granacie papier, na kobalcie biel).
+Dekoracyjne SVG mają `aria-hidden`, figury mają `aria-label` albo
+`figcaption`. Myślniki przy „FREE”/„PREMIUM” istnieją tylko dla czytników
+ekranu. Na telefonie cele dotyku mają co najmniej 44 px. Render sprawdzamy
+w szerokościach około 1440, 1000 i 390 px.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** buduj każdy nowy widok publiczny na `prototype/homepage-illustrated/styles.css`: na tych tokenach, tej siatce i tych komponentach. Brakujący komponent najpierw dodaj do systemu (CSS i ten plik), a dopiero potem go użyj.
-- **Do** dawaj każdej sekcji indeks z numerem i glifem oraz separator 1 px `rule`.
+- **Do** buduj nowe widoki publiczne na `prototype/homepage-plansza/styles.css` i `home.css`: tych tokenach, układzie części i komponentach. Brakujący komponent najpierw dodaj do systemu (CSS i ten plik), dopiero potem go użyj.
+- **Do** zaczynaj każdą sekcję linią 1 px `ink`, z nagłówkiem w lewej kolumnie (4/12) i treścią w prawej (8/12) od 960 px.
+- **Do** dawaj każdemu przyciskowi narożnik 3 px i strzałkę.
+- **Do** obrysowuj tuszem każdy musztardowy kształt na papierze.
+- **Do** składaj każdą liczbę (%, „0 zł”, numery kroków, dni) w Barlow Condensed z `tabular-nums`.
 - **Do** rozróżniaj stan umiejętności kształtem, tekstem i procentem, nigdy samym kolorem.
-- **Do** oznaczaj każde dane demonstracyjne tagiem „Przykład — dane demonstracyjne”.
+- **Do** oznaczaj każde dane demonstracyjne tagiem („Przykład — dane demonstracyjne”) i pisz, że wynik to orientacyjny poziom, nie prognoza.
 - **Do** w prozie używaj wyłącznie `.list`.
 - **Do** zapewnij, że każda informacja jest dostępna bez ruchu i bez hovera.
 
 ### Don't:
 - **Don't** wprowadzaj nowych kolorów, fontów, promieni, cieni ani teł sekcji bez decyzji zapisanej w tym pliku.
+- **Don't** używaj musztardy jako stanu UI (wybrana odpowiedź, panel, Premium, przycisk) ani jako koloru tekstu; do tekstu jest `mustard-ink`.
+- **Don't** używaj kobaltu do dekoracji ani koralu jako koloru tekstu na papierze.
+- **Don't** dodawaj drugiej ciemnej płaszczyzny ani trzeciej kolorowej płaszczyzny poza granatową mapą i kobaltowym zamknięciem.
+- **Don't** stawiaj etykiet-kickerów nad nagłówkami ani nie wracaj do kolumny indeksu z numerami sekcji.
+- **Don't** używaj pigułek ani kropek w kontrolkach; koło jest tylko punktem.
+- **Don't** dodawaj skali kresek do tarczy wyniku.
 - **Don't** używaj cieni, gradientów dekoracyjnych, glassmorphismu, zdjęć stockowych, maskotek ani emoji.
-- **Don't** używaj kobaltu do dekoracji ani ochry i koralu jako koloru tekstu na papierze.
-- **Don't** dodawaj drugiej ciemnej płaszczyzny ani kolorowych teł sekcji.
-- **Don't** buduj rzędów identycznych kart z ikonami.
+- **Don't** buduj rzędów identycznych kart z ikonami ani nie stawiaj Premium jako równorzędnej kolumny obok Free.
 - **Don't** używaj zieleni, żółci i czerwieni z ekranu aplikacji ani jego etykiet („do powtórki”, „Gotowość”) jako stanów.
-- **Don't** łącz mapy zależności z pierścieniem i paskami poziomów w jeden obraz.
-- **Don't** używaj wersalików poza etykietami ani wag poniżej 400.
+- **Don't** łącz mapy zależności z tarczą i paskami poziomów w jeden obraz.
+- **Don't** używaj wersalików poza etykietami Barlow Condensed, etykiet poniżej 14 px ani wag poniżej 400.
