@@ -82,3 +82,20 @@ Zrobione bez zmian w tekstach (zatwierdzone 2026-12-07):
 | T8 | lead zamknięcia | „…a Ty od razu zobaczysz, co ćwiczyć dalej.” (powtarza H1) | „…a Ty od razu zobaczysz, które tematy warto powtórzyć.” |
 
 Odłożone / decyzje produktowe: nawigacja po sekcjach na telefonie (F7), „Wyślij link dziecku” (F20), `prefers-reduced-motion` przed startem (F6, LAUNCH-CHECKLIST), musztardowe paski „utrwalić” poniżej 3:1 — wartości są w tekście (F22).
+
+## Etap 6 — po trzeciej krytyce (2026-12-07, wynik 24/32)
+
+Raport: `.impeccable/critique/2026-12-07T20-45-13Z__prototype-homepage-plansza-index-html.md`.
+Zakres (decyzja właściciela): defekty bez zmian w tekstach, P1 + P2, do tego nawigacja na telefonie (F9) oraz F13 i F14.
+
+Zrobione (zatwierdzone 2026-12-07):
+- przejście A→D w zadaniu tylko obrysem ink; kobaltowe wypełnienie klawisza zostaje wyłącznie dla poprawnej odpowiedzi (F2);
+- pełne menu w nagłówku od 1280 px, linki bez łamania; poniżej 1280 px, także na telefonie, hamburger (44 × 44, etykieta dla czytników „Sekcje strony”, po otwarciu ✕) z tymi samymi pięcioma linkami, zamyka się po wyborze, Escape i kliknięciu obok (F1, F9);
+- 55% i procenty tematów są tekstem w HTML; łuk i paski animują się raz i nie wracają do zera (F3);
+- tag „Przykład” i klucz łuków stoją razem nad wykresem mapy, bliżej legendy (F6);
+- etykiety tematów na mapie mają co najmniej 14 px przy 1100–1279 px (F7);
+- „55%” skaluje się z pierścieniem i nie dotyka łuku (F8);
+- miejsce po dymku „Spróbuj — kliknij odpowiedź” zwija się po pierwszym ruchu (F13);
+- podkreślenie „Pokaż podpowiedź (1 z 3)” jest jedną linią (F14).
+
+Następny etap (7): propozycje tekstów do akceptacji: F5 (powtórzenia), F16 (Premium a demo), F17 („Poznaj nas”), F18 (zachowanie wyniku). F4 `prefers-reduced-motion`: właściciel zdecydował, że nie robimy (2026-12-07). Nadal odłożone: P3.

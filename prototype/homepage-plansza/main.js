@@ -39,6 +39,7 @@ import {
     const check = document.getElementById("task-check");
     const hintBtn = document.getElementById("task-hint");
     const hintCount = document.getElementById("hint-count");
+    const hintLabel = document.getElementById("hint-label");
     const hints = [...document.querySelectorAll("#hints li")];
     const explain = document.getElementById("explain");
     const title = document.getElementById("explain-title");
@@ -112,7 +113,7 @@ import {
       shown++;
       if (shown >= hints.length) {
         hintBtn.disabled = true;
-        hintBtn.firstChild.textContent = "Wszystkie podpowiedzi pokazane";
+        hintLabel.textContent = "Wszystkie podpowiedzi pokazane";
         hintCount.textContent = "";
       } else {
         hintCount.textContent = `(${shown + 1} z 3)`;
@@ -159,7 +160,7 @@ import {
       });
       hints.forEach((li) => (li.hidden = true));
       shown = 0;
-      hintBtn.firstChild.textContent = "Pokaż podpowiedź ";
+      hintLabel.textContent = "Pokaż podpowiedź";
       hintCount.textContent = "(1 z 3)";
       hintBtn.disabled = false;
       check.disabled = false;
@@ -273,11 +274,14 @@ import {
       raf = requestAnimationFrame(tick);
     };
 
-    observeViewportReplay(result, {
-      threshold: 0.25,
-      onEnter: play,
-      onLeave: reset
-    });
+    // Play once: replaying on every entry showed bars (and, before, values) back at zero.
+    reset();
+    const once = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      once.disconnect();
+      play();
+    }, { threshold: 0.25 });
+    once.observe(result);
   }
 
   /* ---------- 03 · Skills map (illustrative data) ---------- */
@@ -665,6 +669,18 @@ import {
   /* ---------- Phone dock: the diagnosis CTA stays one tap away (from plansza-2) ----------
      Shown once the hero button has scrolled away; hidden while another diagnosis
      CTA or the footer is on screen. Without IntersectionObserver it stays hidden. */
+  /* Section menu below 1280px: close after a jump, on Escape and on a click outside. */
+  function initTopMenu() {
+    const menu = document.querySelector(".top__menu");
+    if (!menu) return;
+    const close = () => { menu.open = false; };
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.open) { close(); menu.querySelector("summary").focus(); }
+    });
+    document.addEventListener("click", (e) => { if (menu.open && !menu.contains(e.target)) close(); });
+  }
+
   function initDock() {
     const dock = document.getElementById("dock");
     if (!dock || !("IntersectionObserver" in window)) return;
@@ -695,4 +711,5 @@ import {
   initMap();
   initFinal();
   initDock();
+  initTopMenu();
 })();

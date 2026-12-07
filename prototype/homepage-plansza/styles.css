@@ -42,7 +42,7 @@
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
   /* Prototype header chrome; bump +0.01 per commit (0.8 → 0.81 …; 8.50 → 9.0). Quote required for content:. */
-  --proto-ver: "1.20";
+  --proto-ver: "1.21";
 
   /* ——— Layout & type scale ——— */
   --m: clamp(20px, 2.8vw, 40px);
@@ -572,14 +572,15 @@ ol.list { list-style: decimal; }
 @keyframes nudge-pop { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: none; } }
 @keyframes nudge-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 6px; } }
 
-/* One-off sweep A→D (main.js adds .is-sweep): each key fills cobalt and grows, its row tints and steps right. */
+/* One-off sweep A→D (main.js adds .is-sweep): each key and row outline in ink and steps right.
+   No cobalt fill: a filled cobalt key means "correct answer" after checking, so the sweep must never borrow it. */
 @keyframes opt-sweep {
-  0%, 100% { border-color: var(--ink-2); background: var(--paper); color: var(--ink); scale: 1; }
-  40% { border-color: var(--cobalt); background: var(--cobalt); color: #fff; scale: 1.15; }
+  0%, 100% { border-color: var(--ink-2); box-shadow: none; scale: 1; }
+  40% { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); scale: 1.1; }
 }
 @keyframes opt-row-sweep {
-  0%, 100% { border-color: var(--rule); background: var(--raised); translate: 0 0; }
-  40% { border-color: var(--cobalt); background: color-mix(in srgb, var(--cobalt) 10%, var(--raised)); translate: 4px 0; }
+  0%, 100% { border-color: var(--rule); translate: 0 0; }
+  40% { border-color: var(--ink); translate: 4px 0; }
 }
 .task.is-sweep .opt { animation: opt-row-sweep 1.2s ease-in-out both; }
 .task.is-sweep .opt__key { animation: opt-sweep 1.2s ease-in-out both; }
@@ -969,10 +970,7 @@ ol.list { list-style: decimal; }
   font: 800 clamp(3.5rem, 2.4rem + 4vw, 5rem)/1 var(--sans); letter-spacing: -.05em;
   font-variant-numeric: tabular-nums;
 }
-.ring__num::after {
-  content: counter(ring-n) "%";
-  counter-reset: ring-n var(--ring-shown);
-}
+/* The value is real text in the DOM (screen readers, no 0% flash); only the arc and bars animate. */
 .ring__label { max-width: 13ch; font: 500 .875rem/1.3 var(--sans); color: var(--ink-2); }
 
 .result__read { margin-top: 28px; max-width: 26rem; }
@@ -999,10 +997,6 @@ ol.list { list-style: decimal; }
 .areas b {
   font-size: .9375rem; font-weight: 600; text-align: right;
   font-variant-numeric: tabular-nums; color: var(--ink-2);
-}
-.areas b::after {
-  content: counter(area-n) "%";
-  counter-reset: area-n var(--shown);
 }
 .areas [data-state="good"] { --c: var(--c-good); }
 .areas [data-state="mid"] { --c: var(--c-mid); }
