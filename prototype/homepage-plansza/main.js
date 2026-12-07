@@ -50,10 +50,10 @@ import {
 
     const CORRECT = "B";
     const feedback = {
-      A: ["Dlaczego nie A?", "Różnica została podzielona przez nową cenę. Podwyżkę liczymy względem ceny sprzed zmiany: 200 zł z 800 zł to 25%."],
-      B: ["Dobrze — 25%", "Cena wzrosła o 200 zł. Podwyżkę liczymy względem ceny sprzed zmiany: 200 zł z 800 zł to 25%."],
-      C: ["Dlaczego nie C?", "80% to stosunek ceny sprzed zmiany do nowej ceny (800 zł : 1000 zł), a nie wzrost. Cena wzrosła o 200 zł, a 200 zł z 800 zł to 25%."],
-      D: ["Dlaczego nie D?", "200 to wzrost w złotych, a nie w procentach. Podwyżkę liczymy względem ceny sprzed zmiany: 200 zł z 800 zł to 25%."]
+      A: ["Dlaczego nie A?", "Różnica została podzielona przez nową cenę. Podwyżkę liczymy względem ceny sprzed zmiany: 200 zł z 800 zł to 25%."],
+      B: ["Dobrze — 25%", "Cena wzrosła o 200 zł. Podwyżkę liczymy względem ceny sprzed zmiany: 200 zł z 800 zł to 25%."],
+      C: ["Dlaczego nie C?", "80% to stosunek ceny sprzed zmiany do nowej ceny (800 zł : 1000 zł), a nie wzrost. Cena wzrosła o 200 zł, a 200 zł z 800 zł to 25%."],
+      D: ["Dlaczego nie D?", "200 to wzrost w złotych, a nie w procentach. Podwyżkę liczymy względem ceny sprzed zmiany: 200 zł z 800 zł to 25%."]
     };
 
     hints.forEach((li, i) => li.setAttribute("data-n", `Podpowiedź ${i + 1}`));

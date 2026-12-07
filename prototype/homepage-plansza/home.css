@@ -262,7 +262,7 @@ html:has(.home) { scroll-padding-top: 84px; }
 }
 .top__subject > span { white-space: nowrap; }
 @media (max-width: 699px) { .home .top .brand { min-height: 36px; } }
-/* header columns: see Etap 6 (flex below 1280px, grid from 1280px) */
+/* header columns: see Etap 6 (flex below 1440px, grid from 1440px) */
 
 /* F8 headline: wider copy column, capped size; the mustard marker under the promise now spans two lines, not three */
 .opening__title { font-size: clamp(2.375rem, 1.35rem + 3.2vw, 4rem); line-height: 1.04; }
@@ -365,7 +365,7 @@ html:has(.home) { scroll-padding-top: 84px; }
   .plan--free .chain__step::before { left: 0; }
   .plan--premium .ticks--dashed { max-width: 36rem; }
 }
-.plan--premium .plan__note { max-width: 40rem; }
+.plan--premium .plan__note { max-width: 34rem; } /* F4 etap 8: ~70 znaków w linii */
 
 /* ---------- Etap 5: fixes from the second critique (no copy changes) ---------- */
 /* F10, F11 label floor: answer flags and map axis labels at 14px */
@@ -402,7 +402,7 @@ html:has(.home) { scroll-padding-top: 84px; }
 
 /* ---------- Etap 6 ---------- */
 
-/* F1/F9 header: the full nav only from 1280px (below it wrapped and hit the subject label at 1100–1185);
+/* F1/F9 header: the full nav only from 1440px (1280 since etap 6; the Polish tier label made it longer) (below it wrapped and hit the subject label at 1100–1185);
    under 1280 one hamburger menu carries the same five links, phones included. */
 .top__menu { position: static; flex: none; }
 .top__menu summary {
@@ -430,13 +430,13 @@ html:has(.home) { scroll-padding-top: 84px; }
 }
 .top__menu-list a + a { border-top: 1px solid var(--rule); }
 .top__menu-list a:hover { background: var(--paper-2); color: var(--cobalt); }
-@media (max-width: 1279px) {
+@media (max-width: 1439px) {
   .home .top .wrap { display: flex; align-items: center; gap: 16px; }
   .home .top__id { flex: 1 1 auto; min-width: 0; }
   .home .top .top__nav { display: none; }
   .home .top__cta { flex: none; }
 }
-@media (min-width: 1280px) {
+@media (min-width: 1440px) {
   .home .top__menu { display: none; }
   .home .top__id { grid-column: 1 / 4; }
   .home .top__nav { grid-column: 4 / 10; gap: 26px; }
@@ -473,3 +473,43 @@ html:has(.home) { scroll-padding-top: 84px; }
 .home .map__states { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 600 .9375rem/1.2 var(--sans); color: var(--paper); }
 .home .map__states > span { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .home .map__figmeta .map__key { flex-basis: 100%; }
+
+/* ---------- Etap 8: siatka i miara (czwarta krytyka) ---------- */
+
+/* F15 tier names are Polish now; keep them as condensed caps labels */
+.plan__tier { text-transform: uppercase; }
+
+/* F1 from 1440px the closing dial is anchored to the 1440 container, not the screen edge
+   (at 1440 this equals the old max(-20vw, -300px) = -288px; wider screens keep the same composition) */
+@media (min-width: 1440px) { .home .final__visual { right: calc(50vw - 1008px); } }
+
+/* F2/F8 the teaching moment and the answers keep a readable measure inside the full-width card */
+.home .explain__text, .home .explain__next p, .home .hints li { max-width: 38rem; }
+@media (min-width: 1280px) { .part .task__q { max-width: 40rem; } }
+
+/* F3 the map graph stops at the text edges of the 1440 grid */
+.home .map__canvas { max-width: 1600px; }
+
+/* F5 header nav centred between the subject label and the CTA; footer on the page's 4/8 split */
+@media (min-width: 1440px) { .home .top__nav { justify-content: center; gap: 22px; } }
+@media (min-width: 1100px) {
+  .home .foot .brand { grid-column: 1 / 5; }
+  .home .foot__nav, .home .foot__meta { grid-column: 5 / -1; }
+}
+
+/* F6 FAQ and principles: question above answer, one readable column inside the 8/12 body */
+.home .faq .qa > div, .home .why .principles > div { display: block; }
+.home .faq .qa dd, .home .why .principles dd { margin-top: 8px; max-width: 40rem; }
+.home .faq .qa dt, .home .why .principles dt { max-width: 40rem; }
+
+/* F7 why: copy gets the wider share, so the leads run ~45 characters, not 35 */
+@media (min-width: 960px) { .home .why .why__essay { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+
+/* F9 scheme: one legend column while the hero column is narrow; callout digits stay >=14px rendered */
+@media (min-width: 1080px) and (max-width: 1279px) { .home .scheme__legend { grid-template-columns: 1fr; } }
+.s-call text { dominant-baseline: central; }
+@media (max-width: 699px) { .s-call circle { r: 19px; } .s-call text { font-size: 23px; } }
+@media (min-width: 700px) and (max-width: 1279px) { .s-call circle { r: 16px; } .s-call text { font-size: 18.5px; } }
+
+/* F10 the navy plane already separates; no second large gap before the hairline */
+.home .map + .part { padding-top: clamp(40px, 4vw, 64px); }

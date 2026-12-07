@@ -9,6 +9,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-07 — Polskie nazwy wersji na stronie: „Bezpłatnie” i „Pełny dostęp”
+
+- **Decision:** Na stronie głównej (prototyp `prototype/homepage-plansza/`) wersje nazywają się „Bezpłatnie” (dawniej Free) i „Pełny dostęp” (dawniej Premium); nawigacja: „Bezpłatnie i pełny dostęp”.
+- **Context:** Czwarta krytyka impeccable (F15): angielskie „FREE / PREMIUM” były jedynym obcym słowem na stronie dla polskich rodziców. Właściciel wybrał te nazwy 2026-12-07.
+- **Consequences:** Strona używa nowych nazw we wszystkich 9 miejscach (nagłówek, menu, stopka, schemat, cennik, FAQ, widok rodzica). `docs/product/product-context.md`, `docs/design/homepage-content.md` i `prototype/homepage-illustrated/` nadal mówią Free/Premium — do ujednolicenia, jeśli nazwy obowiązują w całym produkcie. Kotwica `#free-premium` zostaje bez zmian. Pełne menu w nagłówku od 1440 px, bo dłuższa etykieta nie mieści się przy 1280.
+
 ### 2026-12-06 — `DESIGN.md` głównym dokumentem systemu wizualnego
 
 - **Decision:** Zasady systemu wizualnego „Punkt, linia, okrąg” są teraz w `DESIGN.md` w katalogu głównym, w formacie impeccable: tokeny w YAML plus opis po polsku. Plik obejmuje kolor, typografię, siatkę, kształty, komponenty, wizualizacje, ruch, dostępność i ilustracje. `docs/design/design-direction.md` (v5.0) opisuje już tylko konkretne strony: układ sekcji homepage (§8), prawdziwość treści (§12), luki prototypu (§13), instrukcję (§15) i kryteria (§16). Przeniesione paragrafy zostały jako odsyłacze, więc stare odwołania „§N” nadal działają. Hierarchia źródeł: prototyp → `DESIGN.md` → `design-direction.md`.

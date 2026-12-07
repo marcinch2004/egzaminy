@@ -90,7 +90,7 @@ Zakres (decyzja właściciela): defekty bez zmian w tekstach, P1 + P2, do tego n
 
 Zrobione (zatwierdzone 2026-12-07):
 - przejście A→D w zadaniu tylko obrysem ink; kobaltowe wypełnienie klawisza zostaje wyłącznie dla poprawnej odpowiedzi (F2);
-- pełne menu w nagłówku od 1280 px, linki bez łamania; poniżej 1280 px, także na telefonie, hamburger (44 × 44, etykieta dla czytników „Sekcje strony”, po otwarciu ✕) z tymi samymi pięcioma linkami, zamyka się po wyborze, Escape i kliknięciu obok (F1, F9);
+- pełne menu w nagłówku od 1280 px (od etapu 8: 1440 px), linki bez łamania; poniżej, także na telefonie, hamburger (44 × 44, etykieta dla czytników „Sekcje strony”, po otwarciu ✕) z tymi samymi pięcioma linkami, zamyka się po wyborze, Escape i kliknięciu obok (F1, F9);
 - 55% i procenty tematów są tekstem w HTML; łuk i paski animują się raz i nie wracają do zera (F3);
 - tag „Przykład” i klucz łuków stoją razem nad wykresem mapy, bliżej legendy (F6);
 - etykiety tematów na mapie mają co najmniej 14 px przy 1100–1279 px (F7);
@@ -113,3 +113,22 @@ Następny etap (7): propozycje tekstów do akceptacji: F5 (powtórzenia), F16 (P
 | T15 (F17) | FAQ, nowe pytanie przed pytaniem o dane | brak | „Kto stoi za egzaminy.net?” — „Rodzice, którzy szukali takiej pomocy dla własnych dzieci. Więcej o nas i naszej metodzie: Poznaj nas.” (link do `o-nas/`) |
 | T16 (F12, opcjonalnie) | tekst w karcie wyniku | „Poniżej widać, co warto utrwalić, a co powtórzyć.” (na desktopie lista stoi obok) | „Lista tematów pokazuje, co warto utrwalić, a co powtórzyć.” |
 | T17 (F15, opcjonalnie) | kolumna „Dla ucznia” | „Kilka minut ćwiczeń” — „Krótkie sesje łatwiej włączyć w codzienny plan nauki.” | „Krótkie sesje ćwiczeń” — „Łatwo je włączyć w codzienny plan nauki.” (bez podawania długości sesji) |
+
+## Etap 8 — siatka i miara po czwartej krytyce (2026-12-07, wynik 24/32, bez P1)
+
+Raport: `.impeccable/critique/2026-12-07T21-16-46Z__prototype-homepage-plansza-index-html.md`. Werdykt: layout nie jest za szeroki na dużym desktopie (kontener 1440 zostaje, bez powiększania od 2200 px); poprawione elementy, które uciekały z siatki, i miara.
+
+Zrobione (zatwierdzone 2026-12-07):
+- tarcza w zamknięciu od 1440 px przypięta do kontenera, nie do krawędzi ekranu — przy 1920 i 2560 stoi obok tekstu, ilustracja nie jest ucięta (F1);
+- wyjaśnienie błędu, „co dalej” i podpowiedzi max 38rem (~62 znaki zamiast 100–105); odpowiedzi A–D max 40rem od 1280 px (F2, F8);
+- wykres mapy max 1600 px — skrajne tematy na krawędziach tekstu (F3);
+- nota pełnego dostępu max 34rem (F4);
+- pełne menu w nagłówku od 1440 px, wyśrodkowane między podpisem a przyciskiem; poniżej hamburger; stopka na podziale 4/8 (F5);
+- FAQ i zasady „Dlaczego”: pytanie nad odpowiedzią, odpowiedź max 40rem (F6);
+- „Dlaczego”: tekst i ilustracja 7:5 (F7);
+- legenda schematu w jednej kolumnie przy 1080–1279 px; cyfry 1–4 schematu min. 14 px (na telefonie 14,3 px zamiast 10,6) (F9);
+- po mapie jeden odstęp zamiast podwójnego (F10);
+- „200 zł” w wyjaśnieniach z JS z twardą spacją (F13);
+- nazwy wersji: „Bezpłatnie” i „Pełny dostęp” (F15, decyzja w `docs/product/decisions.md`).
+
+Nadal otwarte: F11 menu ≠ stopka, F12 aktywna sekcja w menu, F14 numer wersji, F16 kolumna ucznia, F18 demo od razu pokazuje poprawną odpowiedź, F19 mapa z klawiatury.
