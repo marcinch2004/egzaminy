@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="56 34 284 916" role="img" aria-labelledby="title" data-bg="paper">
+  <title id="title">Uczeń sięga w górę i stawia pierwszy punkt (wariant mały)</title>
+  <style>
+    .i-line   { fill: none; stroke: var(--illo-ink, #16181D); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+    .i-cut    { fill: none; stroke: var(--illo-page, #F3F0E8); stroke-width: 9; stroke-linecap: round; }
+    .i-ink    { fill: var(--illo-ink, #16181D); }
+    .i-cobalt { fill: var(--illo-cobalt, #2B3FD6); }
+    .i-tint   { fill: var(--illo-tint, #B7BBE3); }
+    .i-skin   { fill: var(--illo-page, #F3F0E8); }
+  </style>
+  <g id="figure-student" transform="translate(0 100)">
+    <!-- back prop -->
+    <path id="backpack" class="i-tint" d="M112 226 C82 228 70 256 72 296 L76 356 C78 376 92 384 112 382 L128 380 L128 228 Z"/>
+    <!-- raised arm: root hidden by the lifted sleeve -->
+    <path id="arm-raised" class="i-skin i-line" d="M256 176 C266 150 276 130 281 110 C285 88 287 64 288 40 L314 40 C313 66 311 90 307 112 C302 136 290 162 266 192"/>
+    <!-- legs: weight on the left leg, right leg up on its toes -->
+    <g id="legs">
+      <path class="i-ink" d="M126 404 H180 L176 776 H134 Z"/>
+      <path class="i-ink" d="M186 404 H238 L252 590 L262 772 H222 L212 600 Z"/>
+    </g>
+    <g id="shoes">
+      <path class="i-cobalt" d="M178 776 H132 C110 780 96 792 94 808 H182 Z"/>
+      <rect class="i-skin i-line" x="90" y="804" width="96" height="14" rx="7"/>
+      <path class="i-cut" d="M134 783 l-8 8"/>
+      <g transform="rotate(30 242 776)">
+        <path class="i-cobalt" d="M220 776 H264 C286 780 300 792 302 808 H218 Z"/>
+        <rect class="i-skin i-line" x="214" y="804" width="96" height="14" rx="7"/>
+        <path class="i-cut" d="M264 783 l8 8"/>
+      </g>
+    </g>
+    <!-- neck and shirt; right sleeve lifted with the arm -->
+    <path id="neck" class="i-skin i-line" d="M167 150 V192 H195 V150"/>
+    <path id="shirt" class="i-cobalt" d="M150 184 Q181 202 212 184 L242 146 L284 166 L246 226 L238 258 L236 410 L126 410 L124 292 L82 282 L104 200 Z"/>
+    <!-- backpack strap over the left shoulder -->
+    <path id="strap" class="i-tint" d="M128 192 L142 196 L130 300 L118 298 Z"/>
+    <!-- front arm: from the sleeve cut, bent, holding the book -->
+    <path id="arm-front" class="i-skin i-line" d="M90 284 C86 320 88 352 96 374 C102 388 116 390 128 382 L152 362 L140 342 L118 356 C112 338 114 312 116 290"/>
+    <rect id="book" class="i-tint i-line" x="128" y="262" width="60" height="82" rx="4" transform="rotate(-8 158 303)"/>
+    <path id="hand-book" class="i-skin i-line" d="M136 356 C128 352 126 342 132 336 L150 326 C156 324 160 328 158 334 M156 330 C162 330 164 336 160 340 L150 348 C146 352 142 356 136 356"/>
+    <!-- hand holding the first point -->
+    <path id="hand-point" class="i-skin i-line" transform="translate(-1 30)" d="M289 16 C282 10 278 2 281 -6 C283 -11 287 -11 289 -10 C288 -18 290 -27 293 -31 C296 -37 301 -37 303 -33 C305 -38 311 -38 313 -33 C317 -26 318 -14 317 -2 C316 6 315 12 314 16"/>
+    <circle id="point" class="i-cobalt" cx="302" cy="-26" r="20"/>
+    <!-- head, looking up toward the point -->
+    <g id="head" transform="rotate(7 180 160)">
+      <circle class="i-skin i-line" cx="142" cy="120" r="10"/>
+      <ellipse class="i-skin i-line" cx="180" cy="117" rx="40" ry="48"/>
+      <path id="hair" class="i-ink" d="M142 118 C126 98 132 70 154 64 C156 40 186 30 204 44 C224 36 244 56 232 78 C224 90 210 88 200 82 C190 90 170 94 156 96 C152 104 150 112 142 118 Z"/>
+      <ellipse class="i-ink" cx="181" cy="108" rx="3.5" ry="4.5"/>
+      <ellipse class="i-ink" cx="207" cy="108" rx="3.5" ry="4.5"/>
+      <path class="i-line" d="M174 96 q6 -6 12 -1 M201 96 q6 -6 12 -1"/>
+      <path class="i-line" d="M196 111 l-3 12 q5 2 9 -2"/>
+      <path class="i-ink" d="M180 134 H204 Q202 150 192 150 Q182 150 180 134 Z"/>
+      <g class="i-cobalt">
+        <circle cx="168" cy="131" r="3.4"/><circle cx="174" cy="137" r="3.4"/>
+        <circle cx="212" cy="131" r="3.4"/><circle cx="218" cy="137" r="3.4"/>
+      </g>
+    </g>
+  </g>
+</svg>
