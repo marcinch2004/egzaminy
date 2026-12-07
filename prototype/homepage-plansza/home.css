@@ -53,28 +53,28 @@ html:has(.home) { scroll-padding-top: 84px; }
   padding-bottom: 12px; border-bottom: 1px solid var(--ink); margin-bottom: 14px;
 }
 .scheme__svg { width: 100%; max-width: 560px; height: auto; margin-inline: auto; }
-.route { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
-.route-head { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.route { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; }
+.route-head { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
 .s-track { fill: var(--raised); stroke: var(--paper-2); stroke-width: 14; }
 .s-arc { fill: none; stroke: var(--cobalt); stroke-width: 14; stroke-dasharray: 55 100; }
 .s-num { font: 600 28px var(--cond); fill: var(--ink); }
-.s-edge { fill: none; stroke: var(--ink); stroke-width: 4; }
-.s-back { fill: none; stroke: var(--coral); stroke-width: 4; stroke-dasharray: 3 9; stroke-linecap: round; }
-.s-node { fill: var(--cobalt); stroke: var(--ink); stroke-width: 3; }
+.s-edge { fill: none; stroke: var(--ink); stroke-width: 3; }
+.s-back { fill: none; stroke: var(--coral); stroke-width: 3; stroke-dasharray: 3 9; stroke-linecap: round; }
+.s-node { fill: var(--cobalt); stroke: var(--ink); stroke-width: 2.5; }
 .s-node--base { fill: var(--mustard); }
-.s-node--rep { fill: var(--raised); stroke: var(--coral); stroke-width: 5; }
+.s-node--rep { fill: var(--raised); stroke: var(--coral); stroke-width: 4; }
 .s-week rect { fill: var(--cobalt); stroke: var(--ink); stroke-width: 2.5; }
 .s-week rect.off { fill: var(--raised); stroke-dasharray: 5 4; }
-.s-bars rect { fill: var(--mustard); stroke: var(--ink); stroke-width: 3; }
+.s-bars rect { fill: var(--mustard); stroke: var(--ink); stroke-width: 2.5; }
 .s-bars rect:last-child { fill: var(--cobalt); }
-.s-call line { stroke: var(--ink); stroke-width: 2; }
+.s-call line { stroke: var(--ink); stroke-width: 1.5; }
 .s-call circle { fill: var(--cobalt); }
 .s-call text { font: 600 17px var(--cond); fill: #fff; }
 
 .scheme__legend { display: grid; gap: 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule); }
 .scheme__legend li { display: flex; gap: 12px; align-items: flex-start; font-size: 1rem; line-height: 1.5; }
 .scheme__legend strong { font: 600 .9375rem/1.5 var(--sans); }
-.soon { font: italic 600 .875rem/1.4 var(--sans); color: var(--mustard-ink); white-space: nowrap; }
+.soon { font: italic 600 .875rem/1.4 var(--sans); color: var(--ink-2); white-space: nowrap; }
 @media (min-width: 640px) { .scheme__legend { grid-template-columns: 1fr 1fr; column-gap: 28px; } }
 @media (min-width: 1080px) {
   .opening__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(40px, 5vw, 80px); align-items: start; }
@@ -106,7 +106,7 @@ html:has(.home) { scroll-padding-top: 84px; }
 .ladder b { font: 600 1.0625rem/1.2 var(--cond); text-transform: uppercase; letter-spacing: .05em; }
 .ladder span { color: var(--ink-2); font-size: 1rem; line-height: 1.45; }
 .ladder__hint i { display: block; height: 4px; margin-top: 6px; background: var(--paper-2); position: relative; max-width: 180px; }
-.ladder__hint i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--h) * 1%); background: var(--mustard); }
+.ladder__hint i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--h) * 1%); background: var(--cobalt); }
 
 /* the task wrapper keeps .task for main.js state; undo the hero placement from styles.css */
 .part .task {
@@ -122,12 +122,7 @@ html:has(.home) { scroll-padding-top: 84px; }
 .part .task__q legend { font-family: var(--sans); font-size: clamp(1.25rem, 1.1rem + .5vw, 1.5rem); }
 .part .opt__key { font-family: var(--cond); font-size: .9375rem; }
 .part .opt__val { font: 600 1.375rem/1 var(--cond); }
-.part .opt:has(input:checked) { background: var(--mustard-30); }
-.home .hints li { border-left-color: var(--mustard-30); }
-.home .hints li:nth-child(2) { border-left-color: var(--mustard); }
-.home .hints li:nth-child(3) { border-left-color: var(--mustard-ink); }
-.home .explain__next { margin-top: 20px; padding: 14px 16px; border-top: 0; background: var(--mustard-30); }
-.home .explain__next p { color: var(--ink); }
+.part .opt:has(input:checked) { background: var(--paper); }
 .home .bar__seg { font-family: var(--cond); font-size: .875rem; }
 @media (max-width: 959px) {
   .part--task .part__grid { display: flex; flex-direction: column; }
@@ -196,9 +191,8 @@ html:has(.home) { scroll-padding-top: 84px; }
 .plan--free { padding-right: 0; }
 .plan__tier { font-family: var(--cond); font-size: 1rem; }
 .plan__big { font-family: var(--serif); font-weight: 600; letter-spacing: -.03em; color: var(--cobalt); }
-.plan__big--soon { color: var(--mustard-ink); font-weight: 500; }
 .plan__lead { font-family: var(--sans); font-weight: 600; letter-spacing: 0; }
-.plan--premium { border-color: var(--mustard-ink); background: color-mix(in srgb, var(--mustard) 10%, var(--paper)); }
+.plan--premium { border-color: color-mix(in srgb, var(--ink) 45%, transparent); background: none; }
 .chain__step:first-child::before { background: var(--mustard); box-shadow: 0 0 0 4px var(--paper), 0 0 0 5.5px var(--ink); }
 .chain__when { font-family: var(--cond); font-size: 1.0625rem; text-transform: uppercase; letter-spacing: .04em; }
 @media (min-width: 760px) {
@@ -246,7 +240,7 @@ html:has(.home) { scroll-padding-top: 84px; }
   .dock .btn { width: 100%; justify-content: center; }
 }
 /* F23 text buttons in the task: 44px tap height at every width */
-.home .link-btn { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+.home .link-btn { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; padding-block: 0; } /* gap: flex drops the space before the hint counter */
 /* F19 the navy plane is already a separator: no hairline on top; link sits on the paragraph's first line */
 .map .part__grid::before { display: none; }
 .map > .part__grid:first-child { padding-top: 0; }
@@ -286,12 +280,51 @@ html:has(.home) { scroll-padding-top: 84px; }
 .plan__big--soon {
   align-self: flex-start;
   margin-top: 6px; padding: 6px 10px 5px;
-  border: 1px solid var(--mustard-ink); border-radius: 3px;
+  border: 1px solid var(--ink-2); border-radius: 3px;
   font: 600 .9375rem/1 var(--cond); letter-spacing: .1em; text-transform: uppercase; font-style: normal;
-  color: var(--mustard-ink);
+  color: var(--ink-2);
 }
 .plan--premium .plan__lead { margin-top: 16px; }
 
 /* label floor: nothing below 14px */
 .home .tag, .home .tag--dark { font-size: .875rem; }
 .home .nudge__text { font-size: .875rem; }
+
+/* ---------- Etap 2: colour and one visual language (critique F13, F14, F15, F25) ----------
+   Mustard means: the "warto utrwalić" state, a start point, and accents inside graphics
+   (schema, illustrations, stars, H1 marker). UI states stay ink / cobalt / paper. */
+
+/* F15 one control shape: 3px corners and an arrow, as in Plansza 2 */
+.home .btn { border-radius: 3px; }
+.home .btn__dot {
+  width: 20px; height: 14px; border-radius: 0;
+  clip-path: polygon(0 40%, 60% 40%, 60% 0, 100% 50%, 60% 100%, 60% 60%, 0 60%);
+}
+.home .arrow-link__icon { border-radius: 3px; }
+.home .opt { border-radius: 3px; }
+.home .task__card { border-radius: 3px; }
+.home .result { border-radius: 0; }
+
+/* F14 dials match the schema: a thick paper-2 track under a thick arc, no tick scale */
+.home .ring__ticks { display: none; }
+.home .ring__track { stroke: var(--paper-2); stroke-width: 11; }
+
+/* F25 closing: the cobalt plane (the map stays the one dark plane). The dial becomes a
+   paper disc that carries the illustration; ticks and arc sit on the cobalt. */
+.home .final {
+  --on-cobalt: #E3E8F6;  /* body text on cobalt, 6.7:1 */
+  border-top: 0;
+  background: var(--cobalt); color: #fff;
+}
+.home .final .lead { color: var(--on-cobalt); }
+.home .final .cta__note { color: var(--on-cobalt); }
+.home .final :focus-visible { outline-color: #fff; }
+.home .final .btn { background: #fff; color: var(--cobalt); }
+.home .final .btn:hover { background: var(--on-cobalt); }
+.home .final__track { fill: var(--paper); stroke: none; }
+.home .final__arc { stroke: var(--mustard); stroke-width: 6; }
+.home .final__ticks line { stroke: #fff; opacity: .45; }
+.home .final__ticks line.major { opacity: .75; }
+.home .final__ticks line.is-on { stroke: var(--mustard); opacity: 1; }
+.home .final__point { fill: var(--mustard); stroke: var(--ink); stroke-width: 2; }
+.home .final__value { fill: var(--ink); }
