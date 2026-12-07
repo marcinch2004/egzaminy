@@ -53,3 +53,31 @@ Z plansza-2: podpis schematu „Jak egzaminy.net układa naukę”, legenda 1–
 
 Celowo pominięte teksty plansza-2 bez oparcia w dokumentacji: „Wracają rzadziej”, „Mały zespół rodziców, którzy sami przygotowywali dziecko do egzaminu”.
 Nadal otwarte: numer wersji przy logo (F21, wymagany w prototypie), aktualizacja `DESIGN.md` po wyborze wariantu, ponowna pełna krytyka.
+
+## Etap 5 — po drugiej krytyce (2026-12-07, wynik 25/32)
+
+Raport: `.impeccable/critique/2026-12-07T20-14-44Z__prototype-homepage-plansza-index-html.md`.
+Decyzja właściciela: tarcza w zamknięciu (liczy do 88, gwiazdki) zostaje bez zmian (uwaga F1 odrzucona).
+
+Zrobione bez zmian w tekstach (zatwierdzone 2026-12-07):
+- etykiety „wybrana/poprawna” przy odpowiedziach i oś mapy „Podstawy / Bardziej złożone zagadnienia” mają co najmniej 14 px (F10, F11);
+- dymek „Spróbuj — kliknij odpowiedź” ma narożnik 3 px i znika także po otwarciu podpowiedzi (F14);
+- pasek w wyjaśnieniu zadania pokazuje 4 × „200 zł” i „+200 zł” zamiast „25%” (F19);
+- karta zadania wypełnia kolumnę, krawędź równa z kartą wyniku (F16);
+- koniec łuku w wyniku i koniec wykresu postępu są kobaltowe; musztardowa kropka oznacza tylko start (F15);
+- na telefonie ilustracja ucznia stoi nad kartą wyniku (F17);
+- na desktopie nagłówki długich sekcji (cennik, „Dlaczego”, FAQ) zostają w widoku obok treści (F21).
+
+### Teksty do akceptacji (jeszcze nie wprowadzone)
+
+| # | Gdzie | Teraz | Propozycja |
+|---|---|---|---|
+| T1 (F4) | przycisk podpowiedzi | „Podpowiedź 1/3”, po trzeciej „3/3” | „Pokaż podpowiedź (1 z 3)” … „Wszystkie podpowiedzi pokazane” |
+| T2 (F5) | nazwy słabszego stanu | „do czego wrócić”, „Warto powtórzyć”, „tematy do pracy”, „Na co zwrócić uwagę? / 2 obszary do pracy”, „obszary wymagające więcej uwagi” | jedna nazwa: „Warto powtórzyć” (np. w widoku rodzica: „Warto powtórzyć: Procenty, Bryły”) |
+| T3 (F2) | pod mapą | brak opisu łuków i strzałki | „Łuki łączą powiązane tematy. Przerywana strzałka to powrót do podstaw: gdy procenty nie wychodzą, nauka wraca do ułamków.” |
+| T4 (F18) | legenda mapy | „zadania, z którymi uczeń radzi sobie dobrze” | „…z którymi dziecko radzi sobie dobrze” |
+| T5 (F8) | notki pod przyciskami | 4 × „Bez rejestracji · Około 15 minut · Wynik od razu”, zamknięcie: „Bez rejestracji · Bez opłat · Wynik od razu po diagnozie” | jedna formuła wszędzie, np. „Bez rejestracji · Bez opłat · Około 15 minut” |
+| T6 (F12) | lead hero | „…i tematy, które warto ćwiczyć dalej.” (powtarza H1) | „…i tematy do dalszej pracy.” |
+| T7 (F13) | FAQ „Co dzieje się z wynikiem i danymi dziecka?” | zaczyna się od faktów z pytania o konto | zacząć od „Bez konta wynik zostaje tylko w przeglądarce…”; notka o Premium jednym brzmieniem w cenniku i FAQ |
+
+Odłożone / decyzje produktowe: nawigacja po sekcjach na telefonie (F7), „Wyślij link dziecku” (F20), `prefers-reduced-motion` przed startem (F6, LAUNCH-CHECKLIST), musztardowe paski „utrwalić” poniżej 3:1 — wartości są w tekście (F22).

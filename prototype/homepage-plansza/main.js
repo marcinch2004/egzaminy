@@ -104,6 +104,9 @@ import {
     }
 
     hintBtn.addEventListener("click", () => {
+      // Opening a hint is also "touching" the task: the nudge bubble has done its job.
+      aside.classList.add("is-touched");
+      aside.classList.remove("is-nudge", "is-sweep");
       if (shown >= hints.length) return;
       hints[shown].hidden = false;
       shown++;

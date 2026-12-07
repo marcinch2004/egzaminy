@@ -370,3 +370,33 @@ html:has(.home) { scroll-padding-top: 84px; }
   .plan--premium .ticks--dashed { max-width: 36rem; }
 }
 .plan--premium .plan__note { max-width: 40rem; }
+
+/* ---------- Etap 5: fixes from the second critique (no copy changes) ---------- */
+/* F10, F11 label floor: answer flags and map axis labels at 14px */
+.home .opt__flag { font: 600 .875rem/1 var(--cond); letter-spacing: .08em; }
+.home .sm-axis { font: 600 14px var(--cond); letter-spacing: .08em; }
+/* F14 nudge bubble follows the 3px control shape */
+.home .nudge__text { border-radius: 3px; }
+/* F19 bar model shows the money the explanation talks about: 4 × 200 zł = 800 zł, +200 zł */
+.home .bar__seg { font-size: .9375rem; }
+.home .bar__seg::after { content: "200 zł"; }
+.home .bar__seg--plus::after { content: "+200 zł"; }
+/* F16 the task card fills the body column, so its edge lines up with the result card below */
+.part .task__card { max-width: none; }
+/* F15 mustard dots mean "start", not "current value": the ring end and trend end go cobalt */
+.home .ring__end { fill: var(--cobalt); stroke: var(--raised); stroke-width: 4; }
+.trend__end { fill: var(--cobalt); stroke: var(--paper); stroke-width: 3; }
+/* F17 phone: the illustration sits above the result card instead of trailing after its CTA */
+@media (max-width: 959px) {
+  .outcome .part__aside { order: 1; }
+  .outcome .part__body { order: 2; }
+  .outcome .how__art { justify-self: center; }
+}
+/* F21 long sections: the heading stays in view beside its content on desktop */
+@media (min-width: 960px) {
+  .offer .part__head, .why .part__head, .faq .part__head { position: sticky; top: 112px; }
+}
+/* the horizontal map (≥1100px) is drawn in a 1440-unit viewBox and scales with the page:
+   raise the unit size so the rendered axis labels stay ≥14px */
+@media (min-width: 1100px) and (max-width: 1279px) { .home .sm-axis { font-size: 18.5px; } }
+@media (min-width: 1280px) and (max-width: 1439px) { .home .sm-axis { font-size: 16px; } }
