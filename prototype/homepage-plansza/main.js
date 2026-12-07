@@ -112,9 +112,10 @@ import {
       shown++;
       if (shown >= hints.length) {
         hintBtn.disabled = true;
-        hintCount.textContent = "3/3";
+        hintBtn.firstChild.textContent = "Wszystkie podpowiedzi pokazane";
+        hintCount.textContent = "";
       } else {
-        hintCount.textContent = `${shown + 1}/3`;
+        hintCount.textContent = `(${shown + 1} z 3)`;
       }
     });
 
@@ -158,7 +159,8 @@ import {
       });
       hints.forEach((li) => (li.hidden = true));
       shown = 0;
-      hintCount.textContent = "1/3";
+      hintBtn.firstChild.textContent = "Pokaż podpowiedź ";
+      hintCount.textContent = "(1 z 3)";
       hintBtn.disabled = false;
       check.disabled = false;
       msg.textContent = "";

@@ -49,10 +49,10 @@
         <span class="h1__a">Sprawdź, co Twoje dziecko już umie.</span>
         <span class="h1__b">Pokażemy, co warto ćwiczyć dalej</span>
       </h1>
-      <p class="lead hero__lead">Bezpłatna diagnoza pokaże orientacyjny poziom przygotowania do egzaminu ósmoklasisty 2027 z&nbsp;matematyki i&nbsp;tematy, które warto ćwiczyć dalej. Po założeniu konta rodzica dziecko wypróbuje jedną bezpłatną sesję nauki.</p>
+      <p class="lead hero__lead">Bezpłatna diagnoza pokaże orientacyjny poziom przygotowania do egzaminu ósmoklasisty 2027 z&nbsp;matematyki i&nbsp;tematy do dalszej pracy. Po założeniu konta rodzica dziecko wypróbuje jedną bezpłatną sesję nauki.</p>
       <div class="cta">
         <a class="btn" href="diagnoza/" data-cta data-hero-cta>Rozpocznij bezpłatną diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
-        <p class="cta__note">Bez rejestracji · Około 15 minut · Wynik od razu</p>
+        <p class="cta__note">Bez rejestracji · Bez opłat · Około 15 minut</p>
       </div>
       <p class="jump"><a class="arrow-link arrow-link--down" href="#zadanie">Najpierw rozwiąż przykładowe zadanie<span class="arrow-link__icon" aria-hidden="true"></span></a></p>
     </div>
@@ -94,7 +94,7 @@
         <g class="s-call"><line x1="536" y1="268" x2="536" y2="240"/><circle cx="536" cy="226" r="15"/><text x="536" y="232" text-anchor="middle">4</text></g>
       </svg>
       <ol class="scheme__legend">
-        <li><span class="call" aria-hidden="true">1</span><p><strong>Diagnoza.</strong> Około 15&nbsp;minut. Orientacyjny poziom przygotowania i&nbsp;tematy do pracy.</p></li>
+        <li><span class="call" aria-hidden="true">1</span><p><strong>Diagnoza.</strong> Około 15&nbsp;minut. Orientacyjny poziom przygotowania i&nbsp;tematy, które warto powtórzyć.</p></li>
         <li><span class="call" aria-hidden="true">2</span><p><strong>Mapa umiejętności.</strong> Tematy są powiązane. Gdy procenty nie wychodzą, nauka wraca do ułamków.</p></li>
         <li><span class="call" aria-hidden="true">3</span><p><strong>Codzienna sesja.</strong> Zadania dobrane na dziś, z&nbsp;podpowiedziami i&nbsp;wyjaśnieniami. <em class="soon">Premium, wkrótce.</em></p></li>
         <li><span class="call" aria-hidden="true">4</span><p><strong>Postępy.</strong> Ty widzisz, czy dziecko ćwiczy i&nbsp;co już opanowało. <em class="soon">Premium, wkrótce.</em></p></li>
@@ -144,7 +144,7 @@
 
               <div class="task__actions">
                 <button class="btn btn--ink" type="submit" id="task-check">Sprawdź odpowiedź</button>
-                <button class="link-btn" type="button" id="task-hint" aria-controls="hints">Podpowiedź <span id="hint-count">1/3</span></button>
+                <button class="link-btn" type="button" id="task-hint" aria-controls="hints">Pokaż podpowiedź <span id="hint-count">(1 z 3)</span></button>
               </div>
               <p class="task__msg" id="task-msg" role="status"></p>
 
@@ -176,7 +176,7 @@
   <div class="wrap part__grid">
     <header class="part__head">
       <h2 id="outcome-title" class="h2 part__title">Co zobaczysz po diagnozie</h2>
-      <p class="part__dek">Nie tylko wynik. Mapę tematów: co idzie, co utrwalić, do czego wrócić.</p>
+      <p class="part__dek">Nie tylko wynik. Mapę tematów: co idzie dobrze, co warto utrwalić, co warto powtórzyć.</p>
     </header>
     <div class="part__aside">
       <figure class="how__art" aria-label="Ilustracja: uczeń siedzi i planuje; obok rosnące słupki.">
@@ -252,7 +252,7 @@
         </figure>
       <div class="cta outcome__cta">
         <a class="btn" href="diagnoza/" data-cta>Rozpocznij bezpłatną diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
-        <p class="cta__note">Bez rejestracji · Około 15 minut · Wynik od razu</p>
+        <p class="cta__note">Bez rejestracji · Bez opłat · Około 15 minut</p>
       </div>
     </div>
   </div>
@@ -267,7 +267,7 @@
     <div class="part__body">
       <p class="lead map__intro">Diagnoza daje pierwszy, orientacyjny obraz przygotowania do egzaminu. To punkt startowy, od którego możesz obserwować postępy w nauce.</p>
       <ul class="legend">
-            <li><span class="glyph glyph--good" aria-hidden="true"></span><p><strong>Dobrze poszło</strong> — zadania, z którymi uczeń radzi sobie dobrze.</p></li>
+            <li><span class="glyph glyph--good" aria-hidden="true"></span><p><strong>Dobrze poszło</strong> — zadania, z którymi dziecko radzi sobie dobrze.</p></li>
             <li><span class="glyph glyph--mid" aria-hidden="true"></span><p><strong>Warto utrwalić</strong> — zagadnienia, które warto jeszcze poćwiczyć.</p></li>
             <li><span class="glyph glyph--rep" aria-hidden="true"></span><p><strong>Warto powtórzyć</strong> — obszary wymagające więcej uwagi.</p></li>
           </ul>
@@ -280,6 +280,7 @@
     </div>
     <div class="map__canvas" id="skill-map"></div>
     <ul class="sr-only" id="skill-map-list"></ul>
+    <figcaption class="wrap map__key">Łuki łączą powiązane tematy. Przerywana strzałka to powrót do podstaw: gdy procenty nie wychodzą, nauka wraca do ułamków.</figcaption>
   </figure>
 
   <div class="wrap part__grid map__foot">
@@ -330,7 +331,7 @@
           <div class="parent__q">
             <h4>Na co zwrócić uwagę?</h4>
             <p class="tags"><span>Procenty</span><span>Bryły</span></p>
-            <p>2 obszary do pracy</p>
+            <p>Warto powtórzyć: 2 tematy</p>
           </div>
         </div>
       </div>
@@ -368,7 +369,7 @@
             </div>
             <div class="cta">
               <a class="btn" href="diagnoza/" data-cta>Rozpocznij bezpłatną diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
-              <p class="cta__note">Bez rejestracji · Około 15 minut · Wynik od razu</p>
+              <p class="cta__note">Bez rejestracji · Bez opłat · Około 15 minut</p>
             </div>
           </article>
 
@@ -439,8 +440,8 @@
             <div><dt>Czy to zastępuje korepetycje?</dt><dd>Nie. Aplikacja uzupełnia szkołę i&nbsp;korepetycje. Porządkuje codzienne ćwiczenie, żeby nie zależało od Twojego wolnego wieczoru.</dd></div>
             <div><dt>Skąd są zadania?</dt><dd>Zakres opieramy na wymaganiach i&nbsp;materiałach Centralnej Komisji Egzaminacyjnej. Dobór zadań to nasza metoda, nie certyfikat CKE. <a href="zakres-materialu/">Zobacz zakres materiału</a></dd></div>
             <div><dt>Czy trzeba zakładać konto? A&nbsp;e-mail dziecka?</dt><dd>Diagnoza nie wymaga konta. Konto zakłada rodzic, gdy chce zachować wynik i&nbsp;udostępnić dziecku bezpłatną sesję próbną. Dziecko dostaje od niego link, bez własnego adresu e-mail.</dd></div>
-            <div><dt>Co dzieje się z wynikiem i danymi dziecka?</dt><dd>Diagnoza nie wymaga konta ani adresu e-mail dziecka. Bez konta wynik zostaje tylko w przeglądarce i znika po jej zamknięciu. Żeby go zachować, załóż konto rodzica. Dziecko dostanie wtedy od Ciebie link dostępu. Szczegóły opisujemy w <a href="polityka-prywatnosci/">polityce prywatności</a>.</dd></div>
-            <div><dt>Kiedy będzie dostępna wersja Premium?</dt><dd>Przygotowujemy uruchomienie płatnego dostępu. Planujemy jednorazową opłatę za dostęp do dnia egzaminu, bez subskrypcji i automatycznego odnawiania. W międzyczasie możesz skorzystać z bezpłatnej diagnozy i sesji próbnej.</dd></div>
+            <div><dt>Co dzieje się z wynikiem i danymi dziecka?</dt><dd>Bez konta wynik zostaje tylko w przeglądarce i znika po jej zamknięciu. Żeby go zachować, załóż konto rodzica. Dziecko dostanie wtedy od Ciebie link dostępu. Szczegóły opisujemy w <a href="polityka-prywatnosci/">polityce prywatności</a>.</dd></div>
+            <div><dt>Kiedy będzie dostępna wersja Premium?</dt><dd>Przygotowujemy uruchomienie sprzedaży. Planujemy jednorazową opłatę za dostęp do dnia egzaminu, bez subskrypcji i automatycznego odnawiania. W międzyczasie możesz skorzystać z bezpłatnej diagnozy i sesji próbnej.</dd></div>
           </dl>
     </div>
   </div>
@@ -481,10 +482,10 @@
   <div class="wrap grid">
     <div class="final__copy">
       <h2 id="final-title" class="h2 h2--xl">Zacznij od diagnozy. Resztę zaplanujemy krok po kroku</h2>
-      <p class="lead">Sprawdź orientacyjny poziom przygotowania Twojego dziecka do egzaminu ósmoklasisty z matematyki. Diagnozę rozwiązuje dziecko. Zajmie mu to około kwadransa, a&nbsp;Ty od razu zobaczysz, co ćwiczyć dalej.</p>
+      <p class="lead">Sprawdź orientacyjny poziom przygotowania Twojego dziecka do egzaminu ósmoklasisty z matematyki. Diagnozę rozwiązuje dziecko. Zajmie mu to około kwadransa, a&nbsp;Ty od razu zobaczysz, które tematy warto powtórzyć.</p>
       <div class="cta">
         <a class="btn btn--large" href="diagnoza/" data-cta>Rozpocznij bezpłatną diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
-        <p class="cta__note">Bez rejestracji · Bez opłat · Wynik od razu po diagnozie</p>
+        <p class="cta__note">Bez rejestracji · Bez opłat · Około 15 minut</p>
       </div>
     </div>
   </div>
