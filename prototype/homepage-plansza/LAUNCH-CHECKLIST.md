@@ -28,7 +28,7 @@ Prototype skips some production hardening so motion and experiments stay easy to
 ## Placeholders on subpages (owner decision 2026-12-06)
 
 - [ ] `/o-nas/`: replace the placeholder photo `founders-duo.jpg` with the real one (and drop the visible "placeholder do wymiany" caption)
-- [ ] `/o-nas/`: name the team (names, roles) in §02 Zespół; remove owner notes (`.onas-d-owner-note`)
+- [ ] `/o-nas/`: name the team (names, roles) in „Zespół”; remove the `.todo-fill` notes
 - [ ] `/o-nas/`: real contact e-mail instead of the mock-up button (`href="#kontakt"` points at its own section)
 - [ ] `/o-nas/`: final method map (owner working on it; proposal in `docs/product/backlog.md`)
 - [ ] All pages: diagnosis CTAs lead to the real diagnosis instead of the `/diagnoza/` stub

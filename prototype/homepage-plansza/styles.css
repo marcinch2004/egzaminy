@@ -46,11 +46,12 @@
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
   /* Prototype header chrome; bump +0.01 per commit (0.8 → 0.81 …; 8.50 → 9.0). Quote required for content:. */
-  --proto-ver: "1.37";
+  --proto-ver: "1.38";
 
   /* ——— Layout & type scale ——— */
   --m: clamp(20px, 2.8vw, 40px);
   --g: clamp(16px, 1.7vw, 24px);
+  --part-gap: clamp(40px, 5vw, 88px); /* between the 4/12 and the 8/12 column */
   --sp: clamp(72px, 8.5vw, 132px);
   --h1: clamp(2.375rem, 1.35rem + 3.2vw, 4rem);
   --h2: clamp(1.9rem, 1.3rem + 2vw, 3rem);
@@ -136,14 +137,21 @@ img, svg { display: block; }
   clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
 }
 
-/* ---------- Parts: one continuous article ----------
-   A section opens with an ink line; from 960px the heading sits in 4/12 and the content
-   in 8/12. Used by the homepage and, page by page, by the subpages (DESIGN.md, Layout). */
-.part { --part-gap: clamp(40px, 5vw, 88px); padding-block: 0 var(--sp); }
+/* ---------- Page layout (DESIGN.md, Layout → "Układ strony") ----------
+   Every page is .opening → .part × n → .final. The homepage is the reference; a page
+   stylesheet never sets columns, section spacing or section lines of its own.
+   Checked by layout.test.mjs. */
+
+/* Part: a section opens with an ink line; from 960px the heading sits in 4/12, the content in 8/12. */
+.part { padding-block: 0 var(--sp); }
 .part__grid { position: relative; display: grid; gap: 32px; padding-top: clamp(28px, 3vw, 44px); }
 .part__grid::before { content: ""; position: absolute; top: 0; left: var(--m); right: var(--m); height: 1px; background: var(--ink); }
 .part__title { max-width: 18ch; }
 .part__dek { margin-top: 18px; color: var(--text-2); max-width: 30rem; font-size: 1.125rem; }
+/* a drawing inside the reading column, and the one link that leads on from a part */
+.part__figure { margin-top: 40px; max-width: 40rem; }
+.part__figure figcaption, .photo figcaption { margin-top: 12px; font: 500 .9375rem/1.4 var(--sans); color: var(--text-2); }
+.part__next { margin-top: 40px; }
 .part__full { grid-column: 1 / -1; }
 @media (min-width: 960px) {
   .part__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto 1fr; column-gap: var(--part-gap); align-items: start; }
@@ -151,8 +159,27 @@ img, svg { display: block; }
   .part__aside { grid-column: 1; grid-row: 2; }
   .part__body { grid-column: 2; grid-row: 1 / span 2; }
   .part__full { grid-column: 1 / -1; grid-row: auto; }
+  /* long part without an aside: the heading stays in view beside its content, below the sticky header */
+  .part__head--stick { position: sticky; top: 112px; }
 }
+
+/* Opening: no line above. The homepage puts its scheme beside the headline (home.css);
+   a subpage runs the H1 across and puts copy | action or photo on the 4/8 axis of the parts. */
 .opening { padding: clamp(40px, 5vw, 80px) 0 clamp(64px, 7vw, 112px); }
+.opening__split { display: grid; gap: 32px; }
+.opening__split .lead { color: var(--text-2); max-width: 34rem; }
+@media (min-width: 960px) {
+  .opening__split {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: var(--part-gap); row-gap: 40px;
+    align-items: start;
+  }
+  .opening__split .h1 { grid-column: 1 / -1; }
+  .opening__split > .cta, .opening__split > .photo { padding-top: 6px; } /* top edge meets the lead's first line */
+}
+
+/* Photo: framed by .sheet, one crop on every page */
+.photo img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 
 /* ---------- Planes: the same roles on ink and on cobalt ---------- */
 .map, .zm-layer--top {
@@ -210,7 +237,8 @@ img, svg { display: block; }
   }
 }
 
-/* Split section (subpages, ≥1100px): the content zone (cols 3–12) halves into
+/* Split section: retired layout, only the archived o-nas/warianty/ still use it.
+   New pages use .part (DESIGN.md, Layout). (≥1100px): the content zone (cols 3–12) halves into
    a head (cols 3–7) and a body (cols 8–12) on the page grid, so text keeps its
    measure while the second half carries the list, figure or action that used
    to stack below. Below 1100px it stacks in source order.
@@ -1304,12 +1332,15 @@ svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacit
   width: 100%;
   height: auto;
 }
-.principles { margin-top: 64px; }
+/* Principles (homepage, /o-nas/): a name and one sentence under it, rows between hairlines */
+.principles { margin-top: 48px; }
 .principles > div { padding: 24px 0 26px; border-top: 1px solid var(--line); }
 .principles > div:last-child { border-bottom: 1px solid var(--line); }
-.principles dt { font: 700 1.375rem/1.2 var(--sans); letter-spacing: -.015em; text-wrap: balance; }
-.principles dd { margin-top: 8px; color: var(--text-2); max-width: 36rem; }
-.why__link { margin-top: 40px; }
+.principles dt { max-width: 40rem; font: 600 1.375rem/1.2 var(--sans); text-wrap: balance; }
+.principles dd { margin-top: 8px; max-width: 34rem; color: var(--text-2); }
+/* opening a part: the ink line of the part is enough */
+.part__body > .principles:first-child { margin-top: 0; }
+.part__body > .principles:first-child > div:first-child { padding-top: 0; border-top: 0; }
 
 @media (min-width: 700px) {
   .why__title { grid-column: 1 / 12; }
@@ -1318,8 +1349,6 @@ svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacit
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: calc(1.5 * var(--g));
   }
-  .principles > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--g); }
-  .principles dd { margin-top: 0; }
 }
 @media (min-width: 1100px) {
   .why__title { grid-column: 3 / 12; }
@@ -1328,8 +1357,7 @@ svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacit
     margin-top: 56px;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
-  .principles { margin-top: 88px; }
-  .principles > div { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); padding-block: 30px 32px; }
+  .principles > div { padding-block: 30px 32px; }
 }
 
 /* ---------- 07 FAQ ---------- */
@@ -1376,27 +1404,31 @@ svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacit
   height: auto;
   overflow: visible;
 }
-.final__track { fill: none; stroke: var(--line); stroke-width: 1.5; }
+/* a paper disc carries the illustration; scale, arc and start point sit on the cobalt */
+.final__track { fill: var(--paper); }
 .final__arc {
   fill: none;
-  stroke: var(--cobalt);
-  stroke-width: 4;
+  stroke: var(--mustard);
+  stroke-width: 6;
   stroke-linecap: round;
   /* dashoffset is driven by JS (inline style) */
   stroke-dasharray: 100;
 }
 .final__ticks line {
-  stroke: var(--ink);
+  stroke: var(--raised);
   stroke-width: 1;
   stroke-linecap: round;
-  opacity: .5;
+  opacity: .45;
   /* Idle ticks stay fully drawn; grow/color only when .is-on */
   stroke-dasharray: none;
   stroke-dashoffset: 0;
 }
-.final__ticks line.major { stroke-width: 1.5; opacity: .8; }
+.final__ticks line.major { stroke-width: 1.5; opacity: .75; }
+/* the same scale without JS: two dashed circles (subpages, where the dial stands at its start) */
+.final__scale { fill: none; stroke: var(--raised); opacity: .45; }
+.final__scale--major { opacity: .75; }
 .final__ticks line.is-on {
-  stroke: var(--cobalt);
+  stroke: var(--mustard);
   stroke-width: 2;
   opacity: 1;
   stroke-dasharray: var(--tick-len);
@@ -1407,11 +1439,11 @@ svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacit
   from { stroke-dashoffset: var(--tick-len); }
   to { stroke-dashoffset: 0; }
 }
-.final__point { fill: var(--cobalt); }
+/* mustard = the start (DESIGN.md, Colors) */
+.final__point { fill: var(--mustard); stroke: var(--ink); stroke-width: 2; }
 .final__value {
-  fill: var(--raised);
-  font: 700 18px/1 var(--sans);
-  letter-spacing: -.04em;
+  fill: var(--ink);
+  font: 600 20px/1 var(--cond);
   font-variant-numeric: tabular-nums;
   pointer-events: none;
   user-select: none;
@@ -1445,14 +1477,14 @@ svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacit
   align-self: end;
   margin-bottom: 14%;
 }
-/* Same cobalt star clip as .how__plan-star — appears after dial finishes */
+/* Same star clip as .how__plan-star — appears after dial finishes */
 .final__star {
   --final-star-opacity: 1;
   position: absolute;
   z-index: 2;
   width: 20%;
   aspect-ratio: 1;
-  background: var(--cobalt);
+  background: var(--mustard);
   clip-path: polygon(
     50% 0%,
     61% 35%,
@@ -1555,6 +1587,8 @@ svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacit
     right: max(-20vw, -300px);
   }
 }
+/* from 1440px the dial is anchored to the 1440 container, not the screen edge */
+@media (min-width: 1440px) { .final__visual { right: calc(50vw - 1008px); } }
 
 .top__nav a[aria-current="page"] {
   border-bottom-color: currentColor;

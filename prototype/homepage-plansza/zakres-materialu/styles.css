@@ -12,20 +12,6 @@
   color: var(--text-2);
 }
 
-/* ---------- Hero: headline across, then copy | action on the page's 4/8 axis ---------- */
-
-.zm-hero { display: grid; gap: 32px; }
-.zm-hero .lead { color: var(--text-2); max-width: 34rem; }
-@media (min-width: 960px) {
-  .zm-hero {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    column-gap: clamp(40px, 5vw, 88px); row-gap: 40px;
-    align-items: start;
-  }
-  .zm-hero .h1 { grid-column: 1 / -1; }
-  .zm-hero .cta { padding-top: 6px; } /* button top meets the lead's first line */
-}
-
 /* ---------- Zakres: the list of sections ---------- */
 
 .zm-toc { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }

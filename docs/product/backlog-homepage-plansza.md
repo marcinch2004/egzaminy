@@ -125,11 +125,11 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 - `Status:` proposed
 - `Audience:` parent
 - `ProblemOrOpportunity:` Po przejściu ze strony głównej na podstronę zmienia się układ i wygląd przycisków, więc serwis wygląda jak dwa różne.
-- `DirectObservation:` `/o-nas/`, `/diagnoza/` i strony prawne mają kolumnę indeksu („01 O nas”); strona główna i `/zakres-materialu/` mają układ 4/8. Kolory i kroje już się zgadzają, poza mapą metody (HP-11). Zrobione 2026-12-13: przyciski i strzałki mają na wszystkich podstronach kształt ze strony głównej (narożnik 3 px, strzałka zamiast kropki), reguły są wspólne w `styles.css`. Zrobione 2026-12-13: `/zakres-materialu/` przebudowane na układ strony głównej (etykieta danych demonstracyjnych 3 px); header, stopka i stopnie nagłówków wspólne dla wszystkich podstron.
-- `NextAction:` Zostało: układ 4/8 i kobaltowe zamknięcie na `/o-nas/`, potem kolumna indeksu na `/diagnoza/` (razem z HP-4) i na stronach prawnych. Strony prawne zostają w jednej szpalcie.
+- `DirectObservation:` `/diagnoza/` i strony prawne mają kolumnę indeksu; strona główna, `/zakres-materialu/` i `/o-nas/` mają układ 4/8. Kolory i kroje już się zgadzają, poza mapą metody (HP-11). Zrobione 2026-12-13: przyciski i strzałki mają na wszystkich podstronach kształt ze strony głównej (narożnik 3 px, strzałka zamiast kropki), reguły są wspólne w `styles.css`. Zrobione 2026-12-13: `/zakres-materialu/` przebudowane na układ strony głównej (etykieta danych demonstracyjnych 3 px); header, stopka i stopnie nagłówków wspólne dla wszystkich podstron. Zrobione 2026-12-13: `/o-nas/` przebudowane na ten sam układ z kobaltowym zamknięciem; zasady układu są w `DESIGN.md` → Layout, pilnuje ich `layout.test.mjs`.
+- `NextAction:` Zostało: kolumna indeksu na `/diagnoza/` (razem z HP-4) i na stronach prawnych. Strony prawne zostają w jednej szpalcie.
 - `Effort:` L
 - `Confidence:` high
-- `OwnerDecisionNeeded:` yes — czy przebudować teraz `/o-nas/` (mapa metody czeka na HP-11)
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` prioritize
 - `NoExperimentBecause:` zgodność z `DESIGN.md`
 - `Source:` README wersji plansza („Podstrony mają nowe kolory i fonty, ale stary układ”); przegląd 2026-12-13
@@ -317,7 +317,7 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 - `Status:` proposed
 - `Audience:` parent
 - `ProblemOrOpportunity:` Część wyglądu jest zapisana tylko dla jednej strony, więc podobne elementy mogą się znowu rozjechać.
-- `DirectObservation:` Białe boksy są już wspólne (`.sheet`), a cień rozwijanego menu usunięty (2026-12-13). Zostają: warstwy, spis działów i mapa działów w `zakres-materialu/styles.css` (`.zm-*`); notka z kobaltową linią w `o-nas/styles.css`; nadpisania wspólnych komponentów w `home.css`.
+- `DirectObservation:` Białe boksy są już wspólne (`.sheet`), a cień rozwijanego menu usunięty (2026-12-13). `/o-nas/` nie ma już własnych stylów poza kadrem zdjęcia i rozmiarem mapy. Zostają: warstwy, spis działów i mapa działów w `zakres-materialu/styles.css` (`.zm-*`); nadpisania wspólnych komponentów w `home.css`.
 - `NextAction:` Przejrzeć listę z właścicielem i dla każdego elementu zdecydować: dodać do design systemu albo zastąpić istniejącym komponentem.
 - `Effort:` M
 - `Confidence:` high

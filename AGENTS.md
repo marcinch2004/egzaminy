@@ -24,7 +24,8 @@ Do not invent empty stubs.
 | Approved homepage copy | `docs/design/homepage-content.md` |
 | Design system (visual rules, tokens) | `DESIGN.md` |
 | Product summary for impeccable | `PRODUCT.md` |
-| Homepage section layout spec | `docs/design/design-direction.md` |
+| Page layout rules (homepage and subpages) | `DESIGN.md` → Layout |
+| Older layout spec (`homepage-illustrated`) | `docs/design/design-direction.md` |
 | Visual references | `docs/design/visual-references.md` |
 | UX decisions (when written) | `docs/design/ux-decisions.md` |
 | Design assets | `docs/design/references/` |
@@ -163,8 +164,8 @@ something is missing, discuss it with the owner,
 add it to `DESIGN.md` and the shared
 `styles.css`, then use it ("The System First
 Rule"). Follow the design system in
-`DESIGN.md` (homepage section layout:
-`docs/design/design-direction.md` §8); build new
+`DESIGN.md` (page layout: its Layout section,
+the same for the homepage and subpages); build new
 public views on the design system in
 `prototype/homepage-plansza/` (tokens,
 grid, components in `styles.css`—e.g. prose

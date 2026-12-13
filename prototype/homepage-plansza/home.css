@@ -2,7 +2,8 @@
    Layout from homepage-conversion/warianty/plansza-2: no index gutter. Each section
    is one article part: a hairline rule, the heading in a left column (4/12) and the
    content on the right (8/12). Hero = question + the "how it works" scheme.
-   Loaded after styles.css on the homepage only; subpages keep their own layout. */
+   Loaded after styles.css on the homepage only. The page layout itself (.opening, .part, .final)
+   is shared with the subpages and lives in styles.css. */
 
 .home { font-family: var(--serif); }
 
@@ -154,11 +155,8 @@
 
 /* ---------- 07 Why ---------- */
 .why .why__essay { margin-top: 0; }
-.why .principles { margin-top: 48px; }
-.principles dt { font-family: var(--sans); font-weight: 600; letter-spacing: 0; }
 @media (min-width: 700px) {
   .why .why__essay { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
-  .why .principles > div { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 }
 
 /* ---------- 08 FAQ ---------- */
@@ -169,10 +167,6 @@
   .faq .qa > div { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 }
 
-/* ---------- 09 Final ---------- */
-.final__star { background: var(--mustard); }
-.final__point { fill: var(--cobalt); }
-.final__value { font-family: var(--cond); font-weight: 600; font-size: 20px; letter-spacing: 0; }
 
 /* ---------- Etap 0: fixes from the 2026-12-07 critique ---------- */
 /* F2 phone dock: shared with the subpages, see styles.css (header) and site-nav.js */
@@ -224,15 +218,7 @@
 /* F14 dials match the schema: a thick paper-2 track under a thick arc, no tick scale */
 .home .ring__track { stroke: var(--paper-2); stroke-width: 11; }
 
-/* F25 closing: the cobalt plane itself is shared (styles.css). Here the dial becomes a
-   paper disc that carries the illustration; ticks and arc sit on the cobalt. */
-.home .final__track { fill: var(--paper); stroke: none; }
-.home .final__arc { stroke: var(--mustard); stroke-width: 6; }
-.home .final__ticks line { stroke: var(--raised); opacity: .45; }
-.home .final__ticks line.major { opacity: .75; }
-.home .final__ticks line.is-on { stroke: var(--mustard); opacity: 1; }
-.home .final__point { fill: var(--mustard); stroke: var(--ink); stroke-width: 2; }
-.home .final__value { fill: var(--ink); }
+/* F25 closing: the cobalt plane and its dial are shared (styles.css). */
 
 /* ---------- Etap 3–4: content from Plansza 2 and the shorter structure ---------- */
 
@@ -356,10 +342,7 @@
     margin-left: calc(var(--how-student-w) * -10 / 168); /* first bar on the text edge */
   }
 }
-/* F21 long sections: the heading stays in view beside its content on desktop */
-@media (min-width: 960px) {
-  .offer .part__head, .why .part__head, .faq .part__head { position: sticky; top: 112px; }
-}
+/* F21 long sections: .part__head--stick (styles.css) keeps the heading in view */
 /* the horizontal map (≥1100px) is drawn in a 1440-unit viewBox and scales with the page:
    raise the unit size so the rendered axis labels stay ≥14px */
 @media (min-width: 1100px) and (max-width: 1279px) { .home .sm-axis { font-size: 18.5px; } }
@@ -408,10 +391,6 @@
 /* F15 tier names are Polish now; keep them as condensed caps labels */
 .plan__tier { text-transform: uppercase; }
 
-/* F1 from 1440px the closing dial is anchored to the 1440 container, not the screen edge
-   (at 1440 this equals the old max(-20vw, -300px) = -288px; wider screens keep the same composition) */
-@media (min-width: 1440px) { .home .final__visual { right: calc(50vw - 1008px); } }
-
 /* F2/F8 the teaching moment and the answers keep a readable measure inside the full-width card */
 .home .explain__text, .home .explain__next p, .home .hints li { max-width: 36rem; }
 @media (min-width: 1280px) { .part .task__q { max-width: 40rem; } }
@@ -419,10 +398,10 @@
 /* F3 the outermost map labels (not the nodes) stop at the text edges of the 1440 grid */
 .home .map__canvas { max-width: 1516px; }
 
-/* F6 FAQ and principles: question above answer, one readable column inside the 8/12 body */
-.home .faq .qa > div, .home .why .principles > div { display: block; }
-.home .faq .qa dd, .home .why .principles dd { margin-top: 8px; max-width: 34rem; }
-.home .faq .qa dt, .home .why .principles dt { max-width: 40rem; }
+/* F6 FAQ: question above answer, one readable column inside the 8/12 body (.principles do the same in styles.css) */
+.home .faq .qa > div { display: block; }
+.home .faq .qa dd { margin-top: 8px; max-width: 34rem; }
+.home .faq .qa dt { max-width: 40rem; }
 
 /* F7 why: copy gets the wider share, so the leads run ~45 characters, not 35 */
 @media (min-width: 960px) { .home .why .why__essay { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }

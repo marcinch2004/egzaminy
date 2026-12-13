@@ -28,7 +28,7 @@
 
 ## 5. Siatka, odstępy, linie [fakt]
 
-**Przeniesione do [`DESIGN.md`](../../DESIGN.md)** → Layout (2026-12-06). Treść sprzed przeniesienia jest w historii git.
+**Przeniesione do [`DESIGN.md`](../../DESIGN.md)** → Layout (2026-12-06; zasady układu stron od 2026-12-13: „Układ strony”). Treść sprzed przeniesienia jest w historii git.
 
 ## 6. Kolumna indeksu i glify sekcji [fakt]
 
@@ -39,6 +39,8 @@
 **Przeniesione do [`DESIGN.md`](../../DESIGN.md)** → Components (2026-12-06). Treść sprzed przeniesienia jest w historii git.
 
 ## 8. Sekcje homepage — specyfikacja układu [fakt]
+
+> **Nieaktualne dla `homepage-plansza`.** Ten paragraf opisuje układ z kolumną indeksu z `homepage-illustrated`. Układ zatwierdzonej strony głównej i podstron jest w [`DESIGN.md`](../../DESIGN.md) → Layout (2026-12-13).
 
 Kolumny podane dla ≥ 1100px (12 kolumn; 1–2 = indeks). Kolejność i treść: `homepage-content.md`.
 

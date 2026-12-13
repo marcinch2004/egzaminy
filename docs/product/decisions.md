@@ -9,6 +9,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-13 — Jeden układ strony zapisany w design systemie; `/o-nas/` przebudowane
+
+- **Decision:** `/o-nas/` w `prototype/homepage-plansza/` ma ten sam układ co strona główna i `/zakres-materialu/`: otwarcie, części 4/8 z linią tuszu, kobaltowe zamknięcie. Zasady układu są w `DESIGN.md` → Layout („Układ strony” i dalej), klocki w `styles.css`, a `layout.test.mjs` sprawdza, czy strony się ich trzymają.
+- **Context:** Właściciel poprosił 2026-12-13, żeby `/o-nas/` dzieliło układ z pozostałymi stronami, a zasady układu były jasno określone w design systemie.
+- **Consequences:** Z `/o-nas/` zniknęły numery i etykiety indeksu („O nas”, „Zespół”, „Nasze podejście”, „Wartości”, „Rozwijamy się”, „Poznaj egzaminy.net”). Pozostałe teksty bez zmian. Na telefonie zdjęcie stoi pod historią, nie przed nią. Notki o brakach mają wspólny styl `.todo-fill`. Zamknięcie pokazuje tarczę ze strony głównej na starcie, bez animacji. Mapa metody jest bez zmian poza ramką (HP-11). Stary układ mają jeszcze `/diagnoza/` i strony prawne (HP-6).
+
 ### 2026-12-13 — Newsletter i zmiana polityki prywatności odłożone
 
 - **Decision:** HP-18 czeka na integrację designu z aplikacją. Do tego czasu nie zmieniamy ani tekstów o newsletterze na stronie, ani polityki prywatności.

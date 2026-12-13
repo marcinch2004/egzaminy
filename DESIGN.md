@@ -181,7 +181,7 @@ components:
 >
 > **Hierarchia źródeł:** implementacja referencyjna
 > `prototype/homepage-plansza/` (`styles.css` `:root` i komponenty wspólne,
-> `home.css` układ strony głównej i nadpisania „plansza”) → ten plik →
+> układ strony; `home.css` okazy strony głównej i nadpisania „plansza”) → ten plik →
 > `docs/design/design-direction.md`. Jeśli prototyp i ten plik się różnią,
 > rozstrzyga prototyp, a różnicę trzeba zgłosić i poprawić tutaj.
 > **Zmiana kierunku wizualnego:** najpierw aktualizujemy ten plik i dodajemy
@@ -209,10 +209,10 @@ formularz ani gra dla dzieci”. Układ pochodzi z
 okazów nadal opieramy na ekranach produktu (`wynik_diagnozy.png`,
 `egzaminy.net - przykladowe zadanie.png`).
 
-**Zasięg:** system opisuje stronę główną wariantu „plansza” i
-`zakres-materialu/`, która od 2026-12-13 stoi na tym samym układzie części.
-Header, stopka, stopnie pisma, przyciski i tagi są wspólne dla wszystkich
-podstron (`styles.css`). `o-nas/`, `diagnoza/` i strony prawne mają jeszcze
+**Zasięg:** system opisuje stronę główną wariantu „plansza” oraz
+`zakres-materialu/` i `o-nas/`, które od 2026-12-13 mają ten sam układ
+(zob. Layout). Header, stopka, stopnie pisma, przyciski i tagi są wspólne dla
+wszystkich podstron (`styles.css`). `diagnoza/` i strony prawne mają jeszcze
 **stary układ** z kolumną indeksu. `prototype/homepage-illustrated/` w
 całości używa archiwalnego systemu. Odrzucony kierunek v3.0 „Warm Editorial
 Learning” (archiwum: `docs/design/archive/`) nadal nie wraca.
@@ -379,40 +379,130 @@ headerze, na każdej szerokości.
 
 ## Layout
 
-- **Kontener** ma maksymalnie `container`, margines `margin`, gutter
-  `gutter`. Header, stopka i zamknięcie nadal stoją na siatce 12 kolumn
-  (`.wrap.grid`, od 700 px).
-- **Brak kolumny indeksu.** Strona główna nie ma `.idx`, glifów sekcji ani
-  pionowej linii marginesu.
-- **Część** (`.part`): na górze linia 1 px `ink` od marginesu do marginesu,
-  potem `part-top` odstępu. Od 960 px siatka `4fr | 8fr` z odstępem
-  `part-gap`: w lewej kolumnie nagłówek (`part__head`) i pod nim dodatek
-  (`part__aside`: drabinka pomocy, ilustracja), w prawej treść
-  (`part__body`) na dwa wiersze; `part__full` zajmuje całą szerokość.
-  Poniżej 960 px jedna kolumna, a w zadaniu i wyniku treść idzie przed
-  dodatkiem. Odstęp pod częścią to `section`.
-- **Hero** (`.opening`): kopia i schemat. Od 1080 px `6fr | 5fr` z odstępem
-  clamp(40px, 5vw, 80px); poniżej schemat stoi pod kopią. Hero nie ma
-  linii na górze.
-- **Płaszczyzny:** mapa to pełnoszeroka sekcja w tuszu bez linii (sama
-  jest separatorem); zamknięcie to pełnoszeroka kobaltowa sekcja z kopią w
-  kolumnach 1–6 (od 1100 px) i tarczą wychodzącą za prawą krawędź.
-- **Wewnątrz części** wiersze oddzielamy linią 1 px `rule`; pierwszy wiersz
-  listy FAQ nie ma linii, bo wystarcza linia części. Listy definicji dzielą się 5/7 od 700 px.
-- **Header** jest sticky na papierze z dolną linią `rule` (min. 68 px);
-  `scroll-padding-top: 84px`.
-- **Breakpointy:** 640 (legenda schematu w dwóch kolumnach), 700 (siatka
-  12 kolumn, CTA w headerze, koniec paska na telefonie), 760, 960 (układ
-  części), 1080 (hero), 1100 (nawigacja w headerze podstron), 1440
-  (nawigacja w headerze strony głównej).
+Wszystkie strony mają jeden układ. Wzorcem jest strona główna, a
+`zakres-materialu/` i `o-nas/` są z tych samych klocków. Klocki są w
+`styles.css` (blok „Page layout”), a test `layout.test.mjs` pilnuje, żeby
+strona ich nie zmieniała.
 
-- **Podstrona:** hero bez schematu ma H1 na całą szerokość, a pod nim lead
-  (4/12) i akcję (8/12) na osi części. Kończy ją kobaltowa płaszczyzna
-  (`.final`). Wzorzec: `zakres-materialu/`.
+### Układ strony
+
+Strona to zawsze trzy rzeczy w tej kolejności:
+
+| Klocek | Ile | Co to jest | Górna krawędź |
+|---|---|---|---|
+| `.opening` | 1, pierwszy | otwarcie: H1, lead, obok akcja, schemat albo zdjęcie | bez linii |
+| `.part` | dowolnie | część: nagłówek i treść | linia 1 px `ink` od marginesu do marginesu |
+| `.final` | 1, ostatni | kobaltowe zamknięcie z przyciskiem diagnozy | zmiana tła |
+
+Nad nimi stoi wspólny header, pod nimi wspólna stopka.
+
+```html
+<section class="opening">
+  <div class="wrap opening__split"><h1 class="h1">…</h1> <div>lead</div> <div class="cta">…</div></div>
+</section>
+
+<section class="part" id="…" aria-labelledby="…">
+  <div class="wrap part__grid">
+    <header class="part__head"><h2 class="h2 part__title">…</h2> <p class="part__dek">…</p></header>
+    <div class="part__body">…</div>
+  </div>
+</section>
+
+<section class="sec final"><div class="wrap grid"><div class="final__copy">…</div></div></section>
+```
+
+### Kolumny
+
+- **Kontener** (`.wrap`) ma maksymalnie `container` i margines `margin`.
+- **Od 960 px** obowiązuje jedna oś: lewa kolumna 4/12, prawa 8/12, między
+  nimi `part-gap`. Lewa krawędź prawej kolumny jest w tym samym miejscu w
+  każdej części i w otwarciu podstrony.
+- **Poniżej 960 px** jest jedna kolumna, w kolejności z HTML: nagłówek, potem
+  treść. Na stronie głównej w zadaniu i wyniku treść idzie przed dodatkiem.
+- **Header, stopka i zamknięcie** stoją na siatce 12 kolumn (`.wrap.grid`, od
+  700 px, gutter `gutter`). Linki stopki zaczynają się w kolumnie 5.
+
+### Co stoi gdzie
+
+| Miejsce | Klasa | Co tam wkładamy |
+|---|---|---|
+| Lewa kolumna | `part__head` | H2 (max 18ch), pod nim opcjonalny dek, do dwóch krótkich akapitów. Bez numeru, etykiety i glifu. |
+| Lewa kolumna, niżej | `part__aside` | dodatek: drabinka pomocy, ilustracja |
+| Prawa kolumna | `part__body` | tekst, lista, okaz, przycisk |
+| Cała szerokość | `part__full` | jeden duży okaz, którego dwie połowy trzeba widzieć razem |
+| Rysunek w tekście | `part__figure` | figura z podpisem, max 40rem, 40 px pod tekstem |
+| Koniec części | `part__next` | jeden link dalej, 40 px pod treścią |
+
+Tekst nie wypełnia całej prawej kolumny: akapit ma max 38rem, opis w liście
+34rem. Linie wierszy idą do jej prawej krawędzi.
+
+### Otwarcie
+
+- **Strona główna** (`opening__grid`): kopia i schemat. Od 1080 px
+  `5fr | 6fr` z odstępem clamp(40px, 5vw, 80px); poniżej schemat stoi pod
+  kopią.
+- **Podstrona** (`opening__split`): H1 na całą szerokość, pod nim 4/12 lead i
+  8/12 jedna rzecz: akcja (`.cta`, jak na `/zakres-materialu/`) albo zdjęcie
+  (`.photo`, jak na `/o-nas/`). Górna krawędź prawej rzeczy równa się z
+  pierwszym wierszem leadu.
+
+### Długie części
+
+Gdy treść jest wyższa niż ekran, a w lewej kolumnie nie ma dodatku, nagłówek
+dostaje `part__head--stick`: od 960 px zostaje na ekranie 112 px od góry, aż
+część się skończy. Części krótsze i te z dodatkiem tego nie mają.
+
+### Płaszczyzny
+
+- Tło zmieniają tylko dwie płaszczyzny: **tusz** (najwyżej jedna na stronie:
+  mapa na stronie głównej, górna warstwa na `/zakres-materialu/`) i
+  **kobalt** (zamknięcie). Pełnoszeroka płaszczyzna nie ma linii na górze, bo
+  sama jest separatorem.
+- **Zamknięcie** ma kopię w kolumnach 1–7, a od 1100 px 1–6. Po prawej stoi
+  jeden rysunek: tarcza wychodząca za krawędź (strona główna, `/o-nas/`) albo
+  rysunek z tematu strony (pierścienie działów na `/zakres-materialu/`).
+
+### Odstępy i linie
+
+- Pod częścią jest `section`, pod linią części `part-top`, między nagłówkiem a
+  treścią w jednej kolumnie 32 px. Strona nie ustawia własnych odstępów między
+  częściami.
+- Wiersze w części oddziela linia 1 px `rule`. Lista otwierająca część (FAQ,
+  zasady) nie ma linii nad pierwszym wierszem, bo wystarcza linia części.
+- **Header** jest sticky na papierze z dolną linią `rule` (min. 68 px), więc
+  skok do sekcji zatrzymuje się 84 px od góry (`scroll-padding-top`).
+
+### Szerokości
+
+| Od | Co się zmienia |
+|---|---|
+| 640 px | legenda schematu w dwóch kolumnach |
+| 700 px | siatka 12 kolumn, przycisk w headerze, koniec paska na telefonie |
+| 760 px | plany obok siebie |
+| **960 px** | **układ 4/8: części i otwarcie podstrony** |
+| 1080 px | kopia i schemat obok siebie na stronie głównej |
+| 1100 px | linki w headerze podstron |
+| 1440 px | linki w headerze strony głównej |
+
+### Nowa podstrona
+
+1. Złóż ją z `.opening`, `.part` i `.final`; wspólny header i stopka
+   (`npm run footer`).
+2. Arkusz strony zawiera tylko to, co dotyczy jej własnych rysunków. Bez
+   kolumn, odstępów części, linii, kolorów i krojów.
+3. Dopisz stronę do `layout.test.mjs` i uruchom `npm test`.
+4. Sprawdź render przy 390, 960 i 1440 px obok strony głównej.
+
+**Wyjątki:** `/diagnoza/`, `/polityka-prywatnosci/` i `/regulamin/` mają
+jeszcze stary układ z kolumną indeksu (HP-6). Strony prawne po przebudowie
+zostaną w jednej szpalcie. Klasy `.split`, `.idx` i `.ruled` są wycofane: nie
+używamy ich na nowych stronach.
 
 ### Named Rules
 **The Article Part Rule.** Każda sekcja to linia tuszu, nagłówek po lewej i
 treść po prawej. Nie wracamy do kolumny indeksu ani nie centrujemy sekcji.
+**The One Axis Rule.** Prawa kolumna zaczyna się w tym samym miejscu na każdej
+stronie i w każdej części. Wyrównujemy do tej osi, zamiast tworzyć nową.
 **The No Card Row Rule.** Nie budujemy rzędów identycznych kart.
 
 ## Elevation & Depth
@@ -498,7 +588,11 @@ strzałka w prawo prowadzi na inną stronę. Na tuszu rolę kobaltu przejmuje
   obrys 1 px `rule` taki sam z czterech stron, narożnik 3 px. Bez czarnej
   górnej linii. Komponent dodaje do niego tylko własny padding i siatkę.
   Używają go karta zadania, karta wyniku, okaz metody na
-  `/zakres-materialu/`, rozwijane menu i ramka zdjęcia na `/o-nas/`.
+  `/zakres-materialu/`, rozwijane menu, zdjęcie i mapa metody na `/o-nas/`.
+- **Zdjęcie `.photo`**: `figure` ze zdjęciem w `.sheet`, kadr 3:2, podpis
+  Barlow 500 w `ink-2`. Tylko prawdziwe osoby z zespołu.
+- **Zasady `.principles`**: nazwa Barlow 600 1.375rem, pod nią jedno–trzy
+  zdania w `ink-2`. Strona główna („Dlaczego egzaminy.net?”) i `/o-nas/`.
 - **Karta zadania**: `.sheet`, padding `clamp(20px, 3vw, 40px)`, wypełnia
   kolumnę treści.
 - **Karta wyniku**: `.sheet`. Od 960 px dzieli się `5fr | 7fr` (tarcza | obszary) z pionową linią `rule`.
@@ -613,13 +707,20 @@ kolumna.
 Kobaltowa płaszczyzna z H2 XL, leadem i przyciskiem w `raised`.
 Tarcza to papierowy dysk niosący ilustrację; musztardowy łuk 6 px, jasne
 kreski skali (krycie .45/.75, włączone musztardowe), musztardowy punkt z
-obrysem tuszem i wartość w tuszu.
+obrysem tuszem i wartość w tuszu. Na stronie głównej tarcza rysuje się po
+wejściu w widok. Na podstronie stoi na starcie: bez łuku i liczby, kreski z
+`.final__scale`, bez skryptu.
 
 ### Lists
 - **`.list`** to jedyny wzorzec listy w prozie (`ul` disc, `ol` decimal,
   wcięcie 1.35em). Globalny reset zostaje, więc w prozie **zawsze**
   dodajemy `class="list"`.
 - **`.ticks`**: krótka kreska zamiast punktora; w Premium przerywana.
+
+### Miejsce do uzupełnienia
+`.todo-fill`: tekst w nawiasie kwadratowym na koralowym tle oznacza brakującą
+treść (dane firmy, zespół, adres e-mail). To jedyny sposób oznaczania braków i
+znika przed publikacją.
 
 ### Ilustracje figuratywne
 Postaci ucznia i rodzica są częścią systemu. Rysujemy je według
@@ -662,7 +763,8 @@ systemu. Nie tworzymy stylów tylko dla jednego miejsca. Gdy komponentu
 brakuje albo nie pasuje: (1) opisz potrzebę i omów ją z właścicielem,
 (2) po zgodzie dodaj komponent do wspólnego `styles.css` i do tego pliku,
 (3) dopiero wtedy użyj go na stronie. Arkusz strony (`home.css`,
-`zakres-materialu/styles.css` itd.) ustawia układ, nie wygląd: bez własnych
+`zakres-materialu/styles.css` itd.) układa wnętrze własnych okazów strony, a
+układ samej strony bierze z sekcji Layout. Nie ustala wyglądu: bez własnych
 kolorów, obrysów, narożników, cieni i krojów. Starsze style, które tego
 jeszcze nie spełniają, opisuje HP-17.
 

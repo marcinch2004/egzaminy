@@ -2,15 +2,16 @@
 
 > **Status:** draft treści właściciela · 2026-12-05  
 > **Cel strony:** historia powstania, zespół, podejście, wartości, kontakt, CTA diagnozy.  
-> **Prototyp (kanoniczny):** `prototype/homepage-illustrated/o-nas/`  
+> **Prototyp (kanoniczny):** `prototype/homepage-plansza/o-nas/` (wcześniej `prototype/homepage-illustrated/o-nas/`)  
+> **Układ od 2026-12-13:** numerów i etykiet sekcji („01. O nas” itd.) nie ma na stronie; tu tylko porządkują tekst. Zdjęcie stoi obok historii, a na telefonie pod nią.  
 > **Nie jest** jeszcze formalnie „zatwierdzonym” copy w sensie homepage — to bieżąca treść strony.  
 > **Zmiany 2026-12-06** (zaakceptowane przez właściciela; tickety „zduplikowana treść”, „zaufanie przez konkret”, „jakość treści”, „spójność z homepage”): forma „Ty” jak na homepage, konkret zamiast deklaracji, bez zdań powtórzonych ze strony głównej. Nawigacja: Zespół · Podejście · Wartości · Kontakt; przycisk w nagłówku „Rozpocznij bezpłatną diagnozę”.
 
-## Art (bez zmian layoutu)
+## Art
 
 | Slot | Co |
 |---|---|
-| Hero (pod H1) | `founders-duo.jpg` (placeholder → własne) |
+| Hero (obok historii) | `founders-duo.jpg` (placeholder → własne) |
 | Nasze podejście | `method-map-loop.svg` |
 | Zespół | Nota: miejsce na zdjęcia, imiona, krótkie bio |
 | Kontakt | Adres e-mail — do uzupełnienia |
