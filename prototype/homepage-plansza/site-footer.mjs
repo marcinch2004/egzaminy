@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 
 export const SECTIONS = [
   { href: "#jak-to-dziala", label: "Jak to działa?" },
+  { href: "#wynik", label: "Wynik diagnozy" },
   { href: "#mapa", label: "Mapa umiejętności" },
   { href: "#rodzic-uczen", label: "Dla rodzica i ucznia" },
   { href: "#free-premium", label: "Bezpłatnie i pełny dostęp" },

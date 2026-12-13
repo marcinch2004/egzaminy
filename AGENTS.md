@@ -34,6 +34,7 @@ Do not invent empty stubs.
 | ADRs (when written) | `docs/adr/` |
 | Research sources (when written) | `research/sources.md` |
 | Feature specs (when written) | `specs/` |
+| What to complete or confirm when the design joins the app | `specs/2026-12-13-integracja-z-aplikacja.md` |
 | Glossary (when terms stabilize) | `GLOSSARY.md` |
 | Homepage prototype | `prototype/homepage-plansza/` |
 

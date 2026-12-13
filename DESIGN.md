@@ -495,7 +495,7 @@ strzałka w prawo prowadzi na inną stronę. Na tuszu rolę kobaltu przejmuje
 ### Navigation
 - **Header** (sticky): znak, wordmark „egzaminy” Condensed 600 + „.net” w
   `ink-2`, pod nim etykieta przedmiotu. Nawigacja Barlow 500 na stronie
-  głównej od 1440 px (Jak to działa?, Wynik, Mapa umiejętności, Bezpłatnie
+  głównej od 1440 px (Jak to działa?, Wynik diagnozy, Mapa umiejętności, Bezpłatnie
   i pełny dostęp, Najczęstsze pytania), na podstronach od 1100 px; niżej
   hamburger 44 px z tymi samymi linkami. Od 1440 px odstępy po obu stronach
   nawigacji są równe. Od 700 px `btn--small`. Bieżąca strona ma dolną linię.

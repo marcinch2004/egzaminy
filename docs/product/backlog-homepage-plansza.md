@@ -52,14 +52,15 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 
 - `Id:` HP-2
 - `Priority:` P2
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-13 — K15–K23 zaakceptowane i na stronie. Sprawy do sprawdzenia w aplikacji: `specs/2026-12-13-integracja-z-aplikacja.md`. Punkty F10, F16 i F18 (nie teksty) przeniesione do HP-19.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Teksty na stronie `prototype/homepage-plansza/` mieszają nazwy i nie odpowiadają na kilka pytań rodzica; jeden brak to decyzja produktowa.
 - `DirectObservation:` Raport `.impeccable/critique/2026-12-07T21-43-40Z__prototype-homepage-plansza-index-html.md`: F2 „Mapę tematów” w sekcji wyniku myli się z mapą umiejętności; F3 kolumna ucznia opisuje codzienne sesje z pełnego dostępu bez notki „wkrótce”; F4 przy pierwszym przycisku nie widać, że diagnozę rozwiązuje dziecko; F9 menu i stopka mają różne listy sekcji i etykiety; F12 „sesja nauki” vs „sesja próbna”, „sprawdziany” bez wyjaśnienia; F15 „Wynik” w menu niejasne; F20 FAQ „Kiedy ruszy pełny dostęp?” nie odpowiada „kiedy”; F8 rodzic przekonany do pełnego dostępu nie ma następnego kroku.
 - `NextAction:` Właściciel ocenia propozycje K15–K23 w `docs/design/homepage-copy-proposals.md` (runda 2026-12-13; F3 już rozwiązane). K23: wybrany wariant B, newsletter (HP-18). Potem wprowadzić przyjęte na stronę i do `homepage-content.md`. Do rozważenia przy tej samej rundzie: F10 aktywna sekcja w menu, F16 legenda schematu przy 1440–1919 px, F18 mapa z klawiatury, F23 kolumna ucznia.
 - `Effort:` S
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes — akceptacja tekstów, decyzja F8
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` explore
 - `NoExperimentBecause:` zmiany spójności tekstów; F8 może wymagać testu po decyzji
 - `LabelsUsed:` DirectObservation | Opinion | OpenQuestion
@@ -90,7 +91,7 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 - `Audience:` parent
 - `ProblemOrOpportunity:` Każdy przycisk diagnozy prowadzi do strony „Tu będzie działająca diagnoza”, z językiem wewnętrznym („Stub na czas prototypu”, „po scaleniu designu z aplikacją”).
 - `DirectObservation:` `diagnoza/index.html`. Gotowa nowsza treść jest w `prototype/homepage-conversion/diagnoza/` („Diagnozę rozwiązuje dziecko. Wynik zobaczycie od razu”); lista tekstów w `prototype/homepage-conversion/README.md`, jeszcze niezaakceptowana.
-- `NextAction:` Odłożone do integracji designu z właściwą aplikacją (decyzja właściciela 2026-12-13); zaślepka zostaje do tego czasu. Przy integracji: po akceptacji tekstów przenieść treść do `homepage-plansza/diagnoza/` w stylu planszy. Zdanie o wyniku w przeglądarce uzgodnić z HP-3.
+- `NextAction:` Lista integracji: `specs/2026-12-13-integracja-z-aplikacja.md`. Odłożone do integracji designu z właściwą aplikacją (decyzja właściciela 2026-12-13); zaślepka zostaje do tego czasu. Przy integracji: po akceptacji tekstów przenieść treść do `homepage-plansza/diagnoza/` w stylu planszy. Zdanie o wyniku w przeglądarce uzgodnić z HP-3.
 - `Effort:` M
 - `Confidence:` high
 - `OwnerDecisionNeeded:` no
@@ -332,7 +333,7 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 - `Audience:` parent
 - `ProblemOrOpportunity:` Strona ma zapraszać rodzica do newslettera, a polityka prywatności mówi, że na starcie nie ma komunikacji marketingowej.
 - `DirectObservation:` Polityka §3: marketing „nie jest stosowany w wersji startowej Serwisu. Gdyby został uruchomiony, będzie wymagał odrębnej zgody”. Nie sprawdzono, czy aplikacja ma zapis do newslettera.
-- `NextAction:` Przy integracji z aplikacją: dobrowolny zapis osobny od zakładania konta, wypisanie się z każdej wiadomości. Przed publikacją zmienić politykę prywatności (cel, podstawa, dostawca wysyłki, czas przechowywania) przez `/legal-document-review`.
+- `NextAction:` Lista integracji: `specs/2026-12-13-integracja-z-aplikacja.md`. Teksty o newsletterze są już na stronie. Przy integracji z aplikacją: dobrowolny zapis osobny od zakładania konta, wypisanie się z każdej wiadomości. Przed publikacją zmienić politykę prywatności (cel, podstawa, dostawca wysyłki, czas przechowywania) przez `/legal-document-review`.
 - `Effort:` M
 - `Confidence:` medium
 - `OwnerDecisionNeeded:` no
@@ -340,3 +341,20 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 - `NoExperimentBecause:` wdrożenie decyzji właściciela z 2026-12-13
 - `Source:` HP-2, propozycja K23
 - `LabelsUsed:` DirectObservation | OpenQuestion
+
+### 2026-12-13 — [Task] Menu, schemat i mapa: trzy drobne punkty z piątej krytyki
+
+- `Id:` HP-19
+- `Priority:` P3
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Trzy punkty, które nie dotyczą tekstów, zostały po HP-2.
+- `DirectObservation:` Piąta krytyka (2026-12-07): F10 menu nie pokazuje bieżącej sekcji; F16 legenda schematu przy 1440–1919 px ma punkt 3 w 4 krótkich liniach; F18 mapa ma 9 przystanków klawisza Tab.
+- `NextAction:` Sprawdzić, czy F16 nadal występuje. Potem: bieżąca sekcja w menu, jeden przystanek Tab i strzałki na mapie.
+- `Effort:` S
+- `Confidence:` medium
+- `OwnerDecisionNeeded:` no
+- `RecommendationState:` explore
+- `NoExperimentBecause:` dostępność i nawigacja, bez zmiany treści
+- `Source:` HP-2
+- `LabelsUsed:` DirectObservation

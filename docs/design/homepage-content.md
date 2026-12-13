@@ -1,6 +1,6 @@
 # Treść homepage
 
-> **Status:** zatwierdzone przez właściciela · 2026-12-05 · zmiany K1–K13 zatwierdzone 2026-12-06 (`docs/design/homepage-copy-proposals.md`)
+> **Status:** zatwierdzone przez właściciela · 2026-12-05 · zmiany K1–K13 zatwierdzone 2026-12-06 (`docs/design/homepage-copy-proposals.md`) · K15, K20–K23 zatwierdzone 2026-12-13; pełne uzgodnienie ze stroną plansza: HP-16
 
 ## Cel dokumentu
 
@@ -24,7 +24,7 @@ Zacznij od bezpłatnej diagnozy, która pokaże orientacyjny poziom przygotowani
 
 **BUTTON: [Rozpocznij bezpłatną diagnozę]**
 
-*Bez rejestracji · Około 15 minut · Wynik od razu*
+*Rozwiązuje dziecko · Bez rejestracji · Około 15 minut*
 
  
 
@@ -143,13 +143,13 @@ Po założeniu konta rodzica:
 **Przygotuj się do egzaminu krok po kroku.**
 
 - Wszystko z wersji Free
-- Regularne sesje zadań dopasowanych do poziomu
+- Codzienne sesje zadań dopasowanych do poziomu
 - Powtórki trudniejszych zagadnień
 - Podpowiedzi i wyjaśnienia błędów
-- Sprawdziany i obserwowanie postępów
+- Sprawdziany co jakiś czas i obserwowanie postępów
 - Dostęp do nauki w okresie przygotowań do egzaminu 2027
 
-*Przygotowujemy uruchomienie sprzedaży. Planujemy jednorazową opłatę za dostęp do dnia egzaminu, bez subskrypcji i automatycznego odnawiania. Już teraz możesz bezpłatnie sprawdzić, jak działa [egzaminy.net](http://egzaminy.net).*
+*Przygotowujemy uruchomienie sprzedaży. Planujemy jednorazową opłatę za dostęp do dnia egzaminu, bez subskrypcji i automatycznego odnawiania. Chcesz wiedzieć, kiedy ruszy? Załóż bezpłatne konto rodzica i zapisz się do newslettera.*
 
 ---
 
@@ -209,9 +209,9 @@ Diagnoza nie wymaga konta ani adresu e-mail dziecka. Wynik diagnozy bez konta pr
 
 Tak. Po założeniu konta rodzica dziecko może przejść jedną bezpłatną sesję próbną i zobaczyć, jak działają zadania, podpowiedzi i wyjaśnienia.
 
-### Kiedy będzie dostępna wersja Premium?
+### Kiedy ruszy pełny dostęp?
 
-Przygotowujemy uruchomienie płatnego dostępu. Planujemy jednorazową opłatę za dostęp do dnia egzaminu, bez subskrypcji i automatycznego odnawiania. W międzyczasie możesz skorzystać z bezpłatnej diagnozy i sesji próbnej.
+Nie mamy jeszcze daty. Damy znać w newsletterze, do którego zapiszesz się po założeniu bezpłatnego konta rodzica. Planujemy jednorazową opłatę za dostęp do dnia egzaminu, bez subskrypcji.
 
 ---
 

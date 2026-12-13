@@ -15,6 +15,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 - **Context:** Plansza jest zatwierdzoną wersją strony, a pod publicznym adresem była stara.
 - **Consequences:** Numer wersji `--proto-ver` podbijamy odtąd tylko w `homepage-plansza/styles.css`. `homepage-illustrated` zostaje w repo jako poprzednia wersja. Zaślepki i `noindex` zostają do publikacji właściwego serwisu (HP-15).
 
+### 2026-12-13 — Teksty K15–K23 na stronie; reszta wraca przy integracji
+
+- **Decision:** K15–K23 (`docs/design/homepage-copy-proposals.md`) zaakceptowane i wprowadzone do `prototype/homepage-plansza/`. To, czego nie da się potwierdzić bez aplikacji, jest na liście `specs/2026-12-13-integracja-z-aplikacja.md`.
+- **Context:** HP-2, spójność tekstów po piątej krytyce.
+- **Consequences:** Przy łączeniu designu z aplikacją zaczynamy od tej listy.
+
 ### 2026-12-13 — Newsletter o starcie pełnego dostępu
 
 - **Decision:** Rodzic z bezpłatnym kontem będzie mógł zapisać się do newslettera i dowie się z niego, kiedy rusza pełny dostęp. Bez osobnej listy oczekujących.
