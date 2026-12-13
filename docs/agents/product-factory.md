@@ -76,7 +76,7 @@ Powiedz **start dashboard** (albo `python3 tools/factory-dashboard/server.py`) �
 
 ## Zatwierdzanie i publikacja
 
-„zatwierdzam” → agent commituje tylko zatwierdzone pliki i podbija `--proto-ver` o 0.01 (szczegóły: `AGENTS.md`, sekcja Approve → commit). Push tylko na Twoją prośbę. Po pushu `main` GitHub Pages buduje `prototype/homepage-illustrated/` → `https://marcinch2004.github.io/egzaminy/`.
+„zatwierdzam” → agent commituje tylko zatwierdzone pliki i podbija `--proto-ver` o 0.01 (szczegóły: `AGENTS.md`, sekcja Approve → commit). Push tylko na Twoją prośbę. Po pushu `main` GitHub Pages buduje `prototype/homepage-plansza/` → `https://marcinch2004.github.io/egzaminy/`.
 
 ## Integracje
 

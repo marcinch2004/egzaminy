@@ -56,7 +56,7 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 - `Audience:` parent
 - `ProblemOrOpportunity:` Teksty na stronie `prototype/homepage-plansza/` mieszają nazwy i nie odpowiadają na kilka pytań rodzica; jeden brak to decyzja produktowa.
 - `DirectObservation:` Raport `.impeccable/critique/2026-12-07T21-43-40Z__prototype-homepage-plansza-index-html.md`: F2 „Mapę tematów” w sekcji wyniku myli się z mapą umiejętności; F3 kolumna ucznia opisuje codzienne sesje z pełnego dostępu bez notki „wkrótce”; F4 przy pierwszym przycisku nie widać, że diagnozę rozwiązuje dziecko; F9 menu i stopka mają różne listy sekcji i etykiety; F12 „sesja nauki” vs „sesja próbna”, „sprawdziany” bez wyjaśnienia; F15 „Wynik” w menu niejasne; F20 FAQ „Kiedy ruszy pełny dostęp?” nie odpowiada „kiedy”; F8 rodzic przekonany do pełnego dostępu nie ma następnego kroku.
-- `NextAction:` Przygotować tabelę „było → jest” dla F2, F3, F4, F9, F12, F15, F20 do akceptacji (zasada: teksty najpierw jako propozycja). F8 — decyzja właściciela: zdanie o koncie i powiadomieniu o starcie (zależy od zakresu e-maili) albo lista oczekujących. Do rozważenia przy tej samej rundzie: F10 aktywna sekcja w menu, F16 legenda schematu przy 1440–1919 px, F18 mapa z klawiatury, F23 kolumna ucznia.
+- `NextAction:` Właściciel ocenia propozycje K15–K23 w `docs/design/homepage-copy-proposals.md` (runda 2026-12-13; F3 już rozwiązane). K23: wybrany wariant B, newsletter (HP-18). Potem wprowadzić przyjęte na stronę i do `homepage-content.md`. Do rozważenia przy tej samej rundzie: F10 aktywna sekcja w menu, F16 legenda schematu przy 1440–1919 px, F18 mapa z klawiatury, F23 kolumna ucznia.
 - `Effort:` S
 - `Confidence:` medium
 - `OwnerDecisionNeeded:` yes — akceptacja tekstów, decyzja F8
@@ -242,14 +242,15 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 
 - `Id:` HP-13
 - `Priority:` P2
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-13 — workflow publikuje `prototype/homepage-plansza`; reguła wersji w `AGENTS.md` wskazuje ten sam katalog.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Zatwierdzona wersja to plansza, a pod publicznym adresem prototypu jest `homepage-illustrated`. Test z rodzicami sprawdziłby nie tę stronę.
 - `DirectObservation:` `.github/workflows/` wysyła `prototype/homepage-illustrated`. Reguła podbijania wersji w `AGENTS.md` też wskazuje stary katalog.
 - `NextAction:` Po decyzji zmienić ścieżkę w workflow i regułę wersji w `AGENTS.md`. Najpierw HP-3 (HP-5 gotowe, HP-4 odłożone do integracji z aplikacją). Adres zmieni się po wypchnięciu `main`.
 - `Effort:` S
 - `Confidence:` high
-- `OwnerDecisionNeeded:` yes — kiedy przełączyć Pages na plansza
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` prioritize
 - `NoExperimentBecause:` decyzja o publikacji
 - `Source:` przegląd 2026-12-13
@@ -296,8 +297,8 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 - `Status:` proposed
 - `Audience:` parent
 - `ProblemOrOpportunity:` Kolejne prace mogą ruszyć od niewłaściwej strony albo tekstów.
-- `DirectObservation:` `AGENTS.md` podaje `homepage-illustrated` jako prototyp i źródło komponentów; `docs/design/homepage-content.md` i `docs/product/product-context.md` mówią Free/Premium; README planszy ma status „propozycja do oceny właściciela”.
-- `NextAction:` Zaktualizować `AGENTS.md` i README, a `homepage-content.md` uzgodnić z tekstami na stronie plansza (lista różnic w README). Nazwy w całym produkcie: po decyzji właściciela.
+- `DirectObservation:` `AGENTS.md`, `PRODUCT.md` i główne instrukcje wskazują już planszę (2026-12-13); część szablonów i skilli nadal podaje `homepage-illustrated`. `docs/design/homepage-content.md` i `docs/product/product-context.md` mówią Free/Premium; README planszy ma status „propozycja do oceny właściciela”.
+- `NextAction:` Zaktualizować README, szablony i skille, a `homepage-content.md` uzgodnić z tekstami na stronie plansza (lista różnic w README). Nazwy w całym produkcie: po decyzji właściciela.
 - `Effort:` M
 - `Confidence:` high
 - `OwnerDecisionNeeded:` yes — czy „Bezpłatnie / Pełny dostęp” obowiązuje w całym produkcie
@@ -322,3 +323,20 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 - `NoExperimentBecause:` zgodność z `DESIGN.md`
 - `Source:` uwaga właściciela 2026-12-13; „The System First Rule” w `DESIGN.md`
 - `LabelsUsed:` DirectObservation
+
+### 2026-12-13 — [Ticket] Newsletter o starcie pełnego dostępu: zapis, zgoda i polityka prywatności
+
+- `Id:` HP-18
+- `Priority:` P2
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Strona ma zapraszać rodzica do newslettera, a polityka prywatności mówi, że na starcie nie ma komunikacji marketingowej.
+- `DirectObservation:` Polityka §3: marketing „nie jest stosowany w wersji startowej Serwisu. Gdyby został uruchomiony, będzie wymagał odrębnej zgody”. Nie sprawdzono, czy aplikacja ma zapis do newslettera.
+- `NextAction:` Przy integracji z aplikacją: dobrowolny zapis osobny od zakładania konta, wypisanie się z każdej wiadomości. Przed publikacją zmienić politykę prywatności (cel, podstawa, dostawca wysyłki, czas przechowywania) przez `/legal-document-review`.
+- `Effort:` M
+- `Confidence:` medium
+- `OwnerDecisionNeeded:` no
+- `RecommendationState:` prioritize
+- `NoExperimentBecause:` wdrożenie decyzji właściciela z 2026-12-13
+- `Source:` HP-2, propozycja K23
+- `LabelsUsed:` DirectObservation | OpenQuestion

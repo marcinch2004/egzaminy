@@ -80,7 +80,7 @@ przewagi nie wolno przedstawiać jako potwierdzonej rynkowo.
   Na stronie widnieje jako „wkrótce”, **bez ceny**. 199 zł to wyłącznie
   założenie wewnętrzne. Nie budować działającego przycisku zakupu.
 - **Publiczna strona:** statyczny HTML/CSS/JS w
-  `prototype/homepage-illustrated/`, publikowany przez GitHub Pages.
+  `prototype/homepage-plansza/`, publikowany przez GitHub Pages.
 - **Terminologia:** odróżniać *wskaźnik opanowania umiejętności* od
   *ogólnego wskaźnika przygotowania*. Żaden z nich nie jest prognozą
   wyniku CKE.
@@ -108,7 +108,7 @@ przewagi nie wolno przedstawiać jako potwierdzonej rynkowo.
 - Ekrany produktu: `docs/design/references/wynik_diagnozy.png` i
   `docs/design/references/egzaminy.net - przykladowe zadanie.png`.
 - Dwa źródłowe dokumenty CKE, opisane na `/zakres-materialu/`.
-- Ilustracje w `prototype/homepage-illustrated/illustrations/`.
+- Ilustracje w `prototype/homepage-plansza/illustrations/`.
 - **Brak (nie wolno tego zmyślać):** opinii, wyników uczniów, danych o
   skuteczności, liczby użytkowników, nazwisk zespołu (podamy je przed
   publikacją), adresu kontaktowego (na razie mock-up), prawdziwego zdjęcia

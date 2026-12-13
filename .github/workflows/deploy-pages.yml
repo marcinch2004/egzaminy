@@ -34,7 +34,7 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           # Artifact root becomes the site root (index.html at /egzaminy/)
-          path: prototype/homepage-illustrated
+          path: prototype/homepage-plansza
 
   deploy:
     needs: build

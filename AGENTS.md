@@ -35,7 +35,7 @@ Do not invent empty stubs.
 | Research sources (when written) | `research/sources.md` |
 | Feature specs (when written) | `specs/` |
 | Glossary (when terms stabilize) | `GLOSSARY.md` |
-| Homepage prototype | `prototype/homepage-illustrated/` |
+| Homepage prototype | `prototype/homepage-plansza/` |
 
 ## Sources of truth
 
@@ -114,7 +114,7 @@ When the owner says **approve**, **zatwierdzam**,
 **commit this**, or clearly accepts the work:
 
 1. Bump the prototype version in
-   `prototype/homepage-illustrated/styles.css`
+   `prototype/homepage-plansza/styles.css`
    (`:root --proto-ver`): add `0.01`
    (`"0.8"` → `"0.81"` → `"0.82"` …); two
    decimals past tenths, one decimal for exact
@@ -128,7 +128,7 @@ When the owner says **approve**, **zatwierdzam**,
 3. Commit with a concise "why" message; never
    `--no-verify` / `--no-gpg-sign`.
 4. Do not push unless explicitly asked. After a
-   commit touching the illustrated homepage or
+   commit touching the plansza homepage or
    the Pages workflow, remind that Pages
    rebuilds only after pushing `main`.
 
@@ -165,7 +165,7 @@ Rule"). Follow the design system in
 `DESIGN.md` (homepage section layout:
 `docs/design/design-direction.md` §8); build new
 public views on the design system in
-`prototype/homepage-illustrated/` (tokens,
+`prototype/homepage-plansza/` (tokens,
 grid, components in `styles.css`—e.g. prose
 lists use `.list`). Avoid generic layouts;
 preserve approved copy.

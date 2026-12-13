@@ -9,6 +9,18 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-13 — GitHub Pages publikuje `homepage-plansza`
+
+- **Decision:** Publiczny adres prototypu pokazuje `prototype/homepage-plansza/` zamiast `prototype/homepage-illustrated/` (HP-13).
+- **Context:** Plansza jest zatwierdzoną wersją strony, a pod publicznym adresem była stara.
+- **Consequences:** Numer wersji `--proto-ver` podbijamy odtąd tylko w `homepage-plansza/styles.css`. `homepage-illustrated` zostaje w repo jako poprzednia wersja. Zaślepki i `noindex` zostają do publikacji właściwego serwisu (HP-15).
+
+### 2026-12-13 — Newsletter o starcie pełnego dostępu
+
+- **Decision:** Rodzic z bezpłatnym kontem będzie mógł zapisać się do newslettera i dowie się z niego, kiedy rusza pełny dostęp. Bez osobnej listy oczekujących.
+- **Context:** HP-2, propozycja K23: rodzic przekonany do pełnego dostępu nie miał następnego kroku.
+- **Consequences:** Polityka prywatności §3 mówi dziś, że komunikacja marketingowa nie jest stosowana na starcie i że jej uruchomienie wymaga odrębnej zgody. Trzeba ją zmienić przed publikacją tekstu o newsletterze; zapis musi być dobrowolny i osobny od zakładania konta (HP-18). Sprawdziany odbywają się co jakiś czas; szczegóły z dokumentacji aplikacji uzupełniamy przy integracji.
+
 ### 2026-12-13 — Jeden biały boks i zasada „najpierw design system”
 
 - **Decision:** Każdy biały boks w `prototype/homepage-plansza/` to komponent `.sheet`: obrys 1 px `rule` z czterech stron, narożnik 3 px, bez czarnej górnej linii. Nie tworzymy na stronach własnych stylów. Wyjątek najpierw omawiamy z właścicielem i dodajemy do design systemu.
