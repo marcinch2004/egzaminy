@@ -5,7 +5,8 @@ import { readFileSync } from "node:fs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 
-// Waiting for the rebuild (HP-6): diagnoza/, polityka-prywatnosci/, regulamin/.
+// Not here: polityka-prywatnosci/ and regulamin/ have their own document layout (DESIGN.md, "Dokument prawny");
+// diagnoza/ waits for HP-4.
 const pages = { "index.html": "home.css", "zakres-materialu/index.html": "zakres-materialu/styles.css", "o-nas/index.html": "o-nas/styles.css" };
 
 // DESIGN.md, "The No Full Stop Rule": a heading never ends with a full stop.

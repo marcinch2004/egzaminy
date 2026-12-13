@@ -46,7 +46,7 @@
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
   /* Prototype header chrome; bump +0.01 per commit (0.8 → 0.81 …; 8.50 → 9.0). Quote required for content:. */
-  --proto-ver: "1.41";
+  --proto-ver: "1.42";
 
   /* ——— Layout & type scale ——— */
   --m: clamp(20px, 2.8vw, 40px);
@@ -298,6 +298,8 @@ img, svg { display: block; }
 
 /* Paragraph rhythm (Bootstrap-style): space after each p except the last of its type. */
 p:not(:last-of-type) { margin-bottom: 1rem; }
+/* Bold in prose: one weight, also when nested (the browser default "bolder" would climb to 900). */
+strong { font-weight: 700; }
 
 .label, .idx, .tag, .task__meta {
   font-family: var(--cond);
@@ -373,7 +375,7 @@ ol.list { list-style: decimal; }
   -webkit-box-decoration-break: clone;
 }
 
-/* ---------- Index gutter ---------- */
+/* ---------- Index gutter: documents only (DESIGN.md, Layout → "Dokument prawny"); /diagnoza/ until HP-4 ---------- */
 
 .idx {
   display: flex; align-items: center; gap: 12px;
@@ -1330,7 +1332,7 @@ html { scroll-padding-top: 84px; }
 
 /* FAQ inside a part: question above answer, one readable column */
 .part__body > .qa > div { display: block; }
-.part__body > .qa dt { max-width: 40rem; font-weight: 600; letter-spacing: 0; }
+.part__body > .qa dt { max-width: 40rem; }
 .part__body > .qa dd { margin-top: 8px; max-width: 34rem; }
 
 /* ---------- 03 Mapa umiejętności (the one full-bleed plane) ---------- */
@@ -1528,7 +1530,7 @@ svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacit
 /* ---------- 07 FAQ ---------- */
 
 .qa { margin-top: 40px; }
-.qa dt { font: 700 1.1875rem/1.3 var(--sans); letter-spacing: -.01em; text-wrap: balance; }
+.qa dt { font: 600 1.1875rem/1.3 var(--sans); text-wrap: balance; }
 .qa dd { margin-top: 8px; color: var(--text-2); max-width: 38rem; text-wrap: pretty; }
 .qa dd a { color: var(--action); text-underline-offset: .18em; }
 .qa dd a:hover { color: var(--action-hover); }

@@ -11,7 +11,7 @@
 - Hero: zatwierdzony nagłówek + schemat „Jak egzaminy.net układa naukę”. Przykładowe zadanie jest osobną sekcją z drabinką pomocy.
 - Typografia: Source Serif 4 (nagłówki, tekst), Barlow (UI, małe nagłówki), Barlow Condensed (etykiety, liczby). Fonty lokalne w `fonts/`.
 - Kolory: kobalt `#1C3F94` (od 2026-12-13; wcześniej `#2847A6` i `#2B3FD6`), trzeci kolor musztarda `#E0B04A` (tylko grafika); razem 13 kolorów bazowych i role, zob. `DESIGN.md`, Colors. Ilustracje przekolorowane.
-- Układ strony (otwarcie, części 4/8, zamknięcie) jest wspólny w `styles.css`; zasady: `DESIGN.md` → Layout. `home.css` ma okazy strony głównej. `zakres-materialu/` i `o-nas/` mają ten sam układ, `diagnoza/` i strony prawne jeszcze stary (HP-6).
+- Układ strony (otwarcie, części 4/8, zamknięcie) jest wspólny w `styles.css`; zasady: `DESIGN.md` → Layout. `home.css` ma okazy strony głównej. `zakres-materialu/` i `o-nas/` mają ten sam układ, strony prawne mają układ dokumentu, a `diagnoza/` jeszcze stary (HP-4, HP-6).
 
 ## Plan poprawek (krytyka impeccable z 2026-12-07)
 

@@ -212,8 +212,8 @@ okazów nadal opieramy na ekranach produktu (`wynik_diagnozy.png`,
 **Zasięg:** system opisuje stronę główną wariantu „plansza” oraz
 `zakres-materialu/` i `o-nas/`, które od 2026-12-13 mają ten sam układ
 (zob. Layout). Header, stopka, stopnie pisma, przyciski i tagi są wspólne dla
-wszystkich podstron (`styles.css`). `diagnoza/` i strony prawne mają jeszcze
-**stary układ** z kolumną indeksu. `prototype/homepage-illustrated/` w
+wszystkich podstron (`styles.css`). Strony prawne mają własny układ
+dokumentu z kolumną indeksu, a `diagnoza/` jeszcze **stary układ**. `prototype/homepage-illustrated/` w
 całości używa archiwalnego systemu. Odrzucony kierunek v3.0 „Warm Editorial
 Learning” (archiwum: `docs/design/archive/`) nadal nie wraca.
 
@@ -358,7 +358,9 @@ planszę jak legenda mapy i niesie każdą liczbę.
 - **Lead** (max 34–38rem, w `ink-2` w hero i częściach): akapit pod
   nagłówkiem. Dek części ma 1.125rem i max 30rem.
 - **Body**: domyślny krój `body`. Rytm akapitów:
-  `p:not(:last-of-type) { margin-bottom: 1rem }`.
+  `p:not(:last-of-type) { margin-bottom: 1rem }`. Pogrubienie w prozie to
+  `strong` w wadze 700 i kolorze akapitu: początek punktu („Dane techniczne:”)
+  albo jedno kluczowe zdanie. Nie zastępuje nagłówka.
 - **UI** (Barlow 500): nawigacja, stopka, notki pod CTA.
 - **Label** (Barlow Condensed 600, UPPERCASE, +0.04…0.1em, min. 14 px):
   tagi, podpisy figur (`.fig`, podpis schematu 1.25rem), etykieta
@@ -383,7 +385,7 @@ headerze, na każdej szerokości.
 
 ## Layout
 
-Wszystkie strony mają jeden układ. Wzorcem jest strona główna, a
+Wszystkie strony poza dokumentami prawnymi mają jeden układ. Wzorcem jest strona główna, a
 `zakres-materialu/` i `o-nas/` są z tych samych klocków. Klocki są w
 `styles.css` (blok „Page layout”), a test `layout.test.mjs` pilnuje, żeby
 strona ich nie zmieniała.
@@ -497,14 +499,29 @@ część się skończy. Części krótsze i te z dodatkiem tego nie mają.
 3. Dopisz stronę do `layout.test.mjs` i uruchom `npm test`.
 4. Sprawdź render przy 390, 960 i 1440 px obok strony głównej.
 
-**Wyjątki:** `/diagnoza/`, `/polityka-prywatnosci/` i `/regulamin/` mają
-jeszcze stary układ z kolumną indeksu (HP-6). Strony prawne po przebudowie
-zostaną w jednej szpalcie. Klasy `.split`, `.idx` i `.ruled` są wycofane: nie
-używamy ich na nowych stronach.
+### Dokument prawny
+
+`/polityka-prywatnosci/` i `/regulamin/` mają osobny układ, zatwierdzony przez
+właściciela 2026-12-13. Nie przebudowujemy ich na części 4/8.
+
+- **Kolumna indeksu** (`.idx`, kolumny 1–2 od 1100 px): numer, etykieta
+  „Dokument prawny” i glif. Obok pionowa linia 1 px `rule` (`.ruled`). Niżej
+  ten sam podpis stoi w jednym wierszu nad H1.
+- **Treść** od kolumny 3: H1, notka o wersji roboczej i paragrafy jako
+  `dl.qa.rows`. Od 700 px tytuł paragrafu stoi po lewej, a tekst po prawej
+  (max 38rem); niżej jeden pod drugim.
+- **Typografia i kolory** są wspólne: tytuł paragrafu to Title (Barlow 600
+  1.1875rem, jak pytania FAQ), tekst to Body w `ink-2`, listy `.list`, braki
+  `.todo-fill`. Strony nie mają własnych arkuszy.
+- Nie ma kobaltowego zamknięcia ani paska z przyciskiem na telefonie.
+
+Kolumny indeksu używamy tylko w dokumentach prawnych. `/diagnoza/` ma ją do
+czasu ekranu startowego (HP-4). Klasa `.split` jest wycofana.
 
 ### Named Rules
 **The Article Part Rule.** Każda sekcja to linia tuszu, nagłówek po lewej i
-treść po prawej. Nie wracamy do kolumny indeksu ani nie centrujemy sekcji.
+treść po prawej. Nie wracamy do kolumny indeksu (wyjątek: dokumenty prawne)
+ani nie centrujemy sekcji.
 **The One Axis Rule.** Prawa kolumna zaczyna się w tym samym miejscu na każdej
 stronie i w każdej części. Wyrównujemy do tej osi, zamiast tworzyć nową.
 **The No Card Row Rule.** Nie budujemy rzędów identycznych kart.
@@ -838,7 +855,7 @@ kolorów, obrysów, narożników, cieni i krojów.
 - **Don't** używaj musztardy jako stanu UI (wybrana odpowiedź, panel, pełny dostęp, przycisk) ani jako koloru tekstu.
 - **Don't** używaj kobaltu do dekoracji ani koralu jako koloru tekstu na papierze.
 - **Don't** dodawaj drugiej ciemnej płaszczyzny ani trzeciej kolorowej płaszczyzny poza mapą w tuszu i kobaltowym zamknięciem.
-- **Don't** stawiaj etykiet-kickerów nad nagłówkami ani nie wracaj do kolumny indeksu z numerami sekcji.
+- **Don't** stawiaj etykiet-kickerów nad nagłówkami ani nie wracaj do kolumny indeksu z numerami sekcji (wyjątek: dokumenty prawne).
 - **Don't** używaj pigułek ani kropek w kontrolkach; koło jest tylko punktem.
 - **Don't** dodawaj skali kresek do tarczy wyniku.
 - **Don't** używaj cieni, gradientów dekoracyjnych, glassmorphismu, zdjęć stockowych, maskotek ani emoji.

@@ -9,6 +9,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-13 — Układ stron prawnych zostaje
+
+- **Decision:** `/polityka-prywatnosci/` i `/regulamin/` zachowują obecny układ: kolumna indeksu „01 Dokument prawny”, pionowa linia, paragrafy z tytułem po lewej i tekstem po prawej. Nie przebudowujemy ich na części 4/8.
+- **Context:** Właścicielowi układ się podoba (2026-12-13). Poprosił o sprawdzenie, czy typografia i style pochodzą z design systemu.
+- **Consequences:** Układ jest opisany w `DESIGN.md` → Layout → „Dokument prawny” jako jedyne miejsce z kolumną indeksu. Tytuły paragrafów mają teraz ten sam krój co pytania FAQ, a pogrubienie w prozie jest opisane w Typography. W HP-6 zostaje tylko `/diagnoza/`, razem z HP-4.
+
 ### 2026-12-13 — `/zakres-materialu/`: nagłówek o egzaminie i prostszy język
 
 - **Decision:** Nagłówek „Co będzie na egzaminie z matematyki / i od czego zacząć powtórki” zastępuje „Zakres jak w oficjalnych dokumentach — nie przypadkowy zbiór zadań”. Działy i wymagania CKE zachowują oficjalne nazwy, a pod nimi jest jedna linijka prostym językiem. Dochodzą fakty o egzaminie z Informatora CKE i informacja, że codzienne sesje są częścią pełnego dostępu (wkrótce).

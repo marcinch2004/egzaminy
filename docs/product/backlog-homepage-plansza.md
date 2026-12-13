@@ -122,15 +122,15 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 
 - `Id:` HP-6
 - `Priority:` P2
-- `Status:` proposed
+- `Status:` deferred
 - `Audience:` parent
 - `ProblemOrOpportunity:` Po przejściu ze strony głównej na podstronę zmienia się układ i wygląd przycisków, więc serwis wygląda jak dwa różne.
-- `DirectObservation:` `/diagnoza/` i strony prawne mają kolumnę indeksu; strona główna, `/zakres-materialu/` i `/o-nas/` mają układ 4/8. Kolory i kroje już się zgadzają. Zrobione 2026-12-13: przyciski i strzałki mają na wszystkich podstronach kształt ze strony głównej (narożnik 3 px, strzałka zamiast kropki), reguły są wspólne w `styles.css`. Zrobione 2026-12-13: `/zakres-materialu/` przebudowane na układ strony głównej (etykieta danych demonstracyjnych 3 px); header, stopka i stopnie nagłówków wspólne dla wszystkich podstron. Zrobione 2026-12-13: `/o-nas/` przebudowane na ten sam układ z kobaltowym zamknięciem; zasady układu są w `DESIGN.md` → Layout, pilnuje ich `layout.test.mjs`.
-- `NextAction:` Zostało: kolumna indeksu na `/diagnoza/` (razem z HP-4) i na stronach prawnych. Strony prawne zostają w jednej szpalcie.
-- `Effort:` L
+- `DirectObservation:` `/diagnoza/` ma stary układ z kolumną indeksu; strony prawne mają ją na stałe (decyzja 2026-12-13); strona główna, `/zakres-materialu/` i `/o-nas/` mają układ 4/8. Kolory i kroje już się zgadzają. Zrobione 2026-12-13: przyciski i strzałki mają na wszystkich podstronach kształt ze strony głównej (narożnik 3 px, strzałka zamiast kropki), reguły są wspólne w `styles.css`. Zrobione 2026-12-13: `/zakres-materialu/` przebudowane na układ strony głównej (etykieta danych demonstracyjnych 3 px); header, stopka i stopnie nagłówków wspólne dla wszystkich podstron. Zrobione 2026-12-13: `/o-nas/` przebudowane na ten sam układ z kobaltowym zamknięciem; zasady układu są w `DESIGN.md` → Layout, pilnuje ich `layout.test.mjs`.
+- `NextAction:` Został tylko układ `/diagnoza/`: zrobić razem z HP-4. Stron prawnych nie przebudowujemy.
+- `Effort:` S
 - `Confidence:` high
 - `OwnerDecisionNeeded:` no
-- `RecommendationState:` prioritize
+- `RecommendationState:` defer
 - `NoExperimentBecause:` zgodność z `DESIGN.md`
 - `Source:` README wersji plansza („Podstrony mają nowe kolory i fonty, ale stary układ”); przegląd 2026-12-13
 - `LabelsUsed:` DirectObservation
