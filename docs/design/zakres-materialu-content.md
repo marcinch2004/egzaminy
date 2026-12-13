@@ -1,6 +1,6 @@
 # Treść podstrony „Zobacz zakres materiału”
 
-> **Status:** draft do zatwierdzenia ownera · 2026-11-29  
+> **Status:** zatwierdzone przez właściciela 2026-12-13 (zmiany K24–K38 w `homepage-copy-proposals.md`) · draft 2026-11-29  
 > **Ścieżka:** `/zakres-materialu/`  
 > **Wejście:** arrow-link z homepage §03 (`homepage-content.md`)  
 > **Odbiorca:** rodzic-nabywca  
@@ -30,7 +30,7 @@ Przechowuje draft copy podstrony zaufania merytorycznego: oficjalny zakres (pods
 
 **Matematyka · Egzamin ósmoklasisty 2027**
 
-# Zakres jak w oficjalnych dokumentach — nie przypadkowy zbiór zadań.
+# Zakres jak w oficjalnych dokumentach — nie przypadkowy zbiór zadań
 
 Przygotowanie opieramy na podstawie programowej oraz Informatorze Centralnej Komisji Egzaminacyjnej (CKE) o egzaminie z matematyki.
 
@@ -38,7 +38,7 @@ Przygotowanie opieramy na podstawie programowej oraz Informatorze Centralnej Kom
 
 **BUTTON: [Rozpocznij bezpłatną diagnozę]**
 
-*Bez rejestracji · Około 15 minut · Wynik od razu*
+*Rozwiązuje dziecko · Bez rejestracji · Około 15 minut*
 
 **[Jak z tego korzysta sesja ↓]** *- anchor do sekcji 05*
 
@@ -50,9 +50,9 @@ Przygotowanie opieramy na podstawie programowej oraz Informatorze Centralnej Kom
 
 # Co obejmuje przygotowanie
 
-Numeracja i nazwy działów nawiązują do podstawy programowej dla klas VII i VIII (w zasięgu egzaminu) oraz do Informatora CKE o egzaminie ósmoklasisty z matematyki.
+To działy z podstawy programowej dla klas VII i VIII, które obejmuje egzamin.
 
-Spis działów obejmuje cały materiał egzaminu — od potęg po elementy losowości.
+Zadania egzaminacyjne sięgają też do materiału z klas IV–VI, na przykład ułamków, brył i obliczeń praktycznych.
 
 *Wizual — spis / pasek działów (bez procentów i bez stanów diagnozy):*
 
@@ -66,9 +66,10 @@ Spis działów obejmuje cały materiał egzaminu — od potęg po elementy losow
 | VIII–IX | Figury i wielokąty |
 | X | Oś liczbowa i układ współrzędnych |
 | XI | Geometria przestrzenna |
-| XII–XIII | Dane, statystyka, elementy losowości |
+| XII–XIII | Kombinatoryka, prawdopodobieństwo i statystyka |
+| XIV | Długość okręgu i pole koła |
 
-*Podpis pod spisem:* Nasze zestawienie na podstawie dokumentów CKE — nie oficjalny dokument. Numeracja grupuje sąsiednie działy dla czytelności.
+*Podpis pod spisem:* Nasze zestawienie według podstawy programowej, nie oficjalny dokument. Niektóre działy łączymy w pary.
 
 *Grupowanie pomocnicze (czwórka „Liczby i rachunek / Algebra / Geometria / Dane i szansa”) usunięte 2026-12-06 decyzją właściciela: własna taksonomia z dopiskiem „CKE nie publikuje takiej czwórki” osłabiała przekaz „zakres jak w oficjalnych dokumentach”; zastąpiona zdaniem pod leadem.*
 
@@ -94,10 +95,10 @@ IV. Rozumowanie i argumentacja
 *Podpis w warstwie:* Zadania w aplikacji ćwiczą te sprawności w ramach działów z zakresu powyżej.
 
 **Rozszerzenie · klasy VII–VIII**  
-Potęgi i pierwiastki · Procenty · Równania · Figury · Dane i szansa
+Potęgi i pierwiastki · Procenty · Równania · Geometria płaska · Dane i prawdopodobieństwo
 
 **Fundament · klasy IV–VI**  
-Liczby naturalne i działania · Ułamki · Pola i obwody · Bryły · Obliczenia praktyczne
+Liczby i działania · Ułamki · Pola i obwody · Bryły · Obliczenia praktyczne
 
 *Most różnicujący (jeden przykład w warstwach lub podpis):* Ułamki → Procenty.
 
@@ -120,6 +121,9 @@ Wynik pokazuje, gdzie dziecko potrzebuje więcej pracy — i gdzie już radzi so
 **Warto powtórzyć** — *(dane demonstracyjne)*  
 Procenty · Twierdzenie Pitagorasa
 
+**Warto utrwalić** — *(dane demonstracyjne)*  
+Ułamki
+
 **Dobrze poszło** — *(dane demonstracyjne)*  
 Liczby i działania · Geometria płaska
 
@@ -129,18 +133,20 @@ Liczby i działania · Geometria płaska
 
 **Co zrobi aplikacja?**
 
-Nie musicie sami układać planu. Sesja reaguje na wynik i wybiera, co ćwiczyć dalej.
+Nie musisz układać planu. Sesja reaguje na wynik i wybiera, co ćwiczyć dalej.
 
 1. **Nie każe zaczynać całego działu od zera**  
    Skupia się na tym, co blokuje postęp.
 
-2. **Gdy procenty się sypią, może wrócić do ułamków**  
+2. **Gdy procenty nie wychodzą, może wrócić do ułamków**  
    Trudności często biorą się z podstaw, więc sesja sięga po powiązany temat.
 
 3. **Potem znów idzie wyżej**  
    Po wzmocnieniu podstaw trudniejszy temat wraca do codziennych ćwiczeń.
 
-*Winieta łuków (plastyczna): Procenty ← sesja może wrócić — Ułamki.*
+*Winieta łuków (plastyczna): Procenty (warto powtórzyć) ← sesja może wrócić — Ułamki (warto utrwalić).*
+
+*Podpis grafiki przy zamknięciu:* 14 działów z klas VII i VIII. Diagnoza pokaże, od czego zacząć
 
 **Podpis pod łukiem:** brak (usunięty 2026-12-06 — powtarzał napis „← sesja może wrócić” i lead sekcji; łuk ukryty przed czytnikami, bo powtarza kroki).
 
@@ -163,7 +169,7 @@ Opieramy się na dwóch oficjalnych dokumentach, które obowiązują rocznik egz
 
 **Co warto wiedzieć**
 
-- Dobór zadań i algorytm adaptacyjny = egzaminy.net — bez certyfikatu, zatwierdzenia ani „pieczątki” CKE.  
+- Zadania dobieramy własną metodą. CKE nie zatwierdza ani nie certyfikuje egzaminy.net.  
 - Wskaźniki przygotowania są orientacyjne — nie są prognozą wyniku na egzaminie CKE.  
 - Przykład z procentami i ułamkami pokazuje zasadę działania — nie opisuje konkretnego ucznia.
 
@@ -171,13 +177,13 @@ Opieramy się na dwóch oficjalnych dokumentach, które obowiązują rocznik egz
 
 ### 06. CTA zamykające
 
-# Sprawdź, gdzie jest Wasze dziecko w tym zakresie
+# Sprawdź, co z tego zakresu Twoje dziecko już umie
 
-Zacznijcie od bezpłatnej diagnozy — orientacyjny obraz przygotowania do egzaminu ósmoklasisty z matematyki.
+Zacznij od bezpłatnej diagnozy. Pokaże orientacyjny poziom przygotowania do egzaminu ósmoklasisty z matematyki.
 
 **BUTTON: [Rozpocznij bezpłatną diagnozę]**
 
-*Bez rejestracji · Około 15 minut · Wynik od razu*
+*Rozwiązuje dziecko · Bez rejestracji · Około 15 minut*
 
 **[Wróć do strony głównej]** *- lub kotwica „Jak to działa?” na homepage*
 

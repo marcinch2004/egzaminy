@@ -205,6 +205,7 @@ See `research/skill-map-comprehension-alternatives.md`.
 - `ResearchDate:` 2026-11-29
 - `Area:` pedagogy
 - `KeyClaimsUsed:` Działy VII–VIII I–XVII; XIV–XVII mogą po egzaminie; cztery cele ogólne jak w Informatorze.
+- `Superseded:` 2026-12-13 — Dz.U. 2024 poz. 996 (https://api.sejm.gov.pl/eli/acts/DU/2024/996/text.pdf), matematyka, klasy VII i VIII: działy I–XV, po egzaminie może być tylko dział XV „Symetrie”. Dział XIV „Długość okręgu i pole koła” jest w zakresie egzaminu (Informator CKE od 2024/2025, zadanie 37).
 - `EvidenceType:` ResearchFinding
 - `VerificationNotes:` Used for exam-cohort taxonomy in trust lab; Reforma 2026 noted separately as future.
 

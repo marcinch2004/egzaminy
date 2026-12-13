@@ -160,3 +160,37 @@ Pauzy w etykietach („FREE — 0 zł”, „Przykład — dane demonstracyjne�
 - **Jest:** „Chcesz wiedzieć, kiedy ruszy? Załóż bezpłatne konto rodzica i zapisz się do newslettera.”
 - **Warunek publikacji:** zapis, zgoda i wysyłka działają, a polityka prywatności opisuje newsletter (HP-18).
 - Odrzucone: A (bez następnego kroku), C (lista oczekujących z samym adresem e-mail).
+
+---
+
+# Runda 2026-12-13: `/zakres-materialu/` (HP-8 i HP-10)
+
+> **Status:** K24–K38 zaakceptowane i wprowadzone 2026-12-13 do `prototype/homepage-plansza/zakres-materialu/` i `docs/design/zakres-materialu-content.md`.
+> **Źródła faktów:** podstawa programowa, Dz.U. 2024 poz. 996 (matematyka, klasy VII i VIII: działy I–XV; tylko dział XV „może zostać zrealizowany po egzaminie ósmoklasisty”); Informator CKE od 2024/2025 (zadanie 37 sprawdza dział XIV; 20 z 39 oznaczeń klas przy zadaniach to klasy IV–VI).
+
+## HP-8: fakty i nazwy
+
+| Nr | Gdzie | Było | Jest | Dlaczego |
+|---|---|---|---|---|
+| K24 | Spis działów, nowy wiersz | brak | XIV · Długość okręgu i pole koła | **Błąd:** strona mówi, że spis obejmuje cały materiał, a pomija dział, który jest na egzaminie. Grafika na końcu dostaje dziesiąty punkt. |
+| K25 | Spis działów, XII–XIII | Dane, statystyka, elementy losowości | Kombinatoryka, prawdopodobieństwo i statystyka | Brakuje kombinatoryki; kolejność jak w podstawie. |
+| K26 | „Co obejmuje przygotowanie”, oba akapity | Numeracja i nazwy działów nawiązują do podstawy programowej dla klas VII i VIII (w zasięgu egzaminu) oraz do Informatora CKE o egzaminie ósmoklasisty z matematyki. / Spis działów obejmuje cały materiał egzaminu — od potęg po elementy losowości. | To działy z podstawy programowej dla klas VII i VIII, które obejmuje egzamin. Zadania egzaminacyjne sięgają też do materiału z klas IV–VI, na przykład ułamków, brył i obliczeń praktycznych. | **Błąd:** sam spis klas VII–VIII to nie cały materiał. Krócej i bez „w zasięgu egzaminu”. |
+| K27 | Podpis pod spisem | Nasze zestawienie na podstawie dokumentów CKE — nie oficjalny dokument. Numeracja grupuje sąsiednie działy dla czytelności. | Nasze zestawienie według podstawy programowej, nie oficjalny dokument. Niektóre działy łączymy w pary. | Działy pochodzą z podstawy (rozporządzenie ministra), nie z dokumentu CKE. |
+| K28 | Warstwy szkoły | Liczby naturalne i działania · Figury · Dane i szansa | Liczby i działania · Geometria płaska · Dane i prawdopodobieństwo | Dwie pierwsze nazwy jak w wyniku i na mapie; „szansa” nie jest nazwą szkolną. |
+| K29 | Przykład po diagnozie | brak grupy „Warto utrwalić” | Warto utrwalić: Ułamki 58% | Sesja wraca do ułamków, a przykład ich nie pokazywał. Wartość jak na stronie głównej. |
+| K30 | Podpisy pod łukiem | Ułamki: podstawa · Procenty: luka | Ułamki: warto utrwalić · Procenty: warto powtórzyć | Te same nazwy stanów co wszędzie. |
+
+Nazwy w przykładzie (Procenty, Twierdzenie Pitagorasa, Liczby i działania, Geometria płaska) zostają: są takie same jak na stronie głównej. Nazw ze spisu nie da się użyć, bo nie ma w nim ułamków ani działań (klasy IV–VI).
+
+## HP-10: pozostałe teksty
+
+| Nr | Gdzie | Było | Jest | Dlaczego |
+|---|---|---|---|---|
+| K31 | H1 | …nie przypadkowy zbiór zadań. | …nie przypadkowy zbiór zadań | Nagłówki bez kropki na końcu (K10). |
+| K32 | Notka pod przyciskiem, 2 razy tu i raz na `/o-nas/` | Bez rejestracji · Około 15 minut · Wynik od razu (na `/o-nas/` bez „Wynik od razu”) | Rozwiązuje dziecko · Bez rejestracji · Około 15 minut | Jak na stronie głównej (K15). |
+| K33 | Przykład, krok 2 | Gdy procenty się sypią, może wrócić do ułamków | Gdy procenty nie wychodzą, może wrócić do ułamków | Ton i słowa jak na stronie głównej. |
+| K34 | „Co zrobi aplikacja?” | Nie musicie sami układać planu. | Nie musisz układać planu. | Strona główna mówi do rodzica „Ty”. |
+| K35 | Zamknięcie, nagłówek | Sprawdź, gdzie jest Wasze dziecko w tym zakresie | Sprawdź, co z tego zakresu Twoje dziecko już umie | „Ty” i obietnica z nagłówka strony głównej. |
+| K36 | Zamknięcie, lead | Zacznijcie od bezpłatnej diagnozy — orientacyjny obraz przygotowania do egzaminu ósmoklasisty z matematyki. | Zacznij od bezpłatnej diagnozy. Pokaże orientacyjny poziom przygotowania do egzaminu ósmoklasisty z matematyki. | Dwa pełne zdania zamiast urwanego. |
+| K37 | Zamknięcie, podpis grafiki | 9 działów · stan nieznany do diagnozy | 14 działów z klas VII i VIII. Diagnoza pokaże, od czego zacząć | Działów jest 14, nie 9; „stan nieznany” to język wewnętrzny. |
+| K38 | „Czego nie obiecujemy”, punkt 1 | Dobór zadań i algorytm adaptacyjny = egzaminy.net — bez certyfikatu, zatwierdzenia ani „pieczątki” CKE. | Zadania dobieramy własną metodą. CKE nie zatwierdza ani nie certyfikuje egzaminy.net. | Ten sam sens bez żargonu i znaku „=”. |

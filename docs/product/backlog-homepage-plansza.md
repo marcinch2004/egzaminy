@@ -157,14 +157,15 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 
 - `Id:` HP-8
 - `Priority:` P2
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-13 — K24–K30 zaakceptowane i na stronie (`docs/design/homepage-copy-proposals.md`). Poprawiony błąd: spis pomijał dział XIV, który jest na egzaminie (Dz.U. 2024 poz. 996).
 - `Audience:` parent
 - `ProblemOrOpportunity:` Ten sam materiał ma kilka nazw, a przykład sesji wraca do ułamków, których przykładowa diagnoza nie pokazała.
 - `DirectObservation:` Podstrona ma tę samą treść co w `homepage-illustrated`, więc otwarte punkty zostają: nazwy w przykładzie, brak Ułamków w przykładzie, lead 02 bez klas IV–VI, wiersz XII–XIII „Dane, statystyka, elementy losowości” pomija kombinatorykę (`index.html:91`).
-- `NextAction:` Propozycja tekstów do akceptacji: nazwy ze spisu działów także w przykładzie, grupa „Warto utrwalić” z Ułamkami, dopisek IV–VI, „Kombinatoryka, prawdopodobieństwo i statystyka”. Te same nazwy sprawdzić w wyniku i mapie na stronie głównej.
+- `NextAction:` Zgodność nazw tematów z danymi aplikacji: `specs/2026-12-13-integracja-z-aplikacja.md`.
 - `Effort:` M
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes — nazwy w przykładzie, Ułamki, dopisek IV–VI, wiersz XII–XIII
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` explore
 - `NoExperimentBecause:` spójność i poprawność faktów
 - `Source:` stary backlog: 2026-12-06 „jedna nazwa materiału i spójny przykład” (tam sprawdzone źródła)
@@ -191,14 +192,15 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 
 - `Id:` HP-10
 - `Priority:` P2
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-13 — K31–K38 na stronie; `docs/design/zakres-materialu-content.md` zatwierdzony przez właściciela.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Teksty podstrony mają nadal status roboczy, więc nie można jej uznać za gotową.
 - `DirectObservation:` `docs/design/zakres-materialu-content.md` jest szkicem; poprawki z krytyki 2026-12-06 są na stronie.
-- `NextAction:` Właściciel czyta podstronę po zamknięciu HP-8 i zatwierdza teksty.
+- `NextAction:` Brak.
 - `Effort:` S
 - `Confidence:` high
-- `OwnerDecisionNeeded:` yes — zatwierdzenie tekstów
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` prioritize
 - `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
 - `Source:` stary backlog: 2026-11-29 „Prototyp `/zakres-materialu/` z okazem D”

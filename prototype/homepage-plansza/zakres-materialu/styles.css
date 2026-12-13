@@ -121,7 +121,7 @@
 .arc-return__node--base { fill: var(--mustard); }
 .arc-return__node--rep { fill: var(--raised); stroke: var(--coral); stroke-width: 4; }
 .arc-return__label { fill: var(--ink); font: 600 20px var(--sans); }
-.arc-return__state, .arc-return__call { fill: var(--ink-2); font: 600 18px var(--cond); letter-spacing: .05em; text-transform: uppercase; }
+.arc-return__state, .arc-return__call { fill: var(--ink-2); font: 600 21px var(--cond); letter-spacing: .05em; text-transform: uppercase; }
 .arc-return__call { fill: var(--coral-ink); }
 /* Reduced-motion hide for the runner is off while motion is reviewed; restore before
    launch (LAUNCH-CHECKLIST.md):
@@ -152,7 +152,7 @@
 
 .zm-final__map { margin-top: 48px; }
 .zm-final__map .cta__note { margin-top: 24px; }
-.zm-map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 12px; max-width: 26rem; }
+.zm-map { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px 12px; max-width: 26rem; }
 .zm-map li { display: grid; justify-items: start; gap: 10px; }
 .zm-map__dot { position: relative; width: clamp(44px, 5vw, 72px); aspect-ratio: 1; border: 2px dashed var(--line-strong); border-radius: 50%; }
 .zm-map .is-start .zm-map__dot::after {
@@ -163,6 +163,8 @@
 @media (min-width: 700px) {
   .zm-final__map { grid-column: 9 / -1; align-self: center; margin-top: 0; }
 }
+/* the narrow third column: ten dots as 2 × 5 instead of 5 × 2 */
+@media (min-width: 700px) and (max-width: 1099px) { .zm-map { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; } }
 
 /* JS + motion allowed: the rings appear in order, then firm up once, like a diagnosis
    walking the scope. Runs once (~4s), so nothing keeps moving (WCAG 2.2.2). */
