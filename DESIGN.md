@@ -238,7 +238,7 @@ więc komponent nie potrzebuje wyjątków na mapie ani w zamknięciu.
 
 ### Role
 
-| Rola | Papier (`:root`) | Tusz (`.map`, `.zm-layer--top`) | Kobalt (`.final`) |
+| Rola | Papier (`:root`) | Tusz (`.map`, `.layer--top`) | Kobalt (`.final`) |
 |---|---|---|---|
 | `--text` | `ink` | `paper` | `raised` |
 | `--text-2` | `ink-2` | `rule` | `raised` |
@@ -368,6 +368,10 @@ planszę jak legenda mapy i niesie każdą liczbę.
   obszarów.
 
 ### Named Rules
+**The No Full Stop Rule.** Nagłówek nie kończy się kropką. Dotyczy H1–H6 i
+tytułów na listach (zasady, FAQ, paragrafy). Gdy nagłówek ma dwa zdania, kropka
+stoi tylko między nimi: „Zacznij od diagnozy. Resztę zaplanujemy krok po
+kroku”. Znak zapytania zostaje. Pilnuje tego `layout.test.mjs`.
 **The Three Voices Rule.** Szeryf mówi (nagłówki, czytanie), Barlow
 obsługuje (UI, małe nagłówki), Barlow Condensed podpisuje i liczy (etykiety,
 wszystkie liczby). Nie zamieniamy tych ról.
@@ -577,6 +581,10 @@ strzałka w prawo prowadzi na inną stronę. Na tuszu rolę kobaltu przejmuje
 - **Etykieta „wkrótce”** przy pełnym dostępie: obrys 1 px `ink-2`, narożnik 3 px,
   Condensed. W legendzie schematu „Pełny dostęp, wkrótce.” to kursywa Barlow
   w `ink-2`.
+- **Tematy `.chips`**: Barlow Condensed w wersalikach, obrys 1.5 px `rule`,
+  narożnik 3 px, tło `paper`. `.chip--start` (musztarda w obrysie tuszem) to
+  punkt startu, `.chip--gap` (koralowa linia przerywana) to temat do
+  powtórzenia.
 
 ### Callout
 - **`.call`**: kobaltowe koło 30 px z białą cyfrą Condensed. Numeruje
@@ -588,11 +596,22 @@ strzałka w prawo prowadzi na inną stronę. Na tuszu rolę kobaltu przejmuje
   obrys 1 px `rule` taki sam z czterech stron, narożnik 3 px. Bez czarnej
   górnej linii. Komponent dodaje do niego tylko własny padding i siatkę.
   Używają go karta zadania, karta wyniku, okaz metody na
-  `/zakres-materialu/`, rozwijane menu, zdjęcie i mapa metody na `/o-nas/`.
+  `/zakres-materialu/`, rozwijane menu i zdjęcie na `/o-nas/`.
 - **Zdjęcie `.photo`**: `figure` ze zdjęciem w `.sheet`, kadr 3:2, podpis
   Barlow 500 w `ink-2`. Tylko prawdziwe osoby z zespołu.
+- **Lista wierszy `.rows`**: linia 1 px `rule` między wierszami i pod ostatnim,
+  wiersz 22/24 px (od 1100 px 26/28), wariant `--compact` 13 px. Na początku
+  części nie ma linii nad pierwszym wierszem. Używają jej zasady, FAQ, strony
+  prawne, spis działów i źródła na `/zakres-materialu/`.
 - **Zasady `.principles`**: nazwa Barlow 600 1.375rem, pod nią jedno–trzy
   zdania w `ink-2`. Strona główna („Dlaczego egzaminy.net?”) i `/o-nas/`.
+- **Pasek nagłówka `.sheet__head`**: etykieta po lewej, `.tag` po prawej, linia
+  `rule` pod spodem, min. 62 px. Karta wyniku i okaz metody.
+- **Warstwy `.layers`** (`.sheet`): trzy pasy jeden nad drugim jak piętra
+  budynku: tusz (egzamin), `raised` (klasy VII–VIII), `paper-2` (klasy IV–VI).
+  Od 1100 px tytuł pasa stoi w lewej kolumnie 13rem.
+- **Grafika „wróć do ułamków”**: te same znaki co schemat w hero (`.route`,
+  `.s-node`, `.s-back`, `.s-back-head`), z podpisami tematów i stanów.
 - **Karta zadania**: `.sheet`, padding `clamp(20px, 3vw, 40px)`, wypełnia
   kolumnę treści.
 - **Karta wyniku**: `.sheet`. Od 960 px dzieli się `5fr | 7fr` (tarcza | obszary) z pionową linią `rule`.
@@ -628,14 +647,34 @@ strzałka w prawo prowadzi na inną stronę. Na tuszu rolę kobaltu przejmuje
   `site-footer.test.mjs`. Na telefonie linki mają 44 px.
 - **Znak marki:** otwarty łuk ¾ okręgu w kolorze tekstu z kobaltowym punktem.
 
-### Schemat w hero (signature)
-`figure.scheme`: podpis Condensed 1.25rem z linią `ink`, tag „Schemat ·
-liczby przykładowe”, SVG (max 560 px) i legenda 1–4. Cztery etapy połączone
+### Schemat (signature)
+`figure.scheme` to wspólna rama rysunku: podpis Condensed 1.25rem z linią
+`ink`, tag, SVG (max 560 px) i numerowana legenda w HTML. Numery `.s-call` na
+rysunku odpowiadają numerom `.call` w legendzie. Używają jej hero strony
+głównej i mapa metody na `/o-nas/`. Znaki są wszędzie te same:
+
+| Znak | Klasa | Znaczenie |
+|---|---|---|
+| linia tuszu 3.5 px | `.route` | droga, zależność |
+| koralowa linia przerywana ze strzałką | `.s-back` | powrót do podstaw |
+| musztardowy węzeł | `.s-node--base` | podstawa, start |
+| pusty koralowy węzeł | `.s-node--rep` | warto powtórzyć |
+| pusty węzeł z przerywanym obrysem | `.s-node--next` | następny krok, jeszcze przed dzieckiem |
+
+Podpisy pod węzłami: temat `.s-label`, stan `.s-state`. Przy 360 px i szerzej
+mają co najmniej 14 px.
+
+**Hero:** tag „Schemat · liczby przykładowe”, legenda 1–4. Cztery etapy połączone
 drogą tuszu 3.5 px: tarcza diagnozy (tor `paper-2` 14 px, łuk kobaltu,
 liczba Condensed), trójkąt mapy (kobaltowy węzeł, musztardowy węzeł podstaw,
 pusty koralowy węzeł z przerywaną pętlą powrotu), tydzień sesji (kobaltowe
 prostokąty, dzień bez sesji przerywany), postępy (musztardowe słupki,
 ostatni kobaltowy). Każdy kształt ma obrys tuszem 2.5–3 px.
+
+**Mapa metody** (`/o-nas/`): Ułamki → Procenty → Równania na jednej osi, łuki
+w przód tuszem, powrót od procentów do ułamków koralem. Legenda 1–3 w jednej
+kolumnie opowiada tę samą historię co tekst obok. Stoi na papierze, bez
+białego boksu.
 
 ### Drabinka pomocy
 `.ladder`: pionowa linia 2 px `ink`, punkty 16 px z obrysem tuszem. Pierwszy
@@ -711,11 +750,17 @@ obrysem tuszem i wartość w tuszu. Na stronie głównej tarcza rysuje się po
 wejściu w widok. Na podstronie stoi na starcie: bez łuku i liczby, kreski z
 `.final__scale`, bez skryptu.
 
+Wariant `/zakres-materialu/`: zamiast tarczy puste przerywane okręgi
+(`.zm-map`), po jednym na dział, z musztardowym punktem przy pierwszym.
+
 ### Lists
 - **`.list`** to jedyny wzorzec listy w prozie (`ul` disc, `ol` decimal,
   wcięcie 1.35em). Globalny reset zostaje, więc w prozie **zawsze**
   dodajemy `class="list"`.
 - **`.ticks`**: krótka kreska zamiast punktora; w Premium przerywana.
+- **Drobny dopisek `.fine`**: Barlow 500 .9375rem w `ink-2`, max 40rem;
+  `--line` dodaje linię `rule` nad tekstem.
+- **Dokumenty**: linki zewnętrzne to `.link-btn` ze strzałką `↗`.
 
 ### Miejsce do uzupełnienia
 `.todo-fill`: tekst w nawiasie kwadratowym na koralowym tle oznacza brakującą
@@ -741,6 +786,8 @@ zastępują okazów produktu. Wzorzec: `prototype/homepage-plansza/illustrations
   węźle kończy je na stałe (WCAG 2.2.2).
 - Ciągłe animacje: słupki planu przy
   ilustracji wyniku, unosząca się gwiazdka zamknięcia.
+- Mapa metody na `/o-nas/`: koralowy punkt przechodzi drogę raz (7 s) po
+  wejściu w widok i znika. Rysunek jest pełny także bez ruchu.
 - Dymek „Spróbuj — kliknij odpowiedź” podskakuje trzy razy i kończy po
   ~2.5 s (WCAG 2.2.2).
 - **Stan faktyczny (2026-12-07):** globalne wyłączenie animacji przy
@@ -762,11 +809,13 @@ w szerokościach około 1440, 1000 i 390 px.
 systemu. Nie tworzymy stylów tylko dla jednego miejsca. Gdy komponentu
 brakuje albo nie pasuje: (1) opisz potrzebę i omów ją z właścicielem,
 (2) po zgodzie dodaj komponent do wspólnego `styles.css` i do tego pliku,
-(3) dopiero wtedy użyj go na stronie. Arkusz strony (`home.css`,
+(3) dopiero wtedy użyj go na stronie. Wyjątek: element używany tylko na
+stronie głównej (drabinka, mapa, odpowiedzi dla rodzica i ucznia)
+może stać w `home.css`, jeśli jest opisany w tym pliku. Poprawki wspólnych
+komponentów zawsze idą do `styles.css`. Arkusz strony (`home.css`,
 `zakres-materialu/styles.css` itd.) układa wnętrze własnych okazów strony, a
 układ samej strony bierze z sekcji Layout. Nie ustala wyglądu: bez własnych
-kolorów, obrysów, narożników, cieni i krojów. Starsze style, które tego
-jeszcze nie spełniają, opisuje HP-17.
+kolorów, obrysów, narożników, cieni i krojów.
 
 ### Do:
 - **Do** buduj nowe widoki publiczne na `prototype/homepage-plansza/styles.css` i `home.css`: tych tokenach, układzie części i komponentach. Brakujący komponent najpierw dodaj do systemu (CSS i ten plik), dopiero potem go użyj.

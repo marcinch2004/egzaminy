@@ -1,5 +1,6 @@
 # Spec: integracja strony plansza z aplikacją — do uzupełnienia i potwierdzenia
 
+- `Summary:` Lista tekstów i elementów nowej strony, które trzeba podłączyć do aplikacji albo potwierdzić, że aplikacja naprawdę to robi.
 - `Status:` draft
 - `OwnerDecisionNeeded:` no
 - `Prototype:` `prototype/homepage-plansza/`

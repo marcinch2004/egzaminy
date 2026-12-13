@@ -12,7 +12,7 @@
 | Slot | Co |
 |---|---|
 | Hero (obok historii) | `founders-duo.jpg` (placeholder → własne) |
-| Nasze podejście | `method-map-loop.svg` |
+| Nasze podejście | schemat w HTML: Ułamki → Procenty → Równania |
 | Zespół | Nota: miejsce na zdjęcia, imiona, krótkie bio |
 | Kontakt | Adres e-mail — do uzupełnienia |
 
@@ -36,7 +36,7 @@ Z tej potrzeby powstało egzaminy.net: po diagnozie aplikacja sama dobiera codzi
 
 ## 02. Zespół
 
-### Budujemy to, czego brakowało nam przy własnych dzieciach.
+### Budujemy to, czego brakowało nam przy własnych dzieciach
 
 Nie chcemy dokładać rodzinie kolejnego obowiązku. Chcemy, żeby każdego dnia było jasne, co ćwiczyć — bez szukania i planowania.
 
@@ -48,7 +48,7 @@ Egzaminy.net jest naszym niezależnym projektem edukacyjnym.
 
 ## 03. Nasze podejście
 
-### Więcej zadań nie zawsze oznacza więcej wiedzy.
+### Więcej zadań nie zawsze oznacza więcej wiedzy
 
 Wyobraźmy sobie ucznia, który ma trudności z procentami. Problem niekoniecznie leży w samych procentach. Być może wcześniej nie opanował działań na ułamkach.
 
@@ -58,31 +58,31 @@ Interesuje nas nie tylko to, czy odpowiedź jest poprawna, ale przede wszystkim 
 
 Dlatego gdy trudności z procentami się powtarzają, sesja może skierować ucznia do ćwiczeń z ułamków, a po ich wzmocnieniu wraca do procentów.
 
-*(Wizual: mapa zależności — SVG wstawione w HTML; pod sekcją link „Rozpocznij bezpłatną diagnozę”.)*
+*(Schemat „Jak sesja wraca do podstaw”, tag „Schemat · przykład”. Węzły: Ułamki — warto utrwalić, Procenty — warto powtórzyć, Równania — następny krok. Legenda: 1. Procenty nie wychodzą · 2. Krótka powtórka ułamków · 3. Wracamy do procentów, pewniej. Potem równania. Pod sekcją link „Rozpocznij bezpłatną diagnozę”.)*
 
 ---
 
 ## 04. Wartości
 
-### Edukacja, która daje przestrzeń na popełnianie błędów.
+### Edukacja, która daje przestrzeń na popełnianie błędów
 
-**Błąd jest częścią nauki.**  
+**Błąd jest częścią nauki**  
 Nie powinien być powodem do wstydu ani zniechęcenia. Jest wskazówką, która pomaga lepiej zrozumieć, czego jeszcze trzeba się nauczyć.
 
-**Każdy uczeń ma własną drogę.**  
+**Każdy uczeń ma własną drogę**  
 Diagnoza pokazuje, od czego zacząć, a codzienne zadania dobieramy do wyników konkretnego dziecka — nie do jednego planu dla całej klasy.
 
-**Technologia ma wspierać, nie zastępować.**  
+**Technologia ma wspierać, nie zastępować**  
 Aplikacja nie zastąpi nauczyciela ani korepetytora. Pokazuje, co dziecko już umie i nad czym pracuje, więc łatwiej uzupełnić ich pracę.
 
-**Zaufanie jest ważniejsze niż obietnice.**  
+**Zaufanie jest ważniejsze niż obietnice**  
 Nie obiecujemy określonego wyniku egzaminu. Wynik diagnozy to orientacyjny wskaźnik przygotowania, nie prognoza. Około 15 minut dziennie to założenie, nie gwarancja — czas zależy od dziecka i zadań.
 
 ---
 
 ## 05. Rozwijamy się
 
-### Napisz nam, co działa, a co nie.
+### Napisz nam, co działa, a co nie
 
 Czytamy wiadomości od rodziców, uczniów i nauczycieli. Twoje uwagi pomagają nam zdecydować, co poprawić najpierw.
 
@@ -93,7 +93,7 @@ Czytamy wiadomości od rodziców, uczniów i nauczycieli. Twoje uwagi pomagają 
 
 ## 06. Poznaj egzaminy.net
 
-### Najlepiej poznać naszą metodę w praktyce.
+### Najlepiej poznać naszą metodę w praktyce
 
 Zacznij od bezpłatnej diagnozy i zobacz, czy nasze podejście odpowiada potrzebom Twojego dziecka.
 

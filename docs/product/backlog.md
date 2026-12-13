@@ -89,7 +89,8 @@ Newest first.
 
 ### 2026-12-06 — [Ticket] `/zakres-materialu/`: jedna nazwa materiału i spójny przykład
 
-- `Status:` proposed
+- `Summary:` Na podstronie z zakresem materiału te same działy mają różne nazwy, a przykład wraca do ułamków, których diagnoza w nim nie pokazała.
+- `Status:` prioritized
 - `Progress:` 2026-12-06 — cztery obszary usunięte (decyzja: propozycja A, zastąpione zdaniem pod leadem 02). Fakty sprawdzone w PDF Informatora (BIP `/attachments/download/9817`, „od roku szkolnego 2024/2025”, CKE 2025; link działa 06.12): w klasach VII–VIII dział XII to „Wprowadzenie do kombinatoryki i rachunku prawdopodobieństwa”, XIII „Odczytywanie danych i elementy statystyki opisowej” — wiersz XII–XIII „Dane, statystyka, elementy losowości” pomija kombinatorykę; propozycja: „Kombinatoryka, prawdopodobieństwo i statystyka” (do akceptacji). Zostaje: nazwy w przykładzie, Ułamki w przykładzie, dopisek IV–VI w leadzie 02.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Ten sam materiał ma na stronie kilka różnych nazw, a przykład w sekcji 05 ma dziurę: sesja wraca do ułamków, których diagnoza nie pokazała.
@@ -97,10 +98,11 @@ Newest first.
 - `NextAction:` W przykładzie grupa „Warto utrwalić” z „Ułamkami” (`data-state="mid"`), podpis łuku „warto utrwalić”; wiersze przykładu z nazwami ze spisu działów; cztery obszary jako nagłówki grup nad spisem albo usunięte (draft oznacza je „opcjonalnie”); lead 02 uzupełniony o IV–VI. Sprawdzić fakty: nazwa XII–XIII i link BIP (`/research`, `research/cke-math-skill-taxonomy-for-map.md`).
 - `Effort:` M
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes — nazwy w przykładzie (ze spisu czy z aplikacji), Ułamki w przykładzie, dopisek IV–VI, nazwa wiersza XII–XIII
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` explore
 - `NoExperimentBecause:` spójność i poprawność faktów; nie wymaga testu
 - `LabelsUsed:` DirectObservation | ResearchFinding | OpenQuestion
+- `OwnerNote:` 2026-12-13 — zweryfikować z Claude, czy to nie zostało już poprawione
 
 ### 2026-12-06 — [Ticket] `/zakres-materialu/`: żargon i język wewnętrzny
 
@@ -120,7 +122,8 @@ Newest first.
 
 ### 2026-12-06 — [Ticket] `/zakres-materialu/`: ścieżka rodzica i spójność z resztą serwisu
 
-- `Status:` proposed
+- `Summary:` Podstrona z zakresem materiału ma najważniejszą dla rodzica odpowiedź dopiero nisko na stronie, a jej przyciski i nawigacja różnią się od sąsiednich stron.
+- `Status:` prioritized
 - `Progress:` 2026-12-06 — zrobione: drugi napis marki usunięty, sekcja końcowa z treścią, „Wróć do strony głównej” → `../`, etykieta hero w dwóch blokach jak na homepage, skok „Jak z tego korzysta sesja” ze strzałką w dół (`.arrow-link--down` w `styles.css`), stopka wspólna (`site-footer.js`, z `aria-current`). Zostaje: kolejność sekcji / przycisk pod sekcją 04, nazwa przycisku w nagłówku `/o-nas/`.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Najmocniejsza odpowiedź na pytanie rodzica („co gdy utknie w procentach?”) leży w sekcji 05, pod trzema sekcjami spisów. Na telefonie przycisk diagnozy jest na górze i dopiero po ok. 7000 px. Nawigacja i nazwy różnią się od sąsiednich stron.
@@ -129,14 +132,16 @@ Newest first.
 - `NextAction:` (1) Rozważyć kolejność: hero → 05 → 02–04 → 06 → CTA, albo przycisk diagnozy pod 05; (2) nawigacja: Zakres · Wymagania · Metoda · Źródła; stopka jak na `/o-nas/` z `aria-current`; (3) „Zobacz, jak działa egzaminy.net” albo link do `../`; strzałka w dół dla skoków na stronie; (4) jedna nazwa przycisku: „Rozpocznij bezpłatną diagnozę” (K2, także na `/o-nas/`); (5) usunąć drugi napis marki; (6) etykieta hero jako dwa bloki jak na homepage; (7) cichy element wizualny w prawej połowie hero i w finale.
 - `Effort:` M
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes — kolejność sekcji albo przycisk pod sekcją 04; nazwa przycisku na `/o-nas/`
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` explore
 - `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
 - `LabelsUsed:` DirectObservation | Hypothesis
+- `OwnerNote:` 2026-12-13 — Do sprawdzenia, zapisać jako ważne
 
 ### 2026-12-06 — [Ticket] `/o-nas/`: mapa metody pokazuje abstrakcję zamiast opisanej historii
 
-- `Status:` proposed
+- `Summary:` Na „O nas” tekst opowiada o procentach i ułamkach, a mapa pod nim pokazuje ogólne węzły, więc rodzic sam musi je ze sobą powiązać.
+- `Status:` prioritized
 - `Audience:` parent
 - `ProblemOrOpportunity:` Tekst sekcji 03 opowiada konkret (procenty → ułamki), a mapa pod nim pokazuje abstrakcyjne węzły „Baza / Powiązanie / Trudniejsze” i „Sesja dziś” jako punkt, choć legenda mówi, że punkt to umiejętność. Rodzic musi sam przełożyć jedno na drugie.
 - `DirectObservation:` Krytyka 2026-12-06 (F2, F9, F17, F19): powrót to kobaltowa linia bez strzałki (design-direction §9.3 wymaga koralowej przerywanej ze strzałką); kreski przechodzą przez napis „Powiązanie”; podpisy faz zmieniają się co <1 s; na 390 px napisy mają ok. 7 px; dwa podpisy mapy się różnią („cykl nauki” vs „cykl sesji”); SVG w `<img>` nie ładuje fontu.
@@ -150,11 +155,12 @@ Newest first.
   6. SVG wstawione w HTML (font Schibsted), na telefonie wersja pionowa albo napisy tylko w `ol`.
 - `Effort:` M
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes — czy idziemy w propozycję (z komponentem z `/zakres-materialu/`), czy we własną wersję właściciela
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` explore
 - `NoExperimentBecause:` zgodność z kierunkiem artystycznym i treścią sekcji; czytelność sprawdzić w rundzie z rodzicami
 - `RelatedArtifacts:` `prototype/homepage-illustrated/o-nas/method-map-loop.svg`, `prototype/homepage-illustrated/zakres-materialu/index.html` (`.arc-return`), `docs/design/design-direction.md` §9.3
 - `LabelsUsed:` DirectObservation | Hypothesis | Opinion
+- `OwnerNote:` 2026-12-13 — zweryfikować w następnej sesji z Claude, czy to nie zostało już poprawione
 
 ### 2026-12-06 — [Ticket] `/o-nas/`: zduplikowana treść z homepage
 
@@ -234,7 +240,8 @@ Newest first.
 
 ### 2026-12-06 — [Ticket] Wynik diagnozy bez konta znika po zamknięciu przeglądarki
 
-- `Status:` proposed
+- `Summary:` Rodzic, który nie założy od razu konta, po zamknięciu przeglądarki traci wynik diagnozy i musi ją robić od nowa.
+- `Status:` completed
 - `Audience:` parent
 - `ProblemOrOpportunity:` Bez konta wynik diagnozy jest trzymany tylko w sesji przeglądarki. Rodzic, który nie założy konta od razu (np. rozwiązuje z dzieckiem wieczorem, a decyduje następnego dnia), traci wynik i musi zaczynać od nowa.
 - `DirectObservation:` Właściciel 2026-12-06: dane diagnozy bez konta żyją tylko w sesji przeglądarki.
@@ -242,24 +249,27 @@ Newest first.
 - `NextAction:` Propozycja dla aplikacji, do decyzji: (1) na ekranie wyniku komunikat „Wynik zniknie po zamknięciu przeglądarki”; (2) akcja główna „Załóż konto rodzica — zachowasz wynik i dostaniesz sesję próbną”, akcja druga „Wyślij wynik na mój e-mail” (podsumowanie + link do założenia konta z przypiętym wynikiem, ważny np. 14 dni); (3) opcjonalnie wynik w `localStorage` przez np. 7 dni. Wariant (2) wymaga zgody przy polu e-mail i opisu w polityce prywatności (wiadomość usługowa, por. decyzja 2026-11-15). Po wdrożeniu e-maila zaktualizować FAQ homepage (wersja docelowa w `docs/design/homepage-copy-proposals.md`, K8).
 - `Effort:` M
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes — czy wprowadzamy wysyłkę wyniku e-mailem i/lub dłuższe przechowywanie w przeglądarce
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` explore
 - `NoExperimentBecause:` decyzja zakresu aplikacji; skuteczność zmierzyć po wdrożeniu (odsetek wyników zachowanych przez konto lub e-mail)
 - `LabelsUsed:` DirectObservation | Hypothesis
+- `OwnerNote:` 2026-12-13 — ponoć sesja w przeglądarce trzyma ise długo - nawet tydzień, do potwierdzenia z Claude
 
 ### 2026-12-06 — [Ticket] Model dostępu Premium: do dnia egzaminu, a co z 7. klasą?
 
-- `Status:` proposed
+- `Summary:` Trzeba ustalić, jak sprzedawać dostęp Premium uczniom 7. klasy, skoro płaci się za dostęp do dnia egzaminu.
+- `Status:` prioritized
 - `Audience:` parent
 - `ProblemOrOpportunity:` Premium to jednorazowa opłata. Dostęp „na rok od zakupu” rozjeżdża się z celem (egzamin w maju 8. klasy): kupujący w styczniu płaci za miesiące po egzaminie, kupujący w czerwcu 7. klasy traci dostęp tuż przed egzaminem.
 - `Decision:` 2026-12-06 — właściciel zatwierdził model „dostęp do dnia egzaminu w wybranym roku” (`docs/product/decisions.md`); homepage zapowiada „jednorazową opłatę za dostęp do dnia egzaminu — bez subskrypcji i automatycznego odnawiania”.
 - `NextAction:` Zdecydować ofertę dla 7. klasy: (a) „dostęp do egzaminu 2028” obejmujący 7. i 8. klasę za wyższą cenę albo (b) dostęp roczny z tańszym przedłużeniem na 8. klasę. Sprawdzić, czy aplikacja ma treści na zakres 7. klasy. Cena pozostaje niepubliczna.
 - `Effort:` S
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes — oferta dla siódmoklasistów (a/b) i jej cena
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` explore
 - `NoExperimentBecause:` decyzja biznesowa; można ją później sprawdzić w rozmowach z rodzicami 7. klasy
 - `LabelsUsed:` DirectObservation | Hypothesis | OpenQuestion
+- `OwnerNote:` 2026-12-13 — w przypadku 7 klasy dostęp do aplikacji jest do daty najblizszego egzaminu, być może można sprzedawać dostęp na dwie klasy 7. i 8. w niższej cenie niż za osobne 2 razy 1 rok
 
 ### 2026-12-05 — [Ticket] Homepage layout review with the „impeccable” skill
 
@@ -295,9 +305,10 @@ Newest first.
 - `RelatedArtifacts:` `research/o-nas-about-page-practices.md` §8, `docs/design/o-nas-review.md`, `docs/design/o-nas-content.md`, `prototype/homepage-illustrated/o-nas/`, idea `docs/product/ideas/2026-11-30-o-nas-figurative-illustrations.md` (art still defer)
 - `LabelsUsed:` ResearchFinding | DirectObservation | Opinion
 
-### 2026-11-29 — [Ticket] Prototyp `/zakres-materialu/` z okazem D
+### 2026-11-29 — [Ticket] Podstrona `/zakres-materialu/` z przykładem nauki (wariant D)
 
-- `Status:` draft
+- `Summary:` Podstrona pokazująca rodzicowi zakres egzaminu i przykład powrotu z procentów do ułamków jest zbudowana i czeka na zatwierdzenie tekstów.
+- `Status:` prioritized
 - `Audience:` parent
 - `ProblemOrOpportunity:` Draft copy i decyzje UX/produktowe dla podstrony „Zobacz zakres materiału” są gotowe; brak prototypu HTML pod ścieżką `/zakres-materialu/`, więc link z homepage §03 nadal kończy się 404 w lokalnym serwerze.
 - `DirectObservation:` Prototyp w `prototype/homepage-illustrated/zakres-materialu/` (sekcje 01–07 + okaz D); link §03 `/zakres-materialu/` działa przy serwowaniu katalogu Pages.
@@ -305,10 +316,10 @@ Newest first.
 - `NextAction:` Owner review copy + layout; micro-test 60–75 s; Pages po pushu `main`.
 - `Effort:` M
 - `Confidence:` high
-- `OwnerDecisionNeeded:` yes — zatwierdzenie draft copy / polish (prototyp HTML zbudowany; status `draft` do czasu zatwierdzenia copy)
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` prioritize
 - `LabelsUsed:` DirectObservation | Hypothesis
-- `OwnerNote:` 2026-11-29 — zbudowano prototyp HTML/CSS; copy nadal draft w `zakres-materialu-content.md`
+- `OwnerNote:` 2026-12-13 — Ważne, wrócić do tego w następnej sesji
 - `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
 - `RelatedArtifacts:` `prototype/homepage-illustrated/zakres-materialu/`, `docs/design/zakres-materialu-content.md`, `prototype/skill-map-decision/`
 
@@ -328,9 +339,10 @@ Newest first.
 - `LabelsUsed:` DirectObservation | Hypothesis
 - `OwnerNote:` 2026-11-29 — approve, chcę dodać wszystkie potrzebne podstrony oprócz samego testu i sesji z zadaniami, bo to mamy we właściwej aplikacji. 2026-11-30 — decyzja: otwarta diagnoza (nie invite); stub `/diagnoza/` + draft `/o-nas/` dodane.
 
-### 2026-11-29 — [Ticket] Mobile chrome: no nav, no header CTA
+### 2026-11-29 — [Ticket] Telefon: brak menu i przycisku diagnozy w nagłówku
 
-- `Status:` proposed
+- `Summary:` Na telefonie po przewinięciu w dół rodzic nie ma pod ręką ani menu, ani przycisku rozpoczynającego diagnozę.
+- `Status:` prioritized
 - `Audience:` parent
 - `ProblemOrOpportunity:` Na 390×844 nawigacja sekcji ma `display: none`, przycisk `.top__cta` ma `display: none`, brak hamburgera — po scrollu rodzic nie ma stałego dojścia do diagnozy ani do sekcji.
 - `DirectObservation:` `getComputedStyle` na mobile: nav `none`, header CTA `display:none` / szerokość 0; hero CTA nadal w pierwszym viewportcie (~y 643 przy wysokości 844).
@@ -338,16 +350,18 @@ Newest first.
 - `NextAction:` Zdecydować: sticky CTA, uproszczony mobile menu, albo świadomie zostawić tylko CTA w hero/finale.
 - `Effort:` S
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes — wybierz: CTA w headerze na mobile / uproszczone menu / tylko CTA w hero i finale
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` explore
 - `VerifiedFact:` `docs/design/design-direction.md` §8 (Header): „Na mobile tylko marka — CTA hero jest od razu widoczne” — obecny stan to świadoma decyzja designu, nie przeoczenie.
 - `Opinion:` 2026-12-05 — najtańsza zmiana, jeśli runda testu pokaże problem: pokazać istniejący `.top__cta` także poniżej 700 px (komponent już jest, tylko `display: none`); sprawdzić w rundzie testu.
 - `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
 - `LabelsUsed:` DirectObservation | Hypothesis
+- `OwnerNote:` 2026-12-13 — sprawdzić to z impeccable lub innym dobry skillem. Wrócić do tego w sesji z Claude - ważne!!!
 
-### 2026-11-29 — [Ticket] Method voice: parent hero vs student “how” steps
+### 2026-11-29 — [Ticket] Do kogo mówi strona: nagłówek do rodzica, kroki do ucznia
 
-- `Status:` proposed
+- `Summary:` Na starej stronie nagłówek zwraca się do rodzica, a trzy kroki w „Jak to działa?” do ucznia, więc rodzic może nie wiedzieć, dla kogo jest strona.
+- `Status:` prioritized
 - `Audience:` parent
 - `ProblemOrOpportunity:` Hero mówi do rodzica („Twoje dziecko”), a kroki 1–3 w „Jak to działa?” używają głosu ucznia („Sprawdź, co już umiesz”).
 - `DirectObservation:` Nagłówki kroków w DOM: „Sprawdź, co już umiesz”, „Ucz się na własnym poziomie”, „Sprawdzaj swoje postępy”; lead sekcji wspomina rodzica obserwującego postępy.
@@ -355,13 +369,15 @@ Newest first.
 - `NextAction:` Nie zmieniać zatwierdzonego copy bez zgody; jeśli problem się potwierdzi — osobna decyzja copy / mikrokopia przy krokach.
 - `Effort:` S
 - `Confidence:` low
-- `OwnerDecisionNeeded:` yes
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` explore
 - `LabelsUsed:` DirectObservation | Hypothesis
+- `OwnerNote:` 2026-12-13 — sprawdzić komunikację i user journey, bo było sporo zmian na stronach. Do weryfikacji, ewentualne ważne
 
-### 2026-11-29 — [Ticket] Skill map comprehension without interaction
+### 2026-11-29 — [Ticket] Czy rodzic rozumie mapę umiejętności bez klikania
 
-- `Status:` proposed
+- `Summary:` Rodzic może zobaczyć ładną mapę umiejętności, ale nie zrozumieć, że dzięki niej aplikacja wraca do podstaw i dobiera codzienne zadania.
+- `Status:` prioritized
 - `Audience:` parent
 - `ProblemOrOpportunity:` Sekcja mapy pokazuje legendę trzech stanów i graf zależności, ale nie ma CTA w samej sekcji; zrozumienie „dlaczego wracamy do podstaw” zależy od odczytania wizualizacji + listy.
 - `DirectObservation:` Tag „Przykład — dane demonstracyjne”; legenda Dobrze poszło / Warto utrwalić / Warto powtórzyć; lista węzłów z „Prowadzi do: …”; brak `<a class="btn">` wewnątrz `#mapa`.
@@ -369,8 +385,8 @@ Newest first.
 - `NextAction:` Wybrać wśród `prototype/skill-map-decision/?variant=A|B|C` (I w stylu „Wynik diagnozy”; beat 2 na --raised). Micro-test. Nie scalać do homepage-illustrated bez decyzji.
 - `Effort:` M
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes
-- `OwnerNote:` 2026-11-29 — Owner wybrał I (Diagnoza→decyzja), potem **B** jako bazę. Lab: A/B/C + **D** = B + łuki + copy rodzica (B nietknięte). PM: `prototype/skill-map-decision/PM-REVIEW-B.md`. UX: --raised. homepage-illustrated nietknięty.
+- `OwnerDecisionNeeded:` no
+- `OwnerNote:` 2026-12-13 — do sprawdzenia w impeccable. Ważne w następnej sesji
 - `RecommendationState:` experiment
 - `LabelsUsed:` DirectObservation | Hypothesis | OpenQuestion
 
@@ -400,8 +416,9 @@ Newest first.
 - `RecommendationState:` prioritize
 - `LabelsUsed:` DirectObservation
 
-### 2026-11-29 — [Task] Mobile: keep product demo discoverable above long scroll
+### 2026-11-29 — [Task] Telefon: przykładowe zadanie ma być widoczne bez długiego przewijania
 
+- `Summary:` Na telefonie przykładowe zadanie zaczyna się poniżej pierwszego ekranu i rodzic może go nie zauważyć.
 - `Status:` exploring
 - `Audience:` parent
 - `ProblemOrOpportunity:` Na mobile demo zadania zaczyna się ~y 897 przy wysokości 844 — w pierwszym screenie widać tylko fragment nagłówka demo; pełna interakcja wymaga scrolla.

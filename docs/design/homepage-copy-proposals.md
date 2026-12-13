@@ -85,6 +85,7 @@ Akceptacja: wpisz przy numerze **tak**, **nie** albo własną wersję.
 - **05:** „Zacznij za darmo. O dalszej nauce zdecydujesz później**.**”
 - **08:** „Zacznij od diagnozy. Resztę zaplanujemy krok po kroku**.**”
 - **Dlaczego:** pozostałe nagłówki z dwóch zdań kończą się kropką.
+- **Zastąpione 2026-12-13:** nagłówki nie kończą się kropką (`DESIGN.md` → Typography).
 
 ---
 

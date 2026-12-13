@@ -564,3 +564,5 @@ dialog::backdrop {
     justify-content: flex-start;
   }
 }
+
+.item__summary { margin: 0.5rem 0; }

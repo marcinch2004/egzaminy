@@ -5,7 +5,7 @@
 - `Date:` 2026-11-30
 - `Owner:` Marcin
 - `Status:` draft
-- `RelatedOpportunity:` `docs/product/opportunities.md` — 2026-11-30 — `/o-nas/`: who runs this + how tasks are prepared
+- `RelatedOpportunity:` `docs/product/opportunities.md` — 2026-11-30 — `/o-nas/`: kto prowadzi serwis i jak powstają zadania
 
 ## 1) Problem Or Opportunity
 

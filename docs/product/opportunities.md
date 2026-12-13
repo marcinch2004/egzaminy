@@ -56,9 +56,10 @@ Newest first. Discovery 2026-11-30: parents, pre-launch, low effort; exclude new
 - `RecommendationState:` prioritize
 - `LabelsUsed:` VerifiedFact | DirectObservation | Hypothesis
 
-### 2026-11-30 — `/o-nas/`: who runs this + how tasks are prepared
+### 2026-11-30 — `/o-nas/`: kto prowadzi serwis i jak powstają zadania
 
-- `Status:` prioritized
+- `Summary:` Rodzic potrzebuje wiedzieć, kto stoi za serwisem i jak powstają zadania, zanim zaufa mu w sprawie dziecka.
+- `Status:` completed
 - `Audience:` parent
 - `ProblemOrOpportunity:` Homepage § “Dlaczego…” links to “Poznaj nas i naszą metodę nauki” (`o-nas/`). That destination is missing. Parents buying (or trying) learning software for a minor need a human/operator signal: who you are, why the product exists, how material is prepared — distinct from the CKE-scope trust page already scoped as `/zakres-materialu/`.
 - `Evidence:`
@@ -72,12 +73,13 @@ Newest first. Discovery 2026-11-30: parents, pre-launch, low effort; exclude new
 - `Effort:` S–M (layout mock A/B + copy lock; art later)
 - `Confidence:` medium–high — link/fears solid; layout diagnosis backed by research; impact size untested
 - `NextAction:` Approve D copy (`o-nas-content-d.md`); owner names + real team photo in hero; A/B/C remain comparison mocks only.
-- `OwnerDecisionNeeded:` yes — approve “o nas” copy; names/photo
+- `OwnerDecisionNeeded:` no
 - `LinkedIdeaCard:` (none for the page itself yet)
 - `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
 - `RelatedIdeaCard:` `docs/product/ideas/2026-11-30-o-nas-figurative-illustrations.md` (illustrations vs text-first — still defer until copy lock)
 - `RecommendationState:` prioritize
 - `LabelsUsed:` VerifiedFact | DirectObservation | ResearchFinding | Hypothesis
+- `OwnerNote:` 2026-12-13 — stronę o nas już mamy, precyzyjna treść będzie po połączeniu designu z aplikacją
 
 ### 2026-11-30 — Align public Free promise with real beta access
 

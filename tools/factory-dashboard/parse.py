@@ -199,6 +199,7 @@ def _item(
     item = {
         "fixedId": _first_field(fields, "Id"),
         "priority": _first_field(fields, "Priority"),
+        "summary": _first_field(fields, "Summary"),
         "kind": kind,
         "title": title,
         "path": path,

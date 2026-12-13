@@ -1,7 +1,7 @@
 # Skill map comprehension without interaction
 
 - `ResearchDate:` 2026-11-29
-- `Ticket:` docs/product/backlog.md — 2026-11-29 [Ticket] Skill map comprehension without interaction
+- `Ticket:` docs/product/backlog.md — 2026-11-29 [Ticket] Czy rodzic rozumie mapę umiejętności bez klikania
 - `Prototype:` prototype/skill-map-vignette/ (separate; does not modify homepage-illustrated)
 - `Area:` UX / design
 

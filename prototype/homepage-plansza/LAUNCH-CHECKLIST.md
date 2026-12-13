@@ -22,6 +22,7 @@ Prototype skips some production hardening so motion and experiments stay easy to
   - [ ] JS motion gated by `prefers-reduced-motion` in `main.js`
   - [ ] Hero task nudge: bubble pop + bob (`.is-nudge`) and A→D sweep (`.is-sweep`). in `initTask` set `taskReduce` to `matchMedia("(prefers-reduced-motion: reduce)").matches` (now hard-coded `false` for testing) so both are skipped and the bubble stays visible and still
   - [ ] /zakres-materialu/ section 04 arc runner (`#arc-run`): in the page script set `arcReduce` from `matchMedia("(prefers-reduced-motion: reduce)").matches` (now hard-coded `false`) and restore the commented `@media (prefers-reduced-motion: reduce) { .arc-return__runner { display: none; } }` in `zakres-materialu/styles.css`
+  - [ ] /o-nas/ method map runner (`#map-run`): in the page script set `mapReduce` from `matchMedia("(prefers-reduced-motion: reduce)").matches` (now hard-coded `false`); the drawing stays complete without it
   - [ ] /zakres-materialu/ final CTA ring map: draw-in + one cobalt pass (`.zm-map.is-traced`). In the page script set `mapReduce` to `matchMedia("(prefers-reduced-motion: reduce)").matches` (now hard-coded `false` for testing) so the rings stay static
 - [ ] Smoke-test with OS “reduce motion” on and off
 
@@ -30,7 +31,6 @@ Prototype skips some production hardening so motion and experiments stay easy to
 - [ ] `/o-nas/`: replace the placeholder photo `founders-duo.jpg` with the real one (and drop the visible "placeholder do wymiany" caption)
 - [ ] `/o-nas/`: name the team (names, roles) in „Zespół”; remove the `.todo-fill` notes
 - [ ] `/o-nas/`: real contact e-mail instead of the mock-up button (`href="#kontakt"` points at its own section)
-- [ ] `/o-nas/`: final method map (owner working on it; proposal in `docs/product/backlog.md`)
 - [ ] All pages: diagnosis CTAs lead to the real diagnosis instead of the `/diagnoza/` stub
 
 ## Newsletter vs privacy policy (HP-18, deferred by the owner 2026-12-13)

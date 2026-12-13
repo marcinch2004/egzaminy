@@ -163,7 +163,8 @@ visual style comes from the design system; if
 something is missing, discuss it with the owner,
 add it to `DESIGN.md` and the shared
 `styles.css`, then use it ("The System First
-Rule"). Follow the design system in
+Rule"; homepage-only elements may stay in
+`home.css` if `DESIGN.md` describes them). Follow the design system in
 `DESIGN.md` (page layout: its Layout section,
 the same for the homepage and subpages); build new
 public views on the design system in

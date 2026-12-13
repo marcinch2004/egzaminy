@@ -11,7 +11,7 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 
 | Zadanie w `docs/product/backlog.md` | Dlaczego |
 |---|---|
-| Method voice: parent hero vs student “how” steps | Sekcji z krokami nie ma w wersji plansza, a strona mówi do rodzica |
+| Do kogo mówi strona: nagłówek do rodzica, kroki do ucznia | Sekcji z krokami nie ma w wersji plansza, a strona mówi do rodzica |
 | Model dostępu Premium: do dnia egzaminu, a co z 7. klasą? | Decyzja o ofercie, nie o stronie; zostaje w ogólnym backlogu |
 | Zadania zamknięte (literówki, linki 404, poprawki `/o-nas/` i `/zakres-materialu/`) | Plansza ma te same, już poprawione podstrony; wyjątek: zaślepka diagnozy (HP-4) |
 
@@ -125,7 +125,7 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 - `Status:` proposed
 - `Audience:` parent
 - `ProblemOrOpportunity:` Po przejściu ze strony głównej na podstronę zmienia się układ i wygląd przycisków, więc serwis wygląda jak dwa różne.
-- `DirectObservation:` `/diagnoza/` i strony prawne mają kolumnę indeksu; strona główna, `/zakres-materialu/` i `/o-nas/` mają układ 4/8. Kolory i kroje już się zgadzają, poza mapą metody (HP-11). Zrobione 2026-12-13: przyciski i strzałki mają na wszystkich podstronach kształt ze strony głównej (narożnik 3 px, strzałka zamiast kropki), reguły są wspólne w `styles.css`. Zrobione 2026-12-13: `/zakres-materialu/` przebudowane na układ strony głównej (etykieta danych demonstracyjnych 3 px); header, stopka i stopnie nagłówków wspólne dla wszystkich podstron. Zrobione 2026-12-13: `/o-nas/` przebudowane na ten sam układ z kobaltowym zamknięciem; zasady układu są w `DESIGN.md` → Layout, pilnuje ich `layout.test.mjs`.
+- `DirectObservation:` `/diagnoza/` i strony prawne mają kolumnę indeksu; strona główna, `/zakres-materialu/` i `/o-nas/` mają układ 4/8. Kolory i kroje już się zgadzają. Zrobione 2026-12-13: przyciski i strzałki mają na wszystkich podstronach kształt ze strony głównej (narożnik 3 px, strzałka zamiast kropki), reguły są wspólne w `styles.css`. Zrobione 2026-12-13: `/zakres-materialu/` przebudowane na układ strony głównej (etykieta danych demonstracyjnych 3 px); header, stopka i stopnie nagłówków wspólne dla wszystkich podstron. Zrobione 2026-12-13: `/o-nas/` przebudowane na ten sam układ z kobaltowym zamknięciem; zasady układu są w `DESIGN.md` → Layout, pilnuje ich `layout.test.mjs`.
 - `NextAction:` Zostało: kolumna indeksu na `/diagnoza/` (razem z HP-4) i na stronach prawnych. Strony prawne zostają w jednej szpalcie.
 - `Effort:` L
 - `Confidence:` high
@@ -150,7 +150,7 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 - `OwnerDecisionNeeded:` no
 - `RecommendationState:` prioritize
 - `NoExperimentBecause:` ten sam wzorzec działa już na stronie głównej; skuteczność sprawdzi HP-14
-- `Source:` stary backlog: 2026-11-29 „Mobile chrome: no nav, no header CTA”
+- `Source:` stary backlog: 2026-11-29 „Telefon: brak menu i przycisku diagnozy w nagłówku”
 - `LabelsUsed:` DirectObservation
 
 ### 2026-12-13 — [Ticket] `/zakres-materialu/`: jedna nazwa materiału i spójny przykład
@@ -203,22 +203,23 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 - `OwnerDecisionNeeded:` no
 - `RecommendationState:` prioritize
 - `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
-- `Source:` stary backlog: 2026-11-29 „Prototyp `/zakres-materialu/` z okazem D”
+- `Source:` stary backlog: 2026-11-29 „Podstrona `/zakres-materialu/` z przykładem nauki (wariant D)”
 - `LabelsUsed:` DirectObservation
 
 ### 2026-12-13 — [Ticket] `/o-nas/`: mapa metody pokazuje abstrakcję zamiast opisanej historii
 
 - `Id:` HP-11
 - `Priority:` P2
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-13 — mapa Ułamki → Procenty → Równania z przerywanym powrotem, w ramie i znakach schematu ze strony głównej; legenda w HTML, jeden przebieg punktu (7 s).
 - `Audience:` parent
 - `ProblemOrOpportunity:` Tekst opowiada o procentach i ułamkach, a mapa pokazuje „Baza / Powiązanie / Trudniejsze”.
 - `DirectObservation:` Mapa jest taka sama jak w `homepage-illustrated` i animuje się w pętli. Plik `o-nas/method-map-loop.svg` ma też krój Schibsted Grotesk (kolory poprawione 2026-12-13).
-- `NextAction:` Wybrać: propozycja ze starego zadania (Ułamki → Procenty → Równania, przerywany powrót, podpisy w HTML, jeden przebieg animacji) albo własna mapa właściciela. Kolory i kroje z planszy.
+- `NextAction:` brak
 - `Effort:` M
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes — propozycja czy własna mapa właściciela
-- `RecommendationState:` explore
+- `OwnerDecisionNeeded:` no
+- `RecommendationState:` prioritize
 - `NoExperimentBecause:` zgodność z treścią sekcji; czytelność sprawdzi HP-14
 - `Source:` stary backlog: 2026-12-06 „mapa metody pokazuje abstrakcję zamiast opisanej historii” (pełna propozycja)
 - `LabelsUsed:` DirectObservation | Hypothesis
@@ -263,17 +264,17 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 
 - `Id:` HP-14
 - `Priority:` P2
-- `Status:` proposed
+- `Status:` planned
 - `Audience:` parent
 - `ProblemOrOpportunity:` Zaplanowany test opisuje starą stronę. Kilka pytań ze starego backlogu można rozstrzygnąć tylko z rodzicami.
 - `DirectObservation:` Mapa: ma legendę i zdanie o powrocie do ułamków, ale nie wiadomo, czy rodzic to zrozumie. Telefon: zadanie zaczyna się na ok. 1780 px (na starej stronie ok. 900), choć link „Najpierw rozwiąż przykładowe zadanie” jest w pierwszym ekranie.
-- `NextAction:` Zaktualizować plan Rundy 1: usunąć pytanie (d) o kroki „Jak to działa?”, bo tej sekcji już nie ma; dodać „Dlaczego aplikacja wraca do ułamków?” oraz obserwację, czy rodzic na telefonie trafia do zadania.
+- `NextAction:` Plan Rundy 1 jest zaktualizowany (2026-12-13). Zostało: wypchnąć `main`, żeby publiczny adres pokazywał aktualną wersję, zaprosić 3–5 rodziców i przeprowadzić rozmowy.
 - `Effort:` S
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes — kryteria sukcesu i kto rekrutuje rodziców
+- `OwnerDecisionNeeded:` no — rekrutacja i kryterium sukcesu ustalone 2026-12-13; progi liczbowe w planie to propozycja
 - `RecommendationState:` experiment
 - `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
-- `Source:` stary backlog: 2026-11-29 „Skill map comprehension without interaction” i „Mobile: keep product demo discoverable above long scroll”
+- `Source:` stary backlog: 2026-11-29 „Czy rodzic rozumie mapę umiejętności bez klikania” i „Telefon: przykładowe zadanie ma być widoczne bez długiego przewijania”
 - `LabelsUsed:` DirectObservation | Hypothesis
 
 ### 2026-12-13 — [Task] Lista przed publikacją
@@ -314,14 +315,15 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 
 - `Id:` HP-17
 - `Priority:` P2
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-13 — wdrożone: lista wierszy, warstwy, tematy, pasek nagłówka, drobne dopiski i schemat są wspólne w `styles.css`; poprawki komponentów przeniesione z `home.css`.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Część wyglądu jest zapisana tylko dla jednej strony, więc podobne elementy mogą się znowu rozjechać.
 - `DirectObservation:` Białe boksy są już wspólne (`.sheet`), a cień rozwijanego menu usunięty (2026-12-13). `/o-nas/` nie ma już własnych stylów poza kadrem zdjęcia i rozmiarem mapy. Zostają: warstwy, spis działów i mapa działów w `zakres-materialu/styles.css` (`.zm-*`); nadpisania wspólnych komponentów w `home.css`.
-- `NextAction:` Przejrzeć listę z właścicielem i dla każdego elementu zdecydować: dodać do design systemu albo zastąpić istniejącym komponentem.
+- `NextAction:` brak
 - `Effort:` M
 - `Confidence:` high
-- `OwnerDecisionNeeded:` yes — które elementy dodać do systemu, a które zastąpić
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` prioritize
 - `NoExperimentBecause:` zgodność z `DESIGN.md`
 - `Source:` uwaga właściciela 2026-12-13; „The System First Rule” w `DESIGN.md`

@@ -12,8 +12,6 @@
   font: 600 .9375rem/1.2 var(--cond); text-transform: uppercase; letter-spacing: .08em;
   color: var(--text-2); padding-bottom: 10px; border-bottom: 1px solid var(--ink); margin-bottom: 18px;
 }
-.home .btn { font-family: var(--sans); font-weight: 600; }
-.home .cta__note { font-family: var(--sans); }
 
 /* ---------- 01 Opening: headline + scheme ---------- */
 .opening__grid { display: grid; gap: 56px; }
@@ -22,38 +20,16 @@
 .jump { margin-top: 22px; }
 .jump .arrow-link { font-size: 1rem; }
 
-.scheme { margin: 0; }
-.scheme__cap {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px;
-  font: 600 1.25rem/1.1 var(--cond); text-transform: uppercase; letter-spacing: .05em;
-  padding-bottom: 12px; border-bottom: 1px solid var(--ink); margin-bottom: 14px;
-}
-.scheme__svg { width: 100%; max-width: 560px; height: auto; margin-inline: auto; }
-.route { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; }
-.route-head { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
 .s-track { fill: var(--raised); stroke: var(--paper-2); stroke-width: 14; }
 .s-arc { fill: none; stroke: var(--cobalt); stroke-width: 14; stroke-dasharray: 55 100; }
 .s-num { font: 600 28px var(--cond); fill: var(--ink); }
-.s-edge { fill: none; stroke: var(--ink); stroke-width: 3; }
-.s-back { fill: none; stroke: var(--coral); stroke-width: 3; stroke-dasharray: 3 9; stroke-linecap: round; }
-.s-node { fill: var(--cobalt); stroke: var(--ink); stroke-width: 2.5; }
-.s-node--base { fill: var(--mustard); }
-.s-node--rep { fill: var(--raised); stroke: var(--coral); stroke-width: 4; }
 .s-week rect { fill: var(--cobalt); stroke: var(--ink); stroke-width: 2.5; }
 .s-week rect.off { fill: var(--raised); stroke-dasharray: 5 4; }
 .s-bars rect { fill: var(--mustard); stroke: var(--ink); stroke-width: 2.5; }
 .s-bars rect:last-child { fill: var(--cobalt); }
-.s-call line { stroke: var(--ink); stroke-width: 1.5; }
-.s-call circle { fill: var(--cobalt); }
-.s-call text { font: 600 17px var(--cond); fill: var(--raised); }
 
-.scheme__legend { display: grid; gap: 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
-.scheme__legend li { display: flex; gap: 12px; align-items: flex-start; font-size: 1rem; line-height: 1.5; }
-.scheme__legend strong { font: 600 .9375rem/1.5 var(--sans); }
-.soon { font: italic 600 .875rem/1.4 var(--sans); color: var(--text-2); white-space: nowrap; }
-@media (min-width: 640px) { .scheme__legend { grid-template-columns: 1fr 1fr; column-gap: 28px; } }
 @media (min-width: 1080px) {
-  .opening__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(40px, 5vw, 80px); align-items: start; }
+  .opening__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: clamp(40px, 5vw, 80px); align-items: start; }
   .opening__copy { padding-top: 8px; }
 }
 
@@ -78,15 +54,6 @@
   background: none; border: 0; display: block;
 }
 @media (max-width: 959px) { .part .task { grid-column: 1; } }
-.part .task__card {
-  margin: 0; max-width: 680px;
-  padding: clamp(20px, 3vw, 40px);
-}
-.part .task__q legend { font-family: var(--sans); font-size: clamp(1.25rem, 1.1rem + .5vw, 1.5rem); }
-.part .opt__key { font-family: var(--cond); font-size: .9375rem; }
-.part .opt__val { font: 600 1.375rem/1 var(--cond); }
-.part .opt:has(input:checked) { background: var(--paper); }
-.home .bar__seg { font-family: var(--cond); font-size: .875rem; }
 @media (max-width: 959px) {
   .part--task .part__grid { display: flex; flex-direction: column; }
   .part--task .part__body { order: 2; }
@@ -96,41 +63,22 @@
 /* ---------- 03 Outcome: what the parent gets after the diagnosis ---------- */
 .outcome .part__aside { padding-top: 8px; }
 .outcome .how__art { justify-self: start; margin: 0; }
-.how__plan-bar--2 { background: var(--mustard); border-color: var(--ink); }
-.how__plan-star { background: var(--mustard); }
-.outcome .result { margin: 0; }
 .outcome__cta { margin-top: 32px; }
 @media (max-width: 959px) {
   .outcome .part__grid { display: flex; flex-direction: column; }
   .outcome .part__body { order: 2; }
   .outcome .part__aside { order: 3; }
 }
-@media (min-width: 960px) {
-  /* the result card sits in the 8/12 column: score and areas side by side from here */
-  .outcome .result { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); padding: 0; }
-  .outcome .result__head { grid-column: 1 / -1; padding: 16px 28px; }
-  .outcome .result__score { padding: 32px 28px; }
-  .outcome .result__areas { padding: 32px 28px; gap: 28px; }
-  .outcome .ring { width: min(100%, 260px); }
-  .outcome .areas li { grid-template-columns: minmax(0, 1fr) 30% 3em; }
-}
-.ring__num { font-family: var(--cond); font-weight: 600; letter-spacing: -.01em; }
-.ring__end { fill: var(--mustard); stroke: var(--ink); stroke-width: 2; }
-.result__verdict { font-family: var(--serif); font-weight: 600; }
-
 /* ---------- 04 Map: the ink plane ---------- */
 .part.map { padding-block: var(--sp) clamp(48px, 5vw, 80px); }
-.map + .part { padding-top: var(--sp); }
-.map .part__grid::before { background: var(--line); }
 .map .part__dek, .map__intro { margin-top: 0; color: var(--text); }
 .home .map .legend { margin-top: 32px; padding-left: 0; border-left: 0; }
-.home .map__figmeta { padding-left: var(--m); }
 .map__foot { margin-top: 40px; }
 .map__foot::before { display: none; }
 .home .map__outro, .home .map__link { grid-column: auto; justify-self: start; padding-left: 0; margin-top: 0; }
 @media (min-width: 960px) {
   .map__foot .map__outro { grid-column: 1; grid-row: 1; }
-  .map__foot .map__link { grid-column: 2; grid-row: 1; align-self: end; }
+  .map__foot .map__link { grid-column: 2; grid-row: 1; align-self: start; }
 }
 
 /* ---------- 05 Parent & student ---------- */
@@ -138,44 +86,18 @@
 .fig-dot { fill: var(--mustard); stroke: var(--ink); stroke-width: 1.5; }
 .fig-num { font-family: var(--cond); font-size: 15px; font-weight: 600; }
 
-/* ---------- 06 Free & Premium ---------- */
-.offer__plans { display: grid; gap: 40px; }
-.offer__plans > .plan { grid-column: auto; margin: 0; }
-.plan--free { padding-right: 0; }
-.plan__tier { font-family: var(--cond); font-size: 1rem; }
-.plan__big { font-family: var(--serif); font-weight: 600; letter-spacing: -.03em; color: var(--emphasis); }
-.plan__lead { font-family: var(--sans); font-weight: 600; letter-spacing: 0; }
-.plan--premium { border-color: var(--text-2); background: none; }
-.chain__step:first-child::before { background: var(--mustard); box-shadow: 0 0 0 4px var(--paper), 0 0 0 5.5px var(--ink); }
-.chain__when { font-family: var(--cond); font-size: 1.0625rem; text-transform: uppercase; letter-spacing: .04em; }
-@media (min-width: 760px) {
-  .offer__plans { grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
-  .offer__plans > .plan--premium { padding: 24px 28px 28px; }
-}
-
 /* ---------- 07 Why ---------- */
 .why .why__essay { margin-top: 0; }
 @media (min-width: 700px) {
   .why .why__essay { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
 }
 
-/* ---------- 08 FAQ ---------- */
-.faq .qa { margin-top: 0; }
-.faq .qa > div:first-child { padding-top: 0; border-top: 0; } /* the section rule above is enough */
-.qa dt { font-family: var(--sans); font-weight: 600; letter-spacing: 0; }
-@media (min-width: 700px) {
-  .faq .qa > div { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-}
-
 
 /* ---------- Etap 0: fixes from the 2026-12-07 critique ---------- */
 /* F2 phone dock: shared with the subpages, see styles.css (header) and site-nav.js */
-/* F23 text buttons in the task: 44px tap height at every width */
-.home .link-btn { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; text-decoration-skip-ink: none; } /* label + counter live in one inline span, so the underline stays one line */
 /* F19 the ink plane is already a separator: no hairline on top; link sits on the paragraph's first line */
 .map .part__grid::before { display: none; }
 .map > .part__grid:first-child { padding-top: 0; }
-@media (min-width: 960px) { .map__foot .map__link { align-self: start; } }
 
 /* ---------- Etap 1: typography (critique F5, F6, F8, F17, F18) ----------
    Roles: display + section headings = Source Serif 4 600; small headings + UI = Barlow 600;
@@ -184,41 +106,9 @@
 /* F6 subject + exam year by the logo: shared header, styles.css */
 /* header columns: see Etap 6 (flex below 1440px, grid from 1440px) */
 
-/* F8 headline: wider copy column, capped size; the mustard marker under the promise now spans two lines, not three */
-@media (min-width: 1080px) {
-  .opening__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
-}
-
-/* F18 figures share one voice: Barlow Condensed, tabular */
-.plan__big {
-  font-family: var(--cond); font-weight: 600; letter-spacing: -.01em; line-height: .9;
-  font-size: clamp(4.5rem, 3rem + 5vw, 7rem); font-variant-numeric: tabular-nums;
-}
-/* F5 + F17: tier as a label, "wkrótce" as a small tag; the free "0 zł" stays the loudest */
-.plan__tier { font-size: 1rem; letter-spacing: .1em; }
-.plan__big--soon {
-  align-self: flex-start;
-  margin-top: 6px; padding: 6px 10px 5px;
-  border: 1px solid var(--ink-2); border-radius: 3px;
-  font: 600 .9375rem/1 var(--cond); letter-spacing: .1em; text-transform: uppercase; font-style: normal;
-  color: var(--text-2);
-}
-.plan--premium .plan__lead { margin-top: 16px; }
-
-/* label floor: nothing below 14px */
-.home .nudge__text { font-size: .875rem; }
-
 /* ---------- Etap 2: colour and one visual language (critique F13, F14, F15, F25) ----------
    Mustard means: the "warto utrwalić" state, a start point, and accents inside graphics
    (schema, illustrations, stars, H1 marker). UI states stay ink / cobalt / paper. */
-
-/* F15 one control shape: buttons and arrow links get theirs in styles.css, the white boxes from .sheet */
-.home .opt { border-radius: 3px; }
-
-/* F14 dials match the schema: a thick paper-2 track under a thick arc, no tick scale */
-.home .ring__track { stroke: var(--paper-2); stroke-width: 11; }
-
-/* F25 closing: the cobalt plane and its dial are shared (styles.css). */
 
 /* ---------- Etap 3–4: content from Plansza 2 and the shorter structure ---------- */
 
@@ -244,8 +134,6 @@
 .trend__axis { stroke: var(--line); stroke-width: 2; }
 .trend__line { fill: none; stroke: var(--cobalt); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
 .trend__start { fill: var(--mustard); stroke: var(--ink); stroke-width: 2; }
-.tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.tags span { padding: 6px 12px; border: 1.5px dashed var(--c-rep); border-radius: 3px; font: 600 1rem/1 var(--cond); text-transform: uppercase; letter-spacing: .04em; }
 /* the weekly e-mail closes the parent's part: same 4fr | 8fr axis as the rows around it */
 .mail { display: grid; gap: 12px; padding-top: 22px; border-top: 1px solid var(--line); }
 .mail__title { display: flex; align-items: center; gap: 16px; margin: 0; font: 600 1.25rem/1.25 var(--sans); }
@@ -296,38 +184,9 @@
   .student__head { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--duo-gap); align-items: start; }
 }
 
-/* 06 pricing: Free leads; Premium follows as a secondary block, not a rival column */
-.offer__plans { grid-template-columns: 1fr !important; }
-.offer__plans .plan--free .cta { margin-top: 36px; }
-.offer__plans .plan--free .btn { margin-top: 0; }
-.offer__plans > .plan--premium { padding: 28px 0 0 !important; border: 0; border-top: 1px solid var(--ink); }
-.plan--premium .plan__name { flex-direction: row; align-items: center; gap: 12px; }
-.plan--premium .plan__big--soon { margin-top: 0; }
-.plan--premium .plan__lead { font-size: 1.1875rem; }
-@media (min-width: 700px) {
-  .plan--free .chain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; padding-left: 0; }
-  .plan--free .chain::before { display: none; }
-  .plan--free .chain__step { padding-left: 34px; }
-  .plan--free .chain__step + .chain__step { margin-top: 0; }
-  .plan--free .chain__step::before { left: 0; }
-  .plan--premium .ticks--dashed { max-width: 36rem; }
-}
-.plan--premium .plan__note { max-width: 34rem; } /* F4 etap 8: ~70 znaków w linii */
-
 /* ---------- Etap 5: fixes from the second critique (no copy changes) ---------- */
-/* F10, F11 label floor: answer flags and map axis labels at 14px */
-.home .opt__flag { font: 600 .875rem/1 var(--cond); letter-spacing: .08em; }
+/* label floor: map axis labels at 14px */
 .home .sm-axis { font: 600 14px var(--cond); letter-spacing: .08em; }
-/* F14 nudge bubble follows the 3px control shape */
-.home .nudge__text { border-radius: 3px; }
-/* F19 bar model shows the money the explanation talks about: 4 × 200 zł = 800 zł, +200 zł */
-.home .bar__seg { font-size: .9375rem; }
-.home .bar__seg::after { content: "200 zł"; }
-.home .bar__seg--plus::after { content: "+200 zł"; }
-/* F16 the task card fills the body column, so its edge lines up with the result card below */
-.part .task__card { max-width: none; }
-/* F15 mustard dots mean "start", not "current value": the ring end and trend end go cobalt */
-.home .ring__end { fill: var(--cobalt); stroke: var(--raised); stroke-width: 4; }
 .trend__end { fill: var(--cobalt); stroke: var(--paper); stroke-width: 3; }
 /* One column: the result card first, then a small illustration (~160px), then the CTA.
    .part__body dissolves so the illustration can stand between its card and its button. */
@@ -348,9 +207,6 @@
 @media (min-width: 1100px) and (max-width: 1279px) { .home .sm-axis { font-size: 18.5px; } }
 @media (min-width: 1280px) and (max-width: 1439px) { .home .sm-axis { font-size: 16px; } }
 
-/* T3: key under the map: what arcs and the dashed arrow mean */
-.home .map__key { display: block; font-family: var(--serif); font-size: 1rem; line-height: 1.5; color: var(--text); }
-
 /* ---------- Etap 6 ---------- */
 
 /* F1/F9 header: the full nav only from 1440px (1280 since etap 6; the Polish tier label made it longer) (below it wrapped and hit the subject label at 1100–1185);
@@ -359,58 +215,33 @@
 @media (max-width: 1439px) { .home .top .top__nav { display: none; } }
 @media (min-width: 1440px) { .home .top__menu { display: none; } }
 
-/* F13 the nudge's reserved space folds away once the task is touched */
-.home .nudge { transition: opacity .2s, height .3s cubic-bezier(.16, 1, .3, 1), margin .3s cubic-bezier(.16, 1, .3, 1); }
-.home .task.is-touched .nudge, .home .task.is-done .nudge { height: 0; margin-top: 0; overflow: hidden; }
-
-/* F8 the 55% numeral scales with the ring, so it never touches the arc in a narrow column */
-.ring { container-type: inline-size; }
-.ring__num { font-size: clamp(2.25rem, 25cqi, 5rem); }
-
 /* F6 map: the example tag and the arcs key sit together right above the graph, closer to the legend */
 .home .map__figure { margin-top: 32px; }
-.home .map__figmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
-.home .map__figmeta .map__key { flex: 1 1 28rem; max-width: 62ch; }
+.home .map__figmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-left: var(--m); }
+/* the key under the map: what arcs and the dashed arrow mean */
+.home .map__key { display: block; font-family: var(--serif); font-size: 1rem; line-height: 1.5; color: var(--text); }
 .home .map__canvas { margin-top: 0; }
 
 /* F7 node labels keep >=14px rendered where the 1440-unit map scales down (same steps as .sm-axis) */
 @media (min-width: 1100px) and (max-width: 1279px) { .home .sm-label { font-size: 19px; } }
-/* F14 underline drawn once on the inner label, so label and counter share one unbroken line */
-.home .link-btn:has(.link-btn__t) { text-decoration: none; }
-.home .link-btn__t { text-decoration: underline 1.5px; text-underline-offset: 4px; }
-.home .link-btn:disabled .link-btn__t { text-decoration: none; }
 
 /* T12 the map's state legend shrinks to names in one row next to the example tag and the arcs key
    (the result section above already explains what each state means) */
 .home .map__states { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 600 .9375rem/1.2 var(--sans); color: var(--text); }
 .home .map__states > span { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-.home .map__figmeta .map__key { flex-basis: 100%; }
+.home .map__figmeta .map__key { flex: 1 1 100%; max-width: 62ch; }
 
 /* ---------- Etap 8: siatka i miara (czwarta krytyka) ---------- */
-
-/* F15 tier names are Polish now; keep them as condensed caps labels */
-.plan__tier { text-transform: uppercase; }
-
-/* F2/F8 the teaching moment and the answers keep a readable measure inside the full-width card */
-.home .explain__text, .home .explain__next p, .home .hints li { max-width: 36rem; }
-@media (min-width: 1280px) { .part .task__q { max-width: 40rem; } }
 
 /* F3 the outermost map labels (not the nodes) stop at the text edges of the 1440 grid */
 .home .map__canvas { max-width: 1516px; }
 
-/* F6 FAQ: question above answer, one readable column inside the 8/12 body (.principles do the same in styles.css) */
-.home .faq .qa > div { display: block; }
-.home .faq .qa dd { margin-top: 8px; max-width: 34rem; }
-.home .faq .qa dt { max-width: 40rem; }
 
 /* F7 why: copy gets the wider share, so the leads run ~45 characters, not 35 */
 @media (min-width: 960px) { .home .why .why__essay { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
 
-/* F9 scheme: one legend column while the hero column is narrow; callout digits stay >=14px rendered */
+/* F9 scheme: one legend column while the hero column is narrow */
 @media (min-width: 1080px) and (max-width: 1279px) { .home .scheme__legend { grid-template-columns: 1fr; } }
-.s-call text { dominant-baseline: central; }
-@media (max-width: 699px) { .s-call circle { r: 19px; } .s-call text { font-size: 23px; } }
-@media (min-width: 700px) and (max-width: 1279px) { .s-call circle { r: 16px; } .s-call text { font-size: 18.5px; } }
 
 /* F10 the ink plane already separates; no second large gap before the hairline */
 .home .map + .part { padding-top: clamp(40px, 4vw, 64px); }

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Factory dashboard — egzaminy.net</title>
+  <title>Dashboard fabryki — egzaminy.net</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap" rel="stylesheet">
@@ -13,9 +13,9 @@
   <header class="top">
     <div class="top__row">
       <div>
-        <h1 id="board-title">Factory dashboard</h1>
+        <h1 id="board-title">Dashboard fabryki</h1>
         <p><a id="board-link" href="/homepage-plansza">Tablica homepage-plansza →</a></p>
-        <p>Decision queue for ideas, tickets, and experiments. Use <strong>#N</strong> in chat with the agent.</p>
+        <p>Kolejka decyzji dla pomysłów, zadań i eksperymentów. W czacie z agentem użyj <strong>#N</strong>.</p>
       </div>
       <div class="top__actions">
         <button type="button" class="btn" id="btn-refresh" title="Refresh (R)">Refresh</button>
@@ -27,18 +27,18 @@
 
   <div class="toolbar" role="search">
     <label class="search">
-      <span class="sr-only">Search</span>
-      <input type="search" id="search" placeholder="Search title, path, next action…  (/)" autocomplete="off">
+      <span class="sr-only">Szukaj</span>
+      <input type="search" id="search" placeholder="Szukaj tytułu, ścieżki, następnego kroku…  (/)" autocomplete="off">
     </label>
-    <div class="pills" id="bucket-pills" aria-label="Queue filter"></div>
-    <div class="pills pills--kinds" id="kind-pills" aria-label="Kind filter"></div>
+    <div class="pills" id="bucket-pills" aria-label="Filtr kolejki"></div>
+    <div class="pills pills--kinds" id="kind-pills" aria-label="Filtr rodzaju"></div>
   </div>
 
   <div id="error" class="banner banner--error" hidden></div>
   <div id="toast" class="toast" hidden role="status"></div>
 
   <aside class="hint" id="chat-hint" hidden>
-    <div class="hint__label">Say in chat</div>
+    <div class="hint__label">Powiedz w czacie</div>
     <code class="hint__code" id="hint-code"></code>
     <button type="button" class="btn btn--small" id="hint-copy">Copy</button>
   </aside>
@@ -46,32 +46,32 @@
   <main id="main"></main>
 
   <footer class="foot">
-    <span>Shortcuts: <kbd>1</kbd> decisions <kbd>2</kbd> open <kbd>3</kbd> not now <kbd>4</kbd> completed <kbd>0</kbd> all · <kbd>/</kbd> search · <kbd>R</kbd> refresh · click <strong>#N</strong> to copy</span>
+    <span>Skróty: <kbd>1</kbd> wymaga decyzji <kbd>2</kbd> otwarte <kbd>3</kbd> nie teraz <kbd>4</kbd> zakończone <kbd>0</kbd> wszystkie · <kbd>/</kbd> szukaj · <kbd>R</kbd> odśwież · kliknij <strong>#N</strong>, aby skopiować</span>
   </footer>
 
   <dialog id="help-dialog">
     <form method="dialog" class="help">
-      <h2>Keyboard &amp; chat</h2>
+      <h2>Skróty i czat</h2>
       <ul>
-        <li><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> / <kbd>4</kbd> / <kbd>0</kbd> — needs decision / open / not now / completed / all</li>
-        <li><kbd>/</kbd> — focus search</li>
-        <li><kbd>R</kbd> — refresh from markdown</li>
-        <li>Click <strong>#N</strong> — copy task id for chat</li>
-        <li><strong>Decide</strong> — write a reason and approve / complete / defer / reject</li>
-        <li><strong>Copy prompt</strong> — paste-ready line for the agent</li>
+        <li><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> / <kbd>4</kbd> / <kbd>0</kbd> — wymaga decyzji / otwarte / nie teraz / zakończone / wszystkie</li>
+        <li><kbd>/</kbd> — przejdź do wyszukiwania</li>
+        <li><kbd>R</kbd> — odśwież z plików markdown</li>
+        <li>Kliknij <strong>#N</strong> — skopiuj numer zadania do czatu</li>
+        <li><strong>Decide</strong> — wpisz powód i Approve / Complete / Defer / Reject</li>
+        <li><strong>Copy prompt</strong> — gotowa linijka dla agenta</li>
       </ul>
-      <p>Example: <code>Challenge #2. What could make it fail?</code></p>
+      <p>Przykład: <code>Zakwestionuj #2. Co mogłoby się nie udać?</code></p>
       <button type="submit" class="btn">Close</button>
     </form>
   </dialog>
 
   <dialog id="decide-dialog">
     <form class="decide" id="decide-form">
-      <h2>Decide on <span id="decide-id">#</span></h2>
+      <h2>Decyzja dla <span id="decide-id">#</span></h2>
       <p class="decide__title" id="decide-title"></p>
       <p class="decide__path" id="decide-path"></p>
-      <label class="decide__label" for="decide-note">Your decision / reason</label>
-      <textarea id="decide-note" rows="4" placeholder="Required for defer and reject. Optional for approve / complete."></textarea>
+      <label class="decide__label" for="decide-note">Twoja decyzja / powód</label>
+      <textarea id="decide-note" rows="4" placeholder="Wymagany przy odłożeniu i odrzuceniu. Opcjonalny przy zatwierdzeniu i zakończeniu."></textarea>
       <p class="decide__error" id="decide-error" hidden></p>
       <div class="decide__actions">
         <button type="button" class="btn" data-action="approve">Approve</button>
@@ -91,7 +91,7 @@
       document.getElementById("board-title").textContent = "Tablica " + BOARD;
       const link = document.getElementById("board-link");
       link.href = "/";
-      link.textContent = "← Factory dashboard";
+      link.textContent = "← Dashboard fabryki";
     }
 
     const KIND_LABELS = {
@@ -107,10 +107,10 @@
     };
 
     const BUCKETS = [
-      { id: "needs_decision", label: "Needs decision", key: "1" },
-      { id: "open", label: "Open", key: "2" },
-      { id: "not_now", label: "Not now", key: "3" },
-      { id: "completed", label: "Completed", key: "4" },
+      { id: "needs_decision", label: "Needs decision", heading: "Wymaga decyzji", key: "1" },
+      { id: "open", label: "Open", heading: "Otwarte", key: "2" },
+      { id: "not_now", label: "Not now", heading: "Nie teraz", key: "3" },
+      { id: "completed", label: "Completed", heading: "Zakończone", key: "4" },
     ];
 
     const state = {
@@ -128,9 +128,9 @@
       const next = item.nextAction || "";
       if (item.bucket === "needs_decision") {
         return [
-          `Decide on ${id} (${title}): approve, defer, or reject.`,
-          `Challenge ${id}. What could make it fail? Suggest a cheaper alternative.`,
-          next ? `For ${id}, do this next: ${next}` : `Summarize ${id} in 5 bullets + recommendation.`,
+          `Zdecyduj o ${id} (${title}): zatwierdź, odłóż albo odrzuć.`,
+          `Zakwestionuj ${id}. Co mogłoby się nie udać? Zaproponuj tańszą alternatywę.`,
+          next ? `For ${id}, do this next: ${next}` : `Podsumuj ${id} w 5 punktach + rekomendacja.`,
         ];
       }
       if (item.bucket === "open") {
@@ -183,7 +183,7 @@
         await navigator.clipboard.writeText(text);
         toast(okMessage || "Copied");
       } catch {
-        toast("Copy failed — select text manually");
+        toast("Kopiowanie nie udało się — zaznacz tekst ręcznie");
       }
     }
 
@@ -281,7 +281,7 @@
       num.type = "button";
       num.className = "item__num";
       num.textContent = item.id;
-      num.title = "Copy " + item.id + " for chat";
+      num.title = "Skopiuj " + item.id + " do czatu";
       num.addEventListener("click", (e) => {
         e.stopPropagation();
         copyText(item.id, item.id + " copied");
@@ -310,7 +310,7 @@
         decideBtn.type = "button";
         decideBtn.className = "btn btn--small btn--decide";
         decideBtn.textContent = "Decide";
-        decideBtn.title = "Write a decision and update markdown status";
+        decideBtn.title = "Zapisz decyzję i zaktualizuj status w pliku markdown";
         decideBtn.addEventListener("click", (e) => {
           e.stopPropagation();
           openDecide(item);
@@ -322,11 +322,11 @@
       copyPrompt.type = "button";
       copyPrompt.className = "btn btn--small";
       copyPrompt.textContent = "Copy prompt";
-      copyPrompt.title = "Copy a chat-ready line";
+      copyPrompt.title = "Skopiuj gotową linijkę do czatu";
       copyPrompt.addEventListener("click", (e) => {
         e.stopPropagation();
         const line = promptsFor(item)[0];
-        copyText(line, "Prompt copied");
+        copyText(line, "Polecenie skopiowane");
         setSelected(item);
         render();
       });
@@ -346,7 +346,7 @@
         b.textContent = line;
         b.addEventListener("click", (e) => {
           e.stopPropagation();
-          copyText(line, "Prompt copied");
+          copyText(line, "Polecenie skopiowane");
         });
         li.appendChild(b);
         list.appendChild(li);
@@ -368,22 +368,28 @@
         tags.appendChild(tag(conf));
       }
       if (item.audience) tags.appendChild(tag(item.audience));
-      if (item.bucket === "needs_decision") tags.appendChild(tag("needs decision", "tag--decision"));
+      if (item.bucket === "needs_decision") tags.appendChild(tag("wymaga decyzji", "tag--decision"));
       if (item.bucket === "not_now") {
-        tags.appendChild(tag("not now", "tag--not-now"));
+        tags.appendChild(tag("nie teraz", "tag--not-now"));
         const subtype = notNowSubtype(item);
         if (subtype) tags.appendChild(tag(subtype, "tag--not-now"));
       }
-      if (item.bucket === "completed") tags.appendChild(tag("completed", "tag--completed"));
+      if (item.bucket === "completed") tags.appendChild(tag("zakończone", "tag--completed"));
       if (item.missingExperiment) {
         const noTest = tag("brak testu", "tag--no-test");
-        noTest.title = "Prioritize bez LinkedExperiment ani NoExperimentBecause";
+        noTest.title = "Priorytet bez LinkedExperiment ani NoExperimentBecause";
         tags.appendChild(noTest);
       }
       if (item.warnings && item.warnings.length) {
         const stale = tag("⚠ stale", "tag--stale");
         stale.title = item.warnings.join("\n");
         tags.appendChild(stale);
+      }
+      if (item.summary) {
+        const summary = document.createElement("p");
+        summary.className = "item__summary";
+        summary.textContent = item.summary;
+        el.appendChild(summary);
       }
       el.appendChild(tags);
 
@@ -427,9 +433,9 @@
         if (!state.data) {
           empty.textContent = "Loading…";
         } else if (state.bucket === "not_now" && !state.query.trim() && state.kind === "all") {
-          empty.textContent = "Deferred, rejected, or cancelled work. Undecided items stay in Needs decision.";
+          empty.textContent = "Odłożone, odrzucone lub anulowane. Niezdecydowane wpisy zostają w „Wymaga decyzji”.";
         } else {
-          empty.textContent = "Nothing matches these filters.";
+          empty.textContent = "Brak wyników dla tych filtrów.";
         }
         main.appendChild(empty);
         return;
@@ -441,7 +447,7 @@
           if (!group.length) return;
           const section = document.createElement("section");
           const h = document.createElement("h2");
-          h.textContent = b.label + " (" + group.length + ")";
+          h.textContent = b.heading + " (" + group.length + ")";
           section.appendChild(h);
           const list = document.createElement("div");
           list.className = "list";
@@ -452,23 +458,23 @@
       } else {
         const section = document.createElement("section");
         const h = document.createElement("h2");
-        const label = BUCKETS.find((b) => b.id === state.bucket)?.label || state.bucket;
+        const label = BUCKETS.find((b) => b.id === state.bucket)?.heading || state.bucket;
         h.textContent = label + " (" + items.length + ")";
         section.appendChild(h);
         if (state.bucket === "needs_decision") {
           const lead = document.createElement("p");
           lead.className = "lead";
-          lead.textContent = "Your inbox — use Decide to write a reason, or Copy prompt for chat.";
+          lead.textContent = "Twoja skrzynka. Zdecyduj tak: Approve — pomysł ma sens i może wejść do pracy (pomysł → zatwierdzony, specyfikacja → gotowa, reszta → priorytet). Complete — praca jest zrobiona. Defer — nie teraz; wpisz powód i czego brakuje, żeby wrócić. Reject — nie robimy; wpisz powód, zapisze się w historii odrzuceń. Powód wpisujesz w oknie „Decide”. Zanim zdecydujesz, przeczytaj „Następny krok” i tagi (brak testu = brak eksperymentu i uzasadnienia). Gdy nie jesteś pewien, poproś agenta o wyzwanie: „Zakwestionuj #N”. Niezdecydowane wpisy zostają tutaj i nigdy nie trafiają do „Nie teraz”.";
           section.appendChild(lead);
         } else if (state.bucket === "not_now") {
           const lead = document.createElement("p");
           lead.className = "lead";
-          lead.textContent = "Deferred, rejected, or cancelled work. Undecided items stay in Needs decision.";
+          lead.textContent = "Odłożone, odrzucone lub anulowane. Niezdecydowane wpisy zostają w „Wymaga decyzji”.";
           section.appendChild(lead);
         } else if (state.bucket === "completed") {
           const lead = document.createElement("p");
           lead.className = "lead";
-          lead.textContent = "Finished work and logged decisions.";
+          lead.textContent = "Zakończona praca i zapisane decyzje.";
           section.appendChild(lead);
         }
         const list = document.createElement("div");
@@ -526,7 +532,7 @@
         syncUrl();
       } catch (e) {
         err.hidden = false;
-        err.textContent = "Failed to load factory data: " + e.message;
+        err.textContent = "Nie udało się wczytać danych fabryki: " + e.message;
       }
     }
 
@@ -557,7 +563,7 @@
       err.textContent = "";
       if ((action === "defer" || action === "reject") && !note.trim()) {
         err.hidden = false;
-        err.textContent = "Add a reason for defer or reject.";
+        err.textContent = "Dodaj powód przy odłożeniu lub odrzuceniu.";
         return;
       }
       try {
@@ -583,7 +589,7 @@
         await load();
       } catch (e) {
         err.hidden = false;
-        err.textContent = e.message || "Request failed";
+        err.textContent = e.message || "Żądanie nie powiodło się";
       }
     }
 
@@ -593,7 +599,7 @@
     });
     document.getElementById("hint-copy").addEventListener("click", () => {
       const prompt = document.getElementById("chat-hint").dataset.prompt;
-      if (prompt) copyText(prompt, "Prompt copied");
+      if (prompt) copyText(prompt, "Polecenie skopiowane");
     });
     document.getElementById("search").addEventListener("input", (e) => {
       state.query = e.target.value;

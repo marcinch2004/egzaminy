@@ -9,11 +9,29 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-13 — Mapa metody na `/o-nas/` i nagłówki bez kropek
+
+- **Decision:** (1) Mapa metody pokazuje Ułamki → Procenty → Równania z przerywanym powrotem od procentów do ułamków, tymi samymi znakami co schemat na stronie głównej. (2) Nagłówki nie kończą się kropką, na wszystkich stronach.
+- **Context:** HP-11; właściciel wybrał propozycję zamiast własnej mapy i poprosił o usunięcie kropek oraz zapisanie zasady 2026-12-13.
+- **Consequences:** Rama schematu (podpis, legenda, numery) jest wspólna w `styles.css`. Stara animacja `o-nas/method-map-loop.svg` usunięta. Nowe teksty przy mapie: podpis „Jak sesja wraca do podstaw”, tag „Schemat · przykład” i trzy punkty legendy. Zasada o kropkach jest w `DESIGN.md` → Typography i zastępuje propozycję K10 z 2026-12-06; sprawdza ją `layout.test.mjs`. Kropki zniknęły z `/o-nas/` i `/diagnoza/`; pozostałe strony już ich nie miały.
+
+### 2026-12-13 — Starsze style stron (HP-17): co trafia do design systemu
+
+- **Decision:** (1) Warstwy na `/zakres-materialu/` zostają i stają się komponentem design systemu: obrys i narożnik jak w `.sheet`, bez czarnej górnej linii. (2) Zmieniamy zasadę „The System First Rule”: element używany tylko na stronie głównej może zostać w `home.css`, jeśli jest opisany w `DESIGN.md`. (3) Spis działów i źródła to ta sama lista wierszy co FAQ i zasady, bez linii nad pierwszym wierszem. Etykiety tematów, pasek nagłówka boksu, grafika „wróć do ułamków” i drobne dopiski dostają po jednym wspólnym stylu. Linki do dokumentów CKE to `.link-btn`. Okręgi w zamknięciu to opisany wariant zamknięcia. (4) W `home.css` scalamy powtórzone reguły bez zmiany wyglądu, a poprawki wspólnych komponentów przenosimy do `styles.css`.
+- **Context:** Przegląd HP-17; właściciel przyjął propozycje 2026-12-13.
+- **Consequences:** Wdrożone 2026-12-13.
+
 ### 2026-12-13 — Jeden układ strony zapisany w design systemie; `/o-nas/` przebudowane
 
 - **Decision:** `/o-nas/` w `prototype/homepage-plansza/` ma ten sam układ co strona główna i `/zakres-materialu/`: otwarcie, części 4/8 z linią tuszu, kobaltowe zamknięcie. Zasady układu są w `DESIGN.md` → Layout („Układ strony” i dalej), klocki w `styles.css`, a `layout.test.mjs` sprawdza, czy strony się ich trzymają.
 - **Context:** Właściciel poprosił 2026-12-13, żeby `/o-nas/` dzieliło układ z pozostałymi stronami, a zasady układu były jasno określone w design systemie.
 - **Consequences:** Z `/o-nas/` zniknęły numery i etykiety indeksu („O nas”, „Zespół”, „Nasze podejście”, „Wartości”, „Rozwijamy się”, „Poznaj egzaminy.net”). Pozostałe teksty bez zmian. Na telefonie zdjęcie stoi pod historią, nie przed nią. Notki o brakach mają wspólny styl `.todo-fill`. Zamknięcie pokazuje tarczę ze strony głównej na starcie, bez animacji. Mapa metody jest bez zmian poza ramką (HP-11). Stary układ mają jeszcze `/diagnoza/` i strony prawne (HP-6).
+
+### 2026-12-13 — Runda 1 z rodzicami: rekrutacja i kryterium sukcesu
+
+- **Decision:** Sukces w pierwszej fazie to pozytywny feedback i zainteresowanie aplikacją. Rodziców zapraszamy sami, przez nauczycieli albo przez akcje marketingowe, jeszcze nieokreślone (kampania w mediach społecznościowych).
+- **Context:** HP-14 czekało na te dwie odpowiedzi; dotychczasowe progi sprawdzały tylko zrozumienie strony.
+- **Consequences:** Pytania o zrozumienie zostają jako wskazówki do poprawek, ale nie decydują o sukcesie. Plan i proponowane progi: `docs/product/experiments.md`, wpis „Runda 1 z rodzicami”.
 
 ### 2026-12-13 — Newsletter i zmiana polityki prywatności odłożone
 

@@ -458,7 +458,7 @@
       },
       {
         "name": "The System First Rule",
-        "body": "Wszystko, co widać na stronie, pochodzi z design systemu. Gdy czegoś brakuje: omów z właścicielem, dodaj do `styles.css` i `DESIGN.md`, dopiero potem użyj. Każdy biały boks to `.sheet`: obrys 1 px `rule` z czterech stron, narożnik 3 px.",
+        "body": "Wszystko, co widać na stronie, pochodzi z design systemu. Gdy czegoś brakuje: omów z właścicielem, dodaj do `styles.css` i `DESIGN.md`, dopiero potem użyj (element tylko strony głównej może zostać w `home.css`, jeśli jest opisany w `DESIGN.md`). Każdy biały boks to `.sheet`: obrys 1 px `rule` z czterech stron, narożnik 3 px.",
         "section": "components"
       },
       {

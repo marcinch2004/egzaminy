@@ -8,6 +8,19 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 // Waiting for the rebuild (HP-6): diagnoza/, polityka-prywatnosci/, regulamin/.
 const pages = { "index.html": "home.css", "zakres-materialu/index.html": "zakres-materialu/styles.css", "o-nas/index.html": "o-nas/styles.css" };
 
+// DESIGN.md, "The No Full Stop Rule": a heading never ends with a full stop.
+describe("headings", () => {
+  for (const page of ["index.html", "zakres-materialu/index.html", "o-nas/index.html", "diagnoza/index.html",
+    "polityka-prywatnosci/index.html", "regulamin/index.html"]) {
+    it(`${page}: no heading ends with a full stop`, () => {
+      const bad = [...read(page).matchAll(/<(h[1-6]|dt)\b[^>]*>([\s\S]*?)<\/\1>/g)]
+        .map(([, , body]) => body.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim())
+        .filter((text) => text.endsWith("."));
+      assert.deepEqual(bad, []);
+    });
+  }
+});
+
 describe("page layout", () => {
   for (const [page, sheet] of Object.entries(pages)) {
     const html = read(page);
