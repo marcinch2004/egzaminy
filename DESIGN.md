@@ -567,7 +567,8 @@ elementu.
   zmieniamy regułę komponentu. Nieużywane klasy usuwamy.
 - **Interakcja:** cel dotyku `--tap` (44 px), zmiana koloru `--t-fast` (.15 s),
   ruch `--t-move` (.2 s), wejście elementu `--ease-out`. Kolejność warstw:
-  `--z-skip` 10, `--z-header` 30, `--z-menu` 31, `--z-dock` 40.
+  `--z-header` 30, `--z-menu` 31, `--z-dock` 40, `--z-skip` 41 (link „Przejdź
+  do treści” leży nad nagłówkiem).
 
 Pilnuje tego `tokens.test.mjs`: kolory, stopnie pisma, odstępy układu i narożniki w
 nagłówku tego pliku muszą być równe `:root`, a w arkuszach nie może być nieużywanych
@@ -714,6 +715,9 @@ strzałka w prawo prowadzi na inną stronę. Na tuszu rolę kobaltu przejmuje
 - **Wyjaśnienie `.row-note`**: jedna linijka prostym językiem pod oficjalną
   nazwą, Barlow 500 `--fs-ui` w `text-2`. Działy i wymagania CKE na
   `/zakres-materialu/`.
+- **Fakty `.facts`**: trzy liczby o egzaminie w jednym wierszu, szeryf 600
+  `--fs-subtitle`, pod nimi `.fine` ze źródłem. Nad spisem działów na
+  `/zakres-materialu/`.
 - **Zasady `.principles`**: nazwa Barlow 600 `--fs-title`, pod nią jedno–trzy
   zdania w `ink-2`. Strona główna („Dlaczego egzaminy.net?”) i `/o-nas/`.
 - **Pasek nagłówka `.sheet__head`**: etykieta po lewej, `.tag` po prawej, linia
@@ -725,8 +729,6 @@ strzałka w prawo prowadzi na inną stronę. Na tuszu rolę kobaltu przejmuje
 - **Karta zadania**: `.sheet`, padding `clamp(20px, 3vw, 40px)`, wypełnia
   kolumnę treści.
 - **Karta wyniku**: `.sheet`. Od 700 px dzieli się `5fr | 7fr` (tarcza | obszary) z pionową linią `rule`.
-- **Prosta linijka `.row-note`**: Barlow 500 `--fs-ui` w `ink-2` pod oficjalną nazwą
-  działu albo wymagania.
 - **Listy definicji** (`dl`, punkty, zasady, FAQ): tytuł Barlow 600, opis
   szeryfem w `ink-2`, wiersze oddzielone `rule`. Wszystkie odpowiedzi FAQ
   są widoczne, bez akordeonu.
@@ -805,8 +807,8 @@ egzaminu; nowy materiał (VII–VIII) odchodzi od niej i wraca tuż przed celem.
   `.s-node` (nowy materiał), `.s-goal` (egzamin). Punkty etapów mają 16 px, cel
   20 px, temat to mały punkt 8 px; wszystkie z obrysem `--w-spine` na swojej gałęzi.
 - **Pismo** jak w obszarach wyniku: tytuł etapu `.group__title`, temat Barlow
-  500 `--fs-ui`, wiersze z linią `rule`. Wymagania CKE mają numer `.zm-toc__num` i
-  opis `.row-note`: pod nazwą, a od 1440 px obok niej.
+  500 `--fs-ui`, wiersze z linią `rule`. Wymagania CKE mają prosty opis, a
+  nazwę urzędową jako `.row-note`: pod nim, od 1440 px obok.
 - Każdy wiersz rysuje swój kawałek linii, więc łamanie tekstu jej nie
   przerywa. Wiersz, przez który biegnie też druga gałąź, ma `.tree__on-2`.
 

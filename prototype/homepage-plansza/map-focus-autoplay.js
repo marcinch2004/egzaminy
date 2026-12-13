@@ -5,7 +5,7 @@ export const FOCUS_STORY = [
   { type: "node", i: 2 }, // Procenty
   { type: "return" },
   { type: "node", i: 1 }, // Ułamki again
-  { type: "node", i: 6 }, // Geometria płaska
+  { type: "node", i: 6 }, // Kąty i pola figur
   { type: "node", i: 7 } // Twierdzenie Pitagorasa
 ];
 

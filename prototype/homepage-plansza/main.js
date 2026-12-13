@@ -276,7 +276,7 @@ import {
     { name: "Potęgi i pierwiastki", state: "mid" },
     { name: "Wyrażenia algebraiczne", state: "good" },
     { name: "Równania", state: "mid" },
-    { name: "Geometria płaska", state: "good" },
+    { name: "Kąty i pola figur", state: "good" },
     { name: "Twierdzenie Pitagorasa", state: "rep" },
     { name: "Bryły", state: "rep" }
   ];

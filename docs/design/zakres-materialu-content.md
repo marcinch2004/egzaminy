@@ -32,7 +32,7 @@ Przechowuje draft copy podstrony zaufania merytorycznego: oficjalny zakres (pods
 
 # Co będzie na egzaminie z matematyki / i od czego zacząć powtórki
 
-Przygotowanie opieramy na podstawie programowej oraz Informatorze Centralnej Komisji Egzaminacyjnej (CKE) o egzaminie z matematyki.
+Egzamin sprawdza materiał z klas VII i VIII oraz podstawy z klas IV–VI. Poniżej znajdziesz listę tematów, a bezpłatna diagnoza pokaże, od których zacząć.
 
 *Zastrzeżenie o CKE i własnej metodzie doboru zadań jest tylko w sekcji 05.*
 
@@ -52,28 +52,32 @@ Przygotowanie opieramy na podstawie programowej oraz Informatorze Centralnej Kom
 
 Na egzaminie pojawia się materiał z tych działów klas VII i VIII.
 
-Zadania egzaminacyjne sięgają też do materiału z klas IV–VI, na przykład ułamków, brył i obliczeń praktycznych.
+Zadania sięgają też do klas IV–VI, na przykład do ułamków i brył.
 
-Egzamin z matematyki trwa 125 minut. W arkuszu jest 20–21 zadań za 30 punktów, a około połowy punktów dają zadania otwarte. Źródło: Informator CKE. *(s. 6, „Opis arkusza egzaminacyjnego”)*
+*Fakty nad spisem:* **125 minut · 20–21 zadań · 30 punktów**
+
+Około połowy punktów dają zadania otwarte, czyli takie, w których dziecko samo zapisuje rozwiązanie. Źródło: Informator CKE. *(s. 6, „Opis arkusza egzaminacyjnego”)*
 
 *Wizual — spis / pasek działów (bez procentów i bez stanów diagnozy):*
 
-| Nr | Nazwa | Wyjaśnienie pod nazwą |
-|---|---|---|
-| I–II | Potęgi i pierwiastki | np. mnożenie potęg, szacowanie pierwiastków |
-| III–IV | Wyrażenia i sumy algebraiczne | np. zapisywanie treści zadania za pomocą liter |
-| V | Obliczenia procentowe | np. podwyżki, obniżki, procent z liczby |
-| VI | Równania z jedną niewiadomą | np. zadania tekstowe, przekształcanie wzorów |
-| VII | Proporcjonalność prosta | np. koszt zakupów zależny od liczby sztuk |
-| VIII–IX | Figury i wielokąty | np. kąty, pola figur, twierdzenie Pitagorasa |
-| X | Oś liczbowa i układ współrzędnych | np. odczytywanie punktów, środek odcinka |
-| XI | Geometria przestrzenna | np. objętość i pole powierzchni brył |
-| XII–XIII | Kombinatoryka, prawdopodobieństwo i statystyka | np. rzut kostką, średnia, odczytywanie diagramów |
-| XIV | Długość okręgu i pole koła | np. obliczanie pola koła z promienia lub średnicy |
+| Nazwa | Wyjaśnienie pod nazwą |
+|---|---|
+| Potęgi i pierwiastki | np. mnożenie potęg, szacowanie pierwiastków |
+| Wyrażenia i sumy algebraiczne | np. zapisywanie zależności za pomocą liter, jak 2a + 3 |
+| Obliczenia procentowe | np. podwyżki, obniżki, procent z liczby |
+| Równania z jedną niewiadomą | np. zadania tekstowe, przekształcanie wzorów |
+| Proporcjonalność prosta | np. koszt zakupów zależny od liczby sztuk |
+| Figury i wielokąty | np. kąty, pola figur, twierdzenie Pitagorasa |
+| Oś liczbowa i układ współrzędnych | np. odczytywanie punktów, środek odcinka |
+| Geometria przestrzenna | np. objętość i pole powierzchni brył |
+| Kombinatoryka, prawdopodobieństwo i statystyka | np. rzut kostką, średnia, odczytywanie diagramów |
+| Długość okręgu i pole koła | np. obliczanie pola koła z promienia lub średnicy |
 
 *Źródło wyjaśnień: podstawa programowa, klasy VII i VIII, Dz.U. 2024 poz. 996. Dział XV (Symetrie) pomijamy, bo według podstawy może być zrealizowany po egzaminie.*
 
-*Podpis pod spisem:* Nasze zestawienie według podstawy programowej, nie oficjalny dokument. Niektóre działy łączymy w pary.
+*Podpis pod spisem:* 14 działów podstawy programowej zebraliśmy w 10 grup. To nasze zestawienie, nie oficjalny dokument. Pomijamy dział XV (Symetrie), bo szkoła może go zrealizować po egzaminie.
+
+**[Rozwiąż przykładowe zadanie]** *- zadanie na stronie głównej (`/#zadanie`)*
 
 *Grupowanie pomocnicze (czwórka „Liczby i rachunek / Algebra / Geometria / Dane i szansa”) usunięte 2026-12-06 decyzją właściciela: własna taksonomia z dopiskiem „CKE nie publikuje takiej czwórki” osłabiała przekaz „zakres jak w oficjalnych dokumentach”; zastąpiona zdaniem pod leadem.*
 
@@ -89,21 +93,21 @@ Egzamin z matematyki trwa 125 minut. W arkuszu jest 20–21 zadań za 30 punktó
 
 W klasach IV–VI dziecko poznaje podstawy, w VII–VIII je rozwija. Egzamin sprawdza jedno i drugie.
 
-Informator CKE wyróżnia cztery wymagania ogólne — nie tylko listę działów.
+Liczy się nie tylko wiedza, ale też to, jak dziecko z niej korzysta. CKE opisuje to w czterech wymaganiach.
 
 *Wizual — drzewko, 3 etapy od góry (bez chipów diagnostycznych); max 4–5 tematów na etap:*
 
 **Podstawy · klasy IV–VI (przykłady)**  
 Liczby i działania · Ułamki · Pola i obwody · Bryły · Obliczenia praktyczne
 
-**Nowy materiał · klasy VII–VIII**  
-Potęgi i pierwiastki · Procenty · Równania · Geometria płaska · Dane i prawdopodobieństwo
+**Nowy materiał · klasy VII–VIII (przykłady)**  
+Potęgi i pierwiastki · Procenty · Równania · Figury i wielokąty · Dane i prawdopodobieństwo
 
-**Egzamin · cztery wymagania ogólne**  
-I. Sprawność rachunkowa: liczy sprawnie i bez błędów  
-II. Wykorzystanie i tworzenie informacji: odczytuje dane z tekstu, tabeli i wykresu  
-III. Wykorzystanie i interpretowanie reprezentacji: zapisuje zadanie wzorem, równaniem lub rysunkiem  
-IV. Rozumowanie i argumentacja: planuje rozwiązanie i uzasadnia odpowiedź  
+**Egzamin · cztery umiejętności** *(prosty opis, pod nim nazwa CKE, bez numerów)*  
+Liczy sprawnie i bez błędów: sprawność rachunkowa  
+Odczytuje dane z tekstu, tabeli i wykresu: wykorzystanie i tworzenie informacji  
+Zapisuje zadanie wzorem, równaniem lub rysunkiem: wykorzystanie i interpretowanie reprezentacji  
+Planuje rozwiązanie i uzasadnia odpowiedź: rozumowanie i argumentacja  
 *Podpis pod wymaganiami:* Zadania w aplikacji ćwiczą te sprawności w ramach działów z zakresu powyżej.
 
 *Mostu „Ułamki → Procenty” tu nie ma (usunięty 2026-12-13): zależność pokazują krok 2 i rysunek w sekcji 04.*
@@ -112,17 +116,15 @@ IV. Rozumowanie i argumentacja: planuje rozwiązanie i uzasadnia odpowiedź
 
 ### 04. Okaz metody (diagnoza → sesja)
 
-# Jak zakres staje się planem dnia
+# Jak wybieramy, co dziecko ma ćwiczyć
 
-Diagnoza pokazuje, które tematy warto powtórzyć. Na tej podstawie sesja wybiera zadania, zamiast przerabiać wszystko po kolei.
+Diagnoza pokazuje, które tematy warto powtórzyć. Na tej podstawie aplikacja dobiera zadania, więc dziecko nie przerabia wszystkiego po kolei.
 
 *Blok wizualny: embed layoutu okaz D (`skill-map-decision` ?variant=D) — jeden okaz `--raised`, finding | decision. Tag: „Przykład — dane demonstracyjne”.*
 
 #### Lewa kolumna · Po diagnozie
 
 **Co pokazuje wynik?**
-
-Wynik pokazuje, gdzie dziecko potrzebuje więcej pracy — i gdzie już radzi sobie dobrze.
 
 **Warto powtórzyć** — *(dane demonstracyjne)*  
 Procenty · Twierdzenie Pitagorasa
@@ -131,7 +133,9 @@ Procenty · Twierdzenie Pitagorasa
 Ułamki
 
 **Dobrze poszło** — *(dane demonstracyjne)*  
-Liczby i działania · Geometria płaska
+Liczby i działania · Kąty i pola figur
+
+*Pod listami:* Procenty są przykładowe i pokazują szacowane opanowanie tematu. To nie jest prognoza wyniku egzaminu.
 
 *Etykiety stanów wyłącznie: Dobrze poszło / Warto utrwalić / Warto powtórzyć (gdy używane).*
 
@@ -139,9 +143,9 @@ Liczby i działania · Geometria płaska
 
 **Co zrobi aplikacja?**
 
-Nie musisz układać planu. Sesja reaguje na wynik i wybiera, co ćwiczyć dalej.
+Nie musisz układać planu.
 
-*Drobny druk:* Codzienne sesje są częścią pełnego dostępu (wkrótce). Jedną sesję dziecko wypróbuje bezpłatnie.
+*Drobny druk:* Codzienne sesje są częścią pełnego dostępu (wkrótce). Jedną sesję dziecko wypróbuje bezpłatnie po założeniu konta rodzica.
 
 1. **Zaczyna od tego, co sprawia trudność**  
    Dziecko nie przerabia całego działu od początku.
@@ -149,17 +153,15 @@ Nie musisz układać planu. Sesja reaguje na wynik i wybiera, co ćwiczyć dalej
 2. **Gdy procenty nie wychodzą, może wrócić do ułamków**  
    Trudności często biorą się z podstaw, więc sesja sięga po powiązany temat.
 
-3. **Potem znów idzie wyżej**  
+3. **Potem wraca do procentów**  
    Po wzmocnieniu podstaw trudniejszy temat wraca do codziennych ćwiczeń.
 
 *Winieta łuków (plastyczna): Procenty (warto powtórzyć) ← sesja może wrócić — Ułamki (warto utrwalić).*
 
-*Podpis grafiki przy zamknięciu:* 14 działów z klas VII i VIII. Diagnoza pokaże, od których tematów zacząć  
+*Podpis grafiki przy zamknięciu:* Dziesięć grup tematów z klas VII i VIII. Diagnoza pokaże, od których zacząć.  
 *Nazwy przy okręgach (w kolejności spisu działów):* Potęgi · Wyrażenia · Procenty · Równania · Proporcje · Figury · Współrzędne · Bryły · Dane i szanse · Koła
 
 **Podpis pod łukiem:** brak (usunięty 2026-12-06 — powtarzał napis „← sesja może wrócić” i lead sekcji; łuk ukryty przed czytnikami, bo powtarza kroki).
-
-*Fine print przy okazie:* To orientacyjny przykład metody — nie prognoza wyniku egzaminu.
 
 *Nie powielać pełnej mapy łukowej z homepage §03.*
 
@@ -169,18 +171,18 @@ Nie musisz układać planu. Sesja reaguje na wynik i wybiera, co ćwiczyć dalej
 
 # Skąd bierzemy zakres
 
-Opieramy się na dwóch oficjalnych dokumentach, które obowiązują rocznik egzaminu 2027. *(Na stronie dokumenty jako lista: Podstawa programowa — linia 2017 z późniejszymi zmianami; Informator CKE · matematyka — od roku szkolnego 2024/2025, z linkami.)*
+Opieramy się na dwóch oficjalnych dokumentach, które obowiązują zdających w 2027 r. *(Na stronie dokumenty jako lista: Podstawa programowa — linia 2017 z późniejszymi zmianami; Informator CKE · matematyka — od roku szkolnego 2024/2025, z linkami.)*
 
-*Podstawa programowa:* Dotychczasowa, z 2017 r. z późniejszymi zmianami. Nowa podstawa (reforma od 2026 r.) nie obejmuje egzaminu 2027 — dziecko zdaje według dotychczasowej. *(Źródło: rozp. MEN z 11.03.2026, §4 ust. 2 — `research/cke-math-skill-taxonomy-for-map.md`.)*
+*Podstawa programowa:* Reforma od 2026 r. nie dotyczy egzaminu w 2027 r. Dziecko zdaje według podstawy z 2017 r. z późniejszymi zmianami. *(Źródło: rozp. MEN z 11.03.2026, §4 ust. 2 — `research/cke-math-skill-taxonomy-for-map.md`.)*
 
 *Link „Podstawa programowa na stronie CKE”:* https://cke.gov.pl/egzamin-osmoklasisty/podstawa-programowa/  
 *Link „Informatory na stronie CKE”:* https://cke.gov.pl/egzamin-osmoklasisty/informatory/  
-*Link „Informator w PDF”:* https://bip.cke.gov.pl/attachments/download/9817
+*Link „Informator z przykładowymi zadaniami (PDF)”:* https://bip.cke.gov.pl/attachments/download/9817
 
 **Co warto wiedzieć**
 
 - Zadania dobieramy własną metodą. CKE nie zatwierdza ani nie certyfikuje egzaminy.net.  
-- Wskaźniki przygotowania są orientacyjne — nie są prognozą wyniku na egzaminie CKE.
+- Wskaźniki przygotowania są orientacyjne — nie są prognozą wyniku egzaminu ósmoklasisty.
 
 ---
 
@@ -194,7 +196,7 @@ Zacznij od bezpłatnej diagnozy. Od razu zobaczysz orientacyjny poziom przygotow
 
 *Rozwiązuje dziecko · Bez rejestracji · Około 15 minut*
 
-**[Wróć do strony głównej]** *- lub kotwica „Jak to działa?” na homepage*
+**[Zobacz, co pokaże wynik diagnozy]** *- kotwica `/#wynik`*
 
 ---
 

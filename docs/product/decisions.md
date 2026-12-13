@@ -9,6 +9,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-13 — `/zakres-materialu/`: bez numerów działów, fakty o egzaminie na wierzchu
+
+- **Decision:** Spis działów i wymagania CKE nie mają numerów rzymskich. Fakty o egzaminie stoją nad spisem jako trzy liczby. W przykładowym wyniku „Geometria płaska” to teraz „Kąty i pola figur” (także na stronie głównej). Przy bezpłatnej sesji mówimy o koncie rodzica.
+- **Context:** Druga krytyka (25/36): numery wyglądały jak klasy, „14 działów” stało przy 10 wierszach, przykład przeczył liście. Właściciel przyjął zmiany 1–5.
+- **Consequences:** Zmienione `/zakres-materialu/`, strona główna, mapa umiejętności, dokument treści i `DESIGN.md` (nowy styl `.facts`). Link „Przejdź do treści” leży teraz nad nagłówkiem na wszystkich stronach.
+
 ### 2026-12-13 — Pięć stopni pisma i osiem odstępów
 
 - **Decision:** (1) Tekst ma pięć stałych stopni: 14, 16, 18, 22 i 28 px. Lead ma 22 px, a poniżej 700 px 18 px. Płynne zostają tylko H1, H2 i „0 zł”. (2) Odstępy wewnątrz części i komponentów: 4, 8, 12, 16, 24, 32, 48 i 64 px. Zastępuje to skalę co 4 px z punktu (2) wpisu „Jedna linia rysunku i wszystkie odstępy ze skali”; jej wartości 20, 28, 40 i 56 znikają. Punkt (1) tamtego wpisu, linia 3 px, zostaje.
