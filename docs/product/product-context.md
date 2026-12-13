@@ -16,7 +16,7 @@ Rodzic otrzymuje orientacyjny obraz przygotowania, postępy w poszczególnych ob
 
 **Zakres startowy:** matematyka, egzamin ósmoklasisty 2027. Inne przedmioty nie należą do potwierdzonego zakresu startowego.
 
-**Produkt jest już funkcjonalny, ale nie jest publicznie uruchomiony:** obecnie jest dostępny w wersji beta dla zaproszonych osób. Płatności Premium nie są wdrożone; planowany jest jednorazowy zakup za **199 zł**. Nie ma jeszcze działalności umożliwiającej rozpoczęcie sprzedaży, nie przeprowadzono docelowych testów z grupą uczniów, a homepage, podstrony informacyjne i materiały SEO są w przygotowaniu.
+**Produkt jest już funkcjonalny, ale nie jest publicznie uruchomiony:** obecnie jest dostępny w wersji beta dla zaproszonych osób. Płatności za pełny dostęp nie są wdrożone; planowany jest jednorazowy zakup za **199 zł**. Nie ma jeszcze działalności umożliwiającej rozpoczęcie sprzedaży, nie przeprowadzono docelowych testów z grupą uczniów, a homepage, podstrony informacyjne i materiały SEO są w przygotowaniu.
 
 ## 2. Dlaczego produkt powstał
 
@@ -83,7 +83,7 @@ egzaminy.net jest pomyślane jako użyteczny, docelowo rentowny produkt możliwy
 | Konto rodzica i dostęp dla dziecka | Działa |
 
 **Jeszcze niegotowe / nieuruchomione:**
-- płatności i sprzedaż Premium;
+- płatności i sprzedaż pełnego dostępu;
 - publiczne uruchomienie produktu (obecnie beta tylko dla zaproszonych);
 - docelowe testy produktu na grupie uczniów;
 - komplet publicznych podstron informacyjnych i materiały SEO.
@@ -181,9 +181,9 @@ Zgodnie z deklarowanym modelem informacje dla rodzica docierają przez **panel o
 
 Czerwony kolor nie powinien być jedynym sposobem komunikowania nieaktywności; potrzebny jest także jasny tekst.
 
-## 10. Ścieżka użytkownika i model Free/Premium
+## 10. Ścieżka użytkownika i model Bezpłatnie / Pełny dostęp
 
-### Docelowa publiczna ścieżka Free
+### Docelowa publiczna ścieżka bezpłatna
 
 1. Rodzic trafia na homepage i rozumie, dla kogo jest produkt.
 2. Klika **„Rozpocznij bezpłatną diagnozę”**, przechodząc na osobną podstronę.
@@ -194,7 +194,7 @@ Czerwony kolor nie powinien być jedynym sposobem komunikowania nieaktywności; 
 
 To uzgodniony model wejścia i treść zatwierdzonego homepage. **Nie należy utożsamiać docelowej publicznej ścieżki z obecnym ograniczonym dostępem do bety.** Przed uruchomieniem trzeba potwierdzić jej pełną dostępność produkcyjną.
 
-### Planowane Premium
+### Planowany pełny dostęp
 
 - **Model płatności:** jednorazowy zakup dostępu, a nie subskrypcja miesięczna.
 - **Planowana cena:** **199 zł**.
@@ -202,7 +202,7 @@ To uzgodniony model wejścia i treść zatwierdzonego homepage. **Nie należy ut
 - **Dokładny czas obowiązywania dostępu:** do ostatecznego potwierdzenia; dokumenty marketingowe odnoszą się do okresu przygotowania do egzaminu 2027.
 - **Stan obecny:** podstawowe funkcje edukacyjne są wdrożone, ale sprzedaż, płatności i formalna możliwość prowadzenia sprzedaży nie są jeszcze gotowe.
 
-**Cena 199 zł jest wewnętrznym założeniem, nie zatwierdzoną publiczną ofertą.** Aktualne zatwierdzone copy homepage przedstawia Premium jako „wkrótce” i **nie zawiera ceny**. Agent projektowy nie może samodzielnie wstawić 199 zł na stronę ani utworzyć działającego przycisku zakupu.
+**Cena 199 zł jest wewnętrznym założeniem, nie zatwierdzoną publiczną ofertą.** Aktualne zatwierdzone copy homepage przedstawia pełny dostęp jako „wkrótce” i **nie zawiera ceny**. Agent projektowy nie może samodzielnie wstawić 199 zł na stronę ani utworzyć działającego przycisku zakupu.
 
 ## 11. Pozycjonowanie i główne korzyści
 
@@ -239,7 +239,7 @@ Nie przedstawiać tej różnicy jako potwierdzonej przewagi rynkowej bez porówn
 - Nie zawstydzać dziecka za błąd ani za spadek wskaźnika opanowania.
 - Informacja zwrotna ma być prawdziwa, spokojna i pomagać w wykonaniu kolejnego kroku.
 - Nie przedstawiać przygotowania jako nieustannego wyścigu o wyższy procent.
-- Nie straszyć rodzica konsekwencjami niewykupienia Premium.
+- Nie straszyć rodzica konsekwencjami niewykupienia pełnego dostępu.
 - Dbać o kontrast, nawigację klawiaturą, responsywność, czytelne komunikaty tekstowe i dostępność interakcji.
 - Nie opierać statusu umiejętności ani nieaktywności jedynie na czerwieni/zieleni.
 - Ze względu na użytkowników niepełnoletnich szczególnie ostrożnie podchodzić do komunikacji i danych o postępach.
@@ -261,7 +261,7 @@ Nie przedstawiać tej różnicy jako potwierdzonej przewagi rynkowej bez porówn
 2. Przygotować podstronę diagnozy i potrzebne podstrony informacyjne do publicznego doświadczenia.
 3. Przeprowadzić testy z uczniami i rodzicami, zweryfikować zrozumiałość diagnozy, dopasowania i postępów.
 4. Przygotować podstawowe materiały SEO i pomiar zachowań użytkowników.
-5. Uporządkować kwestie formalne i uruchomić proces sprzedaży Premium, gdy produkt i zespół będą na to gotowe.
+5. Uporządkować kwestie formalne i uruchomić proces sprzedaży pełnego dostępu, gdy produkt i zespół będą na to gotowe.
 
 Powyższa kolejność to **rekomendowana sekwencja prac**, a nie zatwierdzony harmonogram czy zobowiązanie do konkretnej daty.
 
@@ -297,7 +297,7 @@ Do doprecyzowania w implementacji lub w osobnej dokumentacji:
 4. Reguły wykorzystania podpowiedzi w ocenie opanowania, jeżeli mają wpływ na wynik.
 5. Harmonogram i zawartość istniejących wiadomości e-mail.
 6. Próg dłuższej nieaktywności w panelu rodzica.
-7. Dokładne zasady jednorazowego dostępu Premium i jego okres.
+7. Dokładne zasady jednorazowego pełnego dostępu i jego okres.
 8. Zasady tworzenia kont, powiązania rodzica z dzieckiem, limitów i dostępu przez link.
 9. Zakres i wyniki przyszłych testów z grupą uczniów.
 10. Ostateczna data uruchomienia publicznego oraz startu sprzedaży.
@@ -320,7 +320,7 @@ Do doprecyzowania w implementacji lub w osobnej dokumentacji:
 - Przykładowe dane na makietach muszą być wyraźnie demonstracyjne; nie wymyślać rzeczywistych wyników uczniów.
 - Prawdziwymi osiami produktu są: **diagnoza, mapa umiejętności, automatyczna codzienna sesja, pomoc przy błędach, powtórki, widoczne postępy i wgląd rodzica**.
 - Nie projektować produktu jako katalogu losowych zadań, szkolnego dziennika elektronicznego ani platformy zastępującej korepetytora.
-- Nie przedstawiać Premium jako dostępnego do zakupu. Nie umieszczać planowanej ceny 199 zł na homepage, chyba że zatwierdzony dokument copy zostanie świadomie zmieniony.
+- Nie przedstawiać pełnego dostępu jako dostępnego do zakupu. Nie umieszczać planowanej ceny 199 zł na homepage, chyba że zatwierdzony dokument copy zostanie świadomie zmieniony.
 - Rozróżniać **działanie aplikacji w becie** od **publicznej dostępności**.
 - Przy projektowaniu realnych ekranów aplikacji korzystać z rzeczywistego produktu lub jego screenshotów; nie wymyślać stanów UX.
 - Design ma być wiarygodny, przyjazny, profesjonalny, czytelny na urządzeniach mobilnych i łatwy do utrzymania przez mały zespół.
@@ -330,12 +330,12 @@ Do doprecyzowania w implementacji lub w osobnej dokumentacji:
 - [ ] Wszystkie osiem sekcji i całe copy z `docs/design/homepage-content.md` są zachowane.
 - [ ] CTA do diagnozy prowadzi do właściwej osobnej podstrony.
 - [ ] Informacje o darmowej diagnozie, koncie rodzica i sesji próbnej odpowiadają faktycznemu wdrożeniu.
-- [ ] Status Premium brzmi „wkrótce”; brak działającego zakupu i niezatwierdzonej ceny.
+- [ ] Status pełnego dostępu brzmi „wkrótce”; brak działającego zakupu i niezatwierdzonej ceny.
 - [ ] Procent przygotowania nie jest nazwany prognozą wyniku CKE.
 - [ ] Przykładowe zadanie, podpowiedzi i mapa umiejętności odpowiadają rzeczywistym możliwościom aplikacji.
 - [ ] Nie sugerujemy oficjalnej certyfikacji CKE.
 - [ ] Długie polskie nagłówki, formularze, wykresy i CTA są czytelne na telefonie.
-- [ ] Rzeczywista dostępność Free i przepływ dostępu z kontem rodzica zostały przetestowane.
+- [ ] Rzeczywista dostępność wersji bezpłatnej i przepływ dostępu z kontem rodzica zostały przetestowane.
 - [ ] Strona nie zawiera niepotwierdzonych obietnic skuteczności.
 
 ---
@@ -343,8 +343,8 @@ Do doprecyzowania w implementacji lub w osobnej dokumentacji:
 ## Rejestr statusów — jak interpretować twierdzenia
 
 - **Potwierdzone przez twórców:** działające moduły edukacyjne, logika mapy umiejętności na poziomie koncepcyjnym, model codziennej sesji, podpowiedzi, panel rodzica, dostęp beta.
-- **Założenia produktowe:** około 15 minut codziennie, ponowna diagnoza orientacyjnie co trzy tygodnie, docelowa publiczna ścieżka Free.
-- **Plany biznesowe:** jednorazowy zakup Premium za 199 zł, uruchomienie sprzedaży po spełnieniu wymagań formalnych i produktowych.
+- **Założenia produktowe:** około 15 minut codziennie, ponowna diagnoza orientacyjnie co trzy tygodnie, docelowa publiczna ścieżka bezpłatna.
+- **Plany biznesowe:** jednorazowy zakup pełnego dostępu za 199 zł, uruchomienie sprzedaży po spełnieniu wymagań formalnych i produktowych.
 - **Pomysły:** animacje edukacyjne, przypomnienia przy nieaktywności, rozszerzenia przedmiotowe.
 - **Hipotezy wymagające testów:** wpływ metody na skuteczność nauki, systematyczność, tempo rozwiązywania zadań oraz odbiór interfejsu przez uczniów i rodziców.
 

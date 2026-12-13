@@ -9,6 +9,30 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-13 — Wynik bez konta: tylko informacja o 14 dniach przy wyniku
+
+- **Decision:** Pod wynikiem mówimy: „Wynik zobaczysz od razu. Przechowujemy go 14 dni. Załóż bezpłatne konto rodzica, żeby go zachować.” Nie dodajemy wysyłki wyniku e-mailem ani dłuższego przechowywania w przeglądarce. Menu na `/zakres-materialu/`: „Klasy IV–VIII” zamiast „Warstwy”.
+- **Context:** HP-12 (wariant B) i HP-9. Rodzic ma poznać termin wtedy, gdy może zareagować.
+- **Consequences:** Zmienione `homepage-plansza` i spec integracji; aplikacja ma pokazać ten sam komunikat na ekranie wyniku.
+
+### 2026-12-13 — Nazwy „Bezpłatnie” i „Pełny dostęp” w całym produkcie
+
+- **Decision:** „Bezpłatnie” i „Pełny dostęp” zastępują „Free” i „Premium” w całym produkcie.
+- **Context:** HP-16; strona plansza używała już nowych nazw, regulamin i dokumenty produktowe jeszcze starych.
+- **Consequences:** Zmienione regulamin, `homepage-content.md`, `product-context.md`, `PRODUCT.md`, `DESIGN.md`. Zapisy historyczne, stare prototypy i identyfikatory w kodzie bez zmian.
+
+### 2026-12-13 — 7. klasa: decyzja o ofercie odłożona
+
+- **Decision:** Wybór między jednym tańszym dostępem na 7. i 8. klasę a dostępem rocznym z przedłużeniem zapadnie w fazie testów aplikacji.
+- **Context:** Właściciel, 2026-12-13.
+- **Consequences:** Ticket w `docs/product/backlog.md` ma status `deferred`.
+
+### 2026-12-13 — `/zakres-materialu/`: bez dodatkowego przycisku diagnozy
+
+- **Decision:** Nie dodajemy przycisku w środku strony i nie zmieniamy kolejności sekcji (właściciel zostawił wybór agentowi).
+- **Context:** HP-9; po HP-7 przycisk jest w dolnym pasku na telefonie i w nagłówku na komputerze, więc drugi powtarzałby to samo. Kolejność zakres → klasy → przykład odpowiada obietnicy strony.
+- **Consequences:** Kolejność sekcji sprawdzamy w Rundzie 1.
+
 ### 2026-12-13 — Mapa metody na `/o-nas/` i nagłówki bez kropek
 
 - **Decision:** (1) Mapa metody pokazuje Ułamki → Procenty → Równania z przerywanym powrotem od procentów do ułamków, tymi samymi znakami co schemat na stronie głównej. (2) Nagłówki nie kończą się kropką, na wszystkich stronach.

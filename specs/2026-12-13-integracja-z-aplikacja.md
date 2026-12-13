@@ -4,11 +4,11 @@
 - `Status:` draft
 - `OwnerDecisionNeeded:` no
 - `Prototype:` `prototype/homepage-plansza/`
-- `ApprovedCopy:` strona `prototype/homepage-plansza/index.html`; przyjęte zmiany K15–K23 w `docs/design/homepage-copy-proposals.md`
+- `ApprovedCopy:` strona `prototype/homepage-plansza/index.html`; przyjęte zmiany K15–K38 w `docs/design/homepage-copy-proposals.md` i teksty nowej mapy na `/o-nas/` (HP-11)
 - `Decisions:` `docs/product/decisions.md` — 2026-11-30 (zaślepka `/diagnoza/`), 2026-12-13 (14 dni na serwerze, e-mail raz w tygodniu, newsletter)
 - `LabelsUsed:` VerifiedFact | DirectObservation | OpenQuestion
 
-Wracamy do tej listy, gdy design połączy się z aplikacją. Każdy punkt to tekst, który już jest na stronie, a którego nie potwierdziliśmy w aplikacji, albo element, który czeka na aplikację. Ogólne wymagania przekazania (linki, zakazy, kryteria odbioru) są w `specs/2026-12-05-homepage.md`; układ i teksty opisane tam dotyczą starszej strony.
+Wracamy do tej listy, gdy design połączy się z aplikacją. Każdy punkt to tekst, który już jest na stronie, a którego nie potwierdziliśmy w aplikacji, albo element, który czeka na aplikację. Ogólne wymagania przekazania są w §6.
 
 ## 1) Do zbudowania albo podłączenia
 
@@ -16,7 +16,7 @@ Wracamy do tej listy, gdy design połączy się z aplikacją. Każdy punkt to te
 |---|---|---|---|
 | Prawdziwa diagnoza | wszystkie przyciski „Rozpocznij bezpłatną diagnozę” | Zastąpić zaślepkę `/diagnoza/`. Teksty ekranu startowego: `prototype/homepage-conversion/README.md`, do akceptacji | HP-4 |
 | Newsletter o starcie pełnego dostępu | notka pod „Pełny dostęp”, FAQ „Kiedy ruszy pełny dostęp?” | Dobrowolny zapis dla rodzica z kontem, osobny od zakładania konta; wypisanie się z każdej wiadomości | HP-18 |
-| Zachowanie wyniku bez konta | notka pod wynikiem, FAQ o danych | Zdecydować, czy potrzebne jest coś poza kontem i 14 dniami | HP-12 |
+| Zachowanie wyniku bez konta | ekran wyniku w aplikacji, notka pod wynikiem, FAQ o danych | Na ekranie wyniku pokazać: „Przechowujemy go 14 dni. Załóż bezpłatne konto rodzica, żeby go zachować.” | HP-12 |
 
 ## 2) Teksty do uzupełnienia z dokumentacji aplikacji
 
@@ -45,3 +45,26 @@ Wracamy do tej listy, gdy design połączy się z aplikacją. Każdy punkt to te
 ## 5) Przed publikacją
 
 Lista techniczna (ruch, zaślepki, numer wersji, `noindex`): `prototype/homepage-plansza/LAUNCH-CHECKLIST.md`, zadanie HP-15.
+
+## 6) Wymagania przekazania
+
+Przeniesione ze `specs/2026-12-05-homepage.md` (zamknięty).
+
+**Zachowanie**
+- Wszystkie przyciski diagnozy uruchamiają prawdziwą diagnozę bez konta (decyzja 2026-11-30).
+- W aplikacji linki względne prototypu zastąpić routingiem aplikacji; sprawdzić kotwice menu (np. `/#mapa`).
+- Obsłużyć `prefers-reduced-motion`, także w animowanych SVG ładowanych jako `<img>`.
+- Zadanie demo działa bez konta: wybór odpowiedzi, trzy podpowiedzi, wyjaśnienie z fokusem, „Spróbuj ponownie”.
+
+**Czego nie dodawać i nie obiecywać**
+- Wynik to „orientacyjny poziom przygotowania”, nie prognoza wyniku CKE; bez sugestii certyfikatu CKE.
+- Bez ceny pełnego dostępu, przycisku zakupu, opinii, statystyk, logotypów partnerów, funkcji AI i harmonogramu powtórek.
+- GA4 ładuje się dopiero po zgodzie.
+
+**Kryteria odbioru**
+- [ ] Teksty zgodne 1:1 ze stroną plansza.
+- [ ] Linki zaufania i prawne działają, bez 404.
+- [ ] Bez numeru wersji prototypu, `.todo-fill` i placeholderów.
+- [ ] Klawiatura i czytnik ekranu (zadanie, mapa); WCAG AA; stan umiejętności nie tylko kolorem.
+- [ ] Przejrzane przy 390 px.
+

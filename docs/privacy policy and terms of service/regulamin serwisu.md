@@ -1,6 +1,6 @@
 # Regulamin serwisu egzaminy.net
 
-Wersja robocza 1.2 (2026-12-05) — etap bezpłatny, bez sprzedaży Premium  
+Wersja robocza 1.2 (2026-12-05) — etap bezpłatny, bez sprzedaży pełnego dostępu  
 **Uwaga:** dokument nie stanowi porady prawnej. Przed publikacją wymagany jest przegląd przez człowieka (prawnika).
 
 ---
@@ -20,7 +20,7 @@ Poniższe pozycje **blokują** publikację finalnego Regulaminu i/lub bezpieczny
 | 7 | Potwierdzenie zasad rejestracji, logowania i ewentualnych limitów kont | Do uzupełnienia |
 | 8 | Publikacja Regulaminu i Polityki prywatności w stopce oraz w procesie rejestracji | Stopka + `/regulamin/` + `/polityka-prywatnosci/` — zrobione; rejestracja — do wdrożenia |
 | 9 | Spójność z Polityką prywatności (diagnoza browser+serwer, cookies/GA4, wiadomości usługowe) | Po uzupełnieniu PP |
-| 10 | Ewentualne warunki Premium — **dopiero przy sprzedaży** (obecnie poza zakresem) | Nie dotyczy v1 bezpłatnego |
+| 10 | Ewentualne warunki pełnego dostępu — **dopiero przy sprzedaży** (obecnie poza zakresem) | Nie dotyczy v1 bezpłatnego |
 
 Powiązane: `research.md`, `polityka prywatności.md`, `cookies-ga4-wdrozenie.md`.
 
@@ -79,7 +79,7 @@ W zależności od aktualnie udostępnionego zakresu funkcjonalności usługi mog
 
 Zakres usług dostępnych bezpłatnie jest określony w informacjach przedstawionych w Serwisie.
 
-Na dzień wejścia w życie niniejszej wersji Regulaminu Serwis **nie umożliwia** dokonywania zakupu dostępu Premium.
+Na dzień wejścia w życie niniejszej wersji Regulaminu Serwis **nie umożliwia** dokonywania zakupu pełnego dostępu.
 
 Ewentualne uruchomienie płatnych usług będzie wymagało określenia i udostępnienia stosownych warunków przed zawarciem umowy.
 

@@ -90,7 +90,8 @@ Newest first.
 ### 2026-12-06 — [Ticket] `/zakres-materialu/`: jedna nazwa materiału i spójny przykład
 
 - `Summary:` Na podstronie z zakresem materiału te same działy mają różne nazwy, a przykład wraca do ułamków, których diagnoza w nim nie pokazała.
-- `Status:` prioritized
+- `Status:` completed
+- `Outcome:` 2026-12-13 — naprawione na wersji plansza (HP-8).
 - `Progress:` 2026-12-06 — cztery obszary usunięte (decyzja: propozycja A, zastąpione zdaniem pod leadem 02). Fakty sprawdzone w PDF Informatora (BIP `/attachments/download/9817`, „od roku szkolnego 2024/2025”, CKE 2025; link działa 06.12): w klasach VII–VIII dział XII to „Wprowadzenie do kombinatoryki i rachunku prawdopodobieństwa”, XIII „Odczytywanie danych i elementy statystyki opisowej” — wiersz XII–XIII „Dane, statystyka, elementy losowości” pomija kombinatorykę; propozycja: „Kombinatoryka, prawdopodobieństwo i statystyka” (do akceptacji). Zostaje: nazwy w przykładzie, Ułamki w przykładzie, dopisek IV–VI w leadzie 02.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Ten sam materiał ma na stronie kilka różnych nazw, a przykład w sekcji 05 ma dziurę: sesja wraca do ułamków, których diagnoza nie pokazała.
@@ -123,7 +124,8 @@ Newest first.
 ### 2026-12-06 — [Ticket] `/zakres-materialu/`: ścieżka rodzica i spójność z resztą serwisu
 
 - `Summary:` Podstrona z zakresem materiału ma najważniejszą dla rodzica odpowiedź dopiero nisko na stronie, a jej przyciski i nawigacja różnią się od sąsiednich stron.
-- `Status:` prioritized
+- `Status:` cancelled
+- `Outcome:` 2026-12-13 — scalone z HP-9.
 - `Progress:` 2026-12-06 — zrobione: drugi napis marki usunięty, sekcja końcowa z treścią, „Wróć do strony głównej” → `../`, etykieta hero w dwóch blokach jak na homepage, skok „Jak z tego korzysta sesja” ze strzałką w dół (`.arrow-link--down` w `styles.css`), stopka wspólna (`site-footer.js`, z `aria-current`). Zostaje: kolejność sekcji / przycisk pod sekcją 04, nazwa przycisku w nagłówku `/o-nas/`.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Najmocniejsza odpowiedź na pytanie rodzica („co gdy utknie w procentach?”) leży w sekcji 05, pod trzema sekcjami spisów. Na telefonie przycisk diagnozy jest na górze i dopiero po ok. 7000 px. Nawigacja i nazwy różnią się od sąsiednich stron.
@@ -141,7 +143,8 @@ Newest first.
 ### 2026-12-06 — [Ticket] `/o-nas/`: mapa metody pokazuje abstrakcję zamiast opisanej historii
 
 - `Summary:` Na „O nas” tekst opowiada o procentach i ułamkach, a mapa pod nim pokazuje ogólne węzły, więc rodzic sam musi je ze sobą powiązać.
-- `Status:` prioritized
+- `Status:` completed
+- `Outcome:` 2026-12-13 — naprawione na wersji plansza (HP-11, commit bf77945).
 - `Audience:` parent
 - `ProblemOrOpportunity:` Tekst sekcji 03 opowiada konkret (procenty → ułamki), a mapa pod nim pokazuje abstrakcyjne węzły „Baza / Powiązanie / Trudniejsze” i „Sesja dziś” jako punkt, choć legenda mówi, że punkt to umiejętność. Rodzic musi sam przełożyć jedno na drugie.
 - `DirectObservation:` Krytyka 2026-12-06 (F2, F9, F17, F19): powrót to kobaltowa linia bez strzałki (design-direction §9.3 wymaga koralowej przerywanej ze strzałką); kreski przechodzą przez napis „Powiązanie”; podpisy faz zmieniają się co <1 s; na 390 px napisy mają ok. 7 px; dwa podpisy mapy się różnią („cykl nauki” vs „cykl sesji”); SVG w `<img>` nie ładuje fontu.
@@ -255,10 +258,11 @@ Newest first.
 - `LabelsUsed:` DirectObservation | Hypothesis
 - `OwnerNote:` 2026-12-13 — ponoć sesja w przeglądarce trzyma ise długo - nawet tydzień, do potwierdzenia z Claude
 
-### 2026-12-06 — [Ticket] Model dostępu Premium: do dnia egzaminu, a co z 7. klasą?
+### 2026-12-06 — [Ticket] Pełny dostęp: do dnia egzaminu, a co z 7. klasą?
 
-- `Summary:` Trzeba ustalić, jak sprzedawać dostęp Premium uczniom 7. klasy, skoro płaci się za dostęp do dnia egzaminu.
-- `Status:` prioritized
+- `Summary:` Jak sprzedawać pełny dostęp uczniom 7. klasy; decyzja dopiero w fazie testów aplikacji.
+- `Status:` deferred
+- `Outcome:` 2026-12-13 — właściciel odłożył decyzję do fazy testów aplikacji.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Premium to jednorazowa opłata. Dostęp „na rok od zakupu” rozjeżdża się z celem (egzamin w maju 8. klasy): kupujący w styczniu płaci za miesiące po egzaminie, kupujący w czerwcu 7. klasy traci dostęp tuż przed egzaminem.
 - `Decision:` 2026-12-06 — właściciel zatwierdził model „dostęp do dnia egzaminu w wybranym roku” (`docs/product/decisions.md`); homepage zapowiada „jednorazową opłatę za dostęp do dnia egzaminu — bez subskrypcji i automatycznego odnawiania”.
@@ -308,7 +312,8 @@ Newest first.
 ### 2026-11-29 — [Ticket] Podstrona `/zakres-materialu/` z przykładem nauki (wariant D)
 
 - `Summary:` Podstrona pokazująca rodzicowi zakres egzaminu i przykład powrotu z procentów do ułamków jest zbudowana i czeka na zatwierdzenie tekstów.
-- `Status:` prioritized
+- `Status:` completed
+- `Outcome:` 2026-12-13 — zrobione na wersji plansza (HP-10); test 60–75 s jest w Rundzie 1 (HP-14).
 - `Audience:` parent
 - `ProblemOrOpportunity:` Draft copy i decyzje UX/produktowe dla podstrony „Zobacz zakres materiału” są gotowe; brak prototypu HTML pod ścieżką `/zakres-materialu/`, więc link z homepage §03 nadal kończy się 404 w lokalnym serwerze.
 - `DirectObservation:` Prototyp w `prototype/homepage-illustrated/zakres-materialu/` (sekcje 01–07 + okaz D); link §03 `/zakres-materialu/` działa przy serwowaniu katalogu Pages.
@@ -342,7 +347,8 @@ Newest first.
 ### 2026-11-29 — [Ticket] Telefon: brak menu i przycisku diagnozy w nagłówku
 
 - `Summary:` Na telefonie po przewinięciu w dół rodzic nie ma pod ręką ani menu, ani przycisku rozpoczynającego diagnozę.
-- `Status:` prioritized
+- `Status:` completed
+- `Outcome:` 2026-12-13 — naprawione na wersji plansza (HP-7). Przegląd impeccable: HP-20.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Na 390×844 nawigacja sekcji ma `display: none`, przycisk `.top__cta` ma `display: none`, brak hamburgera — po scrollu rodzic nie ma stałego dojścia do diagnozy ani do sekcji.
 - `DirectObservation:` `getComputedStyle` na mobile: nav `none`, header CTA `display:none` / szerokość 0; hero CTA nadal w pierwszym viewportcie (~y 643 przy wysokości 844).
@@ -361,7 +367,8 @@ Newest first.
 ### 2026-11-29 — [Ticket] Do kogo mówi strona: nagłówek do rodzica, kroki do ucznia
 
 - `Summary:` Na starej stronie nagłówek zwraca się do rodzica, a trzy kroki w „Jak to działa?” do ucznia, więc rodzic może nie wiedzieć, dla kogo jest strona.
-- `Status:` prioritized
+- `Status:` rejected
+- `Outcome:` 2026-12-13 — dotyczy tylko starej strony; wersja plansza nie ma sekcji z krokami i mówi do rodzica. Sprawdzenie komunikacji i ścieżki rodzica: HP-20.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Hero mówi do rodzica („Twoje dziecko”), a kroki 1–3 w „Jak to działa?” używają głosu ucznia („Sprawdź, co już umiesz”).
 - `DirectObservation:` Nagłówki kroków w DOM: „Sprawdź, co już umiesz”, „Ucz się na własnym poziomie”, „Sprawdzaj swoje postępy”; lead sekcji wspomina rodzica obserwującego postępy.
@@ -377,7 +384,8 @@ Newest first.
 ### 2026-11-29 — [Ticket] Czy rodzic rozumie mapę umiejętności bez klikania
 
 - `Summary:` Rodzic może zobaczyć ładną mapę umiejętności, ale nie zrozumieć, że dzięki niej aplikacja wraca do podstaw i dobiera codzienne zadania.
-- `Status:` prioritized
+- `Status:` cancelled
+- `Outcome:` 2026-12-13 — scalone z HP-14 (Runda 1) i HP-20 (przegląd impeccable).
 - `Audience:` parent
 - `ProblemOrOpportunity:` Sekcja mapy pokazuje legendę trzech stanów i graf zależności, ale nie ma CTA w samej sekcji; zrozumienie „dlaczego wracamy do podstaw” zależy od odczytania wizualizacji + listy.
 - `DirectObservation:` Tag „Przykład — dane demonstracyjne”; legenda Dobrze poszło / Warto utrwalić / Warto powtórzyć; lista węzłów z „Prowadzi do: …”; brak `<a class="btn">` wewnątrz `#mapa`.
@@ -419,7 +427,8 @@ Newest first.
 ### 2026-11-29 — [Task] Telefon: przykładowe zadanie ma być widoczne bez długiego przewijania
 
 - `Summary:` Na telefonie przykładowe zadanie zaczyna się poniżej pierwszego ekranu i rodzic może go nie zauważyć.
-- `Status:` exploring
+- `Status:` cancelled
+- `Outcome:` 2026-12-13 — scalone z HP-14 (Runda 1).
 - `Audience:` parent
 - `ProblemOrOpportunity:` Na mobile demo zadania zaczyna się ~y 897 przy wysokości 844 — w pierwszym screenie widać tylko fragment nagłówka demo; pełna interakcja wymaga scrolla.
 - `DirectObservation:` Pozycje DOM na 390×844: hero wysokość ~1561, `#task` ~y 897; screenshot mobile-hero ucina „Sprawdź, jak pomagamy”.

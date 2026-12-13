@@ -76,7 +76,7 @@ przewagi nie wolno przedstawiać jako potwierdzonej rynkowo.
 - **Jeszcze nie ma:** płatności, publicznego uruchomienia, testów na grupie
   uczniów, kompletu podstron i SEO. Przyciski diagnozy prowadzą na razie
   do zaślepki `/diagnoza/`.
-- **Premium:** jednorazowy zakup ważny do dnia egzaminu, bez subskrypcji.
+- **Pełny dostęp:** jednorazowy zakup ważny do dnia egzaminu, bez subskrypcji.
   Na stronie widnieje jako „wkrótce”, **bez ceny**. 199 zł to wyłącznie
   założenie wewnętrzne. Nie budować działającego przycisku zakupu.
 - **Publiczna strona:** statyczny HTML/CSS/JS w
@@ -119,7 +119,7 @@ przewagi nie wolno przedstawiać jako potwierdzonej rynkowo.
 
 1. **Uczciwość ponad obietnice.** Nie przedstawiamy hipotez jako faktów.
    Wskaźnik nie jest prognozą wyniku, CKE niczego nie certyfikuje, a
-   status bety i Premium jest pokazany zgodnie z prawdą.
+   status bety i pełnego dostępu jest pokazany zgodnie z prawdą.
 2. **Zdejmujemy pracę z rodzica.** Rodzic dostaje trzy odpowiedzi: czy
    dziecko pracuje, czy robi postępy i na co zwrócić uwagę. Nie dostaje
    kolejnego obowiązku.

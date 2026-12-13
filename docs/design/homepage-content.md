@@ -114,13 +114,13 @@ Widzisz, czy dziecko ćwiczy regularnie i jak zmienia się jego przygotowanie w 
 
  
 
-### 05. Free i Premium
+### 05. Bezpłatnie i pełny dostęp
 
 # Zacznij za darmo. O dalszej nauce zdecydujesz później
 
 *(dwa boksy z ofetrą)*
 
-### FREE — 0 zł
+### BEZPŁATNIE — 0 zł
 
 **Sprawdź poziom i poznaj aplikację.**
 
@@ -138,11 +138,11 @@ Po założeniu konta rodzica:
 
 **BUTTON: [Rozpocznij bezpłatną diagnozę]**
 
-### PREMIUM — wkrótce
+### PEŁNY DOSTĘP — wkrótce
 
 **Przygotuj się do egzaminu krok po kroku.**
 
-- Wszystko z wersji Free
+- Wszystko z wersji bezpłatnej
 - Codzienne sesje zadań dopasowanych do poziomu
 - Powtórki trudniejszych zagadnień
 - Podpowiedzi i wyjaśnienia błędów

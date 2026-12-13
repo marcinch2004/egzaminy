@@ -12,7 +12,7 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 | Zadanie w `docs/product/backlog.md` | Dlaczego |
 |---|---|
 | Do kogo mówi strona: nagłówek do rodzica, kroki do ucznia | Sekcji z krokami nie ma w wersji plansza, a strona mówi do rodzica |
-| Model dostępu Premium: do dnia egzaminu, a co z 7. klasą? | Decyzja o ofercie, nie o stronie; zostaje w ogólnym backlogu |
+| Pełny dostęp: do dnia egzaminu, a co z 7. klasą? | Decyzja o ofercie, nie o stronie; zostaje w ogólnym backlogu |
 | Zadania zamknięte (literówki, linki 404, poprawki `/o-nas/` i `/zakres-materialu/`) | Plansza ma te same, już poprawione podstrony; wyjątek: zaślepka diagnozy (HP-4) |
 
 ## Entries
@@ -174,15 +174,17 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 ### 2026-12-13 — [Ticket] `/zakres-materialu/`: bliżej do odpowiedzi „co, gdy utknie w procentach?”
 
 - `Id:` HP-9
+- `Summary:` Przycisk diagnozy na podstronie z zakresem jest już zawsze pod ręką; została tylko niejasna nazwa „Warstwy” w menu.
 - `Priority:` P3
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-13 — menu: „Warstwy” → „Klasy IV–VIII” (właściciel zaakceptował).
+- `Outcome:` 2026-12-13 — bez nowego przycisku i bez zmiany kolejności sekcji (decyzja UX przekazana agentowi): na telefonie przycisk diagnozy jest stale pod ręką w dolnym pasku (HP-7), na komputerze w nagłówku. Kolejność sekcji sprawdzić w Rundzie 1.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Najmocniejsza odpowiedź dla rodzica leży za spisami, a na telefonie między przyciskami diagnozy jest ok. 6000 px.
 - `DirectObservation:` Z dawnego zadania zostały dwa punkty: kolejność sekcji albo przycisk pod sekcją 04. Reszta (stopka, link powrotny, nazwa przycisku) jest zrobiona.
-- `NextAction:` Dodać przycisk diagnozy pod sekcją 04 (najmniejsza zmiana); kolejność sekcji zmieniać dopiero po teście z rodzicami. Sprawdzić po HP-7, czy przycisk jest jeszcze potrzebny.
 - `Effort:` S
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes — przycisk pod sekcją 04 czy zmiana kolejności
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` explore
 - `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
 - `Source:` stary backlog: 2026-12-06 „ścieżka rodzica i spójność z resztą serwisu”
@@ -227,16 +229,17 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 ### 2026-12-13 — [Ticket] Wynik bez konta: jak rodzic może go zachować
 
 - `Id:` HP-12
+- `Summary:` Czy rodzic, który po diagnozie nie zakłada konta, potrzebuje dodatkowego sposobu na zachowanie wyniku, np. wysłania go e-mailem.
 - `Priority:` P2
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-13 — wariant B (właściciel): notka o 14 dniach pod wynikiem na stronie głównej; ten sam komunikat na ekranie wyniku w aplikacji wpisany do speca integracji. Bez wysyłki e-mailem i dłuższego przechowywania.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Rodzic, który nie założy konta od razu, traci wynik i musi zaczynać od nowa.
 - `DirectObservation:` Strona mówi o utracie wyniku dopiero w FAQ. Decyzja dotyczy aplikacji, ale zmienia FAQ i ekran `/diagnoza/`.
 - `Update:` 2026-12-13 — założenie o utracie wyniku po zamknięciu przeglądarki było błędne: aplikacja trzyma go na serwerze 14 dni, a w kodzie bety jest też wysyłka wyniku e-mailem. Sprawdzić, czy zadanie jest jeszcze potrzebne.
-- `NextAction:` Zdecydować: samo ostrzeżenie na ekranie wyniku, wynik wysłany e-mailem czy dłuższe przechowywanie w przeglądarce. Potem zaktualizować FAQ razem z HP-3.
 - `Effort:` M
 - `Confidence:` medium
-- `OwnerDecisionNeeded:` yes — wysyłka e-mailem i/lub dłuższe przechowywanie
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` explore
 - `NoExperimentBecause:` decyzja zakresu aplikacji; efekt mierzyć po wdrożeniu
 - `Source:` stary backlog: 2026-12-06 „Wynik diagnozy bez konta znika po zamknięciu przeglądarki” (pełny opis opcji)
@@ -268,7 +271,7 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 - `Audience:` parent
 - `ProblemOrOpportunity:` Zaplanowany test opisuje starą stronę. Kilka pytań ze starego backlogu można rozstrzygnąć tylko z rodzicami.
 - `DirectObservation:` Mapa: ma legendę i zdanie o powrocie do ułamków, ale nie wiadomo, czy rodzic to zrozumie. Telefon: zadanie zaczyna się na ok. 1780 px (na starej stronie ok. 900), choć link „Najpierw rozwiąż przykładowe zadanie” jest w pierwszym ekranie.
-- `NextAction:` Plan Rundy 1 jest zaktualizowany (2026-12-13). Zostało: wypchnąć `main`, żeby publiczny adres pokazywał aktualną wersję, zaprosić 3–5 rodziców i przeprowadzić rozmowy.
+- `NextAction:` Plan Rundy 1 jest zaktualizowany (2026-12-13). Zostało: wypchnąć `main`, żeby publiczny adres pokazywał aktualną wersję, zaprosić 3–5 rodziców i przeprowadzić rozmowy. W rozmowach sprawdzić też (scalone ze starego backlogu): czy mapa jest zrozumiała bez klikania i czy rodzic na telefonie trafia do przykładowego zadania.
 - `Effort:` S
 - `Confidence:` medium
 - `OwnerDecisionNeeded:` no — rekrutacja i kryterium sukcesu ustalone 2026-12-13; progi liczbowe w planie to propozycja
@@ -298,14 +301,14 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 
 - `Id:` HP-16
 - `Priority:` P3
-- `Status:` proposed
+- `Status:` prioritized
 - `Audience:` parent
 - `ProblemOrOpportunity:` Kolejne prace mogą ruszyć od niewłaściwej strony albo tekstów.
 - `DirectObservation:` `AGENTS.md`, `PRODUCT.md` i główne instrukcje wskazują już planszę (2026-12-13); część szablonów i skilli nadal podaje `homepage-illustrated`. `docs/design/homepage-content.md` i `docs/product/product-context.md` mówią Free/Premium; README planszy ma status „propozycja do oceny właściciela”.
-- `NextAction:` Zaktualizować README, szablony i skille, a `homepage-content.md` uzgodnić z tekstami na stronie plansza (lista różnic w README). Nazwy w całym produkcie: po decyzji właściciela.
+- `NextAction:` Nazwy ujednolicone 2026-12-13 (regulamin, `homepage-content.md`, `product-context.md`, `PRODUCT.md`, `DESIGN.md`). Zostało: README planszy, szablony i skille wskazujące starą stronę, pełne uzgodnienie `homepage-content.md` z tekstami strony plansza.
 - `Effort:` M
 - `Confidence:` high
-- `OwnerDecisionNeeded:` yes — czy „Bezpłatnie / Pełny dostęp” obowiązuje w całym produkcie
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` prioritize
 - `NoExperimentBecause:` porządek w dokumentach
 - `Source:` decyzja 2026-12-07 w `docs/product/decisions.md`; przegląd 2026-12-13
@@ -362,3 +365,20 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 - `NoExperimentBecause:` dostępność i nawigacja, bez zmiany treści
 - `Source:` HP-2
 - `LabelsUsed:` DirectObservation
+
+### 2026-12-13 — [Ticket] Przegląd impeccable: telefon, mapa i komunikacja do rodzica
+
+- `Id:` HP-20
+- `Summary:` Jeden przegląd nowej strony: menu na telefonie, zrozumiałość mapy umiejętności i ścieżka rodzica po ostatnich zmianach.
+- `Priority:` P2
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Właściciel oznaczył w starym backlogu trzy rzeczy jako ważne do sprawdzenia; wpisy zamknięto lub scalono, więc sprawdzenie trzeba zachować.
+- `NextAction:` Uruchomić `/impeccable critique` dla `prototype/homepage-plansza/` i podstron: menu i przycisk na telefonie, mapa umiejętności, komunikacja i ścieżka rodzica.
+- `Effort:` S
+- `Confidence:` medium
+- `OwnerDecisionNeeded:` no
+- `RecommendationState:` prioritize
+- `NoExperimentBecause:` przegląd ekspercki; rozmowy z rodzicami są w HP-14
+- `Source:` notatki właściciela z 2026-12-13 w `docs/product/backlog.md`
+- `LabelsUsed:` OpenQuestion

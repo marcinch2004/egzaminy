@@ -316,7 +316,7 @@ tuszem.
 poszło”, poprawna odpowiedź, wybrany dzień). Nigdy nie jest dekoracją.
 **The Mustard Is Graphic Rule.** Musztarda żyje w grafice: stan „utrwalić”,
 punkt startu, akcent schematu lub ilustracji, marker H1. Nigdy nie jest
-stanem UI (wybrana odpowiedź, panel, Premium, przycisk, tło sekcji).
+stanem UI (wybrana odpowiedź, panel, pełny dostęp, przycisk, tło sekcji).
 **The Ink Outline Rule.** Musztardowy kształt na papierze ma obrys tuszem
 (2–2.5 px); sam kolor nie przenosi informacji.
 **The Graphic-Only Rule.** Musztarda (`mustard`) i koral (`coral`) nie są
@@ -735,10 +735,10 @@ wypróbować bezpłatnie.
 
 ### Cennik
 Nazwy planów na stronie: „Bezpłatnie” i „Pełny dostęp” (w tym pliku także
-Free i Premium). Free prowadzi: linia 2 px `ink`, nazwa planu jako etykieta, „0 zł” jako
+Bezpłatnie i pełny dostęp). Plan bezpłatny prowadzi: linia 2 px `ink`, nazwa planu jako etykieta, „0 zł” jako
 Numeral w kobalcie, łańcuch dwóch kroków (pierwszy punkt musztardowy w
-otoczce, drugi kobaltowy; od 700 px obok siebie), `.btn` i notka. Premium
-idzie **pod** Free jako blok drugorzędny: linia 1 px `ink`, etykieta
+otoczce, drugi kobaltowy; od 700 px obok siebie), `.btn` i notka. Pełny dostęp
+idzie **pod** planem bezpłatnym jako blok drugorzędny: linia 1 px `ink`, etykieta
 „wkrótce”, lista `.ticks--dashed` i kursywna notka. Nigdy jako równorzędna
 kolumna.
 
@@ -757,7 +757,7 @@ Wariant `/zakres-materialu/`: zamiast tarczy puste przerywane okręgi
 - **`.list`** to jedyny wzorzec listy w prozie (`ul` disc, `ol` decimal,
   wcięcie 1.35em). Globalny reset zostaje, więc w prozie **zawsze**
   dodajemy `class="list"`.
-- **`.ticks`**: krótka kreska zamiast punktora; w Premium przerywana.
+- **`.ticks`**: krótka kreska zamiast punktora; w pełnym dostępie przerywana.
 - **Drobny dopisek `.fine`**: Barlow 500 .9375rem w `ink-2`, max 40rem;
   `--line` dodaje linię `rule` nad tekstem.
 - **Dokumenty**: linki zewnętrzne to `.link-btn` ze strzałką `↗`.
@@ -798,7 +798,7 @@ zastępują okazów produktu. Wzorzec: `prototype/homepage-plansza/illustrations
 Skip link „Przejdź do treści”, jeden H1, sekcje z `aria-labelledby`. Focus
 `3px solid` kobalt z offsetem 3 px (na granacie papier, na kobalcie biel).
 Dekoracyjne SVG mają `aria-hidden`, figury mają `aria-label` albo
-`figcaption`. Myślniki przy „FREE”/„PREMIUM” istnieją tylko dla czytników
+`figcaption`. Myślniki przy „Bezpłatnie”/„Pełny dostęp” istnieją tylko dla czytników
 ekranu. Na telefonie cele dotyku mają co najmniej 44 px. Render sprawdzamy
 w szerokościach około 1440, 1000 i 390 px.
 
@@ -832,14 +832,14 @@ kolorów, obrysów, narożników, cieni i krojów.
 ### Don't:
 - **Don't** dawaj boksowi innej krawędzi z jednej strony ani nie nadpisuj obrysu, tła i narożnika `.sheet`.
 - **Don't** wprowadzaj nowych kolorów, fontów, promieni, cieni ani teł sekcji bez decyzji zapisanej w tym pliku.
-- **Don't** używaj musztardy jako stanu UI (wybrana odpowiedź, panel, Premium, przycisk) ani jako koloru tekstu.
+- **Don't** używaj musztardy jako stanu UI (wybrana odpowiedź, panel, pełny dostęp, przycisk) ani jako koloru tekstu.
 - **Don't** używaj kobaltu do dekoracji ani koralu jako koloru tekstu na papierze.
 - **Don't** dodawaj drugiej ciemnej płaszczyzny ani trzeciej kolorowej płaszczyzny poza mapą w tuszu i kobaltowym zamknięciem.
 - **Don't** stawiaj etykiet-kickerów nad nagłówkami ani nie wracaj do kolumny indeksu z numerami sekcji.
 - **Don't** używaj pigułek ani kropek w kontrolkach; koło jest tylko punktem.
 - **Don't** dodawaj skali kresek do tarczy wyniku.
 - **Don't** używaj cieni, gradientów dekoracyjnych, glassmorphismu, zdjęć stockowych, maskotek ani emoji.
-- **Don't** buduj rzędów identycznych kart z ikonami ani nie stawiaj Premium jako równorzędnej kolumny obok Free.
+- **Don't** buduj rzędów identycznych kart z ikonami ani nie stawiaj pełnego dostępu jako równorzędnej kolumny obok planu bezpłatnego.
 - **Don't** używaj zieleni, żółci i czerwieni z ekranu aplikacji ani jego etykiet („do powtórki”, „Gotowość”) jako stanów.
 - **Don't** łącz mapy zależności z tarczą i paskami poziomów w jeden obraz.
 - **Don't** używaj wersalików poza etykietami Barlow Condensed, etykiet poniżej 14 px ani wag poniżej 400.
