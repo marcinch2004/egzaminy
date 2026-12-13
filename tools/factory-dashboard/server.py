@@ -7,7 +7,7 @@ import json
 import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 HERE = Path(__file__).resolve().parent
 STATIC = HERE / "static"
@@ -17,7 +17,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 from decide import apply_decision  # noqa: E402
-from parse import collect_all  # noqa: E402
+from parse import BOARDS, collect_all, collect_board  # noqa: E402
 
 HOST = "127.0.0.1"
 PORT = 8765
@@ -28,11 +28,15 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(STATIC), **kwargs)
 
     def do_GET(self):  # noqa: N802
-        path = urlparse(self.path).path
-        if path in {"/", "/index.html"}:
+        url = urlparse(self.path)
+        path = url.path
+        if path in {"/", "/index.html"} or path.strip("/") in BOARDS:
             return self._send_file(STATIC / "index.html", "text/html; charset=utf-8")
         if path == "/api/items":
-            return self._send_json(collect_all())
+            board = parse_qs(url.query).get("board", [""])[0]
+            if board and board not in BOARDS:
+                return self._send_json({"error": "Unknown board"}, status=404)
+            return self._send_json(collect_board(board) if board else collect_all())
         if path.startswith("/static/"):
             name = path.removeprefix("/static/")
             target = (STATIC / name).resolve()

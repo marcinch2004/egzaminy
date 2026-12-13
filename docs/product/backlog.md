@@ -2,6 +2,8 @@
 
 Tickets (`[Ticket]`: problem to solve, needs a direction) and tasks (`[Task]`: concrete fix) for the prototype and public pages. Moved from `docs/design/user-journeys.md` on 2026-12-05; that file keeps journeys only.
 
+Zadania zatwierdzonej strony `prototype/homepage-plansza/` są na osobnej tablicy: `docs/product/backlog-homepage-plansza.md`.
+
 ## Entry template
 
 ### YYYY-MM-DD — [Ticket] | [Task] Short title

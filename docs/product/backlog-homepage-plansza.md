@@ -1,0 +1,302 @@
+# Tablica zadań: homepage-plansza
+
+Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi podstronami. Utworzona 2026-12-13.
+
+- **Podgląd:** `python3 tools/factory-dashboard/server.py` → http://127.0.0.1:8765/homepage-plansza
+- **Numery** (`HP-1`, `HP-2`…) są stałe. Nowe zadanie dostaje następny wolny numer.
+- **Priorytet:** P1 najpierw, P2 potem, P3 gdy będzie czas.
+- **Format wpisu:** jak w `docs/product/backlog.md`, plus pola `Id`, `Priority` i `Source`.
+
+## Zadania ze starej strony, których tu nie ma
+
+| Zadanie w `docs/product/backlog.md` | Dlaczego |
+|---|---|
+| Method voice: parent hero vs student “how” steps | Sekcji z krokami nie ma w wersji plansza, a strona mówi do rodzica |
+| Model dostępu Premium: do dnia egzaminu, a co z 7. klasą? | Decyzja o ofercie, nie o stronie; zostaje w ogólnym backlogu |
+| Zadania zamknięte (literówki, linki 404, poprawki `/o-nas/` i `/zakres-materialu/`) | Plansza ma te same, już poprawione podstrony; wyjątek: zaślepka diagnozy (HP-4) |
+
+## Entries
+
+### 2026-12-07 — [Task] Strona plansza: etap 9 — defekty z piątej krytyki (bez zmian w tekstach)
+
+- `Id:` HP-1
+- `Priority:` P2
+- `Status:` proposed
+- `Audience:` both
+- `ProblemOrOpportunity:` Piąta krytyka impeccable strony `prototype/homepage-plansza/` (23/32) znalazła defekty układu, dostępności i zgodności z `DESIGN.md`, które da się poprawić bez zmian w tekstach.
+- `DirectObservation:` Raport `.impeccable/critique/2026-12-07T21-43-40Z__prototype-homepage-plansza-index-html.md` (przegląd i detektor niezależnie). Pomiary: etykiety „PODPOWIEDŹ 1/2/3” 11 px Barlow wersalikami (`styles.css:602`); podpisy paska „800 zł”, „+200 zł = 25%” 13 px; odpowiedzi FAQ 75–80 znaków w linii, wyjaśnienie błędu 83; skrajne etykiety mapy przy 1920 px wystają 20–35 px poza tekst; nagłówek przy 1440 px: 74 px przed menu, 120 px za nim; logo na telefonie 36 px; podświetlanie mapy krąży bez końca (WCAG 2.2.2); na telefonie ilustracja wyniku stoi przed kartą (~250 px w dół).
+- `NextAction:` Po akceptacji właściciela:
+  - F7 — na telefonie kolejność: karta wyniku → ilustracja ~160 px → przycisk (właściciel zapytał, co lepsze dla użytkownika; rekomendacja: karta pierwsza, zgodnie z „treść przed dodatkiem”);
+  - F5 — podświetlanie mapy: dwa cykle i stop; stop na stałe po pierwszej interakcji;
+  - F6 — etykiety podpowiedzi: Barlow Condensed 600, 0.875rem;
+  - F11 — tag demo wszędzie „Przykład — dane demonstracyjne” (jedna kropka → myślnik w `#rodzic-uczen`);
+  - F17 — podpisy paska ≥15 px, „+200 zł = 25%” Condensed, kobalt;
+  - F19 — dok na telefonie chowa się przy karcie zadania;
+  - F21 — mniej pustego granatu pod mapą (~170 px);
+  - F24 — FAQ i wyjaśnienie ~65–70 znaków w linii;
+  - F25 — skrajne etykiety mapy w krawędziach tekstu;
+  - F26 — równe odstępy menu przy 1440 px;
+  - F27 — logo 44 px na telefonie;
+  - F22 — `DESIGN.md`: menu od 1440 px, hamburger poniżej, „Bezpłatnie” / „Pełny dostęp”, kolejność wyniku na telefonie; komentarz w `main.js` („below 1280px”); usunąć `drawTicks` w `initRing`.
+  Po zmianach: zrzuty 390/1100/1440/1920, bump wersji, commit.
+- `Effort:` M
+- `Confidence:` high
+- `OwnerDecisionNeeded:` yes — akceptacja etapu 9 i kolejności na telefonie (F7)
+- `RecommendationState:` prioritize
+- `NoExperimentBecause:` poprawki zgodności z systemem i WCAG, zmierzone w przeglądarce; nie wymagają testu
+- `LabelsUsed:` DirectObservation | VerifiedFact
+- Decyzje właściciela z tej krytyki: zadanie demo (F1) zostaje bez zmian — po złej odpowiedzi od razu pokazuje poprawną.
+
+### 2026-12-07 — [Ticket] Strona plansza: teksty i decyzje z piątej krytyki
+
+- `Id:` HP-2
+- `Priority:` P2
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Teksty na stronie `prototype/homepage-plansza/` mieszają nazwy i nie odpowiadają na kilka pytań rodzica; jeden brak to decyzja produktowa.
+- `DirectObservation:` Raport `.impeccable/critique/2026-12-07T21-43-40Z__prototype-homepage-plansza-index-html.md`: F2 „Mapę tematów” w sekcji wyniku myli się z mapą umiejętności; F3 kolumna ucznia opisuje codzienne sesje z pełnego dostępu bez notki „wkrótce”; F4 przy pierwszym przycisku nie widać, że diagnozę rozwiązuje dziecko; F9 menu i stopka mają różne listy sekcji i etykiety; F12 „sesja nauki” vs „sesja próbna”, „sprawdziany” bez wyjaśnienia; F15 „Wynik” w menu niejasne; F20 FAQ „Kiedy ruszy pełny dostęp?” nie odpowiada „kiedy”; F8 rodzic przekonany do pełnego dostępu nie ma następnego kroku.
+- `NextAction:` Przygotować tabelę „było → jest” dla F2, F3, F4, F9, F12, F15, F20 do akceptacji (zasada: teksty najpierw jako propozycja). F8 — decyzja właściciela: zdanie o koncie i powiadomieniu o starcie (zależy od zakresu e-maili) albo lista oczekujących. Do rozważenia przy tej samej rundzie: F10 aktywna sekcja w menu, F16 legenda schematu przy 1440–1919 px, F18 mapa z klawiatury, F23 kolumna ucznia.
+- `Effort:` S
+- `Confidence:` medium
+- `OwnerDecisionNeeded:` yes — akceptacja tekstów, decyzja F8
+- `RecommendationState:` explore
+- `NoExperimentBecause:` zmiany spójności tekstów; F8 może wymagać testu po decyzji
+- `LabelsUsed:` DirectObservation | Opinion | OpenQuestion
+
+### 2026-12-13 — [Ticket] FAQ i polityka prywatności mówią co innego o wyniku bez konta
+
+- `Id:` HP-3
+- `Priority:` P1
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Rodzic czyta w FAQ, że wynik bez konta nie opuszcza przeglądarki, a polityka prywatności dopuszcza zapis na serwerze. Jedna z tych informacji jest nieprawdziwa.
+- `DirectObservation:` FAQ (`index.html:450`, ten sam tekst w `docs/design/homepage-content.md:206`): „Bez konta wynik zostaje tylko w przeglądarce i znika po jej zamknięciu”. Polityka §5: dane „mogą być przechowywane zarówno w przeglądarce użytkownika […], jak i w bazie danych na serwerze”, okres do uzupełnienia; lista wymienia też `egzaminy.pendingGuestClaim` w localStorage. Właściciel 2026-12-06: dane diagnozy bez konta żyją tylko w sesji przeglądarki.
+- `NextAction:` Sprawdzić w aplikacji, co zapisuje serwer i localStorage. Potem poprawić dokument, który się myli (propozycja tekstu do akceptacji).
+- `Effort:` S
+- `Confidence:` high
+- `OwnerDecisionNeeded:` yes — potwierdzić, gdzie aplikacja zapisuje wynik bez konta
+- `RecommendationState:` prioritize
+- `NoExperimentBecause:` zgodność informacji o danych; nie wymaga testu
+- `Source:` przegląd 2026-12-13
+- `LabelsUsed:` DirectObservation | OpenQuestion
+
+### 2026-12-13 — [Ticket] `/diagnoza/`: zaślepka zamiast ekranu startowego
+
+- `Id:` HP-4
+- `Priority:` P1
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Każdy przycisk diagnozy prowadzi do strony „Tu będzie działająca diagnoza”, z językiem wewnętrznym („Stub na czas prototypu”, „po scaleniu designu z aplikacją”).
+- `DirectObservation:` `diagnoza/index.html`. Gotowa nowsza treść jest w `prototype/homepage-conversion/diagnoza/` („Diagnozę rozwiązuje dziecko. Wynik zobaczycie od razu”); lista tekstów w `prototype/homepage-conversion/README.md`, jeszcze niezaakceptowana.
+- `NextAction:` Po akceptacji tekstów przenieść treść do `homepage-plansza/diagnoza/` w stylu planszy. Zdanie o wyniku w przeglądarce uzgodnić z HP-3.
+- `Effort:` M
+- `Confidence:` high
+- `OwnerDecisionNeeded:` yes — akceptacja tekstów ekranu startowego
+- `RecommendationState:` prioritize
+- `NoExperimentBecause:` usuwa ślepy zaułek; prawdziwa diagnoza przyjdzie z aplikacji
+- `Source:` stary backlog: 2026-11-29 „CTA destinations 404 in prototype” (zamknięty zaślepką)
+- `LabelsUsed:` DirectObservation
+
+### 2026-12-13 — [Task] Stopki podstron: „Free i Premium” i niezdany test
+
+- `Id:` HP-5
+- `Priority:` P2
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Podstrony używają starych nazw wersji, choć właściciel wybrał „Bezpłatnie” i „Pełny dostęp” (2026-12-07).
+- `DirectObservation:` Stopki pięciu podstron: „Free i Premium”. Strona główna ma „Bezpłatnie i pełny dostęp”, ale generator `site-footer.mjs` ma starą nazwę, więc `node --test` daje 27 z 28 (footer is up to date).
+- `NextAction:` Zmienić etykietę `#free-premium` w `site-footer.mjs`, uruchomić `node site-footer.mjs`, potem `node --test`.
+- `Effort:` S
+- `Confidence:` high
+- `OwnerDecisionNeeded:` no
+- `RecommendationState:` prioritize
+- `NoExperimentBecause:` wdrożenie podjętej decyzji
+- `Source:` przegląd 2026-12-13; decyzja 2026-12-07 w `docs/product/decisions.md`
+- `LabelsUsed:` DirectObservation | VerifiedFact
+
+### 2026-12-13 — [Ticket] Podstrony w układzie i z komponentami planszy
+
+- `Id:` HP-6
+- `Priority:` P2
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Po przejściu ze strony głównej na podstronę zmienia się układ i wygląd przycisków, więc serwis wygląda jak dwa różne.
+- `DirectObservation:` `/o-nas/`, `/zakres-materialu/` i `/diagnoza/` mają kolumnę indeksu („01 O nas”), przyciski-pigułki z kropką i okrągłe strzałki; strona główna ma układ 4/8, narożnik 3 px i strzałkę. Kolory i kroje już się zgadzają, poza mapą metody (HP-11).
+- `NextAction:` Ujednolicić nagłówek, przyciski i strzałki na wszystkich podstronach, potem układ 4/8 na `/o-nas/` i `/zakres-materialu/`. Strony prawne zostają w jednej szpalcie.
+- `Effort:` L
+- `Confidence:` high
+- `OwnerDecisionNeeded:` yes — sam nagłówek i przyciski czy od razu pełny układ
+- `RecommendationState:` prioritize
+- `NoExperimentBecause:` zgodność z `DESIGN.md`
+- `Source:` README wersji plansza („Podstrony mają nowe kolory i fonty, ale stary układ”); przegląd 2026-12-13
+- `LabelsUsed:` DirectObservation
+
+### 2026-12-13 — [Task] Podstrony na telefonie: brak menu i stałego przycisku diagnozy
+
+- `Id:` HP-7
+- `Priority:` P2
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Na stronie głównej problem rozwiązują hamburger i pasek z przyciskiem. Na podstronach rodzic na telefonie widzi w nagłówku tylko logo.
+- `DirectObservation:` Przy 390 px nagłówek pięciu podstron ma tylko logo. `/o-nas/`: przycisk diagnozy dopiero na ok. 2900 i 5000 px. `/zakres-materialu/`: na ok. 660, a potem 6800 px.
+- `NextAction:` Przenieść hamburger ze strony głównej na podstrony, a pasek z przyciskiem na `/o-nas/` i `/zakres-materialu/`.
+- `Effort:` M
+- `Confidence:` high
+- `OwnerDecisionNeeded:` no
+- `RecommendationState:` prioritize
+- `NoExperimentBecause:` ten sam wzorzec działa już na stronie głównej; skuteczność sprawdzi HP-14
+- `Source:` stary backlog: 2026-11-29 „Mobile chrome: no nav, no header CTA”
+- `LabelsUsed:` DirectObservation
+
+### 2026-12-13 — [Ticket] `/zakres-materialu/`: jedna nazwa materiału i spójny przykład
+
+- `Id:` HP-8
+- `Priority:` P2
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Ten sam materiał ma kilka nazw, a przykład sesji wraca do ułamków, których przykładowa diagnoza nie pokazała.
+- `DirectObservation:` Podstrona ma tę samą treść co w `homepage-illustrated`, więc otwarte punkty zostają: nazwy w przykładzie, brak Ułamków w przykładzie, lead 02 bez klas IV–VI, wiersz XII–XIII „Dane, statystyka, elementy losowości” pomija kombinatorykę (`index.html:91`).
+- `NextAction:` Propozycja tekstów do akceptacji: nazwy ze spisu działów także w przykładzie, grupa „Warto utrwalić” z Ułamkami, dopisek IV–VI, „Kombinatoryka, prawdopodobieństwo i statystyka”. Te same nazwy sprawdzić w wyniku i mapie na stronie głównej.
+- `Effort:` M
+- `Confidence:` medium
+- `OwnerDecisionNeeded:` yes — nazwy w przykładzie, Ułamki, dopisek IV–VI, wiersz XII–XIII
+- `RecommendationState:` explore
+- `NoExperimentBecause:` spójność i poprawność faktów
+- `Source:` stary backlog: 2026-12-06 „jedna nazwa materiału i spójny przykład” (tam sprawdzone źródła)
+- `LabelsUsed:` DirectObservation | ResearchFinding | OpenQuestion
+
+### 2026-12-13 — [Ticket] `/zakres-materialu/`: bliżej do odpowiedzi „co, gdy utknie w procentach?”
+
+- `Id:` HP-9
+- `Priority:` P3
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Najmocniejsza odpowiedź dla rodzica leży za spisami, a na telefonie między przyciskami diagnozy jest ok. 6000 px.
+- `DirectObservation:` Z dawnego zadania zostały dwa punkty: kolejność sekcji albo przycisk pod sekcją 04. Reszta (stopka, link powrotny, nazwa przycisku) jest zrobiona.
+- `NextAction:` Dodać przycisk diagnozy pod sekcją 04 (najmniejsza zmiana); kolejność sekcji zmieniać dopiero po teście z rodzicami. Sprawdzić po HP-7, czy przycisk jest jeszcze potrzebny.
+- `Effort:` S
+- `Confidence:` medium
+- `OwnerDecisionNeeded:` yes — przycisk pod sekcją 04 czy zmiana kolejności
+- `RecommendationState:` explore
+- `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
+- `Source:` stary backlog: 2026-12-06 „ścieżka rodzica i spójność z resztą serwisu”
+- `LabelsUsed:` DirectObservation | Hypothesis
+
+### 2026-12-13 — [Ticket] Zatwierdzenie tekstów `/zakres-materialu/`
+
+- `Id:` HP-10
+- `Priority:` P2
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Teksty podstrony mają nadal status roboczy, więc nie można jej uznać za gotową.
+- `DirectObservation:` `docs/design/zakres-materialu-content.md` jest szkicem; poprawki z krytyki 2026-12-06 są na stronie.
+- `NextAction:` Właściciel czyta podstronę po zamknięciu HP-8 i zatwierdza teksty.
+- `Effort:` S
+- `Confidence:` high
+- `OwnerDecisionNeeded:` yes — zatwierdzenie tekstów
+- `RecommendationState:` prioritize
+- `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
+- `Source:` stary backlog: 2026-11-29 „Prototyp `/zakres-materialu/` z okazem D”
+- `LabelsUsed:` DirectObservation
+
+### 2026-12-13 — [Ticket] `/o-nas/`: mapa metody pokazuje abstrakcję zamiast opisanej historii
+
+- `Id:` HP-11
+- `Priority:` P2
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Tekst opowiada o procentach i ułamkach, a mapa pokazuje „Baza / Powiązanie / Trudniejsze”.
+- `DirectObservation:` Mapa jest taka sama jak w `homepage-illustrated` i animuje się w pętli. Plik `o-nas/method-map-loop.svg` ma też stary kobalt `#2B3FD6` i krój Schibsted Grotesk.
+- `NextAction:` Wybrać: propozycja ze starego zadania (Ułamki → Procenty → Równania, przerywany powrót, podpisy w HTML, jeden przebieg animacji) albo własna mapa właściciela. Kolory i kroje z planszy.
+- `Effort:` M
+- `Confidence:` medium
+- `OwnerDecisionNeeded:` yes — propozycja czy własna mapa właściciela
+- `RecommendationState:` explore
+- `NoExperimentBecause:` zgodność z treścią sekcji; czytelność sprawdzi HP-14
+- `Source:` stary backlog: 2026-12-06 „mapa metody pokazuje abstrakcję zamiast opisanej historii” (pełna propozycja)
+- `LabelsUsed:` DirectObservation | Hypothesis
+
+### 2026-12-13 — [Ticket] Wynik bez konta: jak rodzic może go zachować
+
+- `Id:` HP-12
+- `Priority:` P2
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Rodzic, który nie założy konta od razu, traci wynik i musi zaczynać od nowa.
+- `DirectObservation:` Strona mówi o utracie wyniku dopiero w FAQ. Decyzja dotyczy aplikacji, ale zmienia FAQ i ekran `/diagnoza/`.
+- `NextAction:` Zdecydować: samo ostrzeżenie na ekranie wyniku, wynik wysłany e-mailem czy dłuższe przechowywanie w przeglądarce. Potem zaktualizować FAQ razem z HP-3.
+- `Effort:` M
+- `Confidence:` medium
+- `OwnerDecisionNeeded:` yes — wysyłka e-mailem i/lub dłuższe przechowywanie
+- `RecommendationState:` explore
+- `NoExperimentBecause:` decyzja zakresu aplikacji; efekt mierzyć po wdrożeniu
+- `Source:` stary backlog: 2026-12-06 „Wynik diagnozy bez konta znika po zamknięciu przeglądarki” (pełny opis opcji)
+- `LabelsUsed:` DirectObservation | Hypothesis
+
+### 2026-12-13 — [Ticket] GitHub Pages publikuje starą stronę
+
+- `Id:` HP-13
+- `Priority:` P2
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Zatwierdzona wersja to plansza, a pod publicznym adresem prototypu jest `homepage-illustrated`. Test z rodzicami sprawdziłby nie tę stronę.
+- `DirectObservation:` `.github/workflows/` wysyła `prototype/homepage-illustrated`. Reguła podbijania wersji w `AGENTS.md` też wskazuje stary katalog.
+- `NextAction:` Po decyzji zmienić ścieżkę w workflow i regułę wersji w `AGENTS.md`. Najpierw HP-3, HP-4 i HP-5. Adres zmieni się po wypchnięciu `main`.
+- `Effort:` S
+- `Confidence:` high
+- `OwnerDecisionNeeded:` yes — kiedy przełączyć Pages na plansza
+- `RecommendationState:` prioritize
+- `NoExperimentBecause:` decyzja o publikacji
+- `Source:` przegląd 2026-12-13
+- `LabelsUsed:` VerifiedFact
+
+### 2026-12-13 — [Ticket] Runda 1 z rodzicami na wersji plansza
+
+- `Id:` HP-14
+- `Priority:` P2
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Zaplanowany test opisuje starą stronę. Kilka pytań ze starego backlogu można rozstrzygnąć tylko z rodzicami.
+- `DirectObservation:` Mapa: ma legendę i zdanie o powrocie do ułamków, ale nie wiadomo, czy rodzic to zrozumie. Telefon: zadanie zaczyna się na ok. 1780 px (na starej stronie ok. 900), choć link „Najpierw rozwiąż przykładowe zadanie” jest w pierwszym ekranie.
+- `NextAction:` Zaktualizować plan Rundy 1: usunąć pytanie (d) o kroki „Jak to działa?”, bo tej sekcji już nie ma; dodać „Dlaczego aplikacja wraca do ułamków?” oraz obserwację, czy rodzic na telefonie trafia do zadania.
+- `Effort:` S
+- `Confidence:` medium
+- `OwnerDecisionNeeded:` yes — kryteria sukcesu i kto rekrutuje rodziców
+- `RecommendationState:` experiment
+- `LinkedExperiment:` `docs/product/experiments.md` — 2026-12-05 — Runda 1 z rodzicami: strony zaufania + CTA na telefonie
+- `Source:` stary backlog: 2026-11-29 „Skill map comprehension without interaction” i „Mobile: keep product demo discoverable above long scroll”
+- `LabelsUsed:` DirectObservation | Hypothesis
+
+### 2026-12-13 — [Task] Lista przed publikacją
+
+- `Id:` HP-15
+- `Priority:` P3
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Prototyp ma świadome zaślepki i uproszczenia, które trzeba usunąć przed startem.
+- `DirectObservation:` `LAUNCH-CHECKLIST.md`: zdjęcie twórców i podpis „placeholder”, imiona i role, e-mail kontaktowy, prawdziwa diagnoza, numer wersji przy logo. „Ogranicz ruch” jest wyłączone w `main.js:64` i `zakres-materialu/index.html:386, 400`. Wszystkie strony mają `noindex`. Fonty są już lokalne.
+- `NextAction:` Zaktualizować listę dla wersji plansza (fonty odhaczyć, dodać `noindex`) i przejść ją tuż przed publikacją. Zaślepki nie są błędami w przeglądach (decyzja 2026-12-06).
+- `Effort:` M
+- `Confidence:` high
+- `OwnerDecisionNeeded:` no
+- `RecommendationState:` explore
+- `NoExperimentBecause:` lista kontrolna
+- `Source:` `LAUNCH-CHECKLIST.md` ze starej strony
+- `LabelsUsed:` DirectObservation | VerifiedFact
+
+### 2026-12-13 — [Task] Dokumenty wskazują starą stronę i stare nazwy
+
+- `Id:` HP-16
+- `Priority:` P3
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Kolejne prace mogą ruszyć od niewłaściwej strony albo tekstów.
+- `DirectObservation:` `AGENTS.md` podaje `homepage-illustrated` jako prototyp i źródło komponentów; `docs/design/homepage-content.md` i `docs/product/product-context.md` mówią Free/Premium; README planszy ma status „propozycja do oceny właściciela”.
+- `NextAction:` Zaktualizować `AGENTS.md` i README, a `homepage-content.md` uzgodnić z tekstami na stronie plansza (lista różnic w README). Nazwy w całym produkcie: po decyzji właściciela.
+- `Effort:` M
+- `Confidence:` high
+- `OwnerDecisionNeeded:` yes — czy „Bezpłatnie / Pełny dostęp” obowiązuje w całym produkcie
+- `RecommendationState:` prioritize
+- `NoExperimentBecause:` porządek w dokumentach
+- `Source:` decyzja 2026-12-07 w `docs/product/decisions.md`; przegląd 2026-12-13
+- `LabelsUsed:` VerifiedFact

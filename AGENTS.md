@@ -19,6 +19,7 @@ Do not invent empty stubs.
 | Product truth | `docs/product/product-context.md` |
 | Product decisions (lightweight) | `docs/product/decisions.md` |
 | Backlog (tickets/tasks) | `docs/product/backlog.md` |
+| Task board for the approved homepage (`prototype/homepage-plansza/`) | `docs/product/backlog-homepage-plansza.md` |
 | Roadmap (when written) | `docs/product/roadmap.md` |
 | Approved homepage copy | `docs/design/homepage-content.md` |
 | Design system (visual rules, tokens) | `DESIGN.md` |
@@ -139,6 +140,9 @@ When the owner says **start dashboard**: if port
 the background from the repo root, reply with
 `http://127.0.0.1:8765`, do not commit. Resolve
 `#N` references via `/api/items` (`byNumber`).
+Homepage-plansza tasks (`HP-N`) have their own
+board at `/homepage-plansza`; resolve them in
+`docs/product/backlog-homepage-plansza.md`.
 Items flagged **stale** have contradictory
 fields; fix them in the source markdown.
 

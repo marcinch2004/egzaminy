@@ -13,7 +13,8 @@
   <header class="top">
     <div class="top__row">
       <div>
-        <h1>Factory dashboard</h1>
+        <h1 id="board-title">Factory dashboard</h1>
+        <p><a id="board-link" href="/homepage-plansza">Tablica homepage-plansza →</a></p>
         <p>Decision queue for ideas, tickets, and experiments. Use <strong>#N</strong> in chat with the agent.</p>
       </div>
       <div class="top__actions">
@@ -83,6 +84,16 @@
   </dialog>
 
   <script>
+    // "" is the main dashboard; otherwise the board name from the path.
+    const BOARD = location.pathname.replace(/^\/|\/$/g, "").replace("index.html", "");
+    if (BOARD) {
+      document.title = "Tablica " + BOARD + " — egzaminy.net";
+      document.getElementById("board-title").textContent = "Tablica " + BOARD;
+      const link = document.getElementById("board-link");
+      link.href = "/";
+      link.textContent = "← Factory dashboard";
+    }
+
     const KIND_LABELS = {
       opportunity: "opportunity",
       idea: "idea",
@@ -348,6 +359,7 @@
       const tags = document.createElement("div");
       tags.className = "tags";
       tags.appendChild(tag(KIND_LABELS[item.kind] || item.kind, "tag--kind"));
+      if (item.priority) tags.appendChild(tag(item.priority));
       if (item.status) tags.appendChild(tag(item.status));
       if (item.recommendationState) tags.appendChild(tag("rec: " + item.recommendationState));
       if (item.effort) tags.appendChild(tag(item.effort));
@@ -500,14 +512,14 @@
     async function load() {
       const err = document.getElementById("error");
       try {
-        const res = await fetch("/api/items");
+        const res = await fetch("/api/items" + (BOARD ? "?board=" + encodeURIComponent(BOARD) : ""));
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         state.data = data;
         const now = new Date();
         document.getElementById("meta").textContent =
-          data.total + " items · #" + (data.items[0] ? data.items[0].number : "—") +
-          "–#" + (data.items.length ? data.items[data.items.length - 1].number : "—") +
+          data.total + " items" +
+          (BOARD || !data.items.length ? "" : " · #1–#" + data.items[data.items.length - 1].number) +
           " · refreshed " + now.toLocaleTimeString();
         err.hidden = true;
         render();

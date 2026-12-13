@@ -55,6 +55,10 @@ PARKED_RECOMMENDATIONS = {"defer", "reject"}
 PARKED_DECISIONS = {"deferred", "rejected"}
 # Logged product/UX decisions are finished outcomes, not "not now" backlog.
 COMPLETED_KINDS = {"decision", "ux_decision"}
+# Separate task boards, served at /<name>. The main dashboard does not include them.
+BOARDS = {
+    "homepage-plansza": "docs/product/backlog-homepage-plansza.md",
+}
 
 
 def repo_root() -> Path:
@@ -193,6 +197,8 @@ def _item(
     body: str,
 ) -> dict[str, Any]:
     item = {
+        "fixedId": _first_field(fields, "Id"),
+        "priority": _first_field(fields, "Priority"),
         "kind": kind,
         "title": title,
         "path": path,
@@ -297,7 +303,15 @@ def _sort_key(item: dict[str, Any]) -> tuple:
     kind_rank = KIND_ORDER.index(kind) if kind in KIND_ORDER else 50
     effort = _norm(item.get("effort", ""))
     effort_rank = EFFORT_ORDER.get(effort, 9)
-    return (bucket_rank, effort_rank, kind_rank, item.get("title", "").lower())
+    # Only boards use Priority; entries without it keep the previous order.
+    priority_rank = item.get("priority") or "P9"
+    return (
+        bucket_rank,
+        priority_rank,
+        effort_rank,
+        kind_rank,
+        item.get("title", "").lower(),
+    )
 
 
 def _assign_numbers(
@@ -308,7 +322,7 @@ def _assign_numbers(
     by_number: dict[str, dict[str, Any]] = {}
     for index, item in enumerate(ordered, start=1):
         item["number"] = index
-        item["id"] = f"#{index}"
+        item["id"] = item["fixedId"] or f"#{index}"
         item["shortTitle"] = _short_title(item["title"])
         by_number[str(index)] = item
     return ordered, by_number
@@ -328,7 +342,16 @@ def collect_all(root: Path | None = None) -> dict[str, Any]:
     items.extend(parse_dated_log(root / "docs/product/backlog.md", "ticket"))
     items.extend(parse_specs(root / "specs"))
     items.extend(parse_dated_log(root / "docs/design/user-journeys.md", "journey"))
+    return _payload(items)
 
+
+def collect_board(name: str, root: Path | None = None) -> dict[str, Any]:
+    """Items of one separate board; raises KeyError for an unknown name."""
+    root = root or repo_root()
+    return _payload(parse_dated_log(root / BOARDS[name], "ticket"))
+
+
+def _payload(items: list[dict[str, Any]]) -> dict[str, Any]:
     ordered, by_number = _assign_numbers(items)
 
     buckets = {

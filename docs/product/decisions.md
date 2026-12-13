@@ -9,6 +9,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-13 — `homepage-plansza` zatwierdzoną wersją strony głównej
+
+- **Decision:** Rozwijamy `prototype/homepage-plansza/` w tym samym katalogu, bez kolejnej kopii. Zadania tej wersji są na osobnej tablicy `docs/product/backlog-homepage-plansza.md`.
+- **Context:** Właściciel potwierdził zatwierdzenie 2026-12-13, gdy rozważaliśmy samodzielną wersję z wariantu `prototype/homepage-conversion/warianty/plansza-2/`.
+- **Consequences:** Plansza 2 zostaje wariantem archiwalnym. Ważne zadania z `homepage-illustrated` są przepisane na nową tablicę z podanym źródłem. GitHub Pages nadal publikuje `homepage-illustrated` (HP-13), a część dokumentów wskazuje starą stronę (HP-16).
+
 ### 2026-12-07 — Polskie nazwy wersji na stronie: „Bezpłatnie” i „Pełny dostęp”
 
 - **Decision:** Na stronie głównej (prototyp `prototype/homepage-plansza/`) wersje nazywają się „Bezpłatnie” (dawniej Free) i „Pełny dostęp” (dawniej Premium); nawigacja: „Bezpłatnie i pełny dostęp”.
