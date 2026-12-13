@@ -1,5 +1,7 @@
 # Dependencies
 node_modules/
+*-lock.json
+*-lock.yaml
 
 # Secrets / local env
 .env
