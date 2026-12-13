@@ -46,7 +46,7 @@
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
   /* Prototype header chrome; bump +0.01 per commit (0.8 → 0.81 …; 8.50 → 9.0). Quote required for content:. */
-  --proto-ver: "1.43";
+  --proto-ver: "1.44";
 
   /* ——— Layout & type scale ——— */
   --m: clamp(20px, 2.8vw, 40px);
@@ -513,6 +513,10 @@ html { scroll-padding-top: 84px; }
   display: inline-flex; align-items: center; gap: 10px;
   font: 600 1.375rem/1 var(--cond); letter-spacing: .01em; text-decoration: none;
 }
+/* the subject line sits right below the logo, so the focus ring goes around both */
+.top__id:has(.brand:focus-visible) { position: relative; }
+.top__id:has(.brand:focus-visible)::after { content: ""; position: absolute; inset: 1px -8px; border: 3px solid var(--focus); border-radius: 2px; pointer-events: none; }
+.top__id:has(.brand:focus-visible) .brand { outline: none; }
 .brand__mark { width: 26px; height: 26px; }
 .brand__tld { color: var(--text-2); font-weight: 600; }
 .top__ver {
@@ -575,7 +579,7 @@ html { scroll-padding-top: 84px; }
 }
 .top__menu-list a + a { border-top: 1px solid var(--line); }
 .top__menu-list a:hover { background: var(--paper-2); color: var(--action); }
-.top__menu-list a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.top__menu-list a[aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
 @media (min-width: 1100px) { body:not(.home) .top__menu { display: none; } }
 
 /* Phone dock: the diagnosis CTA pinned under the thumb below 700px (site-nav.js).
@@ -1208,29 +1212,42 @@ html { scroll-padding-top: 84px; }
 .arc-return__label { fill: var(--ink); font: 600 20px var(--sans); }
 .arc-return__state, .arc-return__call { fill: var(--ink-2); font: 600 21px var(--cond); letter-spacing: .05em; text-transform: uppercase; }
 .arc-return__call { fill: var(--coral-ink); }
+/* larger on phones, where the drawing scales down (as .s-label, .s-state) */
+@media (max-width: 699px) { .arc-return__label, .arc-return__state, .arc-return__call { font-size: 25px; } .arc-return__state, .arc-return__call { letter-spacing: .02em; } }
 /* Reduced-motion hide for the runner is off while motion is reviewed; restore before
    launch (LAUNCH-CHECKLIST.md):
    @media (prefers-reduced-motion: reduce) { .arc-return__runner { display: none; } } */
 
 /* ---------- Closing variant: the sections as empty rings instead of the dial ----------
    Shown, not yet known: no state colours, only the diagnosis assigns those.
-   The mustard point marks the start, as on the homepage dial. */
+   The mustard point marks the start, as on the homepage dial; it hops along with the pulse once. */
 
 .zm-final__map { margin-top: 48px; }
 .zm-final__map .cta__note { margin-top: 24px; }
-.zm-map { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px 12px; max-width: 26rem; }
-.zm-map li { display: grid; justify-items: start; gap: 10px; }
-.zm-map__dot { position: relative; width: clamp(44px, 5vw, 72px); aspect-ratio: 1; border: 2px dashed var(--line-strong); border-radius: 50%; }
-.zm-map .is-start .zm-map__dot::after {
-  content: ""; position: absolute; left: 50%; top: -9px; width: 16px; height: 16px; margin-left: -8px;
+/* two columns of five, read top to bottom; the topic name stands next to its ring */
+.zm-map {
+  --ring: clamp(44px, 4vw, 56px);
+  position: relative; display: grid; grid-template: repeat(5, auto) / repeat(2, minmax(0, 1fr)); grid-auto-flow: column;
+  gap: 18px 12px; max-width: 26rem;
+}
+.zm-map li { display: grid; grid-template-columns: var(--ring) minmax(0, 1fr); align-items: center; gap: 12px; }
+.zm-map__dot { width: var(--ring); aspect-ratio: 1; border: 2px dashed var(--line-strong); border-radius: 50%; }
+.zm-map__start {
+  position: absolute; z-index: 1; left: calc(var(--ring) / 2 - 8px); top: -9px; width: 16px; height: 16px;
   border: 2px solid var(--ink); border-radius: 50%; background: var(--mustard);
 }
-.zm-map__num { font: 600 1.125rem/1 var(--cond); letter-spacing: .04em; color: var(--text); white-space: nowrap; }
+.zm-map li:first-child { position: relative; z-index: 1; }
+.zm-map__name { font: 600 1.0625rem/1.2 var(--sans); color: var(--text); }
+@media (max-width: 359px) { .zm-map li { gap: 8px; } .zm-map__name { font-size: .875rem; } }
 @media (min-width: 700px) {
   .zm-final__map { grid-column: 9 / -1; align-self: center; margin-top: 0; }
 }
-/* the narrow third column: ten dots as 2 × 5 instead of 5 × 2 */
-@media (min-width: 700px) and (max-width: 1099px) { .zm-map { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; } }
+/* the narrow third column: the name goes under its ring */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .zm-map { gap: 14px 12px; }
+  .zm-map li { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 6px; }
+  .zm-map__name { font-size: .9375rem; }
+}
 
 /* JS + motion allowed: the rings appear in order, then firm up once, like a diagnosis
    walking the scope. Runs once (~4s), so nothing keeps moving (WCAG 2.2.2). */
@@ -1755,9 +1772,8 @@ svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacit
 /* from 1440px the dial is anchored to the 1440 container, not the screen edge */
 @media (min-width: 1440px) { .final__visual { right: calc(50vw - 1008px); } }
 
-.top__nav a[aria-current="page"] {
-  border-bottom-color: currentColor;
-}
+/* the open page, or the section on screen (site-nav.js) */
+.top__nav a[aria-current] { border-bottom-color: currentColor; }
 
 /* ---------- Motion ---------- */
 /* Prefers-reduced-motion hard-stop removed for prototype testing.

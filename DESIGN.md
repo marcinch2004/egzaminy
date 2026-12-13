@@ -656,7 +656,10 @@ strzałka w prawo prowadzi na inną stronę. Na tuszu rolę kobaltu przejmuje
   głównej od 1440 px (Jak to działa?, Wynik diagnozy, Mapa umiejętności, Bezpłatnie
   i pełny dostęp, Najczęstsze pytania), na podstronach od 1100 px; niżej
   hamburger 44 px z tymi samymi linkami. Od 1440 px odstępy po obu stronach
-  nawigacji są równe. Od 700 px `btn--small`. Bieżąca strona ma dolną linię.
+  nawigacji są równe. Od 700 px `btn--small`.
+  Link do sekcji widocznej na ekranie (albo do otwartej strony) ma podkreślenie
+  1.5 px, także w hamburgerze (`aria-current`, `site-nav.js`). Focus logo
+  obejmuje znak razem z tematem pod nim.
 - **Pasek CTA na telefonie** (`.dock`, poniżej 700 px): przypięty u dołu
   pełnoszeroki `.btn` na papierze z linią `rule`, wjeżdża w .22 s
   (`cubic-bezier(.2,.8,.2,1)`), szanuje `safe-area-inset-bottom`. Jest
@@ -771,7 +774,9 @@ wejściu w widok. Na podstronie stoi na starcie: bez łuku i liczby, kreski z
 `.final__scale`, bez skryptu.
 
 Wariant `/zakres-materialu/`: zamiast tarczy puste przerywane okręgi
-(`.zm-map`), po jednym na dział, z musztardowym punktem przy pierwszym.
+(`.zm-map`) w dwóch kolumnach po pięć, po jednym na wiersz spisu działów, z
+krótką nazwą tematu (Barlow 600) i musztardowym punktem przy pierwszym. Po
+wejściu w widok punkt raz przeskakuje przez wszystkie okręgi i wraca na start.
 
 ### Lists
 - **`.list`** to jedyny wzorzec listy w prozie (`ul` disc, `ol` decimal,

@@ -1,4 +1,4 @@
-// Header menu and phone dock, shared by the homepage (via main.js) and the subpages.
+// Header menu, current section and phone dock, shared by the homepage (via main.js) and the subpages.
 
 /* Section menu (.top__menu): close after a jump, on Escape and on a click outside. */
 function initTopMenu() {
@@ -45,5 +45,27 @@ function initDock() {
   update();
 }
 
+/* Mark the section on screen in the header nav and the menu. Between listed sections nothing is marked. */
+function initCurrentSection() {
+  const links = [...document.querySelectorAll('.top__nav a[href^="#"], .top__menu-list a[href^="#"]')];
+  const items = links.map((a) => [a, document.getElementById(a.hash.slice(1))]).filter(([, section]) => section);
+  if (!items.length) return;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const line = window.innerHeight * .35;
+    items.forEach(([a, section]) => {
+      const { top, bottom } = section.getBoundingClientRect();
+      if (top <= line && bottom > line) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  update();
+}
+
 initDock();
 initTopMenu();
+initCurrentSection();

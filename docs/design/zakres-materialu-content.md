@@ -152,7 +152,8 @@ Nie musisz układać planu. Sesja reaguje na wynik i wybiera, co ćwiczyć dalej
 
 *Winieta łuków (plastyczna): Procenty (warto powtórzyć) ← sesja może wrócić — Ułamki (warto utrwalić).*
 
-*Podpis grafiki przy zamknięciu:* 14 działów z klas VII i VIII. Diagnoza pokaże, od których tematów zacząć
+*Podpis grafiki przy zamknięciu:* 14 działów z klas VII i VIII. Diagnoza pokaże, od których tematów zacząć  
+*Nazwy przy okręgach (w kolejności spisu działów):* Potęgi · Wyrażenia · Procenty · Równania · Proporcje · Figury · Współrzędne · Bryły · Dane i szanse · Koła
 
 **Podpis pod łukiem:** brak (usunięty 2026-12-06 — powtarzał napis „← sesja może wrócić” i lead sekcji; łuk ukryty przed czytnikami, bo powtarza kroki).
 

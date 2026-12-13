@@ -294,16 +294,16 @@
     <!-- the ten rows of the list above, still unknown: the diagnosis fills them in -->
     <div class="zm-final__map">
       <ol class="zm-map" aria-hidden="true">
-          <li class="is-start" style="--i:0"><span class="zm-map__dot"></span><span class="zm-map__num">I–II</span></li>
-          <li style="--i:1"><span class="zm-map__dot"></span><span class="zm-map__num">III–IV</span></li>
-          <li style="--i:2"><span class="zm-map__dot"></span><span class="zm-map__num">V</span></li>
-          <li style="--i:3"><span class="zm-map__dot"></span><span class="zm-map__num">VI</span></li>
-          <li style="--i:4"><span class="zm-map__dot"></span><span class="zm-map__num">VII</span></li>
-          <li style="--i:5"><span class="zm-map__dot"></span><span class="zm-map__num">VIII–IX</span></li>
-          <li style="--i:6"><span class="zm-map__dot"></span><span class="zm-map__num">X</span></li>
-          <li style="--i:7"><span class="zm-map__dot"></span><span class="zm-map__num">XI</span></li>
-          <li style="--i:8"><span class="zm-map__dot"></span><span class="zm-map__num">XII–XIII</span></li>
-          <li style="--i:9"><span class="zm-map__dot"></span><span class="zm-map__num">XIV</span></li>
+          <li style="--i:0"><span class="zm-map__dot"></span><span class="zm-map__start"></span><span class="zm-map__name">Potęgi</span></li>
+          <li style="--i:1"><span class="zm-map__dot"></span><span class="zm-map__name">Wyrażenia</span></li>
+          <li style="--i:2"><span class="zm-map__dot"></span><span class="zm-map__name">Procenty</span></li>
+          <li style="--i:3"><span class="zm-map__dot"></span><span class="zm-map__name">Równania</span></li>
+          <li style="--i:4"><span class="zm-map__dot"></span><span class="zm-map__name">Proporcje</span></li>
+          <li style="--i:5"><span class="zm-map__dot"></span><span class="zm-map__name">Figury</span></li>
+          <li style="--i:6"><span class="zm-map__dot"></span><span class="zm-map__name">Współrzędne</span></li>
+          <li style="--i:7"><span class="zm-map__dot"></span><span class="zm-map__name">Bryły</span></li>
+          <li style="--i:8"><span class="zm-map__dot"></span><span class="zm-map__name">Dane i&nbsp;szanse</span></li>
+          <li style="--i:9"><span class="zm-map__dot"></span><span class="zm-map__name">Koła</span></li>
       </ol>
       <p class="cta__note">14 działów z&nbsp;klas VII i&nbsp;VIII. Diagnoza pokaże, od których tematów zacząć</p>
     </div>
@@ -359,7 +359,8 @@
     io.observe(fig);
   })();
 
-  // Trace the ten unknown rows once when the final CTA comes into view.
+  // Trace the ten unknown rows once when the final CTA comes into view. The mustard point
+  // hops from ring to ring with the pulse, then returns to the start.
   (() => {
     const map = document.querySelector(".zm-map");
     if (!map) return;
@@ -368,8 +369,27 @@
     const mapReduce = false;
     if (mapReduce || !("IntersectionObserver" in window)) return; // static: rings stay as drawn
     map.classList.add("js-trace");
+    const hop = () => {
+      const point = map.querySelector(".zm-map__start");
+      if (!point || !point.animate) return;
+      const at = [...map.querySelectorAll(".zm-map__dot")].map((d) => [d.parentElement.offsetLeft, d.parentElement.offsetTop]);
+      const [x0, y0] = at[0];
+      const pos = ([x, y], lift = 0) => `${x - x0}px ${y - y0 - lift}px`;
+      const step = 300, rest = 600, back = 700; // step matches the pulse delay in styles.css
+      const total = step * (at.length - 1) + rest + back;
+      const frames = [{ translate: pos(at[0]), offset: 0, easing: "ease-out" }];
+      at.slice(1).forEach((p, i) => {
+        const q = at[i], mid = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+        frames.push({ translate: pos(mid, 12), offset: (i + .4) * step / total, easing: "ease-in" });
+        frames.push({ translate: pos(p), offset: (i + .75) * step / total, easing: "linear" });
+        frames.push({ translate: pos(p), offset: (i + 1) * step / total, easing: "ease-out" });
+      });
+      frames.push({ translate: pos(at.at(-1)), offset: 1 - back / total, easing: "ease-in-out" });
+      frames.push({ translate: pos(at[0]), offset: 1 });
+      point.animate(frames, { duration: total, delay: 1100 });
+    };
     const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { map.classList.add("is-traced"); io.disconnect(); }
+      if (entries.some((e) => e.isIntersecting)) { map.classList.add("is-traced"); hop(); io.disconnect(); }
     }, { threshold: 0.6 });
     io.observe(map);
   })();
