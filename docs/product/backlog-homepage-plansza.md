@@ -122,11 +122,11 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 - `Status:` proposed
 - `Audience:` parent
 - `ProblemOrOpportunity:` Po przejściu ze strony głównej na podstronę zmienia się układ i wygląd przycisków, więc serwis wygląda jak dwa różne.
-- `DirectObservation:` `/o-nas/`, `/zakres-materialu/` i `/diagnoza/` mają kolumnę indeksu („01 O nas”), przyciski-pigułki z kropką i okrągłe strzałki; strona główna ma układ 4/8, narożnik 3 px i strzałkę. Kolory i kroje już się zgadzają, poza mapą metody (HP-11).
-- `NextAction:` Ujednolicić nagłówek, przyciski i strzałki na wszystkich podstronach, potem układ 4/8 na `/o-nas/` i `/zakres-materialu/`. Strony prawne zostają w jednej szpalcie.
+- `DirectObservation:` `/o-nas/`, `/zakres-materialu/` i `/diagnoza/` mają kolumnę indeksu („01 O nas”); strona główna ma układ 4/8. Kolory i kroje już się zgadzają, poza mapą metody (HP-11). Zrobione 2026-12-13: przyciski i strzałki mają na wszystkich podstronach kształt ze strony głównej (narożnik 3 px, strzałka zamiast kropki), reguły są wspólne w `styles.css`.
+- `NextAction:` Zostało: układ 4/8 na `/o-nas/` i `/zakres-materialu/` oraz etykieta „Przykład — dane demonstracyjne” na `/zakres-materialu/` (nadal pigułka, na stronie głównej 3 px). Strony prawne zostają w jednej szpalcie.
 - `Effort:` L
 - `Confidence:` high
-- `OwnerDecisionNeeded:` yes — sam nagłówek i przyciski czy od razu pełny układ
+- `OwnerDecisionNeeded:` yes — czy przebudować też układ podstron na 4/8
 - `RecommendationState:` prioritize
 - `NoExperimentBecause:` zgodność z `DESIGN.md`
 - `Source:` README wersji plansza („Podstrony mają nowe kolory i fonty, ale stary układ”); przegląd 2026-12-13

@@ -280,13 +280,7 @@ html:has(.home) { scroll-padding-top: 84px; }
    Mustard means: the "warto utrwalić" state, a start point, and accents inside graphics
    (schema, illustrations, stars, H1 marker). UI states stay ink / cobalt / paper. */
 
-/* F15 one control shape: 3px corners and an arrow, as in Plansza 2 */
-.home .btn { border-radius: 3px; }
-.home .btn__dot {
-  width: 20px; height: 14px; border-radius: 0;
-  clip-path: polygon(0 40%, 60% 40%, 60% 0, 100% 50%, 60% 100%, 60% 60%, 0 60%);
-}
-.home .arrow-link__icon { border-radius: 3px; }
+/* F15 one control shape: buttons and arrow links get theirs in styles.css, the task card here */
 .home .opt { border-radius: 3px; }
 .home .task__card { border-radius: 3px; }
 .home .result { border-radius: 0; }
