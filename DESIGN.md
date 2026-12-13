@@ -250,7 +250,8 @@ rolach. Kobalt działa, musztarda podkreśla w grafice, koral ostrzega.
 ### Secondary
 - **Musztarda** (`mustard`): akcent wyłącznie w grafice. Znaczy cztery
   rzeczy: stan „Warto utrwalić”, punkt startu (pierwszy krok drabinki i
-  łańcucha, węzeł podstaw w schemacie, koniec linii trendu i tarczy),
+  łańcucha, węzeł podstaw w schemacie, początek linii trendu, punkt na tarczy
+  zamknięcia),
   akcenty wewnątrz schematów i ilustracji (słupki, gwiazdki) oraz pas
   markera pod drugą częścią H1 (w odcieniu `mustard-30`). Na płaszczyźnie
   granatowej i kobaltowej używamy tego samego tonu (`--navy-mid` to
@@ -545,7 +546,8 @@ Trzy pytania (Barlow 600) **obok siebie** na całej szerokości części
 (`.call` z krótką linią `.ptr`), odpowiedź-figurę i podpis Condensed w
 `ink-2`: **dni** (siedem kwadratów do 34 px z narożnikiem 3 px; dzień z
 sesją kobaltowy, bez sesji z przerywanym obrysem), **trend** (kobaltowa
-linia 3.5 px na osi `rule`, kobaltowy punkt końcowy), **tagi tematów**
+linia 3.5 px na osi `rule`, musztardowy punkt startu z obrysem tuszem,
+kobaltowy punkt końcowy), **tagi tematów**
 (przerywany koralowy obrys, Condensed). Pytania, figury i podpisy mają
 wspólne wiersze (subgrid). Nad rzędem linia 1 px `ink`, między kolumnami
 linia 1 px `rule`, bez kart i teł.
@@ -562,10 +564,11 @@ zdanie o cotygodniowej wiadomości.
 `.student`: blok pod częścią rodzica, za linią 1 px `ink`, z szeryfowym
 podtytułem (1.625rem) i własnym tagiem danych demonstracyjnych. Te same trzy
 kolumny co u rodzica, ale bez numerów: **zegar** (tarcza obrysem tuszem,
-kobaltowy kwadrans, „15 min” jako Numeral), **podpowiedzi** (trzy
-prostokąty wypełnione kobaltem w 33, 66 i 100%, potem kobaltowy punkt
+musztardowy kwadrans, „15 min” jako Numeral), **podpowiedzi** (trzy
+prostokąty wypełnione musztardą w 33, 66 i 100%, potem kobaltowy punkt
 „Wyjaśnienie”), **podsumowanie** („+2%” jako Numeral i dwa tematy z glifami
-stanu). Dopisek mówi, że codzienne sesje to pełny dostęp, a jedną można
+stanu). Kolor jak w schemacie hero: musztarda po drodze, kobalt u celu.
+Dopisek mówi, że codzienne sesje to pełny dostęp, a jedną można
 wypróbować bezpłatnie.
 
 ### Cennik
