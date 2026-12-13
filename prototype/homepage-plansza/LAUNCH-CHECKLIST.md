@@ -33,6 +33,10 @@ Prototype skips some production hardening so motion and experiments stay easy to
 - [ ] `/o-nas/`: final method map (owner working on it; proposal in `docs/product/backlog.md`)
 - [ ] All pages: diagnosis CTAs lead to the real diagnosis instead of the `/diagnoza/` stub
 
+## Newsletter vs privacy policy (HP-18, deferred by the owner 2026-12-13)
+
+- [ ] **Blocks launch:** the homepage invites parents to a newsletter (note under "Pełny dostęp", FAQ "Kiedy ruszy pełny dostęp?"), while the privacy policy §3 says there is no marketing communication at launch. Either ship the sign-up and describe it in the policy, or remove the newsletter from both texts
+
 ## Related (if still open)
 
 - [ ] Local font hosting (no production dependency on Google Fonts CDN alone)

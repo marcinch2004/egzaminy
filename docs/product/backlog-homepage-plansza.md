@@ -329,11 +329,11 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 
 - `Id:` HP-18
 - `Priority:` P2
-- `Status:` proposed
+- `Status:` deferred
 - `Audience:` parent
 - `ProblemOrOpportunity:` Strona ma zapraszać rodzica do newslettera, a polityka prywatności mówi, że na starcie nie ma komunikacji marketingowej.
 - `DirectObservation:` Polityka §3: marketing „nie jest stosowany w wersji startowej Serwisu. Gdyby został uruchomiony, będzie wymagał odrębnej zgody”. Nie sprawdzono, czy aplikacja ma zapis do newslettera.
-- `NextAction:` Lista integracji: `specs/2026-12-13-integracja-z-aplikacja.md`. Teksty o newsletterze są już na stronie. Przy integracji z aplikacją: dobrowolny zapis osobny od zakładania konta, wypisanie się z każdej wiadomości. Przed publikacją zmienić politykę prywatności (cel, podstawa, dostawca wysyłki, czas przechowywania) przez `/legal-document-review`.
+- `NextAction:` Odłożone do integracji designu z aplikacją (decyzja właściciela 2026-12-13). Do tego czasu teksty na stronie i polityka zostają bez zmian, a sprzeczność między nimi jest znana. Wtedy najpierw potwierdzić, czy newsletter powstaje. Jeśli nie: usunąć go z notki pod „Pełny dostęp” i z FAQ, polityka zostaje. Jeśli tak: dobrowolny zapis osobny od zakładania konta, wypisanie się z każdej wiadomości. Przed publikacją zmienić politykę prywatności (cel, podstawa, dostawca wysyłki, czas przechowywania) przez `/legal-document-review`. Lista integracji: `specs/2026-12-13-integracja-z-aplikacja.md`.
 - `Effort:` M
 - `Confidence:` medium
 - `OwnerDecisionNeeded:` no

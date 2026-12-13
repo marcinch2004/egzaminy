@@ -38,7 +38,7 @@ Wracamy do tej listy, gdy design połączy się z aplikacją. Każdy punkt to te
 
 ## 4) Polityka prywatności
 
-- `DirectObservation:` §3 mówi, że komunikacja marketingowa nie jest stosowana w wersji startowej, a strona zaprasza do newslettera. Zmienić przed startem przez `/legal-document-review`: cel, podstawa, dostawca wysyłki, czas przechowywania, wycofanie zgody (HP-18).
+- `DirectObservation:` §3 mówi, że komunikacja marketingowa nie jest stosowana w wersji startowej, a strona zaprasza do newslettera. Odłożone do integracji (decyzja 2026-12-13). Jeśli newsletter nie powstaje, usunąć go ze strony. Jeśli powstaje, zmienić politykę przed startem przez `/legal-document-review`: cel, podstawa, dostawca wysyłki, czas przechowywania, wycofanie zgody (HP-18).
 - Pozostałe luki w dokumencie są oznaczone `.todo-fill`.
 
 ## 5) Przed publikacją

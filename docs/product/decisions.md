@@ -9,6 +9,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-13 — Newsletter i zmiana polityki prywatności odłożone
+
+- **Decision:** HP-18 czeka na integrację designu z aplikacją. Do tego czasu nie zmieniamy ani tekstów o newsletterze na stronie, ani polityki prywatności.
+- **Context:** Strona zaprasza do newslettera, a polityka §3 mówi, że komunikacja marketingowa nie jest stosowana na starcie. Nie wiadomo jeszcze, czy newsletter powstanie w aplikacji.
+- **Consequences:** Sprzeczność zostaje świadomie na prototypie z `noindex`. Przed publikacją właściwego serwisu trzeba ją usunąć: opisać newsletter w polityce albo zdjąć go ze strony. Punkt blokujący jest w `prototype/homepage-plansza/LAUNCH-CHECKLIST.md`.
+
 ### 2026-12-13 — 13 kolorów bazowych i role
 
 - **Decision:** System kolorów w `prototype/homepage-plansza/` ma 13 kolorów bazowych zamiast 16 (znikają `white`, `on-cobalt` i `mustard-ink`) i warstwę ról, osobną dla papieru, tuszu i kobaltu. Nowy kolor wymaga decyzji właściciela.
