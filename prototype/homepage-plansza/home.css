@@ -1,25 +1,22 @@
-/* egzaminy.net — homepage layout, wariant „plansza”
-   Layout from homepage-conversion/warianty/plansza-2: no index gutter. Each section
-   is one article part: a hairline rule, the heading in a left column (4/12) and the
-   content on the right (8/12). Hero = question + the "how it works" scheme.
-   Loaded after styles.css on the homepage only. The page layout itself (.opening, .part, .final)
-   is shared with the subpages and lives in styles.css. */
+/* egzaminy.net — homepage specimens. Loaded after styles.css, on the homepage only.
+   Tokens, page layout (.opening, .part, .final) and shared components live in styles.css;
+   this file only arranges and draws what no other page has (DESIGN.md, "The System First Rule").
+   Order = order on the page:
+   header · 01 opening · 02 task · 03 result · 04 map · 05 parent and student · 06 plans · 07 why · 09 closing */
 
-.home { font-family: var(--serif); }
+:root { --star: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
 
-/* ---------- shared: condensed callouts ---------- */
-.fig {
-  font: 600 .9375rem/1.2 var(--cond); text-transform: uppercase; letter-spacing: .08em;
-  color: var(--text-2); padding-bottom: 10px; border-bottom: 1px solid var(--ink); margin-bottom: 18px;
-}
+/* ---------- Header: five long links fit only from 1440px; below, the hamburger carries them ---------- */
+@media (max-width: 1439px) { .home .top__nav { display: none; } }
+@media (min-width: 1440px) { .home .top__menu { display: none; } }
 
 /* ---------- 01 Opening: headline + scheme ---------- */
-.opening__grid { display: grid; gap: 56px; }
-.hero__lead { margin-top: 28px; color: var(--text-2); max-width: 34rem; }
-.opening__copy .cta { margin-top: 32px; }
-.jump { margin-top: 22px; }
-.jump .arrow-link { font-size: 1rem; }
+.opening__grid { display: grid; gap: var(--space-64); }
+.hero__lead { margin-top: var(--space-24); color: var(--text-2); max-width: var(--max-text); }
+.opening__copy .cta { margin-top: var(--space-32); }
+.jump { margin-top: var(--space-24); }
 
+/* the scheme's own drawings; shared signs (.route, .s-node…) are in styles.css */
 .s-track { fill: var(--raised); stroke: var(--paper-2); stroke-width: 14; }
 .s-arc { fill: none; stroke: var(--cobalt); stroke-width: 14; stroke-dasharray: 55 100; }
 .s-num { font: 600 28px var(--cond); fill: var(--ink); }
@@ -30,218 +27,538 @@
 
 @media (min-width: 1080px) {
   .opening__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: clamp(40px, 5vw, 80px); align-items: start; }
-  .opening__copy { padding-top: 8px; }
+  .opening__copy { padding-top: var(--space-8); }
 }
-
-/* ---------- Parts: one continuous article ---------- */
-/* the part grid itself (.part, .part__*) is shared with the subpages: styles.css */
 
 /* ---------- 02 Task ---------- */
-.ladder { position: relative; display: grid; gap: 16px; padding-left: 26px; max-width: 26rem; }
-.ladder::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--ink); }
-.ladder li { position: relative; display: grid; gap: 2px; }
-.ladder li::before { content: ""; position: absolute; left: -26px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
-.ladder__task::before { background: var(--mustard) !important; }
-.ladder__explain::before { background: var(--emphasis) !important; border-color: var(--emphasis) !important; }
-.ladder b { font: 600 1.0625rem/1.2 var(--cond); text-transform: uppercase; letter-spacing: .05em; }
-.ladder span { color: var(--text-2); font-size: 1rem; line-height: 1.45; }
-.ladder__hint i { display: block; height: 4px; margin-top: 6px; background: var(--paper-2); position: relative; max-width: 180px; }
-.ladder__hint i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--h) * 1%); background: var(--cobalt); }
-
-/* the task wrapper keeps .task for main.js state; undo the hero placement from styles.css */
-.part .task {
-  grid-column: 2; margin: 0; padding: 0;
-  background: none; border: 0; display: block;
-}
-@media (max-width: 959px) { .part .task { grid-column: 1; } }
+/* one column: heading, task, then the help ladder */
 @media (max-width: 959px) {
   .part--task .part__grid { display: flex; flex-direction: column; }
   .part--task .part__body { order: 2; }
   .part--task .part__aside { order: 3; }
 }
 
-/* ---------- 03 Outcome: what the parent gets after the diagnosis ---------- */
-.outcome .part__aside { padding-top: 8px; }
-.outcome .how__art { justify-self: start; margin: 0; }
-.outcome__cta { margin-top: 32px; }
+/* help ladder: how much each step tells */
+.fig {
+  margin-bottom: var(--space-16); padding-bottom: var(--space-12); border-bottom: var(--w-line) solid var(--ink);
+  font: 600 var(--fs-label)/1.2 var(--cond); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-2);
+}
+.ladder { position: relative; display: grid; gap: var(--space-16); padding-left: var(--space-32); max-width: 26rem; }
+.ladder::before { content: ""; position: absolute; left: 6.5px; top: 8px; bottom: 8px; width: var(--w-draw); background: var(--ink); }
+.ladder li { position: relative; display: grid; gap: var(--space-4); }
+.ladder li::before { content: ""; position: absolute; left: -32px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--paper); border: var(--w-spine) solid var(--ink); }
+.ladder .ladder__task::before { background: var(--mustard); }
+.ladder .ladder__explain::before { background: var(--emphasis); }
+.ladder b { font: 600 var(--fs-ui)/1.2 var(--cond); text-transform: uppercase; letter-spacing: var(--ls-caption); }
+.ladder span { color: var(--text-2); font-size: var(--fs-ui); line-height: 1.45; }
+.ladder__hint i { display: block; height: 4px; margin-top: var(--space-8); background: var(--paper-2); position: relative; max-width: 180px; }
+.ladder__hint i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--h) * 1%); background: var(--cobalt); }
+
+/* task card; .task only carries the state classes set by main.js */
+.task__card { padding: clamp(20px, 3vw, 40px); }
+.task__meta {
+  display: flex; justify-content: space-between; gap: var(--space-12);
+  padding-bottom: var(--space-12); border-bottom: var(--w-edge) solid var(--ink);
+  font: 600 var(--fs-label)/1.35 var(--cond); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-2);
+}
+.task__topic { color: var(--text); }
+.task__q { border: 0; padding: 0; margin: 0; min-width: 0; }
+.task__q legend {
+  padding: var(--space-24) 0;
+  font: 600 var(--fs-title)/1.35 var(--sans); letter-spacing: -.01em;
+  text-wrap: pretty;
+}
+@media (min-width: 1280px) { .task__q { max-width: var(--max-wide); } }
+
+/* answer option */
+.opt {
+  position: relative;
+  display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: var(--space-16);
+  min-height: 56px;
+  padding: var(--space-12) var(--space-16);
+  border: var(--w-edge) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--raised);
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: background-color var(--t-fast), border-color var(--t-fast);
+}
+.opt + .opt { margin-top: var(--space-8); }
+.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opt:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.opt:hover, .opt:active { border-color: var(--line-strong); background: var(--paper); }
+.opt:hover .opt__key { border-color: var(--line-strong); }
+.opt__key {
+  display: grid; place-items: center;
+  width: 30px; height: 30px; border-radius: 50%;
+  border: var(--w-edge) solid var(--ink-2);
+  background: var(--paper);
+  font-family: var(--cond); font-size: var(--fs-ui); font-weight: 700;
+  transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+.opt__val { font: 600 var(--fs-title)/1 var(--cond); }
+.opt__flag { font: 600 var(--fs-label)/1 var(--cond); letter-spacing: var(--ls-label); text-transform: uppercase; }
+.opt:has(input:checked) { border-color: var(--strong); background: var(--paper); }
+.opt:has(input:checked) .opt__key { background: var(--strong); border-color: var(--strong); color: var(--on-action); }
+
+.task.is-done .opt { cursor: default; }
+.task.is-done .opt:hover { border-color: var(--line); background: var(--raised); }
+.task.is-done .opt.is-wrong { border-color: var(--c-rep); }
+.task.is-done .opt.is-right { border-color: var(--c-good); }
+.task.is-done .opt.is-wrong .opt__key { background: transparent; border: 2.5px solid var(--c-rep); color: var(--error); }
+.opt.is-wrong .opt__val, .opt.is-wrong .opt__flag { color: var(--error); }
+.task.is-done .opt.is-right .opt__key { background: var(--c-good); border-color: var(--c-good); color: var(--on-action); }
+.opt.is-right .opt__val, .opt.is-right .opt__flag { color: var(--c-good); }
+.opt.is-right .opt__val { font-weight: 700; }
+
+/* Nudge: bubble + hand-drawn arrow pointing down at the A–D column (the whole list, not one option,
+   so it never reads as a hint to the answer). Not part of the app's option component.
+   Arrow tip sits over the option keys: option padding 16px + key radius 15px = 31px from the left. */
+.nudge {
+  display: flex; justify-content: flex-start; align-items: flex-start; gap: var(--space-4);
+  height: 54px; margin: -6px 0 0 22px;
+  pointer-events: none;
+  transform-origin: 12px 100%;
+  transition: opacity var(--t-move), height .3s var(--ease-out), margin .3s var(--ease-out);
+}
+.nudge__arrow { flex: none; margin-top: var(--space-4); fill: none; stroke: var(--cobalt); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.nudge__text {
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius);
+  background: var(--cobalt); color: var(--on-action);
+  font: 600 var(--fs-label)/1.2 var(--sans);
+  white-space: nowrap;
+}
+/* main.js adds .js-nudge (bubble hidden until its cue), then .is-nudge once all options are in view. */
+.task.js-nudge .nudge { opacity: 0; }
+.task.js-nudge.is-nudge .nudge { opacity: 1; animation: nudge-pop .35s var(--ease-out) both, nudge-bob .7s ease-in-out .35s 3; }
+.task.is-touched .nudge, .task.is-done .nudge { opacity: 0; height: 0; margin-top: 0; overflow: hidden; }
+.task.js-nudge.is-touched .nudge, .task.js-nudge.is-done .nudge { opacity: 0; animation: none; }
+/* Pop in, then bob three times towards the list; bob ends ~2.5 s after start (WCAG 2.2.2). */
+@keyframes nudge-pop { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: none; } }
+@keyframes nudge-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 6px; } }
+
+/* One-off sweep A→D (main.js adds .is-sweep): each key and row outline in ink and steps right.
+   No cobalt fill: a filled cobalt key means "correct answer" after checking, so the sweep must never borrow it. */
+@keyframes opt-sweep {
+  0%, 100% { border-color: var(--ink-2); box-shadow: none; scale: 1; }
+  40% { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); scale: 1.1; }
+}
+@keyframes opt-row-sweep {
+  0%, 100% { border-color: var(--line); translate: 0 0; }
+  40% { border-color: var(--ink); translate: 4px 0; }
+}
+.task.is-sweep .opt { animation: opt-row-sweep 1.2s ease-in-out both; }
+.task.is-sweep .opt__key { animation: opt-sweep 1.2s ease-in-out both; }
+.task.is-sweep .opt:nth-of-type(2), .task.is-sweep .opt:nth-of-type(2) .opt__key { animation-delay: .45s; }
+.task.is-sweep .opt:nth-of-type(3), .task.is-sweep .opt:nth-of-type(3) .opt__key { animation-delay: .9s; }
+.task.is-sweep .opt:nth-of-type(4), .task.is-sweep .opt:nth-of-type(4) .opt__key { animation-delay: 1.35s; }
+
+.task__msg { margin-top: var(--space-12); font: 600 var(--fs-ui)/1.4 var(--sans); color: var(--error); }
+.task__msg:empty { display: none; }
+.task__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12) var(--space-24); margin-top: var(--space-24); }
+/* after checking, the disabled buttons only add height */
+.task.is-done .task__actions { display: none; }
+
+.hints { margin-top: var(--space-4); }
+.hints li {
+  margin-top: var(--space-12); padding: var(--space-4) 0 var(--space-4) var(--space-16);
+  border-left: 3px solid var(--emphasis-soft);
+  font-size: var(--fs-ui); line-height: 1.5;
+}
+.hints li:nth-child(3) { border-left-color: var(--emphasis); }
+.hints li::before {
+  display: block; margin-bottom: var(--space-4);
+  font: 600 var(--fs-label)/1.3 var(--cond); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-2);
+  content: attr(data-n);
+}
+
+/* explanation after the answer, then the bridge to the diagnosis */
+.explain { margin-top: var(--space-24); padding-top: var(--space-24); border-top: var(--w-edge) solid var(--ink); scroll-margin-bottom: 24px; }
+.explain:focus { outline: none; }
+.explain__title { font: 700 var(--fs-title)/1.3 var(--sans); }
+.explain__text { margin-top: var(--space-8); font-size: var(--fs-ui); line-height: 1.55; }
+.explain__next { margin-top: var(--space-24); padding-top: var(--space-16); border-top: var(--w-line) solid var(--line); }
+.explain__next p { margin: 0 0 var(--space-12); font: 500 var(--fs-ui)/1.45 var(--sans); color: var(--text-2); text-wrap: pretty; }
+.explain__text, .explain__next p, .hints li { max-width: 36rem; }
+
+.bar { margin: var(--space-24) 0 var(--space-16); }
+.bar__row, .bar__legend { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); font: 600 var(--fs-ui)/1.2 var(--cond); font-variant-numeric: tabular-nums; }
+.bar__row { height: 34px; line-height: 1; }
+.bar__seg { display: grid; place-items: center; border: var(--w-edge) solid var(--ink); }
+.bar__seg::after { content: "200 zł"; }
+.bar__seg--plus { background: var(--cobalt); border-color: var(--cobalt); color: var(--on-action); }
+.bar__seg--plus::after { content: "+200 zł"; }
+.bar__legend { margin-top: var(--space-8); }
+.bar__base, .bar__plus { padding-top: var(--space-8); border-top: var(--w-line) solid var(--ink); text-align: center; }
+.bar__base { grid-column: 1 / 5; }
+.bar__plus { grid-column: 5 / 6; border-color: var(--cobalt); color: var(--cobalt); white-space: nowrap; }
+/* narrow card: the caption is wider than its segment, so it runs left from the segment's right edge */
+@media (max-width: 699px) { .bar__plus { display: flex; justify-content: flex-end; } }
+
+/* ---------- 03 Result ---------- */
+.outcome__cta { margin-top: var(--space-32); }
+/* One column: the result card first, then a small illustration, then the CTA.
+   .part__body dissolves so the illustration can stand between its card and its button. */
 @media (max-width: 959px) {
   .outcome .part__grid { display: flex; flex-direction: column; }
-  .outcome .part__body { order: 2; }
-  .outcome .part__aside { order: 3; }
+  .outcome .part__body { display: contents; }
+  .outcome .result { order: 1; }
+  .outcome .part__aside { order: 2; }
+  .outcome__cta { order: 3; margin-top: 0; }
 }
-/* ---------- 04 Map: the ink plane ---------- */
-.part.map { padding-block: var(--sp) clamp(48px, 5vw, 80px); }
-.map .part__dek, .map__intro { margin-top: 0; color: var(--text); }
-.home .map .legend { margin-top: 32px; padding-left: 0; border-left: 0; }
-.map__foot { margin-top: 40px; }
-.map__foot::before { display: none; }
-.home .map__outro, .home .map__link { grid-column: auto; justify-self: start; padding-left: 0; margin-top: 0; }
-@media (min-width: 960px) {
-  .map__foot .map__outro { grid-column: 1; grid-row: 1; }
-  .map__foot .map__link { grid-column: 2; grid-row: 1; align-self: start; }
-}
+@media (min-width: 960px) { .outcome .part__aside { padding-top: var(--space-8); } }
 
-/* ---------- 05 Parent & student ---------- */
-.fig-step--2 { fill: var(--mustard); stroke: var(--ink); }
-.fig-dot { fill: var(--mustard); stroke: var(--ink); stroke-width: 1.5; }
-.fig-num { font-family: var(--cond); font-size: 15px; font-weight: 600; }
-
-/* ---------- 07 Why ---------- */
-.why .why__essay { margin-top: 0; }
+/* result card: score | areas from 700px */
+.result__score { padding: var(--space-24) var(--space-24) 0; }
+.result__read { margin-top: var(--space-24); max-width: 26rem; }
+.result__verdict { font: 600 var(--fs-subtitle)/1.15 var(--serif); letter-spacing: -.02em; }
+.result__text { margin-top: var(--space-8); font-size: var(--fs-ui); }
+.result__areas { margin-top: var(--space-32); padding: 0 var(--space-24) var(--space-32); display: grid; gap: var(--space-24); }
 @media (min-width: 700px) {
-  .why .why__essay { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
+  .result { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .result > .sheet__head { grid-column: 1 / -1; }
+  .result__score { padding: var(--space-32) var(--space-24); border-right: var(--w-line) solid var(--line); }
+  .result__areas { margin: 0; padding: var(--space-32) var(--space-24); align-content: start; }
+}
+@media (min-width: 960px) {
+  .result__score, .result__areas { padding-block: var(--space-32); }
+  .result .areas li { grid-template-columns: minmax(0, 1fr) 30% 3em; }
 }
 
+.ring {
+  --ring-shown: 0; /* set by main.js */
+  position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+  container-type: inline-size; /* the numeral scales with the ring and never touches the arc */
+}
+@media (min-width: 700px) { .ring { width: min(100%, 320px); } }
+@media (min-width: 960px) { .ring { width: min(100%, 260px); } }
+.ring__svg { width: 100%; height: 100%; overflow: visible; }
+.ring__track { fill: none; stroke: var(--paper-2); stroke-width: 11; }
+.ring__arc {
+  fill: none; stroke: var(--cobalt); stroke-width: 11;
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: calc(100 - var(--ring-shown));
+  transform: rotate(-90deg); transform-origin: 160px 160px;
+}
+.ring__end {
+  fill: var(--cobalt); stroke: var(--raised); stroke-width: 4;
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 160px 160px;
+  transform: rotate(calc(var(--ring-shown) * 3.6deg));
+}
+.result.is-drawn .ring__end { opacity: 1; }
+/* The value is real text in the DOM (screen readers, no 0% flash); only the arc and bars animate. */
+.ring__value {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4);
+  text-align: center;
+}
+.ring__num {
+  font: 600 clamp(2.25rem, 25cqi, 5rem)/1 var(--cond); letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+}
+.ring__label { max-width: 13ch; font: 500 var(--fs-label)/1.3 var(--sans); color: var(--text-2); }
 
-/* ---------- Etap 0: fixes from the 2026-12-07 critique ---------- */
-/* F2 phone dock: shared with the subpages, see styles.css (header) and site-nav.js */
-/* F19 the ink plane is already a separator: no hairline on top; link sits on the paragraph's first line */
+/* student with growing plan bars; everything scales with --how-w */
+.how__art {
+  --how-w: 126px; --how-bar: 23px;
+  --how-cycle: 4.6s; /* the keyframe percentages below are cut for this length */
+  --how-shift: calc(var(--how-w) * 10 / 168); /* the bars stand this far to the right */
+}
+@media (max-width: 959px) { .how__art { margin-left: calc(-1 * var(--how-shift)); } } /* first bar on the text edge */
+@media (min-width: 960px) { .how__art { --how-w: 147px; --how-bar: 30px; } }
+@media (min-width: 1100px) { .how__art { --how-w: 158px; } }
+.how__plan-scene { display: flex; align-items: flex-end; }
+.how__plan {
+  position: relative; left: var(--how-shift);
+  display: flex; align-items: flex-end; flex-shrink: 0;
+  width: calc(3 * var(--how-bar)); height: calc(var(--how-w) * 108 / 168);
+}
+.how__plan-bar {
+  flex: 0 0 var(--how-bar); height: 100%;
+  border: var(--w-edge) solid var(--ink);
+  transform-origin: bottom center;
+  animation: how-plan-bar var(--how-cycle) infinite both;
+}
+.how__plan-bar--1 { --how-min: .1; --how-max: .35; }
+.how__plan-bar--2 { --how-min: .2; --how-max: .6; background: var(--mustard); animation-delay: .4s; }
+.how__plan-bar--3 { --how-min: .5; --how-max: 1; background: var(--cobalt); border-color: var(--cobalt); animation-delay: .8s; }
+.how__plan-star {
+  position: absolute; right: 0; bottom: 100%;
+  width: var(--how-bar); height: var(--how-bar);
+  background: var(--mustard); clip-path: var(--star);
+  pointer-events: none;
+  animation: how-plan-star var(--how-cycle) infinite both;
+}
+.how__art-img { width: var(--how-w); height: auto; transform: scaleX(-1); /* faces left, toward the section copy */ }
+/* One timeline; stagger via animation-delay (grow/shrink order = 1 → 2 → 3). */
+@keyframes how-plan-bar {
+  0% { transform: scaleY(var(--how-min)); animation-timing-function: ease-in-out; }
+  8.696% { transform: scaleY(var(--how-max)); animation-timing-function: linear; }
+  58.696% { transform: scaleY(var(--how-max)); animation-timing-function: ease-in-out; }
+  67.391%, 100% { transform: scaleY(var(--how-min)); animation-timing-function: linear; }
+}
+/* Star: after bar 3 grows → 2 pulses (0.3↔1) → spin → fade out → then the bars shrink. */
+@keyframes how-plan-star {
+  0%, 26.086% { transform: scale(0) rotate(0deg); opacity: 0; animation-timing-function: linear; }
+  26.087%, 34.783%, 43.478% { transform: scale(.3) rotate(0deg); opacity: 1; animation-timing-function: ease-in-out; }
+  30.435%, 39.130% { transform: scale(1) rotate(0deg); opacity: 1; animation-timing-function: ease-in-out; }
+  43.479% { transform: scale(1) rotate(0deg); opacity: 1; animation-timing-function: linear; }
+  54.348% { transform: scale(.5) rotate(360deg); opacity: 1; animation-timing-function: ease-out; }
+  58.696%, 100% { transform: scale(.5) rotate(360deg); opacity: 0; }
+}
+
+/* ---------- 04 Map: the one ink plane (its roles: styles.css, "Planes") ---------- */
+.map { background: var(--ink); color: var(--text); }
+.part.map { padding-block: var(--section) clamp(48px, 5vw, 80px); }
+/* the plane already separates: no hairline on top, no second large gap below */
 .map .part__grid::before { display: none; }
 .map > .part__grid:first-child { padding-top: 0; }
+.map + .part { padding-top: clamp(40px, 4vw, 64px); }
 
-/* ---------- Etap 1: typography (critique F5, F6, F8, F17, F18) ----------
-   Roles: display + section headings = Source Serif 4 600; small headings + UI = Barlow 600;
-   labels = Barlow Condensed 600 caps ≥14px; every figure (%, 0 zł, step numbers) = Barlow Condensed tabular. */
+.map__figure { margin-top: var(--space-32); }
+/* example tag, state names and the arcs key, right above the graph */
+.map__figmeta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12) var(--space-24); }
+.map__states { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-24); font: 600 var(--fs-ui)/1.2 var(--sans); }
+.map__states > span { display: inline-flex; align-items: center; gap: var(--space-8); white-space: nowrap; }
+.map__key { flex: 1 1 100%; max-width: 62ch; font-size: var(--fs-ui); line-height: 1.5; }
+.map__canvas { max-width: 1516px; margin-inline: auto; } /* the outermost labels stop at the text edges of the container */
+.map__canvas svg { width: 100%; height: auto; overflow: visible; }
+@media (min-width: 700px) and (max-width: 1099px) {
+  .map__canvas { padding-inline: var(--margin); }
+  .map__canvas svg { max-width: 460px; }
+}
+.map__foot { margin-top: var(--space-48); }
+.map__outro { max-width: var(--max-text); }
 
-/* F6 subject + exam year by the logo: shared header, styles.css */
-/* header columns: see Etap 6 (flex below 1440px, grid from 1440px) */
+/* map drawing, built by main.js */
+.sm-base { stroke: var(--line-strong); stroke-width: 1; }
+.sm-edge { fill: none; stroke: var(--line-strong); stroke-width: 1.25; transition: stroke var(--t-move), stroke-width var(--t-move), opacity var(--t-move); }
+.sm-return { fill: none; stroke: var(--c-rep); stroke-width: 2; stroke-dasharray: 5 5; transition: stroke-width var(--t-move), opacity var(--t-move); }
+.sm-return.is-on { stroke-width: 2.75; opacity: 1; }
+.sm-arrow { fill: none; stroke: var(--c-rep); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sm-runner { fill: var(--c-rep); }
+.sm-node { cursor: pointer; outline: none; }
+.sm-node .hit { fill: transparent; }
+.sm-node .halo { fill: none; stroke: var(--paper); stroke-width: 2; opacity: 0; }
+.sm-node:focus-visible .halo, .sm-node:hover .halo, .sm-node.is-on .halo { opacity: 1; }
+.sm-node .disc { stroke-width: 2.5; }
+.sm-node[data-state="good"] .disc { fill: var(--c-good); stroke: var(--c-good); }
+.sm-node[data-state="mid"] .disc { fill: var(--ink); stroke: var(--c-mid); }
+.sm-node[data-state="mid"] .half { fill: var(--c-mid); }
+.sm-node[data-state="rep"] .disc { fill: var(--ink); stroke: var(--c-rep); }
+.sm-axis-line { stroke: var(--text-2); stroke-width: 1; fill: none; }
+.sm-label { fill: var(--text); font: 500 15px var(--sans); }
+.sm-axis { fill: var(--text-2); font: 600 14px var(--cond); letter-spacing: var(--ls-label); text-transform: uppercase; }
+/* From 1100px the map is drawn in a 1440-unit viewBox and scales with the page:
+   larger units on narrower screens keep the rendered labels at 14px or more. */
+@media (min-width: 1100px) { .sm-label { font-size: 17px; } }
+@media (min-width: 1100px) and (max-width: 1279px) { .sm-label { font-size: 19px; } .sm-axis { font-size: 18.5px; } }
+@media (min-width: 1280px) and (max-width: 1439px) { .sm-axis { font-size: 16px; } }
+svg.has-focus .sm-edge { opacity: .22; }
+svg.has-focus .sm-edge.is-on { opacity: 1; stroke: var(--paper); stroke-width: 2.25; }
+svg.has-focus .sm-label { opacity: .55; }
+svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacity: 1; font-weight: 700; }
 
-/* ---------- Etap 2: colour and one visual language (critique F13, F14, F15, F25) ----------
-   Mustard means: the "warto utrwalić" state, a start point, and accents inside graphics
-   (schema, illustrations, stars, H1 marker). UI states stay ink / cobalt / paper. */
-
-/* ---------- Etap 3–4: content from Plansza 2 and the shorter structure ---------- */
-
-/* 05 three answers side by side, then the student row (layout from Plansza 2).
-   From 960px every row shares the page's 4fr | 8fr axis: the lead, the e-mail text and the
-   second question of both rows start on the same line. */
-.duo { --duo-gap: clamp(40px, 5vw, 88px); } /* = .part__grid column-gap */
+/* ---------- 05 Parent and student ----------
+   Three answers side by side, twice. From 960px every row shares the page axis: the lead,
+   the e-mail text and the second question of both rows start on the same line. */
 .duo__line { display: block; text-wrap: balance; }
-.duo__note { margin-top: 18px; font: 500 .9375rem/1.5 var(--sans); color: var(--text-2); }
-.duo__note .tag { display: table; margin-bottom: 8px; }
-.parent { border-top: 1px solid var(--ink); }
-.parent__q { display: grid; gap: 14px; align-content: start; padding: 22px 0 26px; }
-.parent__q + .parent__q { border-top: 1px solid var(--line); }
-.parent__q h3, .parent__q h4 { margin: 0; font: 600 1.25rem/1.25 var(--sans); }
-.parent__q > p { font: 600 1rem/1.3 var(--cond); text-transform: uppercase; letter-spacing: .05em; font-variant-numeric: tabular-nums; color: var(--text-2); }
-.aim { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.duo__note .tag { display: table; margin-bottom: var(--space-8); }
+
+.parent { border-top: var(--w-line) solid var(--ink); }
+.parent__q { display: grid; gap: var(--space-16); align-content: start; padding: var(--space-24) 0; }
+.parent__q + .parent__q { border-top: var(--w-line) solid var(--line); }
+.parent__q h3, .parent__q h4 { margin: 0; font: 600 var(--fs-title)/1.25 var(--sans); }
+.parent__q > p { font: 600 var(--fs-ui)/1.3 var(--cond); text-transform: uppercase; letter-spacing: var(--ls-caption); font-variant-numeric: tabular-nums; color: var(--text-2); }
+.aim { display: flex; align-items: center; gap: var(--space-8); min-width: 0; }
 .ptr { display: inline-flex; align-items: center; flex: none; }
 .ptr::after { content: ""; width: 16px; height: 1.5px; background: var(--ink); }
-.days { display: flex; flex: 0 1 268px; gap: 5px; min-width: 0; }
-.days li { flex: 1 1 0; min-width: 0; max-width: 34px; aspect-ratio: 1; display: grid; place-items: center; border: 1.5px dashed var(--ink-2); border-radius: 3px; font: 600 .875rem/1 var(--cond); color: var(--text-2); }
-.days li.on { background: var(--cobalt); border: 1.5px solid var(--cobalt); color: var(--on-action); }
+
+.days { display: flex; flex: 0 1 268px; gap: var(--space-4); min-width: 0; }
+.days li { flex: 1 1 0; min-width: 0; max-width: 34px; aspect-ratio: 1; display: grid; place-items: center; border: var(--w-edge) dashed var(--ink-2); border-radius: var(--radius); font: 600 var(--fs-label)/1 var(--cond); color: var(--text-2); }
+.days li.on { background: var(--cobalt); border: var(--w-edge) solid var(--cobalt); color: var(--on-action); }
 .trend { flex: 1 1 0; width: 100%; min-width: 0; max-width: 300px; height: auto; }
 .trend__axis { stroke: var(--line); stroke-width: 2; }
-.trend__line { fill: none; stroke: var(--cobalt); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.trend__line { fill: none; stroke: var(--cobalt); stroke-width: var(--w-draw); vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
 .trend__start { fill: var(--mustard); stroke: var(--ink); stroke-width: 2; }
-/* the weekly e-mail closes the parent's part: same 4fr | 8fr axis as the rows around it */
-.mail { display: grid; gap: 12px; padding-top: 22px; border-top: 1px solid var(--line); }
-.mail__title { display: flex; align-items: center; gap: 16px; margin: 0; font: 600 1.25rem/1.25 var(--sans); }
+.trend__end { fill: var(--cobalt); stroke: var(--ink); stroke-width: 2; }
+
+/* the weekly e-mail closes the parent's part */
+.mail { display: grid; gap: var(--space-12); padding-top: var(--space-24); border-top: var(--w-line) solid var(--line); }
+.mail__title { display: flex; align-items: center; gap: var(--space-16); margin: 0; font: 600 var(--fs-title)/1.25 var(--sans); }
 .mail__nb { white-space: nowrap; }
 .mail__fig { flex: none; width: 52px; height: auto; fill: var(--raised); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 .mail__fig path { fill: none; }
 .mail__fig circle { fill: var(--cobalt); stroke: none; }
-.mail p { max-width: 34rem; color: var(--text-2); text-wrap: pretty; }
+.mail p { max-width: var(--max-text); color: var(--text-2); }
+
 /* the student's three answers: same columns as the parent's, figures without numbers.
    Colour as in the hero scheme: mustard on the way, cobalt at the goal. */
-.student { padding-top: 26px; border-top: 1px solid var(--ink); }
-.student__head { display: grid; gap: 14px; margin-bottom: 26px; }
-.student__title { margin: 0; font: 600 1.625rem/1.15 var(--serif); letter-spacing: -.01em; text-wrap: balance; }
-.student .duo__note { margin: 0; max-width: 34rem; }
+.student { padding-top: var(--space-24); border-top: var(--w-line) solid var(--ink); }
+.student__head { display: grid; gap: var(--space-16); margin-bottom: var(--space-24); }
+.student__title { margin: 0; font: 600 var(--fs-subtitle)/1.15 var(--serif); letter-spacing: -.01em; text-wrap: balance; }
+.student .duo__note { margin: 0; max-width: var(--max-text); }
 .student .parent { border-top-color: var(--line); }
-.student .aim { gap: 16px; }
+.student .aim { gap: var(--space-16); }
 .student__num { flex: none; font: 600 2.75rem/1 var(--cond); font-variant-numeric: tabular-nums; color: var(--emphasis); white-space: nowrap; }
 .clock { flex: none; width: 84px; height: 84px; fill: none; stroke: var(--ink); stroke-width: 2.5; }
 .clock circle { fill: var(--raised); }
 .clock .clock__quarter { fill: var(--mustard); stroke-linejoin: round; }
-.steps { display: flex; align-items: flex-end; gap: 8px; }
-.steps li { display: grid; gap: 6px; justify-items: center; font: 600 1rem/1 var(--cond); color: var(--text-2); }
-.steps i { width: 34px; height: 56px; border: 2px solid var(--ink); border-radius: 3px; background: linear-gradient(0deg, var(--mustard) var(--h), var(--ink) var(--h) calc(var(--h) + 2px), var(--raised) 0); }
-.steps .steps__end { margin-left: 6px; }
-.steps__end i { width: 30px; height: 30px; margin-bottom: 13px; border: 0; border-radius: 50%; background: var(--cobalt); }
-.gain { display: grid; gap: 6px; font: 500 1rem/1.3 var(--sans); }
-.gain li { display: flex; align-items: center; gap: 8px; }
-@media (max-width: 420px) { .days { gap: 3px; } .ptr::after { width: 8px; } }
+.steps { display: flex; align-items: flex-end; gap: var(--space-8); }
+.steps li { display: grid; gap: var(--space-8); justify-items: center; font: 600 var(--fs-ui)/1 var(--cond); color: var(--text-2); }
+.steps i { width: 34px; height: 56px; border: 2.5px solid var(--ink); border-radius: var(--radius); background: linear-gradient(0deg, var(--mustard) var(--h), var(--ink) var(--h) calc(var(--h) + 2px), var(--raised) 0); }
+.steps .steps__end { margin-left: var(--space-8); }
+.steps__end i { width: 30px; height: 30px; margin-bottom: 13px; border-radius: 50%; background: var(--cobalt); }
+.gain { display: grid; gap: var(--space-8); font: 500 var(--fs-ui)/1.3 var(--sans); }
+.gain li { display: flex; align-items: center; gap: var(--space-8); }
+
+@media (max-width: 420px) { .days { gap: var(--space-4); } .ptr::after { width: 8px; } }
 @media (min-width: 700px) {
-  .parent { --col-gap: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); column-gap: var(--col-gap); }
-  .parent__q { position: relative; grid-row: 1 / span 3; grid-template-rows: subgrid; padding-bottom: 8px; }
+  .parent { --col-gap: var(--space-48); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); column-gap: var(--col-gap); }
+  .parent__q { position: relative; grid-row: 1 / span 3; grid-template-rows: subgrid; padding-bottom: var(--space-8); }
   .parent__q + .parent__q { border-top: 0; }
   .parent__q + .parent__q::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--col-gap) / -2); width: 1px; background: var(--line); }
 }
 /* tablet: the number stands above its figure, so seven days still fit a third of the page */
 @media (min-width: 700px) and (max-width: 959px) {
-  .aim { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .aim { flex-direction: column; align-items: flex-start; gap: var(--space-12); }
   .ptr::after { display: none; }
   .days { flex: none; width: 100%; max-width: 268px; }
   .trend { flex: none; }
   .student .aim { flex-flow: row wrap; align-items: center; align-content: center; }
 }
 @media (min-width: 960px) {
-  .duo__head { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--duo-gap); align-items: end; }
+  .duo__head, .mail, .student__head { display: grid; grid-template-columns: var(--axis); column-gap: var(--part-gap); }
+  .duo__head { grid-column: 1 / -1; align-items: end; }
   .duo__intro .part__dek { margin-top: 0; }
-  .parent { --col-gap: var(--duo-gap); grid-template-columns: calc((100% - var(--duo-gap)) / 3) repeat(2, minmax(0, 1fr)); }
-  .mail { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--duo-gap); align-items: center; }
-  .student__head { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--duo-gap); align-items: start; }
+  .mail { align-items: center; }
+  .student__head { align-items: start; }
+  .parent { --col-gap: var(--part-gap); grid-template-columns: calc((100% - var(--part-gap)) / 3) repeat(2, minmax(0, 1fr)); }
 }
 
-/* ---------- Etap 5: fixes from the second critique (no copy changes) ---------- */
-/* label floor: map axis labels at 14px */
-.home .sm-axis { font: 600 14px var(--cond); letter-spacing: .08em; }
-.trend__end { fill: var(--cobalt); stroke: var(--paper); stroke-width: 3; }
-/* One column: the result card first, then a small illustration (~160px), then the CTA.
-   .part__body dissolves so the illustration can stand between its card and its button. */
-@media (max-width: 959px) {
-  .outcome .part__body { display: contents; }
-  .outcome .result { order: 1; }
-  .outcome .part__aside { order: 2; padding-top: 0; }
-  .outcome .outcome__cta { order: 3; margin-top: 0; }
-  .outcome .how__art {
-    --how-student-w: 126px; --how-bar-w: 23px;
-    --how-plan-w: calc(3 * var(--how-bar-w)); --how-plan-h: calc(var(--how-student-w) * 108 / 168);
-    margin-left: calc(var(--how-student-w) * -10 / 168); /* first bar on the text edge */
-  }
+/* ---------- 06 Plans: free leads; full access follows as a secondary block, not a rival column ---------- */
+.offer__plans { display: grid; grid-template-columns: 1fr; gap: var(--space-48); }
+.plan__name { display: flex; flex-direction: column; gap: var(--space-8); font-family: var(--sans); }
+.plan__tier { font-family: var(--cond); font-size: var(--fs-ui); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.plan__big {
+  font-family: var(--cond); font-weight: 600; letter-spacing: -.01em; line-height: .9; color: var(--emphasis);
+  font-size: var(--fs-numeral); font-variant-numeric: tabular-nums;
 }
-/* F21 long sections: .part__head--stick (styles.css) keeps the heading in view */
-/* the horizontal map (≥1100px) is drawn in a 1440-unit viewBox and scales with the page:
-   raise the unit size so the rendered axis labels stay ≥14px */
-@media (min-width: 1100px) and (max-width: 1279px) { .home .sm-axis { font-size: 18.5px; } }
-@media (min-width: 1280px) and (max-width: 1439px) { .home .sm-axis { font-size: 16px; } }
+.plan__big--soon {
+  align-self: flex-start;
+  padding: var(--space-4) var(--space-8);
+  border: var(--w-line) solid var(--ink-2); border-radius: var(--radius);
+  font: 600 var(--fs-label)/1 var(--cond); letter-spacing: .1em; text-transform: uppercase; color: var(--text-2);
+}
+.plan__lead { margin-top: var(--space-24); font: 600 var(--fs-title)/1.25 var(--sans); }
 
-/* ---------- Etap 6 ---------- */
+.plan--free { padding-top: var(--space-24); border-top: var(--w-spine) solid var(--ink); }
+.plan--free .cta { margin-top: var(--space-48); }
+.plan--premium { padding-top: var(--space-24); border-top: var(--w-line) solid var(--ink); }
+.plan--premium .plan__name { flex-direction: row; align-items: center; gap: var(--space-12); }
+.plan--premium .plan__lead { margin-top: var(--space-16); font-size: var(--fs-title); }
+.plan__note {
+  max-width: var(--max-text); /* ~70 characters a line */
+  margin-top: var(--space-24); padding-top: var(--space-16);
+  border-top: var(--w-line) dashed var(--line);
+  font-style: italic; font-size: var(--fs-ui); color: var(--text-2);
+}
 
-/* F1/F9 header: the full nav only from 1440px (1280 since etap 6; the Polish tier label made it longer) (below it wrapped and hit the subject label at 1100–1185);
-   below it one hamburger menu carries the same five links, phones included.
-   The menu itself is shared with the subpages: styles.css (header) and site-nav.js. */
-@media (max-width: 1439px) { .home .top .top__nav { display: none; } }
-@media (min-width: 1440px) { .home .top__menu { display: none; } }
+/* two steps on one line; side by side from 700px, without the line */
+.chain { position: relative; margin-top: var(--space-24); padding-left: var(--space-32); }
+.chain::before { content: ""; position: absolute; left: 6.5px; top: 10px; bottom: 30px; border-left: var(--w-draw) solid var(--ink); }
+.chain__step { position: relative; }
+.chain__step + .chain__step { margin-top: var(--space-24); }
+.chain__step::before {
+  content: ""; position: absolute; left: -32px; top: 3px;
+  width: 16px; height: 16px; border: var(--w-spine) solid var(--ink); border-radius: 50%; background: var(--emphasis);
+  box-shadow: 0 0 0 4px var(--paper);
+}
+.chain__step:first-child::before { background: var(--mustard); }
+.chain__when { font: 700 var(--fs-ui)/1.4 var(--cond); text-transform: uppercase; letter-spacing: var(--ls-tight); }
 
-/* F6 map: the example tag and the arcs key sit together right above the graph, closer to the legend */
-.home .map__figure { margin-top: 32px; }
-.home .map__figmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-left: var(--m); }
-/* the key under the map: what arcs and the dashed arrow mean */
-.home .map__key { display: block; font-family: var(--serif); font-size: 1rem; line-height: 1.5; color: var(--text); }
-.home .map__canvas { margin-top: 0; }
+@media (min-width: 700px) {
+  .chain { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-48); padding-left: 0; }
+  .chain::before { display: none; }
+  .chain__step { padding-left: var(--space-32); }
+  .chain__step + .chain__step { margin-top: 0; }
+  .chain__step::before { left: 0; }
+  .plan--premium .ticks--dashed { max-width: 36rem; }
+}
 
-/* F7 node labels keep >=14px rendered where the 1440-unit map scales down (same steps as .sm-axis) */
-@media (min-width: 1100px) and (max-width: 1279px) { .home .sm-label { font-size: 19px; } }
+/* ---------- 07 Why: copy beside the illustration ---------- */
+.why__essay { display: grid; gap: var(--space-24); align-items: center; }
+.why__art-img { width: 100%; height: auto; }
+@media (min-width: 700px) { .why__essay { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: calc(1.5 * var(--gutter)); } }
+/* copy gets the wider share, so the leads run ~45 characters */
+@media (min-width: 960px) { .why__essay { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
 
-/* T12 the map's state legend shrinks to names in one row next to the example tag and the arcs key
-   (the result section above already explains what each state means) */
-.home .map__states { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 600 .9375rem/1.2 var(--sans); color: var(--text); }
-.home .map__states > span { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-.home .map__figmeta .map__key { flex: 1 1 100%; max-width: 62ch; }
+/* ---------- 09 Closing: the dial drawn by main.js (its static form: styles.css, .final) ---------- */
+.final__arc {
+  fill: none; stroke: var(--mustard); stroke-width: 6; stroke-linecap: round;
+  stroke-dasharray: 100; /* dashoffset is driven by JS (inline style) */
+}
+/* idle ticks stay fully drawn; they grow and turn mustard only with .is-on */
+.final__ticks line { stroke: var(--raised); stroke-width: 1; stroke-linecap: round; opacity: .45; }
+.final__ticks line.major { stroke-width: 1.5; opacity: .75; }
+.final__ticks line.is-on {
+  stroke: var(--mustard); stroke-width: 2; opacity: 1;
+  stroke-dasharray: var(--tick-len);
+  animation: final-tick-grow var(--final-tick-grow-ms, .28s) ease-out both;
+}
+@keyframes final-tick-grow { from { stroke-dashoffset: var(--tick-len); } to { stroke-dashoffset: 0; } }
 
-/* ---------- Etap 8: siatka i miara (czwarta krytyka) ---------- */
+.final__value {
+  fill: var(--ink);
+  font: 600 20px/1 var(--cond);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  user-select: none;
+}
+.final__tip-bounce { transform-box: fill-box; transform-origin: center; }
+/* Small dial on phones: enlarge the point so its number stays readable.
+   `scale` composes with the bounce animation's `transform`. */
+@media (max-width: 699px) { .final__tip-bounce { scale: 1.9; } }
+.final__tip.is-bounce .final__tip-bounce { animation: final-tip-bounce var(--final-bounce-ms, .75s) cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes final-tip-bounce {
+  0%   { transform: scale(0); }
+  45%  { transform: scale(1.28); }
+  65%  { transform: scale(.88); }
+  82%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
 
-/* F3 the outermost map labels (not the nodes) stop at the text edges of the 1440 grid */
-.home .map__canvas { max-width: 1516px; }
-
-
-/* F7 why: copy gets the wider share, so the leads run ~45 characters, not 35 */
-@media (min-width: 960px) { .home .why .why__essay { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
-
-/* F9 scheme: one legend column while the hero column is narrow */
-@media (min-width: 1080px) and (max-width: 1279px) { .home .scheme__legend { grid-template-columns: 1fr; } }
-
-/* F10 the ink plane already separates; no second large gap before the hairline */
-.home .map + .part { padding-top: clamp(40px, 4vw, 64px); }
+/* stars appear after the dial finishes */
+.final__star {
+  --final-star-opacity: 1;
+  position: absolute; z-index: 2;
+  width: 20%; aspect-ratio: 1;
+  background: var(--mustard); clip-path: var(--star);
+  transform: translate(-50%, 0) scale(.6);
+  pointer-events: none;
+  opacity: 0; visibility: hidden;
+}
+.final__star--1 { left: 32%; top: -18%; scale: .7; --final-star-opacity: .8; --final-star-hover-ms: 4.2s; --final-star-appear-delay: 0s; }
+.final__star--2 { left: 52%; top: -22%; --final-star-hover-ms: 3.4s; --final-star-appear-delay: .12s; }
+.final__star--3 { left: 64%; top: -14%; scale: .6; --final-star-opacity: .6; --final-star-hover-ms: 3.9s; --final-star-appear-delay: .24s; }
+.final.is-complete .final__star {
+  visibility: visible;
+  animation:
+    final-star-appear .45s ease-out var(--final-star-appear-delay, 0s) both,
+    final-star-hover var(--final-star-hover-ms, 3.6s) ease-in-out calc(var(--final-star-appear-delay, 0s) + .45s) infinite;
+}
+@keyframes final-star-appear {
+  from { opacity: 0; transform: translate(-50%, 12%) scale(.4); }
+  to { opacity: var(--final-star-opacity); transform: translate(-50%, 0) scale(1); }
+}
+@keyframes final-star-hover {
+  0%, 100% { transform: translate(-50%, 0); }
+  25% { transform: translate(-50%, -16%); }
+  50% { transform: translate(-50%, -8%); }
+  75% { transform: translate(-50%, -20%); }
+}

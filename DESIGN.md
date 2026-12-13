@@ -39,29 +39,34 @@ typography:
     fontVariation: "\"opsz\" 60"
   title:
     fontFamily: "Barlow, Segoe UI, Arial, sans-serif"
-    fontSize: "1.1875rem"
+    fontSize: "1.375rem"
     fontWeight: 600
     lineHeight: 1.25
   lead:
     fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
-    fontSize: "clamp(1.1875rem, 1.05rem + .45vw, 1.375rem)"
+    fontSize: "1.375rem"
     fontWeight: 400
     lineHeight: 1.55
   body:
     fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
-    fontSize: "1.0625rem"
+    fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.6
   ui:
     fontFamily: "Barlow, Segoe UI, Arial, sans-serif"
-    fontSize: ".9375rem"
+    fontSize: "1rem"
     fontWeight: 500
     lineHeight: 1.4
   button:
     fontFamily: "Barlow, Segoe UI, Arial, sans-serif"
-    fontSize: "1.0625rem"
+    fontSize: "1rem"
     fontWeight: 600
     lineHeight: 1.2
+  subtitle:
+    fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
+    fontSize: "1.75rem"
+    fontWeight: 600
+    lineHeight: 1.15
   label:
     fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
     fontSize: ".875rem"
@@ -92,7 +97,7 @@ components:
     textColor: "{colors.raised}"
     typography: "{typography.button}"
     rounded: "{rounded.control}"
-    padding: "17px 22px 17px 28px"
+    padding: "16px 24px"
   button-primary-hover:
     backgroundColor: "{colors.cobalt-deep}"
     textColor: "{colors.raised}"
@@ -100,18 +105,18 @@ components:
     backgroundColor: "{colors.cobalt}"
     textColor: "{colors.raised}"
     rounded: "{rounded.control}"
-    padding: "10px 18px"
+    padding: "12px 16px"
   button-primary-large:
     backgroundColor: "{colors.cobalt}"
     textColor: "{colors.raised}"
     rounded: "{rounded.control}"
-    padding: "21px 26px 21px 34px"
+    padding: "24px 24px 24px 32px"
   button-on-cobalt:
     backgroundColor: "{colors.raised}"
     textColor: "{colors.cobalt}"
     typography: "{typography.button}"
     rounded: "{rounded.control}"
-    padding: "21px 26px 21px 34px"
+    padding: "24px 24px 24px 32px"
   button-on-cobalt-hover:
     backgroundColor: "{colors.cobalt-30}"
     textColor: "{colors.cobalt}"
@@ -119,7 +124,7 @@ components:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.raised}"
     rounded: "{rounded.control}"
-    padding: "14px 22px"
+    padding: "16px 24px"
   link-button:
     textColor: "{colors.cobalt}"
     height: "44px"
@@ -133,7 +138,7 @@ components:
     textColor: "{colors.ink-2}"
     typography: "{typography.label}"
     rounded: "{rounded.control}"
-    padding: "5px 10px 4px"
+    padding: "4px 8px"
   callout:
     backgroundColor: "{colors.cobalt}"
     textColor: "{colors.raised}"
@@ -152,13 +157,13 @@ components:
     backgroundColor: "{colors.raised}"
     textColor: "{colors.ink}"
     rounded: "{rounded.control}"
-    padding: "10px 14px"
+    padding: "12px 16px"
     height: "56px"
   result-card:
     backgroundColor: "{colors.raised}"
     textColor: "{colors.ink}"
     rounded: "{rounded.control}"
-    padding: "32px 28px"
+    padding: "32px 24px"
   map-plane:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
@@ -167,7 +172,7 @@ components:
     textColor: "{colors.raised}"
   phone-dock:
     backgroundColor: "{colors.paper}"
-    padding: "10px 20px"
+    padding: "12px 20px"
 ---
 
 # Design System: egzaminy.net
@@ -180,8 +185,8 @@ components:
 > (sidecar: `design-punkt-linia-okrag-2026-12-07.json`).
 >
 > **Hierarchia źródeł:** implementacja referencyjna
-> `prototype/homepage-plansza/` (`styles.css` `:root` i komponenty wspólne,
-> układ strony; `home.css` okazy strony głównej i nadpisania „plansza”) → ten plik →
+> `prototype/homepage-plansza/` (`styles.css`: tokeny w `:root`, układ strony i
+> komponenty wspólne; `home.css`: okazy strony głównej) → ten plik →
 > `docs/design/design-direction.md`. Jeśli prototyp i ten plik się różnią,
 > rozstrzyga prototyp, a różnicę trzeba zgłosić i poprawić tutaj.
 > **Zmiana kierunku wizualnego:** najpierw aktualizujemy ten plik i dodajemy
@@ -238,7 +243,7 @@ więc komponent nie potrzebuje wyjątków na mapie ani w zamknięciu.
 
 ### Role
 
-| Rola | Papier (`:root`) | Tusz (`.map`, `.layer--top`) | Kobalt (`.final`) |
+| Rola | Papier (`:root`) | Tusz (`.map`) | Kobalt (`.final`) |
 |---|---|---|---|
 | `--text` | `ink` | `paper` | `raised` |
 | `--text-2` | `ink-2` | `rule` | `raised` |
@@ -299,8 +304,8 @@ najpierw ustaw jej wartość w bloku „Planes” w `styles.css`.
   etykieta przedmiotu przy logo.
 - **Linia** (`rule`): separatory wierszy, obrys opcji, osie. Na papierze nigdy tekst; na
   tuszu tekst drugorzędny.
-- **Płaszczyzna w tuszu** (tło `ink`): jedyna ciemna płaszczyzna (mapa,
-  górna warstwa na `/zakres-materialu/`). Nie ma własnych kolorów, tylko
+- **Płaszczyzna w tuszu** (tło `ink`): jedyna ciemna płaszczyzna (mapa
+  na stronie głównej). Nie ma własnych kolorów, tylko
   role z tabeli wyżej.
 
 **Kontrast WCAG** (policzony 2026-12-07, kobalt 2026-12-13): ink/paper 15.6 · ink-2/paper 7.3 ·
@@ -354,20 +359,58 @@ planszę jak legenda mapy i niesie każdą liczbę.
 - **Headline** (H2 części, max 18ch): nagłówek lewej kolumny.
 - **Headline XL** (`.h2--xl`): tylko kobaltowe zamknięcie.
 - **Title** (Barlow 600): pytania FAQ, pytania widoku rodzica, punkty,
-  zasady, pytanie zadania (1.25–1.5rem), lead planu.
+  zasady, pytanie zadania, nazwy działów, lead planu.
+- **Subtitle** (Source Serif 4 600): podtytuł w części i werdykt przy wyniku.
 - **Lead** (max 34–38rem, w `ink-2` w hero i częściach): akapit pod
-  nagłówkiem. Dek części ma 1.125rem i max 30rem.
+  nagłówkiem. Dek części ma rozmiar Body i max 30rem.
 - **Body**: domyślny krój `body`. Rytm akapitów:
   `p:not(:last-of-type) { margin-bottom: 1rem }`. Pogrubienie w prozie to
   `strong` w wadze 700 i kolorze akapitu: początek punktu („Dane techniczne:”)
   albo jedno kluczowe zdanie. Nie zastępuje nagłówka.
 - **UI** (Barlow 500): nawigacja, stopka, notki pod CTA.
 - **Label** (Barlow Condensed 600, UPPERCASE, +0.04…0.1em, min. 14 px):
-  tagi, podpisy figur (`.fig`, podpis schematu 1.25rem), etykieta
+  tagi, podpisy figur (`.fig`, podpis schematu `--fs-title`), etykieta
   przedmiotu przy logo, nazwy kolumn, kroki drabinki, nazwy planów.
 - **Numeral** (Barlow Condensed 600, `tabular-nums`): „0 zł” do 7rem, „55%”
   w tarczach, numery objaśnień, wartości opcji, dni tygodnia, procenty
   obszarów.
+
+### Skala
+Rozmiar, krój i odstęp liter w etykiecie bierzemy z tokenów. Kroje: `--serif`,
+`--sans`, `--cond`.
+
+| Token | Rozmiar | Gdzie |
+|---|---|---|
+| `--fs-label` | .875rem (14 px) | etykiety, tagi, podpisy rysunków, „wkrótce”; najmniejszy rozmiar tekstu |
+| `--fs-ui` | 1rem (16 px) | interfejs i wszystko w boksach i rysunkach: nawigacja, przyciski, dopiski, stopka, legendy, podpowiedzi, nazwy obszarów |
+| `--fs-text` | 1.125rem (18 px) | tekst do czytania szeryfem: akapity, dek, opisy w listach, odpowiedzi FAQ |
+| `--fs-title` | 1.375rem (22 px) | Title: pytania, zasady, nazwy działów, lead planu, wartość odpowiedzi, podpis schematu, logo |
+| `--fs-lead` | 1.375rem (22 px), poniżej 700 px 1.125rem | Lead |
+| `--fs-subtitle` | 1.75rem (28 px) | szeryfowy podtytuł w części, werdykt |
+| `--fs-headline` | 1.9–3rem | Headline |
+| `--fs-headline-xl` | 2.25–4.6rem | Headline XL |
+| `--fs-display` | 2.375–4rem | Display |
+| `--fs-numeral` | 4.5–7rem | Numeral |
+
+Stałych stopni jest pięć: 14, 16, 18, 22 i 28 px. Nie dodajemy rozmiaru
+pomiędzy nimi. Gdy element ma się wyróżnić w tym samym stopniu, zmieniamy wagę,
+krój, kolor albo odstęp (duży przycisk ma większy padding, nie większy tekst).
+16 i 18 px nie konkurują: 16 to głównie Barlow, 18 to Source Serif, który ma
+niższe małe litery, więc oba wyglądają na podobnej wielkości. Szeryf w boksie ma
+16 px, poza boksem 18. Pilnuje tego `tokens.test.mjs`.
+
+Stałych stopni jest pięć: 14, 16, 18, 22 i 28 px. Nie dodajemy rozmiaru
+pomiędzy nimi. Gdy element ma się wyróżnić w tym samym stopniu, zmieniamy wagę,
+krój, kolor albo odstęp (duży przycisk ma większy padding, nie większy tekst).
+16 i 18 px nie konkurują: 16 to głównie Barlow, 18 to Source Serif, który ma
+niższe małe litery, więc oba wyglądają na podobnej wielkości. Szeryf w boksie ma
+16 px, poza boksem 18. Pilnuje tego `tokens.test.mjs`.
+
+Odstęp liter w wersalikach: `--ls-label` (.08em) w etykietach, `--ls-caption`
+(.05em) w większych podpisach, `--ls-tight` (.04em) w nazwach i numerach
+Condensed. Tekst w SVG ma rozmiar w jednostkach rysunku, dobrany tak, żeby na
+ekranie miał co najmniej 14 px. Poza skalą są tylko trzy liczby: „55%” w tarczy,
+liczby w odpowiedziach dla ucznia (2.75rem) i numer wersji prototypu.
 
 ### Named Rules
 **The No Full Stop Rule.** Nagłówek nie kończy się kropką. Dotyczy H1–H6 i
@@ -419,14 +462,16 @@ Nad nimi stoi wspólny header, pod nimi wspólna stopka.
 
 ### Kolumny
 
-- **Kontener** (`.wrap`) ma maksymalnie `container` i margines `margin`.
-- **Od 960 px** obowiązuje jedna oś: lewa kolumna 4/12, prawa 8/12, między
-  nimi `part-gap`. Lewa krawędź prawej kolumny jest w tym samym miejscu w
+- **Kontener** (`.wrap`) ma maksymalnie `--container` (1440 px) i margines
+  `--margin`.
+- **Od 960 px** obowiązuje jedna oś: lewa kolumna 4/12, prawa 8/12
+  (`--axis`), między nimi `--part-gap`. Lewa krawędź prawej kolumny jest w tym samym miejscu w
   każdej części i w otwarciu podstrony.
 - **Poniżej 960 px** jest jedna kolumna, w kolejności z HTML: nagłówek, potem
   treść. Na stronie głównej w zadaniu i wyniku treść idzie przed dodatkiem.
-- **Header, stopka i zamknięcie** stoją na siatce 12 kolumn (`.wrap.grid`, od
-  700 px, gutter `gutter`). Linki stopki zaczynają się w kolumnie 5.
+- **Stopka i zamknięcie** stoją na siatce 12 kolumn (`.wrap.grid`, od 700 px,
+  odstęp `--gutter`). Linki stopki od 1100 px zaczynają się w kolumnie 5.
+  Header jest jednym wierszem (flex): logo, nawigacja, przycisk.
 
 ### Co stoi gdzie
 
@@ -436,16 +481,17 @@ Nad nimi stoi wspólny header, pod nimi wspólna stopka.
 | Lewa kolumna, niżej | `part__aside` | dodatek: drabinka pomocy, ilustracja |
 | Prawa kolumna | `part__body` | tekst, lista, okaz, przycisk |
 | Cała szerokość | `part__full` | jeden duży okaz, którego dwie połowy trzeba widzieć razem |
-| Rysunek w tekście | `part__figure` | figura z podpisem, max 40rem, 40 px pod tekstem |
-| Koniec części | `part__next` | jeden link dalej, 40 px pod treścią |
+| Rysunek w tekście | `part__figure` | figura z podpisem, max 40rem, 48 px pod tekstem |
+| Koniec części | `part__next` | jeden link dalej, 48 px pod treścią |
 
-Tekst nie wypełnia całej prawej kolumny: akapit ma max 38rem, opis w liście
-34rem. Linie wierszy idą do jej prawej krawędzi.
+Tekst nie wypełnia całej prawej kolumny: akapit ma max 38rem (`--max-lead`),
+opis w liście 34rem (`--max-text`), figura, tytuł i dopisek 40rem
+(`--max-wide`). Linie wierszy idą do jej prawej krawędzi.
 
 ### Otwarcie
 
 - **Strona główna** (`opening__grid`): kopia i schemat. Od 1080 px
-  `5fr | 6fr` z odstępem clamp(40px, 5vw, 80px); poniżej schemat stoi pod
+  `6fr | 5fr` z odstępem clamp(40px, 5vw, 80px); poniżej schemat stoi pod
   kopią.
 - **Podstrona** (`opening__split`): H1 na całą szerokość, pod nim 4/12 lead i
   8/12 jedna rzecz: akcja (`.cta`, jak na `/zakres-materialu/`) albo zdjęcie
@@ -455,13 +501,13 @@ Tekst nie wypełnia całej prawej kolumny: akapit ma max 38rem, opis w liście
 ### Długie części
 
 Gdy treść jest wyższa niż ekran, a w lewej kolumnie nie ma dodatku, nagłówek
-dostaje `part__head--stick`: od 960 px zostaje na ekranie 112 px od góry, aż
+dostaje `part__head--stick`: od 960 px zostaje na ekranie 112 px od góry (`--stick-top`), aż
 część się skończy. Części krótsze i te z dodatkiem tego nie mają.
 
 ### Płaszczyzny
 
 - Tło zmieniają tylko dwie płaszczyzny: **tusz** (najwyżej jedna na stronie:
-  mapa na stronie głównej, górna warstwa na `/zakres-materialu/`) i
+  mapa na stronie głównej) i
   **kobalt** (zamknięcie). Pełnoszeroka płaszczyzna nie ma linii na górze, bo
   sama jest separatorem.
 - **Zamknięcie** ma kopię w kolumnach 1–7, a od 1100 px 1–6. Po prawej stoi
@@ -470,25 +516,63 @@ część się skończy. Części krótsze i te z dodatkiem tego nie mają.
 
 ### Odstępy i linie
 
-- Pod częścią jest `section`, pod linią części `part-top`, między nagłówkiem a
+- Pod częścią jest `--section`, pod linią części `--part-top`, między nagłówkiem a
   treścią w jednej kolumnie 32 px. Strona nie ustawia własnych odstępów między
   częściami.
 - Wiersze w części oddziela linia 1 px `rule`. Lista otwierająca część (FAQ,
   zasady) nie ma linii nad pierwszym wierszem, bo wystarcza linia części.
 - **Header** jest sticky na papierze z dolną linią `rule` (min. 68 px), więc
-  skok do sekcji zatrzymuje się 84 px od góry (`scroll-padding-top`).
+  skok do sekcji zatrzymuje się 84 px od góry (`--anchor-top`).
+- **Skala odstępów** wewnątrz części i komponentów: `--space-4`, `--space-8`,
+  `--space-12`, `--space-16`, `--space-24`, `--space-32`, `--space-48`,
+  `--space-64` (liczba w nazwie to piksele). Nie dodajemy wartości pomiędzy. Każdy margines, padding i odstęp siatki
+  bierze wartość ze skali; pilnuje tego `tokens.test.mjs`. Wyjątkiem jest
+  liczba, która ustawia element względem rysunku (np. tekst obok gałęzi
+  drzewka); lista wyjątków jest w teście.
 
 ### Szerokości
 
 | Od | Co się zmienia |
 |---|---|
-| 640 px | legenda schematu w dwóch kolumnach |
-| 700 px | siatka 12 kolumn, przycisk w headerze, koniec paska na telefonie |
-| 760 px | plany obok siebie |
+| 700 px | siatka 12 kolumn, przycisk w headerze, koniec paska na telefonie, wynik jako tarcza i obszary obok siebie, kroki bezpłatnego planu obok siebie |
 | **960 px** | **układ 4/8: części i otwarcie podstrony** |
 | 1080 px | kopia i schemat obok siebie na stronie głównej |
-| 1100 px | linki w headerze podstron |
+| 1100 px | linki w headerze podstron, mapa w poziomie |
+| 1280 px | pytanie i odpowiedzi w zadaniu mają max 40rem |
 | 1440 px | linki w headerze strony głównej |
+
+Media queries nie czytają zmiennych CSS, więc szerokości wpisujemy liczbą, ale
+tylko z tej tabeli. Górna granica to próg minus 1 px (`max-width: 959px`).
+Progi spoza tabeli (359, 420 i 1239 px) są drobnymi poprawkami jednego
+elementu.
+
+### Arkusze i tokeny
+
+| Plik | Co w nim jest |
+|---|---|
+| `fonts.css` | lokalne kroje |
+| `styles.css` | tokeny (`:root`), układ strony, komponenty wspólne; ładuje go każda strona |
+| `home.css` | okazy strony głównej, w kolejności sekcji |
+| `<podstrona>/styles.css` | tylko wnętrze własnych okazów i rysunków |
+
+- **Zwykły CSS, bez SCSS i bez budowania.** Role kolorów zmieniają wartość na
+  tuszu i kobalcie w przeglądarce; zmienne SCSS tego nie potrafią.
+- **Trzy warstwy:** wartość bazowa (`--cobalt`) → rola (`--action`) →
+  komponent (`.btn`). Komponent nie sięga po wartość bazową, gdy jest rola.
+- **Token ma każda wartość, która ma stałe znaczenie:** kolor, stopień pisma, odstęp
+  ze skali, linia, narożnik, szerokość tekstu, czas ruchu. Wymiar jednego
+  rysunku zostaje liczbą przy tym rysunku.
+- **Zmienna lokalna** (`--how-w`, `--ring`) stoi na komponencie, nie w `:root`.
+- **Reguła stoi raz.** Nie dopisujemy poprawek na końcu pliku ani `!important`;
+  zmieniamy regułę komponentu. Nieużywane klasy usuwamy.
+- **Interakcja:** cel dotyku `--tap` (44 px), zmiana koloru `--t-fast` (.15 s),
+  ruch `--t-move` (.2 s), wejście elementu `--ease-out`. Kolejność warstw:
+  `--z-skip` 10, `--z-header` 30, `--z-menu` 31, `--z-dock` 40.
+
+Pilnuje tego `tokens.test.mjs`: kolory, stopnie pisma, odstępy układu i narożniki w
+nagłówku tego pliku muszą być równe `:root`, a w arkuszach nie może być nieużywanych
+klas i zmiennych ani wartości wpisanych obok tokenu. Nowy token dodajemy w obu
+miejscach.
 
 ### Nowa podstrona
 
@@ -496,7 +580,8 @@ część się skończy. Części krótsze i te z dodatkiem tego nie mają.
    (`npm run footer`).
 2. Arkusz strony zawiera tylko to, co dotyczy jej własnych rysunków. Bez
    kolumn, odstępów części, linii, kolorów i krojów.
-3. Dopisz stronę do `layout.test.mjs` i uruchom `npm test`.
+3. Dopisz stronę do `layout.test.mjs` i `tokens.test.mjs`, potem uruchom
+   `npm test`.
 4. Sprawdź render przy 390, 960 i 1440 px obok strony głównej.
 
 ### Dokument prawny
@@ -510,8 +595,8 @@ właściciela 2026-12-13. Nie przebudowujemy ich na części 4/8.
 - **Treść** od kolumny 3: H1, notka o wersji roboczej i paragrafy jako
   `dl.qa.rows`. Od 700 px tytuł paragrafu stoi po lewej, a tekst po prawej
   (max 38rem); niżej jeden pod drugim.
-- **Typografia i kolory** są wspólne: tytuł paragrafu to Title (Barlow 600
-  1.1875rem, jak pytania FAQ), tekst to Body w `ink-2`, listy `.list`, braki
+- **Typografia i kolory** są wspólne: tytuł paragrafu to Title (Barlow 600,
+  jak pytania FAQ), tekst to Body w `ink-2`, listy `.list`, braki
   `.todo-fill`. Strony nie mają własnych arkuszy.
 - Nie ma kobaltowego zamknięcia ani paska z przyciskiem na telefonie.
 
@@ -530,12 +615,18 @@ stronie i w każdej części. Wyrównujemy do tej osi, zamiast tworzyć nową.
 
 System jest płaski: bez cieni elewacji, gradientów dekoracyjnych i
 glassmorphismu. Głębię dają **tonalne warstwy** (papier → raised → tusz
-lub kobalt) i **grubość linii**. Linie mają stałe znaczenia: 1 px `ink` to
+lub kobalt) i **grubość linii**. Grubości to `--w-line` (1 px), `--w-edge`
+(1.5 px), `--w-spine` (2 px) i `--w-draw` (3 px). Linie mają stałe znaczenia: 1 px `ink` to
 początek części i podkreślenie podpisu figury; 1 px `rule` to separator
 wiersza i obrys białego boksu; 1.5 px `ink` to linia wewnątrz boksu (pod
 nagłówkiem zadania, nad wyjaśnieniem), nigdy jego krawędź; 2 px `ink` to
-kręgosłup drabinki i obrysy jej punktów; 2.5–3.5 px `ink` to rysunek
-schematu (drogi, węzły, słupki); linia przerywana oznacza „jeszcze
+obrys małego punktu i linia wiodącego planu; **3 px to każda linia rysunku**
+(droga, gałąź drzewka, drabinka, oś kroków, linia trendu, powrót do podstaw),
+tej samej grubości na ekranie także wtedy, gdy rysunek się zmniejsza; 2.5 px
+`ink` to obrys kształtu w rysunku (węzeł, słupek, zegar, koperta, punkt na
+tarczy zamknięcia). **Mały punkt na linii ma 16 px i obrys `ink` 2 px**
+(drabinka, łańcuch, trend, drzewko), także gdy jest kobaltowy. Wyjątki:
+tor i łuk tarczy oraz gęsta mapa umiejętności na tuszu, która ma cienkie łuki; linia przerywana oznacza „jeszcze
 niedostępne” albo „do powtórki”. Dwa wyjątki techniczne z `box-shadow`, oba
 bez rozmycia: obrys nieaktywnego `btn--ink` i papierowa otoczka punktu
 łańcucha.
@@ -551,11 +642,11 @@ kolorowych teł sekcji.
 
 ## Shapes
 
-Kontrolki i powierzchnie mają małe, stałe narożniki `control` (3 px):
+Kontrolki i powierzchnie mają małe, stałe narożniki `control` (`--radius`, 3 px):
 przyciski, ikona `arrow-link`, tagi, opcje odpowiedzi, każdy biały boks (`.sheet`), dni w
 widoku rodzica, tagi tematów, etykieta „wkrótce”. Koło (`circle`) jest zarezerwowane dla **punktów**: klucze
 A–D, numerowane objaśnienia, glify stanów, punkty drabinki i łańcucha,
-węzły mapy i schematu, tarcze wyniku. Obrys focusa ma `focus`. Strzałka
+węzły mapy i schematu, tarcze wyniku. Obrys focusa ma `focus` (`--radius-focus`, 2 px). Strzałka
 zastąpiła kropkę: przycisk kończy się strzałką, `arrow-link` ma kwadratową
 ikonę ze strzałką.
 
@@ -617,24 +708,25 @@ strzałka w prawo prowadzi na inną stronę. Na tuszu rolę kobaltu przejmuje
 - **Zdjęcie `.photo`**: `figure` ze zdjęciem w `.sheet`, kadr 3:2, podpis
   Barlow 500 w `ink-2`. Tylko prawdziwe osoby z zespołu.
 - **Lista wierszy `.rows`**: linia 1 px `rule` między wierszami i pod ostatnim,
-  wiersz 22/24 px (od 1100 px 26/28), wariant `--compact` 13 px. Na początku
+  wiersz 24 px, wariant `--compact` 12 px. Na początku
   części nie ma linii nad pierwszym wierszem. Używają jej zasady, FAQ, strony
   prawne, spis działów i źródła na `/zakres-materialu/`.
 - **Wyjaśnienie `.row-note`**: jedna linijka prostym językiem pod oficjalną
-  nazwą, Barlow 500 1rem w `text-2`. Działy i wymagania CKE na
+  nazwą, Barlow 500 `--fs-ui` w `text-2`. Działy i wymagania CKE na
   `/zakres-materialu/`.
-- **Zasady `.principles`**: nazwa Barlow 600 1.375rem, pod nią jedno–trzy
+- **Zasady `.principles`**: nazwa Barlow 600 `--fs-title`, pod nią jedno–trzy
   zdania w `ink-2`. Strona główna („Dlaczego egzaminy.net?”) i `/o-nas/`.
 - **Pasek nagłówka `.sheet__head`**: etykieta po lewej, `.tag` po prawej, linia
   `rule` pod spodem, min. 62 px. Karta wyniku i okaz metody.
-- **Warstwy `.layers`** (`.sheet`): trzy pasy jeden nad drugim jak piętra
-  budynku: tusz (egzamin), `raised` (klasy VII–VIII), `paper-2` (klasy IV–VI).
-  Od 1100 px tytuł pasa stoi w lewej kolumnie 13rem.
+- **Drzewko `.tree`** (`.sheet`): etapy szkoły jako dwie gałęzie; opis niżej,
+  w „Drzewko”.
 - **Grafika „wróć do ułamków”**: te same znaki co schemat w hero (`.route`,
   `.s-node`, `.s-back`, `.s-back-head`), z podpisami tematów i stanów.
 - **Karta zadania**: `.sheet`, padding `clamp(20px, 3vw, 40px)`, wypełnia
   kolumnę treści.
-- **Karta wyniku**: `.sheet`. Od 960 px dzieli się `5fr | 7fr` (tarcza | obszary) z pionową linią `rule`.
+- **Karta wyniku**: `.sheet`. Od 700 px dzieli się `5fr | 7fr` (tarcza | obszary) z pionową linią `rule`.
+- **Prosta linijka `.row-note`**: Barlow 500 `--fs-ui` w `ink-2` pod oficjalną nazwą
+  działu albo wymagania.
 - **Listy definicji** (`dl`, punkty, zasady, FAQ): tytuł Barlow 600, opis
   szeryfem w `ink-2`, wiersze oddzielone `rule`. Wszystkie odpowiedzi FAQ
   są widoczne, bez akordeonu.
@@ -642,13 +734,13 @@ strzałka w prawo prowadzi na inną stronę. Na tuszu rolę kobaltu przejmuje
 ### Inputs / Fields
 - **Opcja odpowiedzi** (`answer-option`): prawdziwe `radio` w `fieldset`,
   obrys 1.5 px `rule`, narożnik 3 px, okrągły klucz A–D (Condensed),
-  wartość Condensed 600 1.375rem, min. 56 px. Hover: obrys `ink`. Wybrana:
+  wartość Condensed 600 `--fs-title`, min. 56 px. Hover: obrys `ink`. Wybrana:
   obrys `ink`, tło papieru, klucz w tuszu. Focus: 3 px kobalt na całym
   wierszu. Poprawna: kobaltowy obrys i klucz z dopiskiem „poprawna”;
   błędna: koralowy obrys i dopisek „wybrana” w `coral-ink`.
 - **Podpowiedzi** (`.hints`): lewa linia 3 px: pierwsza i druga `cobalt-30`,
   trzecia `cobalt`. Etykieta „Podpowiedź n” to Barlow Condensed
-  600, 0.875rem, w wersalikach. `aria-live="polite"`.
+  600 `--fs-label` w wersalikach. `aria-live="polite"`.
 
 ### Navigation
 - **Header** (sticky): znak, wordmark „egzaminy” Condensed 600 + „.net” w
@@ -671,36 +763,55 @@ strzałka w prawo prowadzi na inną stronę. Na tuszu rolę kobaltu przejmuje
 - **Znak marki:** otwarty łuk ¾ okręgu w kolorze tekstu z kobaltowym punktem.
 
 ### Schemat (signature)
-`figure.scheme` to wspólna rama rysunku: podpis Condensed 1.25rem z linią
-`ink`, tag, SVG (max 560 px) i numerowana legenda w HTML. Numery `.s-call` na
+`figure.scheme` to wspólna rama rysunku: podpis Condensed `--fs-title` z linią
+`ink`, tag, SVG (max 560 px) i numerowana legenda w HTML, zawsze w jednej
+kolumnie. Numery `.s-call` na
 rysunku odpowiadają numerom `.call` w legendzie. Używają jej hero strony
 głównej i mapa metody na `/o-nas/`. Znaki są wszędzie te same:
 
 | Znak | Klasa | Znaczenie |
 |---|---|---|
-| linia tuszu 3.5 px | `.route` | droga, zależność |
+| linia tuszu 3 px | `.route` | droga, zależność |
 | koralowa linia przerywana ze strzałką | `.s-back` | powrót do podstaw |
+| linia tuszu 3 px | `.s-edge` | powiązanie tematów, gałąź drzewka |
+| kobaltowy węzeł | `.s-node` | temat albo etap na drodze |
 | musztardowy węzeł | `.s-node--base` | podstawa, start |
+| okrąg z kobaltowym punktem | `.s-goal` + `.s-goal__point` | cel (egzamin); ten sam motyw co w znaku marki |
 | pusty koralowy węzeł | `.s-node--rep` | warto powtórzyć |
 | pusty węzeł z przerywanym obrysem | `.s-node--next` | następny krok, jeszcze przed dzieckiem |
 
 Podpisy pod węzłami: temat `.s-label`, stan `.s-state`. Przy 360 px i szerzej
-mają co najmniej 14 px.
+mają co najmniej 14 px. Węzeł ma wszędzie `r="17"` i obrys 2.5 px, pusty
+koralowy 3 px; obrys nie cienieje, gdy rysunek się zmniejsza.
 
 **Hero:** tag „Schemat · liczby przykładowe”, legenda 1–4. Cztery etapy połączone
-drogą tuszu 3.5 px: tarcza diagnozy (tor `paper-2` 14 px, łuk kobaltu,
+drogą tuszu 3 px: tarcza diagnozy (tor `paper-2` 14 px, łuk kobaltu,
 liczba Condensed), trójkąt mapy (kobaltowy węzeł, musztardowy węzeł podstaw,
 pusty koralowy węzeł z przerywaną pętlą powrotu), tydzień sesji (kobaltowe
 prostokąty, dzień bez sesji przerywany), postępy (musztardowe słupki,
 ostatni kobaltowy). Każdy kształt ma obrys tuszem 2.5–3 px.
 
 **Mapa metody** (`/o-nas/`): Ułamki → Procenty → Równania na jednej osi, łuki
-w przód tuszem, powrót od procentów do ułamków koralem. Legenda 1–3 w jednej
-kolumnie opowiada tę samą historię co tekst obok. Stoi na papierze, bez
+w przód tuszem, powrót od procentów do ułamków koralem. Legenda 1–3
+opowiada tę samą historię co tekst obok. Stoi na papierze, bez
 białego boksu.
 
+### Drzewko
+`.tree` w `.sheet` (`/zakres-materialu/`, klasy IV–VIII) czyta się z góry na
+dół, jak uczy się dziecko. Linia podstaw (klasy IV–VI) biegnie bez przerwy do
+egzaminu; nowy materiał (VII–VIII) odchodzi od niej i wraca tuż przed celem.
+
+- **Rysunek** ze znaków schematu: `.s-edge`, `.s-node--base` (początek),
+  `.s-node` (nowy materiał), `.s-goal` (egzamin). Punkty etapów mają 16 px, cel
+  20 px, temat to mały punkt 8 px; wszystkie z obrysem `--w-spine` na swojej gałęzi.
+- **Pismo** jak w obszarach wyniku: tytuł etapu `.group__title`, temat Barlow
+  500 `--fs-ui`, wiersze z linią `rule`. Wymagania CKE mają numer `.zm-toc__num` i
+  opis `.row-note`: pod nazwą, a od 1440 px obok niej.
+- Każdy wiersz rysuje swój kawałek linii, więc łamanie tekstu jej nie
+  przerywa. Wiersz, przez który biegnie też druga gałąź, ma `.tree__on-2`.
+
 ### Drabinka pomocy
-`.ladder`: pionowa linia 2 px `ink`, punkty 16 px z obrysem tuszem. Pierwszy
+`.ladder`: pionowa linia 3 px `ink`, punkty 16 px z obrysem tuszem. Pierwszy
 (zadanie) musztardowy, ostatni (wyjaśnienie) kobaltowy, podpowiedzi z
 paskiem `paper-2`/kobalt pokazującym, ile mówią. Kroki Condensed w
 wersalikach, opis szeryfem w `ink-2`.
@@ -725,14 +836,18 @@ podstaw to zawsze koralowa linia przerywana ze strzałką. Mapa pokazuje
 Węzły można wybrać z klawiatury. Skrajne etykiety kończą się na krawędziach
 tekstu (kanwa max 1516 px).
 
+> **Ważne, do poprawy (HP-21):** mapa ma 9 osobnych przystanków klawisza Tab.
+> Docelowo jeden przystanek, a między tematami strzałki. Obecnej obsługi
+> klawiatury nie traktujemy jako wzorca dla nowych schematów.
+
 ### Pytania rodzica
 Trzy pytania (Barlow 600) **obok siebie** na całej szerokości części
 (`.part__full.parent`), od 700 px; niżej jedno pod drugim. Każde ma numer
 (`.call` z krótką linią `.ptr`), odpowiedź-figurę i podpis Condensed w
 `ink-2`: **dni** (siedem kwadratów do 34 px z narożnikiem 3 px; dzień z
 sesją kobaltowy, bez sesji z przerywanym obrysem), **trend** (kobaltowa
-linia 3.5 px na osi `rule`, musztardowy punkt startu z obrysem tuszem,
-kobaltowy punkt końcowy), **tagi tematów**
+linia 3 px na osi `rule`, musztardowy punkt startu z obrysem tuszem,
+kobaltowy punkt końcowy z takim samym obrysem), **tagi tematów**
 (przerywany koralowy obrys, Condensed). Pytania, figury i podpisy mają
 wspólne wiersze (subgrid). Nad rzędem linia 1 px `ink`, między kolumnami
 linia 1 px `rule`, bez kart i teł.
@@ -747,11 +862,11 @@ zdanie o cotygodniowej wiadomości.
 
 ### Odpowiedzi dla ucznia
 `.student`: blok pod częścią rodzica, za linią 1 px `ink`, z szeryfowym
-podtytułem (1.625rem) i własnym tagiem danych demonstracyjnych. Te same trzy
+podtytułem (`--fs-subtitle`) i własnym tagiem danych demonstracyjnych. Te same trzy
 kolumny co u rodzica, ale bez numerów: **zegar** (tarcza obrysem tuszem,
 musztardowy kwadrans, „15 min” jako Numeral), **podpowiedzi** (trzy
 prostokąty wypełnione musztardą w 33, 66 i 100%, potem kobaltowy punkt
-„Wyjaśnienie”), **podsumowanie** („+2%” jako Numeral i dwa tematy z glifami
+„Wyjaśnienie”, wszystkie z obrysem tuszem 2.5 px), **podsumowanie** („+2%” jako Numeral i dwa tematy z glifami
 stanu). Kolor jak w schemacie hero: musztarda po drodze, kobalt u celu.
 Dopisek mówi, że codzienne sesje to pełny dostęp, a jedną można
 wypróbować bezpłatnie.
@@ -759,8 +874,8 @@ wypróbować bezpłatnie.
 ### Cennik
 Nazwy planów na stronie: „Bezpłatnie” i „Pełny dostęp” (w tym pliku także
 Bezpłatnie i pełny dostęp). Plan bezpłatny prowadzi: linia 2 px `ink`, nazwa planu jako etykieta, „0 zł” jako
-Numeral w kobalcie, łańcuch dwóch kroków (pierwszy punkt musztardowy w
-otoczce, drugi kobaltowy; od 700 px obok siebie), `.btn` i notka. Pełny dostęp
+Numeral w kobalcie, łańcuch dwóch kroków (pierwszy punkt musztardowy,
+drugi kobaltowy, oba z obrysem tuszem; od 700 px obok siebie), `.btn` i notka. Pełny dostęp
 idzie **pod** planem bezpłatnym jako blok drugorzędny: linia 1 px `ink`, etykieta
 „wkrótce”, lista `.ticks--dashed` i kursywna notka. Nigdy jako równorzędna
 kolumna.
@@ -783,7 +898,7 @@ wejściu w widok punkt raz przeskakuje przez wszystkie okręgi i wraca na start.
   wcięcie 1.35em). Globalny reset zostaje, więc w prozie **zawsze**
   dodajemy `class="list"`.
 - **`.ticks`**: krótka kreska zamiast punktora; w pełnym dostępie przerywana.
-- **Drobny dopisek `.fine`**: Barlow 500 .9375rem w `ink-2`, max 40rem;
+- **Drobny dopisek `.fine`**: Barlow 500 `--fs-ui` w `ink-2`, max 40rem;
   `--line` dodaje linię `rule` nad tekstem.
 - **Dokumenty**: linki zewnętrzne to `.link-btn` ze strzałką `↗`.
 
@@ -835,8 +950,9 @@ systemu. Nie tworzymy stylów tylko dla jednego miejsca. Gdy komponentu
 brakuje albo nie pasuje: (1) opisz potrzebę i omów ją z właścicielem,
 (2) po zgodzie dodaj komponent do wspólnego `styles.css` i do tego pliku,
 (3) dopiero wtedy użyj go na stronie. Wyjątek: element używany tylko na
-stronie głównej (drabinka, mapa, odpowiedzi dla rodzica i ucznia)
-może stać w `home.css`, jeśli jest opisany w tym pliku. Poprawki wspólnych
+stronie głównej (zadanie, drabinka, karta wyniku, mapa, odpowiedzi dla
+rodzica i ucznia, cennik)
+stoi w `home.css`, jeśli jest opisany w tym pliku. Poprawki wspólnych
 komponentów zawsze idą do `styles.css`. Arkusz strony (`home.css`,
 `zakres-materialu/styles.css` itd.) układa wnętrze własnych okazów strony, a
 układ samej strony bierze z sekcji Layout. Nie ustala wyglądu: bez własnych

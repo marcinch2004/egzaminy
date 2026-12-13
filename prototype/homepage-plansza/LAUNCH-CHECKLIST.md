@@ -25,6 +25,7 @@ Prototype skips some production hardening so motion and experiments stay easy to
   - [ ] /o-nas/ method map runner (`#map-run`): in the page script set `mapReduce` from `matchMedia("(prefers-reduced-motion: reduce)").matches` (now hard-coded `false`); the drawing stays complete without it
   - [ ] /zakres-materialu/ final CTA ring map: draw-in, one pulse (`.zm-map.is-traced`) and the mustard point hopping along. In the page script set `mapReduce` to `matchMedia("(prefers-reduced-motion: reduce)").matches` (now hard-coded `false` for testing) so the rings stay static
 - [ ] Smoke-test with OS “reduce motion” on and off
+- [ ] **Important (HP-21):** homepage skill map: one Tab stop with arrow keys between topics, instead of 9 Tab stops
 
 ## Placeholders on subpages (owner decision 2026-12-06)
 

@@ -353,17 +353,36 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 
 - `Id:` HP-19
 - `Priority:` P3
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-13 — F10: menu zaznacza bieżącą sekcję. F16: legenda schematu ma jedną kolumnę na każdej szerokości, od 1280 px po dwie linie na punkt. F18 (mapa) przeniesiony do HP-21 jako ważny.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Trzy punkty, które nie dotyczą tekstów, zostały po HP-2.
 - `DirectObservation:` Piąta krytyka (2026-12-07): F10 menu nie pokazuje bieżącej sekcji; F16 legenda schematu przy 1440–1919 px ma punkt 3 w 4 krótkich liniach; F18 mapa ma 9 przystanków klawisza Tab.
-- `NextAction:` Sprawdzić, czy F16 nadal występuje. Potem: bieżąca sekcja w menu, jeden przystanek Tab i strzałki na mapie.
+- `NextAction:` brak
 - `Effort:` S
 - `Confidence:` medium
 - `OwnerDecisionNeeded:` no
 - `RecommendationState:` explore
 - `NoExperimentBecause:` dostępność i nawigacja, bez zmiany treści
 - `Source:` HP-2
+- `LabelsUsed:` DirectObservation
+
+### 2026-12-13 — [Ticket] Ważne: poprawić mapę umiejętności na stronie głównej
+
+- `Id:` HP-21
+- `Summary:` Mapa umiejętności wymaga poprawy przed publikacją; na pewno trzeba ułatwić poruszanie się po niej klawiaturą.
+- `Priority:` P1
+- `Status:` deferred
+- `Audience:` parent
+- `ProblemOrOpportunity:` Osoba korzystająca z klawiatury musi nacisnąć Tab 9 razy, żeby przejść przez mapę do dalszej części strony.
+- `DirectObservation:` Sprawdzone 2026-12-13 przy 1280–1920 px: 9 tematów, każdy jest osobnym przystankiem klawisza Tab (`main.js`, `.sm-node`). Punkt F18 z piątej krytyki.
+- `NextAction:` Wrócić do mapy na sygnał właściciela, najpóźniej przed publikacją. Minimum: jeden przystanek Tab, strzałki między tematami, widoczny focus i nazwa tematu dla czytnika ekranu. Uwzględnić wnioski z HP-20 i odpowiedzi rodziców na pytanie o powrót do ułamków (HP-14).
+- `Effort:` M
+- `Confidence:` medium
+- `OwnerDecisionNeeded:` no — właściciel odłożył poprawę i oznaczył ją jako ważną 2026-12-13
+- `RecommendationState:` prioritize
+- `NoExperimentBecause:` dostępność; zrozumiałość mapy sprawdza HP-14
+- `Source:` HP-19 (F18); decyzja właściciela 2026-12-13
 - `LabelsUsed:` DirectObservation
 
 ### 2026-12-13 — [Ticket] Przegląd impeccable: telefon, mapa i komunikacja do rodzica
