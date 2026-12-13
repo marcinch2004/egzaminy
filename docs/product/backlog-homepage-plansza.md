@@ -68,14 +68,15 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 
 - `Id:` HP-3
 - `Priority:` P1
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-13 — mylił się FAQ. Kod bety: wynik bez konta jest na serwerze i jest usuwany po 14 dniach. Właściciel wybrał dopasowanie tekstów do aplikacji; poprawione FAQ i polityka (plansza, illustrated, dokumenty źródłowe). Do potwierdzenia przed publikacją: od kiedy liczy się 14 dni, kopie zapasowe, dostawca serwera.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Rodzic czyta w FAQ, że wynik bez konta nie opuszcza przeglądarki, a polityka prywatności dopuszcza zapis na serwerze. Jedna z tych informacji jest nieprawdziwa.
 - `DirectObservation:` FAQ (`index.html:450`, ten sam tekst w `docs/design/homepage-content.md:206`): „Bez konta wynik zostaje tylko w przeglądarce i znika po jej zamknięciu”. Polityka §5: dane „mogą być przechowywane zarówno w przeglądarce użytkownika […], jak i w bazie danych na serwerze”, okres do uzupełnienia; lista wymienia też `egzaminy.pendingGuestClaim` w localStorage. Właściciel 2026-12-06: dane diagnozy bez konta żyją tylko w sesji przeglądarki.
 - `NextAction:` Sprawdzić w aplikacji, co zapisuje serwer i localStorage. Potem poprawić dokument, który się myli (propozycja tekstu do akceptacji).
 - `Effort:` S
 - `Confidence:` high
-- `OwnerDecisionNeeded:` yes — potwierdzić, gdzie aplikacja zapisuje wynik bez konta
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` prioritize
 - `NoExperimentBecause:` zgodność informacji o danych; nie wymaga testu
 - `Source:` przegląd 2026-12-13
@@ -209,7 +210,7 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 - `Status:` proposed
 - `Audience:` parent
 - `ProblemOrOpportunity:` Tekst opowiada o procentach i ułamkach, a mapa pokazuje „Baza / Powiązanie / Trudniejsze”.
-- `DirectObservation:` Mapa jest taka sama jak w `homepage-illustrated` i animuje się w pętli. Plik `o-nas/method-map-loop.svg` ma też stary kobalt `#2B3FD6` i krój Schibsted Grotesk.
+- `DirectObservation:` Mapa jest taka sama jak w `homepage-illustrated` i animuje się w pętli. Plik `o-nas/method-map-loop.svg` ma też krój Schibsted Grotesk (kolory poprawione 2026-12-13).
 - `NextAction:` Wybrać: propozycja ze starego zadania (Ułamki → Procenty → Równania, przerywany powrót, podpisy w HTML, jeden przebieg animacji) albo własna mapa właściciela. Kolory i kroje z planszy.
 - `Effort:` M
 - `Confidence:` medium
@@ -227,6 +228,7 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 - `Audience:` parent
 - `ProblemOrOpportunity:` Rodzic, który nie założy konta od razu, traci wynik i musi zaczynać od nowa.
 - `DirectObservation:` Strona mówi o utracie wyniku dopiero w FAQ. Decyzja dotyczy aplikacji, ale zmienia FAQ i ekran `/diagnoza/`.
+- `Update:` 2026-12-13 — założenie o utracie wyniku po zamknięciu przeglądarki było błędne: aplikacja trzyma go na serwerze 14 dni, a w kodzie bety jest też wysyłka wyniku e-mailem. Sprawdzić, czy zadanie jest jeszcze potrzebne.
 - `NextAction:` Zdecydować: samo ostrzeżenie na ekranie wyniku, wynik wysłany e-mailem czy dłuższe przechowywanie w przeglądarce. Potem zaktualizować FAQ razem z HP-3.
 - `Effort:` M
 - `Confidence:` medium

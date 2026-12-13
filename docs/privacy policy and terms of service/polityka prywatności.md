@@ -13,9 +13,9 @@ Poniższe pozycje **blokują** publikację finalnej Polityki prywatności. Place
 |---|---|---|
 | 1 | Pełne dane **Administratora** (imię i nazwisko lub firma, adres, wymagane identyfikatory) | Do uzupełnienia — firma / forma działalności jeszcze nieustalone |
 | 2 | Realny **adres e-mail** kontaktowy (RODO, żądania osób) zamiast `[adres kontaktowy]` | Do uzupełnienia |
-| 3 | **Okres przechowywania** diagnozy bez konta (dane na serwerze) oraz zasady usuwania / anonimizacji | Do uzupełnienia — `[okres]` |
+| 3 | **Okres przechowywania** diagnozy bez konta (dane na serwerze) oraz zasady usuwania / anonimizacji | 14 dni (z kodu bety, 2026-12-13); do potwierdzenia z zespołem aplikacji: od kiedy liczony termin i okres kopii zapasowych |
 | 4 | Okresy przechowywania: logi techniczne; dane po usunięciu konta (jeśli inne niż ogólna zasada) | Do uzupełnienia |
-| 5 | Lista **dostawców** (hosting, baza, e-mail, auth, GA4) oraz umowy powierzenia; transfery poza EOG | Do uzupełnienia |
+| 5 | Lista **dostawców** (hosting, baza, e-mail, auth, GA4) oraz umowy powierzenia; transfery poza EOG | Serwer w Polsce (właściciel, 2026-12-13); nazwy dostawców i transfery do uzupełnienia |
 | 6 | **Data wejścia w życie** dokumentu | Do uzupełnienia |
 | 7 | Wdrożenie **banera zgód cookies** + Consent Mode v2 **przed** włączeniem produkcyjnego GA4 | Patrz `cookies-ga4-wdrozenie.md` |
 | 8 | Potwierdzenie z prawnikiem podstawy prawnej przetwarzania **danych ucznia** oraz ewentualnej DPIA | Do uzupełnienia |
@@ -91,7 +91,7 @@ Wynik diagnozy nie jest oficjalnym wynikiem egzaminacyjnym ani gwarancją uzyska
 
 **Przechowywanie danych diagnozy niezwiązanej z kontem:** dane (w szczególności odpowiedzi, wynik oraz identyfikator sesji / techniczny) mogą być przechowywane **zarówno w przeglądarce użytkownika** (np. cookie lub localStorage konieczne do przebiegu diagnozy), **jak i w bazie danych na serwerze**. Brak podania imienia lub nazwiska nie oznacza, że dane są anonimowe w rozumieniu RODO, jeżeli możliwe jest powiązanie ich z identyfikatorem, sesją, urządzeniem lub adresem IP.
 
-Okres przechowywania danych diagnozy bez konta na serwerze: **[okres — do uzupełnienia]**. Po upływie tego okresu dane są usuwane lub anonimizowane, o ile nie zostaną wcześniej powiązane z Kontem Rodzica albo nie istnieje inna ważna podstawa dalszego przechowywania.
+Okres przechowywania danych diagnozy bez konta na serwerze: **14 dni od ukończenia diagnozy**. Kopie zapasowe: **[okres — do uzupełnienia]**. Po upływie tego okresu dane są usuwane lub anonimizowane, o ile nie zostaną wcześniej powiązane z Kontem Rodzica albo nie istnieje inna ważna podstawa dalszego przechowywania.
 
 W przypadku zdecydowania się na zachowanie wyniku w koncie rodzica dane mogą zostać powiązane z tym kontem zgodnie z zasadami opisanymi w niniejszej Polityce.
 
@@ -111,6 +111,8 @@ Dane mogą być przekazywane podmiotom świadczącym na rzecz Administratora us�
 
 Podmioty działające jako procesorzy przetwarzają dane na podstawie odpowiednich umów powierzenia, gdy wymagają tego przepisy.
 
+Dane diagnozy i Konta Rodzica są przechowywane na serwerze w Polsce.
+
 Kategorie odbiorców i wykorzystywani dostawcy: **[uzupełnić po audycie technicznym — nazwy, role, lokalizacja]**.
 
 Ewentualne przekazywanie danych poza Europejski Obszar Gospodarczy (w tym w związku z GA4 / Google) następuje wyłącznie przy zapewnieniu podstaw i zabezpieczeń wymaganych przez RODO. **[Wskazać rzeczywiste transfery, państwa i stosowane mechanizmy po ustaleniu konfiguracji.]**
@@ -119,7 +121,7 @@ Ewentualne przekazywanie danych poza Europejski Obszar Gospodarczy (w tym w zwi�
 
 1. Dane konta rodzica oraz powiązane dane edukacyjne są przechowywane przez okres niezbędny do świadczenia usługi, a następnie przez odpowiedni okres wynikający z podstawy prawnej i celu przetwarzania.
 2. Po usunięciu konta dane są usuwane lub anonimizowane, z wyjątkiem informacji, które Administrator ma obowiązek lub uzasadnioną podstawę zachować.
-3. Dane dotyczące diagnozy bez konta (serwer): **[okres — do uzupełnienia]** (zob. §5).
+3. Dane dotyczące diagnozy bez konta (serwer): **14 dni od ukończenia diagnozy** (zob. §5).
 4. Logi techniczne są przechowywane przez **[okres lub obiektywne kryterium — do uzupełnienia]**.
 5. Dane korespondencyjne są przechowywane przez okres niezbędny do obsługi sprawy i ewentualnych roszczeń.
 6. Dane przetwarzane wyłącznie na podstawie zgody (w tym analityka GA4) są przechowywane do jej wycofania lub ustania celu, chyba że istnieje inna ważna podstawa dalszego przechowywania.
@@ -171,7 +173,7 @@ Wycofanie zgody jest równie proste jak jej udzielenie.
 
 | Nazwa | Kategoria | Cel | Czas przechowywania |
 |---|---|---|---|
-| `egzaminy.pendingGuestClaim` (localStorage) | Niezbędne | Powiązanie wyniku diagnozy wykonanej bez konta z Kontem Rodzica (token i czas zapisu) | **[do uzupełnienia; opis do potwierdzenia z zespołem aplikacji]** |
+| `egzaminy.pendingGuestClaim` (localStorage) | Niezbędne | Powiązanie wyniku diagnozy wykonanej bez konta z Kontem Rodzica (token i czas zapisu) | Do 14 dni |
 | `egzaminy-theme` (localStorage) | Niezbędne — ustawienie wybrane przez użytkownika | Zapamiętanie wybranego motywu wyświetlania | **[do uzupełnienia; kwalifikacja do potwierdzenia]** |
 | Zapamiętanie wyboru zgód | Niezbędne | Zapis decyzji z banera cookies | **[do uzupełnienia po wdrożeniu banera]** |
 | Cookies GA4 | Analityczne | Statystyki korzystania z Serwisu — tylko po zgodzie | **[do uzupełnienia po wdrożeniu]** |

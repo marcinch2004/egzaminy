@@ -9,6 +9,24 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-13 — Wynik diagnozy bez konta: 14 dni na serwerze w Polsce
+
+- **Decision:** Teksty dopasowujemy do aplikacji. FAQ i polityka prywatności mówią, że wynik bez konta jest przechowywany 14 dni na serwerze w Polsce, a potem usuwany. Zastępuje to ustalenie z 2026-12-06, że wynik żyje tylko w sesji przeglądarki.
+- **Context:** HP-3: FAQ i polityka przeczyły sobie. Publiczny kod bety pokazuje zapis na serwerze i tekst „Niezapisany wynik usuwamy po 14 dniach”. Lokalizację serwera podał właściciel.
+- **Consequences:** Zmienione FAQ (`homepage-plansza`, `homepage-illustrated`, `homepage-content.md`) i polityka (§5, §7, §8, §10). Przed publikacją potwierdzić z zespołem aplikacji początek liczenia 14 dni, okres kopii zapasowych i dostawcę serwera. Polityka nadal jest wersją roboczą do sprawdzenia przez prawnika. Archiwalne warianty `homepage-conversion` bez zmian.
+
+### 2026-12-13 — Mapa w tuszu zamiast granatu
+
+- **Decision:** Ciemna płaszczyzna w `prototype/homepage-plansza/` (mapa na stronie głównej, górna warstwa na `/zakres-materialu/`) ma tło `ink` `#16181D` i korzysta tylko z kolorów systemu: `paper`, `rule`, `cobalt-30`, `mustard`, `coral`. Znika 6 tokenów `navy*`.
+- **Context:** Granat `#111A3B` i jego odcienie nie pasowały do nowego kobaltu. Właściciel wybrał tusz zamiast `cobalt-deep`, bo przełamuje monotonię niebieskich (2026-12-13).
+- **Consequences:** System ma 16 kolorów zamiast 22. Koral na tuszu ma kontrast 4,6 (grafika). `rule` może być tekstem drugorzędnym na tuszu, na papierze nadal nie. Wcześniejszy zapis z tego dnia o „granacie mapy bez zmian” już nie obowiązuje.
+
+### 2026-12-13 — Ciemniejszy kobalt `#1C3F94` na całej planszy
+
+- **Decision:** Kolor główny w `prototype/homepage-plansza/` to `#1C3F94` (był `#2847A6`). Hover `cobalt-deep` to `#142E6E`, jasny kobalt `cobalt-30` to `#B2BBCF`. Musztarda, koral, granat mapy i papier bez zmian.
+- **Context:** Właścicielowi bardziej podobał się niebieski z wariantu `plansza-2`. Porównane na stronie także: `#1B3A86`, petrol `#17506B`, zieleń `#1F4F45` i granat `#22345F`. Wybrany 2026-12-13.
+- **Consequences:** Zmienione tokeny, favicon, ilustracje używane na stronie (w tym PNG w zamknięciu) i mapa na `/o-nas/`, która miała jeszcze `#2B3FD6`. Kontrast kobaltu rośnie na papierze z 7,3 do 8,4, a z musztardą z 4,1 do 4,8. Szkice, nieużywane ilustracje i `o-nas/warianty/` zostają w starych kolorach.
+
 ### 2026-12-13 — `/zakres-materialu/` na układzie strony głównej
 
 - **Decision:** Podstrona `/zakres-materialu/` w `prototype/homepage-plansza/` ma układ strony głównej: części z linią tuszu, nagłówek 4/12 i treść 8/12, kobaltowe zamknięcie. Zastępuje to układ `.split` z kolumną indeksu (decyzja z 2026-12-06) na tej stronie. Panel „Po diagnozie → sesja” zostaje na całą szerokość.

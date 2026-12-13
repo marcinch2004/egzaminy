@@ -11,10 +11,10 @@
   --ink: #16181D;
   --ink-2: #4A4E57;
   --rule: #CDC8BD;
-  /* Cobalt retuned to sit with mustard: deeper, warmer ultramarine (was #2B3FD6). */
-  --cobalt: #2847A6;
-  --cobalt-30: #B6BDD4; /* 30% cobalt flattened onto --paper (opaque hex, not alpha) */
-  --cobalt-deep: #1D3683;
+  /* Ultramarine from Plansza 2: calmer next to mustard (was #2847A6, before that #2B3FD6). */
+  --cobalt: #1C3F94;
+  --cobalt-30: #B2BBCF; /* 30% cobalt flattened onto --paper (opaque hex, not alpha) */
+  --cobalt-deep: #142E6E;
   /* Third colour (from Plansza 2): mustard for graphics; -ink for text on paper (4.8:1). */
   --mustard: #E0B04A;
   --mustard-30: #EDDDB9; /* 30% mustard on --paper */
@@ -22,17 +22,12 @@
   --ochre: var(--mustard-ink);
   --coral: #D9573A;
   --coral-ink: #B03C22;
-  --navy: #111A3B;
-  /* Navy plane (03 Mapa, /zakres-materialu/ top layer): light variants of the same roles */
-  --navy-good: #A9B8EE;
-  --navy-mid: var(--mustard);
-  --navy-rep: #F27D5E;
-  --navy-text: #E4E2DB;
-  --navy-text-2: #C4C8DA;
-  --navy-axis: #AEB3C9;
-  --navy-rule: rgba(243, 240, 232, .2);
+  /* Ink plane (Mapa, /zakres-materialu/ top layer): no colours of its own, only aliases.
+     Set here because .map remaps --rule. Text is --paper (15.6:1). */
+  --on-ink-2: var(--rule); /* secondary text and axes on ink, 10.7:1 */
+  --on-ink-rule: rgba(243, 240, 232, .2);
 
-  /* ——— Status (paper default; .map remaps for the navy plane) ——— */
+  /* ——— Status (paper default; .map remaps for the ink plane) ——— */
   --c-good: var(--cobalt);
   --c-mid: var(--mustard);
   --c-rep: var(--coral);
@@ -43,7 +38,7 @@
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
   /* Prototype header chrome; bump +0.01 per commit (0.8 → 0.81 …; 8.50 → 9.0). Quote required for content:. */
-  --proto-ver: "1.29";
+  --proto-ver: "1.30";
 
   /* ——— Layout & type scale ——— */
   --m: clamp(20px, 2.8vw, 40px);
@@ -382,7 +377,7 @@ ol.list { list-style: decimal; }
 .arrow-link:hover .arrow-link__icon {
   background: var(--cobalt-deep); border-color: var(--cobalt-deep);
 }
-/* Navy plane: light cobalt action (same role as --cobalt on paper) */
+/* Ink plane: light cobalt action (same role as --cobalt on paper) */
 /* Phone: 44px tap targets for the skip link, text buttons and arrow links (critique F19). */
 @media (max-width: 699px) {
   .skip { padding-block: 13px; }
@@ -395,13 +390,13 @@ ol.list { list-style: decimal; }
   background: var(--c-good); border-color: var(--c-good);
 }
 .map .arrow-link__icon::before,
-.map .arrow-link__icon::after { border-color: var(--navy); }
+.map .arrow-link__icon::after { border-color: var(--ink); }
 .map .arrow-link:hover { color: var(--paper); }
 .map .arrow-link:hover .arrow-link__icon {
   background: var(--paper); border-color: var(--paper);
 }
 .map .arrow-link:hover .arrow-link__icon::before,
-.map .arrow-link:hover .arrow-link__icon::after { border-color: var(--navy); }
+.map .arrow-link:hover .arrow-link__icon::after { border-color: var(--ink); }
 
 .cta { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .cta__note { font: 500 .9375rem/1.4 var(--sans); color: var(--ink-2); }
@@ -1137,30 +1132,28 @@ html { scroll-padding-top: 84px; }
 /* ---------- 03 Mapa umiejętności (the one full-bleed plane) ---------- */
 
 .map {
-  /* Remap status + rule tokens for the navy plane (defaults live in :root). */
-  --c-good: var(--navy-good);
-  --c-mid: var(--navy-mid);
-  --c-rep: var(--navy-rep);
-  --rule: var(--navy-rule);
-  background: var(--navy);
+  /* Remap status + rule tokens for the ink plane (defaults live in :root). */
+  --c-good: var(--cobalt-30);
+  --rule: var(--on-ink-rule);
+  background: var(--ink);
   color: var(--paper);
   border-top: 0;
 }
 .map > .wrap.grid:first-child { padding-bottom: 0; }
 .map > .wrap.grid:last-child { padding-top: 48px; }
-.map .idx, .map .idx__num { color: var(--navy-text-2); }
+.map .idx, .map .idx__num { color: var(--on-ink-2); }
 .map .idx__num { color: var(--paper); }
 .map :focus-visible { outline-color: var(--paper); }
-.map__intro { margin-top: 24px; color: var(--navy-text); }
+.map__intro { margin-top: 24px; color: var(--paper); }
 
 .legend { margin-top: 36px; display: grid; gap: 14px; }
 .legend li { display: flex; gap: 14px; align-items: baseline; }
 .legend .glyph { transform: translateY(1px); }
-.legend p { font-size: 1.0625rem; line-height: 1.45; color: var(--navy-text); }
+.legend p { font-size: 1.0625rem; line-height: 1.45; color: var(--paper); }
 .legend strong { font-family: var(--sans); font-weight: 700; color: var(--paper); }
 
 .map__figure { margin-top: 56px; }
-.tag--dark { border-color: rgba(243, 240, 232, .32); background: transparent; color: var(--navy-text-2); }
+.tag--dark { border-color: rgba(243, 240, 232, .32); background: transparent; color: var(--on-ink-2); }
 .map__figmeta { display: flex; }
 .map__canvas { margin-top: 12px; max-width: 1680px; margin-inline: auto; }
 .map__canvas svg { width: 100%; height: auto; overflow: visible; }
@@ -1169,7 +1162,7 @@ html { scroll-padding-top: 84px; }
   .map__canvas svg { max-width: 460px; }
 }
 
-.map__outro { font-size: 1.0625rem; color: var(--navy-text); max-width: 34rem; text-wrap: pretty; }
+.map__outro { font-size: 1.0625rem; color: var(--paper); max-width: 34rem; text-wrap: pretty; }
 .map__link { margin-top: 24px; }
 
 /* map drawing */
@@ -1185,16 +1178,16 @@ html { scroll-padding-top: 84px; }
 .sm-node:focus-visible .halo, .sm-node:hover .halo, .sm-node.is-on .halo { opacity: 1; }
 .sm-node .disc { stroke-width: 2.5; }
 .sm-node[data-state="good"] .disc { fill: var(--c-good); stroke: var(--c-good); }
-.sm-node[data-state="mid"] .disc { fill: var(--navy); stroke: var(--c-mid); }
+.sm-node[data-state="mid"] .disc { fill: var(--ink); stroke: var(--c-mid); }
 .sm-node[data-state="mid"] .half { fill: var(--c-mid); }
-.sm-node[data-state="rep"] .disc { fill: var(--navy); stroke: var(--c-rep); }
+.sm-node[data-state="rep"] .disc { fill: var(--ink); stroke: var(--c-rep); }
 .sm-label { fill: var(--paper); font: 500 15px var(--sans); }
-.sm-axis { fill: var(--navy-axis); font: 600 11.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.sm-axis { fill: var(--on-ink-2); font: 600 11.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; }
 @media (min-width: 1100px) {
   .sm-label { font-size: 17px; }
   .sm-axis { font-size: 13px; }
 }
-.sm-axis-line { stroke: var(--navy-axis); stroke-width: 1; fill: none; }
+.sm-axis-line { stroke: var(--on-ink-2); stroke-width: 1; fill: none; }
 svg.has-focus .sm-edge { opacity: .22; }
 svg.has-focus .sm-edge.is-on { opacity: 1; stroke: var(--paper); stroke-width: 2.25; }
 svg.has-focus .sm-label { opacity: .55; }
@@ -1349,7 +1342,7 @@ svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacit
 
 /* The cobalt closing plane, on the homepage and the subpages that end with the diagnosis. */
 .final {
-  --on-cobalt: #E3E8F6; /* body text on cobalt, 6.7:1 */
+  --on-cobalt: #E3E8F6; /* body text on cobalt, 7.8:1 */
   position: relative; overflow: hidden;
   border-top: 0;
   background: var(--cobalt); color: #fff;

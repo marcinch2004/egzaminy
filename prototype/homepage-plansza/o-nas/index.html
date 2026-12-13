@@ -128,15 +128,15 @@
           .mm-label { font-family: var(--sans); font-size: 15px; font-weight: 600; fill: #4A4E57; }
           .mm-label-strong { font-family: var(--sans); font-size: 16px; font-weight: 700; fill: #16181D; }
           .mm-edge { fill: none; stroke: #CDC8BD; stroke-width: 2; stroke-linecap: round; }
-          .mm-edge-pulse { fill: none; stroke: #2B3FD6; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 8 10; animation: mm-dash 2.8s linear infinite; }
+          .mm-edge-pulse { fill: none; stroke: var(--cobalt); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 8 10; animation: mm-dash 2.8s linear infinite; }
           .mm-node-ink { fill: #16181D; }
           .mm-node-paper { fill: #F3F0E8; stroke: #16181D; stroke-width: 2; }
-          .mm-node-cobalt { fill: #2B3FD6; }
-          .mm-node-soft { fill: #B7BBE3; }
-          .mm-ring { fill: none; stroke: #2B3FD6; stroke-width: 2; opacity: 0; transform-origin: 400px 250px; animation: mm-ring 2.8s ease-in-out infinite; }
-          .mm-glow { fill: #2B3FD6; opacity: 0; animation: mm-glow 2.8s ease-in-out infinite; }
+          .mm-node-cobalt { fill: var(--cobalt); }
+          .mm-node-soft { fill: var(--cobalt-30); }
+          .mm-ring { fill: none; stroke: var(--cobalt); stroke-width: 2; opacity: 0; transform-origin: 400px 250px; animation: mm-ring 2.8s ease-in-out infinite; }
+          .mm-glow { fill: var(--cobalt); opacity: 0; animation: mm-glow 2.8s ease-in-out infinite; }
           .mm-caption { font-family: var(--sans); font-size: 14px; font-weight: 500; fill: #4A4E57; }
-          .mm-phase { font-family: var(--sans); font-size: 14px; font-weight: 700; fill: #2B3FD6; letter-spacing: 0.04em; text-transform: uppercase; }
+          .mm-phase { font-family: var(--sans); font-size: 14px; font-weight: 700; fill: var(--cobalt); letter-spacing: 0.04em; text-transform: uppercase; }
           @keyframes mm-dash { to { stroke-dashoffset: -36; } }
           @keyframes mm-ring {
             0%, 18% { opacity: 0; transform: scale(0.7); }
@@ -187,7 +187,7 @@
         <circle class="mm-node-paper" cx="400" cy="250" r="18"/>
         <circle class="mm-node-ink" cx="400" cy="250" r="7"/>
         <text class="mm-label" x="400" y="290" text-anchor="middle">Trudniejsze</text>
-        <circle cx="280" cy="90" r="22" fill="none" stroke="#2B3FD6" stroke-width="2"/>
+        <circle cx="280" cy="90" r="22" fill="none" stroke="var(--cobalt)" stroke-width="2"/>
         <circle class="mm-node-cobalt" cx="280" cy="90" r="7"/>
         <text class="mm-label-strong" x="280" y="58" text-anchor="middle">Sesja dziś</text>
         <text class="mm-phase mm-phase-text" x="32" y="40">1. Potknięcie wyżej</text>

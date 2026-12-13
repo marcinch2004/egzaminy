@@ -203,7 +203,7 @@ Nie. Konto zakłada rodzic, a dziecko otrzymuje od niego link dostępu.
 
 ### Co dzieje się z wynikiem i danymi dziecka?
 
-Diagnoza nie wymaga konta ani adresu e-mail dziecka. Bez konta wynik zostaje tylko w przeglądarce i znika po jej zamknięciu. Żeby go zachować, załóż konto rodzica. Dziecko dostanie wtedy od Ciebie link dostępu. Szczegóły opisujemy w polityce prywatności.
+Diagnoza nie wymaga konta ani adresu e-mail dziecka. Wynik diagnozy bez konta przechowujemy przez 14 dni na serwerze w Polsce, a potem go usuwamy. Żeby go zachować, załóż w tym czasie konto rodzica. Dziecko dostanie wtedy od Ciebie link dostępu. Szczegóły opisujemy w polityce prywatności.
 
 ### Czy można wypróbować naukę za darmo?
 

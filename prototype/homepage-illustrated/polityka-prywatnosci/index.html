@@ -103,7 +103,7 @@
         <p>W toku diagnozy analizowane są odpowiedzi udzielone na pytania w celu przedstawienia orientacyjnej oceny przygotowania i wskazania obszarów do dalszej nauki.</p>
         <p>Wynik diagnozy nie jest oficjalnym wynikiem egzaminacyjnym ani gwarancją uzyskania określonego wyniku na egzaminie.</p>
         <p><strong>Przechowywanie danych diagnozy niezwiązanej z kontem:</strong> dane (w szczególności odpowiedzi, wynik oraz identyfikator sesji / techniczny) mogą być przechowywane <strong>zarówno w przeglądarce użytkownika</strong> (np. cookie lub localStorage konieczne do przebiegu diagnozy), <strong>jak i w bazie danych na serwerze</strong>. Brak podania imienia lub nazwiska nie oznacza, że dane są anonimowe w rozumieniu RODO, jeżeli możliwe jest powiązanie ich z identyfikatorem, sesją, urządzeniem lub adresem IP.</p>
-        <p>Okres przechowywania danych diagnozy bez konta na serwerze: <strong class="todo-fill">[okres — do uzupełnienia]</strong>. Po upływie tego okresu dane są usuwane lub anonimizowane, o ile nie zostaną wcześniej powiązane z Kontem Rodzica albo nie istnieje inna ważna podstawa dalszego przechowywania.</p>
+        <p>Okres przechowywania danych diagnozy bez konta na serwerze: <strong>14 dni od ukończenia diagnozy</strong>. Kopie zapasowe: <strong class="todo-fill">[okres — do uzupełnienia]</strong>. Po upływie tego okresu dane są usuwane lub anonimizowane, o ile nie zostaną wcześniej powiązane z Kontem Rodzica albo nie istnieje inna ważna podstawa dalszego przechowywania.</p>
         <p>W przypadku zdecydowania się na zachowanie wyniku w koncie rodzica dane mogą zostać powiązane z tym kontem zgodnie z zasadami opisanymi w niniejszej Polityce.</p>
         </dd>
       </div>
@@ -121,6 +121,7 @@
         <dd>
         <p>Dane mogą być przekazywane podmiotom świadczącym na rzecz Administratora usługi techniczne, hostingowe, utrzymania baz danych, obsługi poczty elektronicznej, analityki (GA4 — po zgodzie), bezpieczeństwa lub inne usługi niezbędne do działania Serwisu.</p>
         <p>Podmioty działające jako procesorzy przetwarzają dane na podstawie odpowiednich umów powierzenia, gdy wymagają tego przepisy.</p>
+        <p>Dane diagnozy i Konta Rodzica są przechowywane na serwerze w Polsce.</p>
         <p>Kategorie odbiorców i wykorzystywani dostawcy: <strong><strong class="todo-fill">[uzupełnić po audycie technicznym — nazwy, role, lokalizacja]</strong></strong>.</p>
         <p>Ewentualne przekazywanie danych poza Europejski Obszar Gospodarczy (w tym w związku z GA4 / Google) następuje wyłącznie przy zapewnieniu podstaw i zabezpieczeń wymaganych przez RODO. <strong><strong class="todo-fill">[Wskazać rzeczywiste transfery, państwa i stosowane mechanizmy po ustaleniu konfiguracji.]</strong></strong></p>
         </dd>
@@ -130,7 +131,7 @@
         <dd>
         <p>Dane konta rodzica oraz powiązane dane edukacyjne są przechowywane przez okres niezbędny do świadczenia usługi, a następnie przez odpowiedni okres wynikający z podstawy prawnej i celu przetwarzania.</p>
         <p>Po usunięciu konta dane są usuwane lub anonimizowane, z wyjątkiem informacji, które Administrator ma obowiązek lub uzasadnioną podstawę zachować.</p>
-        <p>Dane dotyczące diagnozy bez konta (serwer): <strong class="todo-fill">[okres — do uzupełnienia]</strong> (zob. §5).</p>
+        <p>Dane dotyczące diagnozy bez konta (serwer): <strong>14 dni od ukończenia diagnozy</strong> (zob. §5).</p>
         <p>Logi techniczne są przechowywane przez <strong class="todo-fill">[okres lub obiektywne kryterium — do uzupełnienia]</strong>.</p>
         <p>Dane korespondencyjne są przechowywane przez okres niezbędny do obsługi sprawy i ewentualnych roszczeń.</p>
         <p>Dane przetwarzane wyłącznie na podstawie zgody (w tym analityka GA4) są przechowywane do jej wycofania lub ustania celu, chyba że istnieje inna ważna podstawa dalszego przechowywania.</p>
@@ -172,7 +173,7 @@
         <p>Wycofanie zgody jest równie proste jak jej udzielenie.</p>
         <p><strong>Dane zapisywane w urządzeniu:</strong></p>
         <ul class="list">
-          <li><strong>egzaminy.pendingGuestClaim</strong> (localStorage, niezbędne) — powiązanie wyniku diagnozy wykonanej bez konta z Kontem Rodzica (token i czas zapisu); czas przechowywania: <strong class="todo-fill">[do uzupełnienia]</strong>.</li>
+          <li><strong>egzaminy.pendingGuestClaim</strong> (localStorage, niezbędne) — powiązanie wyniku diagnozy wykonanej bez konta z Kontem Rodzica (token i czas zapisu); czas przechowywania: do 14 dni.</li>
           <li><strong>egzaminy-theme</strong> (localStorage, niezbędne — ustawienie wybrane przez użytkownika) — zapamiętanie wybranego motywu wyświetlania; czas przechowywania: <strong class="todo-fill">[do uzupełnienia]</strong>.</li>
           <li><strong>Zapamiętanie wyboru zgód</strong> (niezbędne) — zapis decyzji z banera cookies: <strong class="todo-fill">[do uzupełnienia po wdrożeniu banera]</strong>.</li>
           <li><strong>Cookies GA4</strong> (analityczne, tylko po zgodzie) — statystyki korzystania z Serwisu: <strong class="todo-fill">[do uzupełnienia po wdrożeniu]</strong>.</li>

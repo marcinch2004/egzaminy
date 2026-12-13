@@ -118,11 +118,11 @@
 .ring__end { fill: var(--mustard); stroke: var(--ink); stroke-width: 2; }
 .result__verdict { font-family: var(--serif); font-weight: 600; }
 
-/* ---------- 04 Map: the navy plane ---------- */
+/* ---------- 04 Map: the ink plane ---------- */
 .part.map { padding-block: var(--sp) clamp(48px, 5vw, 80px); }
 .map + .part { padding-top: var(--sp); }
-.map .part__grid::before { background: var(--navy-rule); }
-.map .part__dek, .map__intro { margin-top: 0; color: var(--navy-text); }
+.map .part__grid::before { background: var(--on-ink-rule); }
+.map .part__dek, .map__intro { margin-top: 0; color: var(--paper); }
 .home .map .legend { margin-top: 32px; padding-left: 0; border-left: 0; }
 .home .map__figmeta { padding-left: var(--m); }
 .map__foot { margin-top: 40px; }
@@ -179,7 +179,7 @@
 /* F2 phone dock: shared with the subpages, see styles.css (header) and site-nav.js */
 /* F23 text buttons in the task: 44px tap height at every width */
 .home .link-btn { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; text-decoration-skip-ink: none; } /* label + counter live in one inline span, so the underline stays one line */
-/* F19 the navy plane is already a separator: no hairline on top; link sits on the paragraph's first line */
+/* F19 the ink plane is already a separator: no hairline on top; link sits on the paragraph's first line */
 .map .part__grid::before { display: none; }
 .map > .part__grid:first-child { padding-top: 0; }
 @media (min-width: 960px) { .map__foot .map__link { align-self: start; } }
@@ -369,7 +369,7 @@
 @media (min-width: 1280px) and (max-width: 1439px) { .home .sm-axis { font-size: 16px; } }
 
 /* T3: key under the map: what arcs and the dashed arrow mean */
-.home .map__key { display: block; font-family: var(--serif); font-size: 1rem; line-height: 1.5; color: var(--navy-text); }
+.home .map__key { display: block; font-family: var(--serif); font-size: 1rem; line-height: 1.5; color: var(--paper); }
 
 /* ---------- Etap 6 ---------- */
 
@@ -436,5 +436,5 @@
 @media (max-width: 699px) { .s-call circle { r: 19px; } .s-call text { font-size: 23px; } }
 @media (min-width: 700px) and (max-width: 1279px) { .s-call circle { r: 16px; } .s-call text { font-size: 18.5px; } }
 
-/* F10 the navy plane already separates; no second large gap before the hairline */
+/* F10 the ink plane already separates; no second large gap before the hairline */
 .home .map + .part { padding-top: clamp(40px, 4vw, 64px); }

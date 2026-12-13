@@ -8,21 +8,15 @@ colors:
   ink: "#16181D"
   ink-2: "#4A4E57"
   rule: "#CDC8BD"
-  cobalt: "#2847A6"
-  cobalt-30: "#B6BDD4"
-  cobalt-deep: "#1D3683"
+  cobalt: "#1C3F94"
+  cobalt-30: "#B2BBCF"
+  cobalt-deep: "#142E6E"
   on-cobalt: "#E3E8F6"
   mustard: "#E0B04A"
   mustard-30: "#EDDDB9"
   mustard-ink: "#8E600C"
   coral: "#D9573A"
   coral-ink: "#B03C22"
-  navy: "#111A3B"
-  navy-good: "#A9B8EE"
-  navy-rep: "#F27D5E"
-  navy-text: "#E4E2DB"
-  navy-text-2: "#C4C8DA"
-  navy-axis: "#AEB3C9"
   white: "#FFFFFF"
 typography:
   display:
@@ -164,7 +158,7 @@ components:
     textColor: "{colors.ink}"
     padding: "32px 28px"
   map-plane:
-    backgroundColor: "{colors.navy}"
+    backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
   closing-plane:
     backgroundColor: "{colors.cobalt}"
@@ -227,7 +221,7 @@ Learning” (archiwum: `docs/design/archive/`) nadal nie wraca.
 - geometria punktu, linii i okręgu, w której każdy kształt coś znaczy;
 - szeryf do nagłówków i czytania, Barlow do UI, Barlow Condensed do etykiet i liczb;
 - płasko, bez cieni; narożniki 3 px na kontrolkach, koła tylko dla punktów;
-- dwie kolorowe płaszczyzny: granatowa mapa (jedyna ciemna) i kobaltowe zamknięcie;
+- dwie kolorowe płaszczyzny: mapa w tuszu (jedyna ciemna) i kobaltowe zamknięcie;
 - okazy produktu (zadanie, wynik diagnozy) zamiast kart z ikonami;
 - figuratywne ilustracje w tuszu i kobalcie z akcentem musztardy, bez maskotek i stocku.
 
@@ -239,8 +233,9 @@ rolach. Kobalt działa, musztarda podkreśla w grafice, koral ostrzega.
 ### Primary
 - **Kobalt ultramarynowy** (`cobalt`): działanie i stan. CTA, linki, focus,
   druga część H1, numerowane objaśnienia, stan „Dobrze poszło”, poprawna
-  odpowiedź, wybrane dni w widoku rodzica. Odcień przestrojony z
-  `#2B3FD6` na głębszy i cieplejszy, żeby stał obok musztardy.
+  odpowiedź, wybrane dni w widoku rodzica. Od 2026-12-13
+  `#1C3F94` (wcześniej `#2847A6`): ciemniejszy i spokojniejszy, żeby
+  musztarda była najjaśniejszym akcentem.
 - **Głęboki kobalt** (`cobalt-deep`): hover przycisków i `arrow-link`.
 - **Jasny kobalt** (`cobalt-30`): 30% kobaltu spłaszczone na papier (kryjący
   hex). Wypełnienia ilustracji, pierwsza podpowiedź.
@@ -254,8 +249,7 @@ rolach. Kobalt działa, musztarda podkreśla w grafice, koral ostrzega.
   zamknięcia),
   akcenty wewnątrz schematów i ilustracji (słupki, gwiazdki) oraz pas
   markera pod drugą częścią H1 (w odcieniu `mustard-30`). Na płaszczyźnie
-  granatowej i kobaltowej używamy tego samego tonu (`--navy-mid` to
-  musztarda).
+  w tuszu i kobaltowej używamy tego samego tonu.
 - **Jasna musztarda** (`mustard-30`): pas markera w H1, kryjący hex.
 - **Musztarda do tekstu** (`mustard-ink`): jedyna musztarda w tekście i
   obrysach na papierze (obrys glifu „Warto utrwalić”). W CSS `--ochre` to
@@ -278,19 +272,21 @@ rolach. Kobalt działa, musztarda podkreśla w grafice, koral ostrzega.
   `btn--ink`.
 - **Tusz drugorzędny** (`ink-2`): leady części, opisy, metadane, „.net”,
   etykieta przedmiotu przy logo.
-- **Linia** (`rule`): separatory wierszy, obrys opcji, osie. Nigdy tekst.
-- **Granat** (`navy`): tło jedynej ciemnej płaszczyzny (mapa). Role
-  przejmują `navy-good`, musztarda i `navy-rep`; tekst w `paper`,
-  `navy-text`, `navy-text-2`; osie `navy-axis`; linie w papierze o kryciu
-  0.2 (`--navy-rule`). Sekcja `.map` przemapowuje na nie `--c-*`.
+- **Linia** (`rule`): separatory wierszy, obrys opcji, osie. Na papierze nigdy tekst; na
+  tuszu tekst drugorzędny.
+- **Płaszczyzna w tuszu** (tło `ink`): jedyna ciemna płaszczyzna (mapa,
+  górna warstwa na `/zakres-materialu/`). Nie ma własnych kolorów: tekst w
+  `paper`, tekst drugorzędny i osie w `rule` (`--on-ink-2`), „Dobrze
+  poszło” i link w `cobalt-30`, musztarda i koral bez zmian, linie w
+  papierze o kryciu 0.2 (`--on-ink-rule`).
 - **Biel** (`white`): tekst na kobalcie, tło przycisku na kobaltowej
   płaszczyźnie.
 
-**Kontrast WCAG** (policzony 2026-12-07): ink/paper 15.6 · ink-2/paper 7.3 ·
-cobalt/paper 7.3 · biały/cobalt 8.3 · on-cobalt/cobalt 6.7 · mustard-ink/paper
-4.8 · coral-ink/raised 5.7 · paper/navy 14.9 · navy-good/navy 8.7 ·
-navy-text-2/navy 10.2 · ink/mustard-30 13.2 · cobalt/mustard-30 6.2.
-Grafika: coral/raised 3.7, mustard/navy 8.5, mustard/cobalt 4.1;
+**Kontrast WCAG** (policzony 2026-12-07, kobalt 2026-12-13): ink/paper 15.6 · ink-2/paper 7.3 ·
+cobalt/paper 8.4 · biały/cobalt 9.6 · on-cobalt/cobalt 7.8 · mustard-ink/paper
+4.8 · coral-ink/raised 5.7 · paper/ink 15.6 · cobalt-30/ink 9.2 ·
+rule/ink 10.7 · ink/mustard-30 13.2 · cobalt/mustard-30 7.1.
+Grafika: coral/raised 3.7, mustard/ink 8.9, coral/ink 4.6, mustard/cobalt 4.8;
 **mustard/paper tylko 1.8**, dlatego musztarda na papierze zawsze ma obrys
 tuszem.
 
@@ -304,7 +300,7 @@ stanem UI (wybrana odpowiedź, panel, Premium, przycisk, tło sekcji).
 (2–2.5 px); sam kolor nie przenosi informacji.
 **The Graphic-Only Rule.** Musztarda (`mustard`) i koral (`coral`) nie są
 kolorem tekstu na papierze; do tekstu służą `mustard-ink` i `coral-ink`.
-`rule` nigdy nie jest tekstem ani jedynym nośnikiem informacji.
+`rule` nigdy nie jest tekstem na papierze ani jedynym nośnikiem informacji.
 **The Opaque Tint Rule.** Jasne odcienie (`cobalt-30`, `mustard-30`) to
 kryjące hexy spłaszczone na papier, a nie przezroczystości.
 
@@ -368,7 +364,7 @@ headerze, na każdej szerokości.
 - **Hero** (`.opening`): kopia i schemat. Od 1080 px `6fr | 5fr` z odstępem
   clamp(40px, 5vw, 80px); poniżej schemat stoi pod kopią. Hero nie ma
   linii na górze.
-- **Płaszczyzny:** mapa to pełnoszeroka granatowa sekcja bez linii (sama
+- **Płaszczyzny:** mapa to pełnoszeroka sekcja w tuszu bez linii (sama
   jest separatorem); zamknięcie to pełnoszeroka kobaltowa sekcja z kopią w
   kolumnach 1–6 (od 1100 px) i tarczą wychodzącą za prawą krawędź.
 - **Wewnątrz części** wiersze oddzielamy linią 1 px `rule`; pierwszy wiersz
@@ -392,7 +388,7 @@ treść po prawej. Nie wracamy do kolumny indeksu ani nie centrujemy sekcji.
 ## Elevation & Depth
 
 System jest płaski: bez cieni elewacji, gradientów dekoracyjnych i
-glassmorphismu. Głębię dają **tonalne warstwy** (papier → raised → granat
+glassmorphismu. Głębię dają **tonalne warstwy** (papier → raised → tusz
 lub kobalt) i **grubość linii**. Linie mają stałe znaczenia: 1 px `ink` to
 początek części i podkreślenie podpisu figury; 1 px `rule` to separator
 wiersza; 1.5 px `ink` to początek okazu (wynik, wyjaśnienie); 2 px `ink` to
@@ -406,9 +402,9 @@ bez rozmycia: obrys nieaktywnego `btn--ink` i papierowa otoczka punktu
 **The Flat Paper Rule.** Powierzchnie leżą na papierze. Wyróżnia je ton i
 linia, nigdy cień.
 **The One Dark Plane Rule.** Na stronie jest najwyżej jedna ciemna
-płaszczyzna (na stronie głównej: granatowa mapa umiejętności).
+płaszczyzna (na stronie głównej: mapa umiejętności w tuszu).
 **The Two Planes Rule.** Poza papierem strona ma najwyżej dwie kolorowe
-płaszczyzny: granatową mapę i kobaltowe zamknięcie. Nie dodajemy kolejnych
+płaszczyzny: mapę w tuszu i kobaltowe zamknięcie. Nie dodajemy kolejnych
 kolorowych teł sekcji.
 
 ## Shapes
@@ -450,8 +446,8 @@ Kontrolka nigdy nie jest pigułką ani kołem.
 Kobaltowy tekst Barlow 600 i ikona 34 px z narożnikiem 3 px, **wypełniona
 kobaltem w spoczynku**, ze strzałką w kolorze papieru. Hover zmienia kolor na
 `cobalt-deep`. `--down` obraca strzałkę o 90° (skok w dół tej samej strony);
-strzałka w prawo prowadzi na inną stronę. Na granacie rolę kobaltu przejmuje
-`navy-good`, a hover zmienia kolor na papier.
+strzałka w prawo prowadzi na inną stronę. Na tuszu rolę kobaltu przejmuje
+`cobalt-30`, a hover zmienia kolor na papier.
 
 ### Chips
 - **`.tag`**: etykieta Barlow Condensed na `raised`, obrys `rule`, narożnik
@@ -534,7 +530,7 @@ wersalikach, opis szeryfem w `ink-2`.
   powtórzyć”.
 
 ### Mapa umiejętności
-Granatowa płaszczyzna. Łuki pokazują zależność, nie procent. Powrót do
+Płaszczyzna w tuszu. Łuki pokazują zależność, nie procent. Powrót do
 podstaw to zawsze koralowa linia przerywana ze strzałką. Mapa pokazuje
 **zależności**, tarcza i paski **poziomy**; nie łączymy ich w jeden obraz.
 Węzły można wybrać z klawiatury. Skrajne etykiety kończą się na krawędziach
@@ -595,7 +591,7 @@ obrysem tuszem i wartość w tuszu.
 ### Ilustracje figuratywne
 Postaci ucznia i rodzica są częścią systemu. Rysujemy je według
 `.cursor/skills/illustration-direction/`: kontur tuszem, wypełnienia
-kobaltem (`#2847A6`) i jasnym kobaltem, skóra w kolorze tła, musztarda
+kobaltem (`#1C3F94`) i jasnym kobaltem, skóra w kolorze tła, musztarda
 (`#E0B04A`) tylko jako mały akcent (gwiazdka, słupek, przedmiot). Grubość
 linii ilustracji i schematów ma być ta sama. Wspierają części, nie
 zastępują okazów produktu. Wzorzec: `prototype/homepage-plansza/illustrations/`
@@ -642,7 +638,7 @@ w szerokościach około 1440, 1000 i 390 px.
 - **Don't** wprowadzaj nowych kolorów, fontów, promieni, cieni ani teł sekcji bez decyzji zapisanej w tym pliku.
 - **Don't** używaj musztardy jako stanu UI (wybrana odpowiedź, panel, Premium, przycisk) ani jako koloru tekstu; do tekstu jest `mustard-ink`.
 - **Don't** używaj kobaltu do dekoracji ani koralu jako koloru tekstu na papierze.
-- **Don't** dodawaj drugiej ciemnej płaszczyzny ani trzeciej kolorowej płaszczyzny poza granatową mapą i kobaltowym zamknięciem.
+- **Don't** dodawaj drugiej ciemnej płaszczyzny ani trzeciej kolorowej płaszczyzny poza mapą w tuszu i kobaltowym zamknięciem.
 - **Don't** stawiaj etykiet-kickerów nad nagłówkami ani nie wracaj do kolumny indeksu z numerami sekcji.
 - **Don't** używaj pigułek ani kropek w kontrolkach; koło jest tylko punktem.
 - **Don't** dodawaj skali kresek do tarczy wyniku.

@@ -227,6 +227,8 @@ Każde twierdzenie: **Fact** / **Assumption** / **Proposal**. Źródła pierwotn
 - **DirectObservation:** bundle `https://egzaminy.net/` nie zawiera GA4 / GTM / innych trackerów — dziś brak pomiaru bez zgody.
 - **DirectObservation:** formularz rejestracji ma wymagane checkboxy „Akceptuję regulamin (`terms_version`)” i „Akceptuję politykę prywatności (`privacy_version`)”; panel staff pokazuje `policy_version` — wersjonowanie akceptacji istnieje.
 - **DirectObservation:** localStorage: `egzaminy.pendingGuestClaim` (token + czas zapisu, powiązanie diagnozy gościa) i `egzaminy-theme` (motyw).
+- **DirectObservation (2026-12-13):** bundle `https://egzaminy.net/` (`index-Bbo68n9N.js`): odpowiedzi idą na serwer (`/api/v1/student/diagnostic/{sitting_id}/answers`), wynik bez konta jest pobierany z `/api/v1/guest/result`; tekst aplikacji: „Niezapisany wynik usuwamy po 14 dniach”. Token w localStorage wygasa po 14 dniach. Bazy danych nie sprawdzono.
+- **Fact (user-provided, 2026-12-13):** serwer znajduje się w Polsce.
 - **OpenQuestion:** jakie teksty dokumentów beta pokazuje zaproszonym użytkownikom i kto jest w nich wskazany jako administrator.
 
 ## Open questions blocking final documents
