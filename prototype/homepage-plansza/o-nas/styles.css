@@ -4,15 +4,15 @@
   margin: 0;
   padding: .65rem var(--g);
   font: 500 .8125rem/1.35 var(--sans);
-  color: var(--ink-2);
-  background: var(--raised, #ebe7dc);
-  border-bottom: 1px solid var(--rule);
+  color: var(--text-2);
+  background: var(--raised);
+  border-bottom: 1px solid var(--line);
   text-align: center;
 }
 
 .onas-draft code {
   font-size: .78em;
-  color: var(--ink);
+  color: var(--text);
 }
 
 .page-onas-d {
@@ -62,7 +62,7 @@
 .onas-d-method__visual figcaption {
   margin-top: .65rem;
   font: 500 .8125rem/1.4 var(--sans);
-  color: var(--ink-2);
+  color: var(--text-2);
 }
 
 .onas-d-team__copy {
@@ -75,10 +75,10 @@
 .onas-d-owner-note {
   margin: 1.25rem 0 0;
   padding: .85rem 1rem;
-  border-left: 3px solid var(--cobalt);
+  border-left: 3px solid var(--emphasis);
   background: var(--raised);
   font: 500 .9375rem/1.45 var(--sans);
-  color: var(--ink-2);
+  color: var(--text-2);
   max-width: 36rem;
 }
 

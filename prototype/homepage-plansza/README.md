@@ -10,7 +10,7 @@
 - Układ z `prototype/homepage-conversion/warianty/plansza-2/`: każda sekcja to cienka linia, nagłówek po lewej (4/12), treść po prawej (8/12).
 - Hero: zatwierdzony nagłówek + schemat „Jak egzaminy.net układa naukę”. Przykładowe zadanie jest osobną sekcją z drabinką pomocy.
 - Typografia: Source Serif 4 (nagłówki, tekst), Barlow (UI, małe nagłówki), Barlow Condensed (etykiety, liczby). Fonty lokalne w `fonts/`.
-- Kolory: kobalt `#1C3F94` (od 2026-12-13; wcześniej `#2847A6` i `#2B3FD6`), trzeci kolor musztarda `#E0B04A` (grafiki) i `#8E600C` (tekst). Ilustracje przekolorowane.
+- Kolory: kobalt `#1C3F94` (od 2026-12-13; wcześniej `#2847A6` i `#2B3FD6`), trzeci kolor musztarda `#E0B04A` (tylko grafika); razem 13 kolorów bazowych i role, zob. `DESIGN.md`, Colors. Ilustracje przekolorowane.
 - Układ strony głównej jest w `home.css`. Podstrony mają nowe kolory i fonty, ale stary układ.
 
 ## Plan poprawek (krytyka impeccable z 2026-12-07)

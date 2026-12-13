@@ -126,17 +126,17 @@
         <title id="mm-title">Animacja mapy umiejętności</title>
         <desc id="mm-desc">Gdy wyższy węzeł ma trudność, sygnał wraca do bazy, wzmacnia ją i wraca wyżej.</desc>
         <style><![CDATA[
-          .mm-label { font-family: var(--sans); font-size: 15px; font-weight: 600; fill: #4A4E57; }
-          .mm-label-strong { font-family: var(--sans); font-size: 16px; font-weight: 700; fill: #16181D; }
-          .mm-edge { fill: none; stroke: #CDC8BD; stroke-width: 2; stroke-linecap: round; }
+          .mm-label { font-family: var(--sans); font-size: 15px; font-weight: 600; fill: var(--ink-2); }
+          .mm-label-strong { font-family: var(--sans); font-size: 16px; font-weight: 700; fill: var(--ink); }
+          .mm-edge { fill: none; stroke: var(--rule); stroke-width: 2; stroke-linecap: round; }
           .mm-edge-pulse { fill: none; stroke: var(--cobalt); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 8 10; animation: mm-dash 2.8s linear infinite; }
-          .mm-node-ink { fill: #16181D; }
-          .mm-node-paper { fill: #F3F0E8; stroke: #16181D; stroke-width: 2; }
+          .mm-node-ink { fill: var(--ink); }
+          .mm-node-paper { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
           .mm-node-cobalt { fill: var(--cobalt); }
           .mm-node-soft { fill: var(--cobalt-30); }
           .mm-ring { fill: none; stroke: var(--cobalt); stroke-width: 2; opacity: 0; transform-origin: 400px 250px; animation: mm-ring 2.8s ease-in-out infinite; }
           .mm-glow { fill: var(--cobalt); opacity: 0; animation: mm-glow 2.8s ease-in-out infinite; }
-          .mm-caption { font-family: var(--sans); font-size: 14px; font-weight: 500; fill: #4A4E57; }
+          .mm-caption { font-family: var(--sans); font-size: 14px; font-weight: 500; fill: var(--ink-2); }
           .mm-phase { font-family: var(--sans); font-size: 14px; font-weight: 700; fill: var(--cobalt); letter-spacing: 0.04em; text-transform: uppercase; }
           @keyframes mm-dash { to { stroke-dashoffset: -36; } }
           @keyframes mm-ring {
@@ -170,7 +170,7 @@
             .mm-phase-text-2, .mm-phase-text-3 { opacity: 0; }
           }
         ]]></style>
-        <rect x="8" y="8" width="624" height="344" fill="#FBFAF6" stroke="#CDC8BD" stroke-width="1"/>
+        <rect x="8" y="8" width="624" height="344" fill="var(--raised)" stroke="var(--rule)" stroke-width="1"/>
         <path class="mm-edge" d="M160 250 L280 170"/>
         <path class="mm-edge" d="M280 170 L400 250"/>
         <path class="mm-edge" d="M280 170 L280 90"/>

@@ -9,14 +9,14 @@
 /* ---------- shared: condensed callouts ---------- */
 .fig {
   font: 600 .9375rem/1.2 var(--cond); text-transform: uppercase; letter-spacing: .08em;
-  color: var(--ink-2); padding-bottom: 10px; border-bottom: 1px solid var(--ink); margin-bottom: 18px;
+  color: var(--text-2); padding-bottom: 10px; border-bottom: 1px solid var(--ink); margin-bottom: 18px;
 }
 .home .btn { font-family: var(--sans); font-weight: 600; }
 .home .cta__note { font-family: var(--sans); }
 
 /* ---------- 01 Opening: headline + scheme ---------- */
 .opening__grid { display: grid; gap: 56px; }
-.hero__lead { margin-top: 28px; color: var(--ink-2); max-width: 34rem; }
+.hero__lead { margin-top: 28px; color: var(--text-2); max-width: 34rem; }
 .opening__copy .cta { margin-top: 32px; }
 .jump { margin-top: 22px; }
 .jump .arrow-link { font-size: 1rem; }
@@ -44,12 +44,12 @@
 .s-bars rect:last-child { fill: var(--cobalt); }
 .s-call line { stroke: var(--ink); stroke-width: 1.5; }
 .s-call circle { fill: var(--cobalt); }
-.s-call text { font: 600 17px var(--cond); fill: #fff; }
+.s-call text { font: 600 17px var(--cond); fill: var(--raised); }
 
-.scheme__legend { display: grid; gap: 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.scheme__legend { display: grid; gap: 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
 .scheme__legend li { display: flex; gap: 12px; align-items: flex-start; font-size: 1rem; line-height: 1.5; }
 .scheme__legend strong { font: 600 .9375rem/1.5 var(--sans); }
-.soon { font: italic 600 .875rem/1.4 var(--sans); color: var(--ink-2); white-space: nowrap; }
+.soon { font: italic 600 .875rem/1.4 var(--sans); color: var(--text-2); white-space: nowrap; }
 @media (min-width: 640px) { .scheme__legend { grid-template-columns: 1fr 1fr; column-gap: 28px; } }
 @media (min-width: 1080px) {
   .opening__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(40px, 5vw, 80px); align-items: start; }
@@ -65,9 +65,9 @@
 .ladder li { position: relative; display: grid; gap: 2px; }
 .ladder li::before { content: ""; position: absolute; left: -26px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
 .ladder__task::before { background: var(--mustard) !important; }
-.ladder__explain::before { background: var(--cobalt) !important; border-color: var(--cobalt) !important; }
+.ladder__explain::before { background: var(--emphasis) !important; border-color: var(--emphasis) !important; }
 .ladder b { font: 600 1.0625rem/1.2 var(--cond); text-transform: uppercase; letter-spacing: .05em; }
-.ladder span { color: var(--ink-2); font-size: 1rem; line-height: 1.45; }
+.ladder span { color: var(--text-2); font-size: 1rem; line-height: 1.45; }
 .ladder__hint i { display: block; height: 4px; margin-top: 6px; background: var(--paper-2); position: relative; max-width: 180px; }
 .ladder__hint i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--h) * 1%); background: var(--cobalt); }
 
@@ -120,8 +120,8 @@
 /* ---------- 04 Map: the ink plane ---------- */
 .part.map { padding-block: var(--sp) clamp(48px, 5vw, 80px); }
 .map + .part { padding-top: var(--sp); }
-.map .part__grid::before { background: var(--on-ink-rule); }
-.map .part__dek, .map__intro { margin-top: 0; color: var(--paper); }
+.map .part__grid::before { background: var(--line); }
+.map .part__dek, .map__intro { margin-top: 0; color: var(--text); }
 .home .map .legend { margin-top: 32px; padding-left: 0; border-left: 0; }
 .home .map__figmeta { padding-left: var(--m); }
 .map__foot { margin-top: 40px; }
@@ -142,9 +142,9 @@
 .offer__plans > .plan { grid-column: auto; margin: 0; }
 .plan--free { padding-right: 0; }
 .plan__tier { font-family: var(--cond); font-size: 1rem; }
-.plan__big { font-family: var(--serif); font-weight: 600; letter-spacing: -.03em; color: var(--cobalt); }
+.plan__big { font-family: var(--serif); font-weight: 600; letter-spacing: -.03em; color: var(--emphasis); }
 .plan__lead { font-family: var(--sans); font-weight: 600; letter-spacing: 0; }
-.plan--premium { border-color: color-mix(in srgb, var(--ink) 45%, transparent); background: none; }
+.plan--premium { border-color: var(--text-2); background: none; }
 .chain__step:first-child::before { background: var(--mustard); box-shadow: 0 0 0 4px var(--paper), 0 0 0 5.5px var(--ink); }
 .chain__when { font-family: var(--cond); font-size: 1.0625rem; text-transform: uppercase; letter-spacing: .04em; }
 @media (min-width: 760px) {
@@ -207,7 +207,7 @@
   margin-top: 6px; padding: 6px 10px 5px;
   border: 1px solid var(--ink-2); border-radius: 3px;
   font: 600 .9375rem/1 var(--cond); letter-spacing: .1em; text-transform: uppercase; font-style: normal;
-  color: var(--ink-2);
+  color: var(--text-2);
 }
 .plan--premium .plan__lead { margin-top: 16px; }
 
@@ -228,7 +228,7 @@
    paper disc that carries the illustration; ticks and arc sit on the cobalt. */
 .home .final__track { fill: var(--paper); stroke: none; }
 .home .final__arc { stroke: var(--mustard); stroke-width: 6; }
-.home .final__ticks line { stroke: #fff; opacity: .45; }
+.home .final__ticks line { stroke: var(--raised); opacity: .45; }
 .home .final__ticks line.major { opacity: .75; }
 .home .final__ticks line.is-on { stroke: var(--mustard); opacity: 1; }
 .home .final__point { fill: var(--mustard); stroke: var(--ink); stroke-width: 2; }
@@ -241,47 +241,47 @@
    second question of both rows start on the same line. */
 .duo { --duo-gap: clamp(40px, 5vw, 88px); } /* = .part__grid column-gap */
 .duo__line { display: block; text-wrap: balance; }
-.duo__note { margin-top: 18px; font: 500 .9375rem/1.5 var(--sans); color: var(--ink-2); }
+.duo__note { margin-top: 18px; font: 500 .9375rem/1.5 var(--sans); color: var(--text-2); }
 .duo__note .tag { display: table; margin-bottom: 8px; }
 .parent { border-top: 1px solid var(--ink); }
 .parent__q { display: grid; gap: 14px; align-content: start; padding: 22px 0 26px; }
-.parent__q + .parent__q { border-top: 1px solid var(--rule); }
+.parent__q + .parent__q { border-top: 1px solid var(--line); }
 .parent__q h3, .parent__q h4 { margin: 0; font: 600 1.25rem/1.25 var(--sans); }
-.parent__q > p { font: 600 1rem/1.3 var(--cond); text-transform: uppercase; letter-spacing: .05em; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.parent__q > p { font: 600 1rem/1.3 var(--cond); text-transform: uppercase; letter-spacing: .05em; font-variant-numeric: tabular-nums; color: var(--text-2); }
 .aim { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .ptr { display: inline-flex; align-items: center; flex: none; }
 .ptr::after { content: ""; width: 16px; height: 1.5px; background: var(--ink); }
 .days { display: flex; flex: 0 1 268px; gap: 5px; min-width: 0; }
-.days li { flex: 1 1 0; min-width: 0; max-width: 34px; aspect-ratio: 1; display: grid; place-items: center; border: 1.5px dashed var(--ink-2); border-radius: 3px; font: 600 .875rem/1 var(--cond); color: var(--ink-2); }
-.days li.on { background: var(--cobalt); border: 1.5px solid var(--cobalt); color: #fff; }
+.days li { flex: 1 1 0; min-width: 0; max-width: 34px; aspect-ratio: 1; display: grid; place-items: center; border: 1.5px dashed var(--ink-2); border-radius: 3px; font: 600 .875rem/1 var(--cond); color: var(--text-2); }
+.days li.on { background: var(--cobalt); border: 1.5px solid var(--cobalt); color: var(--on-action); }
 .trend { flex: 1 1 0; width: 100%; min-width: 0; max-width: 300px; height: auto; }
-.trend__axis { stroke: var(--rule); stroke-width: 2; }
+.trend__axis { stroke: var(--line); stroke-width: 2; }
 .trend__line { fill: none; stroke: var(--cobalt); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
 .trend__start { fill: var(--mustard); stroke: var(--ink); stroke-width: 2; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.tags span { padding: 6px 12px; border: 1.5px dashed var(--coral); border-radius: 3px; font: 600 1rem/1 var(--cond); text-transform: uppercase; letter-spacing: .04em; }
+.tags span { padding: 6px 12px; border: 1.5px dashed var(--c-rep); border-radius: 3px; font: 600 1rem/1 var(--cond); text-transform: uppercase; letter-spacing: .04em; }
 /* the weekly e-mail closes the parent's part: same 4fr | 8fr axis as the rows around it */
-.mail { display: grid; gap: 12px; padding-top: 22px; border-top: 1px solid var(--rule); }
+.mail { display: grid; gap: 12px; padding-top: 22px; border-top: 1px solid var(--line); }
 .mail__title { display: flex; align-items: center; gap: 16px; margin: 0; font: 600 1.25rem/1.25 var(--sans); }
 .mail__nb { white-space: nowrap; }
 .mail__fig { flex: none; width: 52px; height: auto; fill: var(--raised); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 .mail__fig path { fill: none; }
 .mail__fig circle { fill: var(--cobalt); stroke: none; }
-.mail p { max-width: 34rem; color: var(--ink-2); text-wrap: pretty; }
+.mail p { max-width: 34rem; color: var(--text-2); text-wrap: pretty; }
 /* the student's three answers: same columns as the parent's, figures without numbers.
    Colour as in the hero scheme: mustard on the way, cobalt at the goal. */
 .student { padding-top: 26px; border-top: 1px solid var(--ink); }
 .student__head { display: grid; gap: 14px; margin-bottom: 26px; }
 .student__title { margin: 0; font: 600 1.625rem/1.15 var(--serif); letter-spacing: -.01em; text-wrap: balance; }
 .student .duo__note { margin: 0; max-width: 34rem; }
-.student .parent { border-top-color: var(--rule); }
+.student .parent { border-top-color: var(--line); }
 .student .aim { gap: 16px; }
-.student__num { flex: none; font: 600 2.75rem/1 var(--cond); font-variant-numeric: tabular-nums; color: var(--cobalt); white-space: nowrap; }
+.student__num { flex: none; font: 600 2.75rem/1 var(--cond); font-variant-numeric: tabular-nums; color: var(--emphasis); white-space: nowrap; }
 .clock { flex: none; width: 84px; height: 84px; fill: none; stroke: var(--ink); stroke-width: 2.5; }
 .clock circle { fill: var(--raised); }
 .clock .clock__quarter { fill: var(--mustard); stroke-linejoin: round; }
 .steps { display: flex; align-items: flex-end; gap: 8px; }
-.steps li { display: grid; gap: 6px; justify-items: center; font: 600 1rem/1 var(--cond); color: var(--ink-2); }
+.steps li { display: grid; gap: 6px; justify-items: center; font: 600 1rem/1 var(--cond); color: var(--text-2); }
 .steps i { width: 34px; height: 56px; border: 2px solid var(--ink); border-radius: 3px; background: linear-gradient(0deg, var(--mustard) var(--h), var(--ink) var(--h) calc(var(--h) + 2px), var(--raised) 0); }
 .steps .steps__end { margin-left: 6px; }
 .steps__end i { width: 30px; height: 30px; margin-bottom: 13px; border: 0; border-radius: 50%; background: var(--cobalt); }
@@ -292,7 +292,7 @@
   .parent { --col-gap: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); column-gap: var(--col-gap); }
   .parent__q { position: relative; grid-row: 1 / span 3; grid-template-rows: subgrid; padding-bottom: 8px; }
   .parent__q + .parent__q { border-top: 0; }
-  .parent__q + .parent__q::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--col-gap) / -2); width: 1px; background: var(--rule); }
+  .parent__q + .parent__q::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--col-gap) / -2); width: 1px; background: var(--line); }
 }
 /* tablet: the number stands above its figure, so seven days still fit a third of the page */
 @media (min-width: 700px) and (max-width: 959px) {
@@ -366,7 +366,7 @@
 @media (min-width: 1280px) and (max-width: 1439px) { .home .sm-axis { font-size: 16px; } }
 
 /* T3: key under the map: what arcs and the dashed arrow mean */
-.home .map__key { display: block; font-family: var(--serif); font-size: 1rem; line-height: 1.5; color: var(--paper); }
+.home .map__key { display: block; font-family: var(--serif); font-size: 1rem; line-height: 1.5; color: var(--text); }
 
 /* ---------- Etap 6 ---------- */
 
@@ -399,7 +399,7 @@
 
 /* T12 the map's state legend shrinks to names in one row next to the example tag and the arcs key
    (the result section above already explains what each state means) */
-.home .map__states { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 600 .9375rem/1.2 var(--sans); color: var(--paper); }
+.home .map__states { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 600 .9375rem/1.2 var(--sans); color: var(--text); }
 .home .map__states > span { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .home .map__figmeta .map__key { flex-basis: 100%; }
 

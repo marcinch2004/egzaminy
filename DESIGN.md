@@ -11,13 +11,10 @@ colors:
   cobalt: "#1C3F94"
   cobalt-30: "#B2BBCF"
   cobalt-deep: "#142E6E"
-  on-cobalt: "#E3E8F6"
   mustard: "#E0B04A"
   mustard-30: "#EDDDB9"
-  mustard-ink: "#8E600C"
   coral: "#D9573A"
   coral-ink: "#B03C22"
-  white: "#FFFFFF"
 typography:
   display:
     fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
@@ -92,35 +89,35 @@ spacing:
 components:
   button-primary:
     backgroundColor: "{colors.cobalt}"
-    textColor: "{colors.white}"
+    textColor: "{colors.raised}"
     typography: "{typography.button}"
     rounded: "{rounded.control}"
     padding: "17px 22px 17px 28px"
   button-primary-hover:
     backgroundColor: "{colors.cobalt-deep}"
-    textColor: "{colors.white}"
+    textColor: "{colors.raised}"
   button-primary-small:
     backgroundColor: "{colors.cobalt}"
-    textColor: "{colors.white}"
+    textColor: "{colors.raised}"
     rounded: "{rounded.control}"
     padding: "10px 18px"
   button-primary-large:
     backgroundColor: "{colors.cobalt}"
-    textColor: "{colors.white}"
+    textColor: "{colors.raised}"
     rounded: "{rounded.control}"
     padding: "21px 26px 21px 34px"
   button-on-cobalt:
-    backgroundColor: "{colors.white}"
+    backgroundColor: "{colors.raised}"
     textColor: "{colors.cobalt}"
     typography: "{typography.button}"
     rounded: "{rounded.control}"
     padding: "21px 26px 21px 34px"
   button-on-cobalt-hover:
-    backgroundColor: "{colors.on-cobalt}"
+    backgroundColor: "{colors.cobalt-30}"
     textColor: "{colors.cobalt}"
   button-ink:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.white}"
+    textColor: "{colors.raised}"
     rounded: "{rounded.control}"
     padding: "14px 22px"
   link-button:
@@ -139,7 +136,7 @@ components:
     padding: "5px 10px 4px"
   callout:
     backgroundColor: "{colors.cobalt}"
-    textColor: "{colors.white}"
+    textColor: "{colors.raised}"
     rounded: "{rounded.circle}"
     size: "30px"
   sheet:
@@ -167,7 +164,7 @@ components:
     textColor: "{colors.paper}"
   closing-plane:
     backgroundColor: "{colors.cobalt}"
-    textColor: "{colors.white}"
+    textColor: "{colors.raised}"
   phone-dock:
     backgroundColor: "{colors.paper}"
     padding: "10px 20px"
@@ -235,17 +232,42 @@ Learning” (archiwum: `docs/design/archive/`) nadal nie wraca.
 Paleta jest papierowa i atramentowa, z dwoma kolorami o twardo rozdzielonych
 rolach. Kobalt działa, musztarda podkreśla w grafice, koral ostrzega.
 
+Kolory mają dwie warstwy (od 2026-12-13): **13 kolorów bazowych** i **role**.
+Komponent bierze kolor z roli. Rola ma inną wartość na każdym z trzech teł,
+więc komponent nie potrzebuje wyjątków na mapie ani w zamknięciu.
+
+### Role
+
+| Rola | Papier (`:root`) | Tusz (`.map`, `.zm-layer--top`) | Kobalt (`.final`) |
+|---|---|---|---|
+| `--text` | `ink` | `paper` | `raised` |
+| `--text-2` | `ink-2` | `rule` | `raised` |
+| `--line` (separator) | `rule` | papier 20% | `cobalt-30` |
+| `--line-strong` (linia ze znaczeniem) | `ink` | papier 40% | `raised` |
+| `--action` (link, przycisk) | `cobalt` | `cobalt-30` | `raised` |
+| `--action-hover` | `cobalt-deep` | `paper` | `cobalt-30` |
+| `--on-action` (tekst na przycisku) | `raised` | `ink` | `cobalt` |
+| `--focus` | `cobalt` | `paper` | `raised` |
+| `--c-good` | `cobalt` | `cobalt-30` | – |
+| `--c-mid` + `--c-mid-edge` | `mustard` + `ink` | `mustard` + `mustard` | – |
+| `--c-rep` | `coral` | `coral` | – |
+| `--strong` / `--strong-hover` (wybrana odpowiedź, `btn--ink`) | `ink` / `ink-2` | – | – |
+| `--emphasis` / `--emphasis-soft` (druga część H1, duże liczby, numery) | `cobalt` / `cobalt-30` | – | – |
+| `--error` (tekst błędu) | `coral-ink` | – | – |
+
+„–” znaczy, że tej roli na tym tle nie używamy. Jeśli będzie potrzebna,
+najpierw ustaw jej wartość w bloku „Planes” w `styles.css`.
+
 ### Primary
 - **Kobalt ultramarynowy** (`cobalt`): działanie i stan. CTA, linki, focus,
   druga część H1, numerowane objaśnienia, stan „Dobrze poszło”, poprawna
   odpowiedź, wybrane dni w widoku rodzica. Od 2026-12-13
   `#1C3F94` (wcześniej `#2847A6`): ciemniejszy i spokojniejszy, żeby
   musztarda była najjaśniejszym akcentem.
-- **Głęboki kobalt** (`cobalt-deep`): hover przycisków i `arrow-link`.
+- **Głęboki kobalt** (`cobalt-deep`): hover przycisków i `arrow-link` na papierze.
 - **Jasny kobalt** (`cobalt-30`): 30% kobaltu spłaszczone na papier (kryjący
-  hex). Wypełnienia ilustracji, pierwsza podpowiedź.
-- **Tekst na kobalcie** (`on-cobalt`): lead i notki na płaszczyźnie
-  zamknięcia; hover papierowego przycisku.
+  hex). Wypełnienia ilustracji, dwie pierwsze podpowiedzi, działanie i
+  „Dobrze poszło” na tuszu, hover na kobalcie.
 
 ### Secondary
 - **Musztarda** (`mustard`): akcent wyłącznie w grafice. Znaczy cztery
@@ -256,9 +278,6 @@ rolach. Kobalt działa, musztarda podkreśla w grafice, koral ostrzega.
   markera pod drugą częścią H1 (w odcieniu `mustard-30`). Na płaszczyźnie
   w tuszu i kobaltowej używamy tego samego tonu.
 - **Jasna musztarda** (`mustard-30`): pas markera w H1, kryjący hex.
-- **Musztarda do tekstu** (`mustard-ink`): jedyna musztarda w tekście i
-  obrysach na papierze (obrys glifu „Warto utrwalić”). W CSS `--ochre` to
-  alias tego tokenu.
 
 ### Tertiary
 - **Koral** (`coral`): stan „Warto powtórzyć”, pętla powrotu do podstaw
@@ -270,9 +289,10 @@ rolach. Kobalt działa, musztarda podkreśla w grafice, koral ostrzega.
 ### Neutral
 - **Papier** (`paper`): tło strony, sticky headera i paska CTA na telefonie.
 - **Podniesiony papier** (`raised`): okazy produktu (karta zadania, karta
-  wyniku), tło tagów i wnętrze tarcz schematu.
-- **Papier drugi** (`paper-2`): tor tarcz i pasków podpowiedzi (definiowany
-  w `home.css`).
+  wyniku), tło tagów i wnętrze tarcz schematu; tekst i przycisk na kobalcie.
+  Czystej bieli nie używamy.
+- **Papier drugi** (`paper-2`): tor tarcz, pasków podpowiedzi i pasków obszarów;
+  hover w menu.
 - **Tusz** (`ink`): tekst, linie sekcji, linie i obrysy schematów,
   `btn--ink`.
 - **Tusz drugorzędny** (`ink-2`): leady części, opisy, metadane, „.net”,
@@ -280,18 +300,14 @@ rolach. Kobalt działa, musztarda podkreśla w grafice, koral ostrzega.
 - **Linia** (`rule`): separatory wierszy, obrys opcji, osie. Na papierze nigdy tekst; na
   tuszu tekst drugorzędny.
 - **Płaszczyzna w tuszu** (tło `ink`): jedyna ciemna płaszczyzna (mapa,
-  górna warstwa na `/zakres-materialu/`). Nie ma własnych kolorów: tekst w
-  `paper`, tekst drugorzędny i osie w `rule` (`--on-ink-2`), „Dobrze
-  poszło” i link w `cobalt-30`, musztarda i koral bez zmian, linie w
-  papierze o kryciu 0.2 (`--on-ink-rule`).
-- **Biel** (`white`): tekst na kobalcie, tło przycisku na kobaltowej
-  płaszczyźnie.
+  górna warstwa na `/zakres-materialu/`). Nie ma własnych kolorów, tylko
+  role z tabeli wyżej.
 
 **Kontrast WCAG** (policzony 2026-12-07, kobalt 2026-12-13): ink/paper 15.6 · ink-2/paper 7.3 ·
-cobalt/paper 8.4 · biały/cobalt 9.6 · on-cobalt/cobalt 7.8 · mustard-ink/paper
-4.8 · coral-ink/raised 5.7 · paper/ink 15.6 · cobalt-30/ink 9.2 ·
+cobalt/paper 8.4 · raised/cobalt 9.2 · cobalt-30/cobalt 5.0 ·
+coral-ink/paper 5.3 · coral-ink/raised 5.7 · paper/ink 15.6 · cobalt-30/ink 9.2 ·
 rule/ink 10.7 · ink/mustard-30 13.2 · cobalt/mustard-30 7.1.
-Grafika: coral/raised 3.7, mustard/ink 8.9, coral/ink 4.6, mustard/cobalt 4.8;
+Grafika: coral/paper 3.4, coral/raised 3.7, papier 40%/ink 3.5, mustard/ink 8.9, coral/ink 4.6, mustard/cobalt 4.8;
 **mustard/paper tylko 1.8**, dlatego musztarda na papierze zawsze ma obrys
 tuszem.
 
@@ -304,10 +320,19 @@ stanem UI (wybrana odpowiedź, panel, Premium, przycisk, tło sekcji).
 **The Ink Outline Rule.** Musztardowy kształt na papierze ma obrys tuszem
 (2–2.5 px); sam kolor nie przenosi informacji.
 **The Graphic-Only Rule.** Musztarda (`mustard`) i koral (`coral`) nie są
-kolorem tekstu na papierze; do tekstu służą `mustard-ink` i `coral-ink`.
+kolorem tekstu na papierze; do tekstu błędu służy `coral-ink`,
+a musztardowego tekstu nie ma.
 `rule` nigdy nie jest tekstem na papierze ani jedynym nośnikiem informacji.
 **The Opaque Tint Rule.** Jasne odcienie (`cobalt-30`, `mustard-30`) to
-kryjące hexy spłaszczone na papier, a nie przezroczystości.
+kryjące hexy spłaszczone na papier, a nie przezroczystości. Przezroczystym
+kolorem są tylko dwie linie na tuszu (papier 20% i 40%). Krycie elementu
+(`opacity`) służy stanom i podziałce tarczy, nie tworzeniu odcieni.
+**The Thirteen Colours Rule.** Na stronie są tylko kolory z listy na
+początku tego pliku. Komponenty używają ról; bezpośrednio z bazy korzystają
+trzy powierzchnie (`paper`, `raised`, `paper-2`) oraz rysunki: schematy,
+diagramy i ilustracje. Nowy kolor dodajemy dopiero, gdy żaden z 13 nie
+pasuje, po decyzji właściciela zapisanej w `decisions.md`. Jedyny wyjątek to
+tło `.todo-fill` (`#F0C4B6`), które znika przed publikacją.
 
 ## Typography
 
@@ -434,14 +459,14 @@ Kontrolka nigdy nie jest pigułką ani kołem.
 
 ### Buttons
 - **Główny `.btn`** (`button-primary`): kobaltowy prostokąt z narożnikiem
-  3 px, biały tekst Barlow 600 i **strzałka** (`.btn__dot` przycięty do
+  3 px, tekst Barlow 600 w `raised` i **strzałka** (`.btn__dot` przycięty do
   strzałki 20×14 px), która przy hover przesuwa się o 3 px. Hover
   `cobalt-deep` w .15 s. Warianty: `--small` (header), `--large`
   (zamknięcie), `--ink` (czarny, „Sprawdź odpowiedź”, żeby nie
   konkurował z CTA diagnozy; nieaktywny jest przezroczysty z obrysem
   `rule`).
-- **Na kobalcie** (`button-on-cobalt`): biały przycisk z kobaltowym tekstem,
-  hover `on-cobalt`, focus biały.
+- **Na kobalcie** (`button-on-cobalt`): przycisk w `raised` z kobaltowym
+  tekstem, hover `cobalt-30`, focus `raised`. Robią to role, nie osobny styl.
 - **`.link-btn`**: kobaltowy tekst z podkreśleniem 1.5 px (offset 4 px),
   min. 44 px wysokości. „Podpowiedź 1/3”, „Spróbuj ponownie”.
 - **Hierarchia:** `.btn` prowadzi do diagnozy. `.arrow-link` prowadzi niżej
@@ -488,8 +513,8 @@ strzałka w prawo prowadzi na inną stronę. Na tuszu rolę kobaltu przejmuje
   obrys `ink`, tło papieru, klucz w tuszu. Focus: 3 px kobalt na całym
   wierszu. Poprawna: kobaltowy obrys i klucz z dopiskiem „poprawna”;
   błędna: koralowy obrys i dopisek „wybrana” w `coral-ink`.
-- **Podpowiedzi** (`.hints`): lewa linia 3 px, coraz pełniejsza: `cobalt-30`
-  → pośredni kobalt → `cobalt`. Etykieta „Podpowiedź n” to Barlow Condensed
+- **Podpowiedzi** (`.hints`): lewa linia 3 px: pierwsza i druga `cobalt-30`,
+  trzecia `cobalt`. Etykieta „Podpowiedź n” to Barlow Condensed
   600, 0.875rem, w wersalikach. `aria-live="polite"`.
 
 ### Navigation
@@ -531,10 +556,9 @@ wersalikach, opis szeryfem w `ink-2`.
   że to nie prognoza wyniku egzaminacyjnego.
 - **Kolejność w jednej kolumnie (poniżej 960 px):** karta wyniku, ilustracja
   ~160 px, przycisk. Treść przed dodatkiem.
-- **Paski obszarów:** 6 px, narożnik 3 px, kolor stanu na torze z tuszu
-  9%, nazwa Barlow i procent Condensed.
+- **Paski obszarów:** 6 px, narożnik 3 px, kolor stanu na torze `paper-2`, nazwa Barlow i procent Condensed.
 - **Glify stanu:** `good` pełne koło kobaltu, `mid` koło z obrysem
-  `mustard-ink` wypełnione w połowie musztardą, `rep` pusty koralowy okrąg.
+  tuszem (na tuszu: musztardą) wypełnione w połowie musztardą, `rep` pusty koralowy okrąg.
   Jedyne etykiety stanów: „Dobrze poszło”, „Warto utrwalić”, „Warto
   powtórzyć”.
 
@@ -586,8 +610,8 @@ idzie **pod** Free jako blok drugorzędny: linia 1 px `ink`, etykieta
 kolumna.
 
 ### Zamknięcie
-Kobaltowa płaszczyzna z H2 XL, leadem w `on-cobalt` i białym przyciskiem.
-Tarcza to papierowy dysk niosący ilustrację; musztardowy łuk 6 px, białe
+Kobaltowa płaszczyzna z H2 XL, leadem i przyciskiem w `raised`.
+Tarcza to papierowy dysk niosący ilustrację; musztardowy łuk 6 px, jasne
 kreski skali (krycie .45/.75, włączone musztardowe), musztardowy punkt z
 obrysem tuszem i wartość w tuszu.
 
@@ -657,7 +681,7 @@ jeszcze nie spełniają, opisuje HP-17.
 ### Don't:
 - **Don't** dawaj boksowi innej krawędzi z jednej strony ani nie nadpisuj obrysu, tła i narożnika `.sheet`.
 - **Don't** wprowadzaj nowych kolorów, fontów, promieni, cieni ani teł sekcji bez decyzji zapisanej w tym pliku.
-- **Don't** używaj musztardy jako stanu UI (wybrana odpowiedź, panel, Premium, przycisk) ani jako koloru tekstu; do tekstu jest `mustard-ink`.
+- **Don't** używaj musztardy jako stanu UI (wybrana odpowiedź, panel, Premium, przycisk) ani jako koloru tekstu.
 - **Don't** używaj kobaltu do dekoracji ani koralu jako koloru tekstu na papierze.
 - **Don't** dodawaj drugiej ciemnej płaszczyzny ani trzeciej kolorowej płaszczyzny poza mapą w tuszu i kobaltowym zamknięciem.
 - **Don't** stawiaj etykiet-kickerów nad nagłówkami ani nie wracaj do kolumny indeksu z numerami sekcji.

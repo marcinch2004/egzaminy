@@ -9,6 +9,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-13 — 13 kolorów bazowych i role
+
+- **Decision:** System kolorów w `prototype/homepage-plansza/` ma 13 kolorów bazowych zamiast 16 (znikają `white`, `on-cobalt` i `mustard-ink`) i warstwę ról, osobną dla papieru, tuszu i kobaltu. Nowy kolor wymaga decyzji właściciela.
+- **Context:** Właściciel poprosił o spójny system zgodny z dobrymi praktykami i zaakceptował go po audycie (`.impeccable/audit/2026-12-13T17-56-53Z__prototype-homepage-plansza.md`). Audyt znalazł około 15 odcieni spoza systemu i osobne wyjątki dla mapy i zamknięcia.
+- **Consequences:** Reguła „The Thirteen Colours Rule” i tabela ról są w `DESIGN.md`. Glif „Warto utrwalić” ma obrys tuszem, a na mapie musztardowy. Podpowiedzi 1 i 2 mają tę samą jasną linię. Wyjątek: `.todo-fill` do publikacji. Szkice i nieużywane ilustracje zostają w starych kolorach.
+
 ### 2026-12-13 — GitHub Pages publikuje `homepage-plansza`
 
 - **Decision:** Publiczny adres prototypu pokazuje `prototype/homepage-plansza/` zamiast `prototype/homepage-illustrated/` (HP-13).

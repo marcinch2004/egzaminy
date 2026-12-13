@@ -139,21 +139,6 @@
           "#DFEFFC"
         ]
       },
-      "on-cobalt": {
-        "role": "primary",
-        "displayName": "Tekst na kobalcie",
-        "canonical": "#E3E8F6",
-        "tonalRamp": [
-          "#101116",
-          "#292B32",
-          "#444750",
-          "#626671",
-          "#828691",
-          "#A4A7B1",
-          "#C7CAD2",
-          "#ECEEF4"
-        ]
-      },
       "mustard": {
         "role": "secondary",
         "displayName": "Musztarda",
@@ -184,21 +169,6 @@
           "#F5EEDF"
         ]
       },
-      "mustard-ink": {
-        "role": "secondary",
-        "displayName": "Musztarda do tekstu",
-        "canonical": "#8E600C",
-        "tonalRamp": [
-          "#1E0D00",
-          "#3E2500",
-          "#624001",
-          "#875C12",
-          "#A87D3F",
-          "#C5A16F",
-          "#E3C59E",
-          "#FFEBCE"
-        ]
-      },
       "coral": {
         "role": "tertiary",
         "displayName": "Koral",
@@ -227,21 +197,6 @@
           "#E68C77",
           "#FFB6A4",
           "#FFE0D2"
-        ]
-      },
-      "white": {
-        "role": "neutral",
-        "displayName": "Biel",
-        "canonical": "#FFFFFF",
-        "tonalRamp": [
-          "#121212",
-          "#2B2B2B",
-          "#484848",
-          "#666666",
-          "#868686",
-          "#A8A8A8",
-          "#CACACA",
-          "#EEEEEE"
         ]
       }
     },
@@ -365,7 +320,7 @@
       "refersTo": "button-primary",
       "description": "Kobaltowy prostokąt 3 px ze strzałką; prowadzi do diagnozy.",
       "html": "<a class=\"ds-btn\" href=\"#\">Rozpocznij bezpłatną diagnozę<span class=\"ds-btn__arrow\" aria-hidden=\"true\"></span></a>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;gap:16px;padding:17px 22px 17px 28px;border:0;border-radius:3px;background:var(--cobalt, #1C3F94);color:#fff;font:600 1.0625rem/1.2 \"Barlow\",\"Segoe UI\",Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .15s ease}.ds-btn:hover{background:var(--cobalt-deep,#142E6E)}.ds-btn:focus-visible{outline:3px solid var(--cobalt, #1C3F94);outline-offset:3px}.ds-btn__arrow{width:20px;height:14px;background:currentColor;clip-path:polygon(0 40%,60% 40%,60% 0,100% 50%,60% 100%,60% 60%,0 60%);transition:transform .2s ease}.ds-btn:hover .ds-btn__arrow{transform:translateX(3px)}"
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:16px;padding:17px 22px 17px 28px;border:0;border-radius:3px;background:var(--cobalt, #1C3F94);color:#FBFAF6;font:600 1.0625rem/1.2 \"Barlow\",\"Segoe UI\",Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .15s ease}.ds-btn:hover{background:var(--cobalt-deep,#142E6E)}.ds-btn:focus-visible{outline:3px solid var(--cobalt, #1C3F94);outline-offset:3px}.ds-btn__arrow{width:20px;height:14px;background:currentColor;clip-path:polygon(0 40%,60% 40%,60% 0,100% 50%,60% 100%,60% 60%,0 60%);transition:transform .2s ease}.ds-btn:hover .ds-btn__arrow{transform:translateX(3px)}"
     },
     {
       "name": "Przycisk na kobalcie",
@@ -373,7 +328,7 @@
       "refersTo": "button-on-cobalt",
       "description": "Biały przycisk na kobaltowej płaszczyźnie zamknięcia.",
       "html": "<div class=\"ds-plane\"><a class=\"ds-btn-oc\" href=\"#\">Rozpocznij bezpłatną diagnozę<span class=\"ds-btn-oc__arrow\" aria-hidden=\"true\"></span></a></div>",
-      "css": ".ds-plane{background:var(--cobalt, #1C3F94);padding:32px}.ds-btn-oc{display:inline-flex;align-items:center;gap:16px;padding:21px 26px 21px 34px;border-radius:3px;background:#fff;color:var(--cobalt, #1C3F94);font:600 1.1875rem/1.2 \"Barlow\",\"Segoe UI\",Arial,sans-serif;text-decoration:none;transition:background-color .15s ease}.ds-btn-oc:hover{background:#E3E8F6}.ds-btn-oc:focus-visible{outline:3px solid #fff;outline-offset:3px}.ds-btn-oc__arrow{width:20px;height:14px;background:currentColor;clip-path:polygon(0 40%,60% 40%,60% 0,100% 50%,60% 100%,60% 60%,0 60%);transition:transform .2s ease}.ds-btn-oc:hover .ds-btn-oc__arrow{transform:translateX(3px)}"
+      "css": ".ds-plane{background:var(--cobalt, #1C3F94);padding:32px}.ds-btn-oc{display:inline-flex;align-items:center;gap:16px;padding:21px 26px 21px 34px;border-radius:3px;background:#FBFAF6;color:var(--cobalt, #1C3F94);font:600 1.1875rem/1.2 \"Barlow\",\"Segoe UI\",Arial,sans-serif;text-decoration:none;transition:background-color .15s ease}.ds-btn-oc:hover{background:#B2BBCF}.ds-btn-oc:focus-visible{outline:3px solid #FBFAF6;outline-offset:3px}.ds-btn-oc__arrow{width:20px;height:14px;background:currentColor;clip-path:polygon(0 40%,60% 40%,60% 0,100% 50%,60% 100%,60% 60%,0 60%);transition:transform .2s ease}.ds-btn-oc:hover .ds-btn-oc__arrow{transform:translateX(3px)}"
     },
     {
       "name": "Przycisk tuszowy",
@@ -381,7 +336,7 @@
       "refersTo": "button-ink",
       "description": "„Sprawdź odpowiedź”; nieaktywny czeka na wybór.",
       "html": "<button class=\"ds-btn-ink\" type=\"button\">Sprawdź odpowiedź</button> <button class=\"ds-btn-ink\" type=\"button\" disabled>Sprawdź odpowiedź</button>",
-      "css": ".ds-btn-ink{padding:14px 22px;border:0;border-radius:3px;background:var(--ink, #16181D);color:#fff;font:600 1rem/1.2 \"Barlow\",\"Segoe UI\",Arial,sans-serif;cursor:pointer;transition:background-color .15s ease}.ds-btn-ink:hover{background:#000}.ds-btn-ink:focus-visible{outline:3px solid var(--cobalt, #1C3F94);outline-offset:3px}.ds-btn-ink:disabled{background:transparent;color:var(--ink-2, #4A4E57);box-shadow:inset 0 0 0 1.5px var(--rule, #CDC8BD);cursor:not-allowed}"
+      "css": ".ds-btn-ink{padding:14px 22px;border:0;border-radius:3px;background:var(--ink, #16181D);color:#FBFAF6;font:600 1rem/1.2 \"Barlow\",\"Segoe UI\",Arial,sans-serif;cursor:pointer;transition:background-color .15s ease}.ds-btn-ink:hover{background:#000}.ds-btn-ink:focus-visible{outline:3px solid var(--cobalt, #1C3F94);outline-offset:3px}.ds-btn-ink:disabled{background:transparent;color:var(--ink-2, #4A4E57);box-shadow:inset 0 0 0 1.5px var(--rule, #CDC8BD);cursor:not-allowed}"
     },
     {
       "name": "Arrow link",
@@ -420,21 +375,21 @@
       "refersTo": "callout",
       "description": "Kobaltowy punkt z cyfrą Condensed w legendzie schematu.",
       "html": "<p class=\"ds-call-row\"><span class=\"ds-call\">1</span><span><strong>Diagnoza.</strong> Około 15 minut.</span></p>",
-      "css": ".ds-call-row{display:flex;gap:12px;align-items:flex-start;margin:0;font:400 1rem/1.5 \"Source Serif 4\",Georgia,\"Times New Roman\",serif;color:var(--ink, #16181D)}.ds-call-row strong{font:600 .9375rem/1.5 \"Barlow\",\"Segoe UI\",Arial,sans-serif}.ds-call{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--cobalt, #1C3F94);color:#fff;font:600 1rem/1 \"Barlow Condensed\",\"Arial Narrow\",sans-serif}"
+      "css": ".ds-call-row{display:flex;gap:12px;align-items:flex-start;margin:0;font:400 1rem/1.5 \"Source Serif 4\",Georgia,\"Times New Roman\",serif;color:var(--ink, #16181D)}.ds-call-row strong{font:600 .9375rem/1.5 \"Barlow\",\"Segoe UI\",Arial,sans-serif}.ds-call{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--cobalt, #1C3F94);color:#FBFAF6;font:600 1rem/1 \"Barlow Condensed\",\"Arial Narrow\",sans-serif}"
     },
     {
       "name": "Glify i pasek obszaru",
       "kind": "custom",
       "description": "Stany Dobrze poszło / Warto utrwalić / Warto powtórzyć.",
       "html": "<ul class=\"ds-areas\"><li><i class=\"ds-g ds-g--good\"></i><span>Liczby i działania</span><b>78%</b></li><li><i class=\"ds-g ds-g--mid\"></i><span>Ułamki</span><b>58%</b></li><li><i class=\"ds-g ds-g--rep\"></i><span>Procenty</span><b>31%</b></li></ul>",
-      "css": ".ds-areas{list-style:none;margin:0;padding:0;font:500 1rem/1.3 \"Barlow\",\"Segoe UI\",Arial,sans-serif;color:var(--ink, #16181D)}.ds-areas li{display:grid;grid-template-columns:14px 1fr 3em;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--rule, #CDC8BD)}.ds-areas b{font:600 1.0625rem/1 \"Barlow Condensed\",\"Arial Narrow\",sans-serif;text-align:right;color:var(--ink-2, #4A4E57);font-variant-numeric:tabular-nums}.ds-g{width:14px;height:14px;border-radius:50%;box-sizing:border-box}.ds-g--good{background:var(--cobalt, #1C3F94)}.ds-g--mid{border:2px solid var(--mustard-ink,#8E600C);background:linear-gradient(0deg,var(--mustard,#E0B04A) 50%,transparent 50%)}.ds-g--rep{border:2.25px solid var(--coral,#D9573A)}"
+      "css": ".ds-areas{list-style:none;margin:0;padding:0;font:500 1rem/1.3 \"Barlow\",\"Segoe UI\",Arial,sans-serif;color:var(--ink, #16181D)}.ds-areas li{display:grid;grid-template-columns:14px 1fr 3em;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--rule, #CDC8BD)}.ds-areas b{font:600 1.0625rem/1 \"Barlow Condensed\",\"Arial Narrow\",sans-serif;text-align:right;color:var(--ink-2, #4A4E57);font-variant-numeric:tabular-nums}.ds-g{width:14px;height:14px;border-radius:50%;box-sizing:border-box}.ds-g--good{background:var(--cobalt, #1C3F94)}.ds-g--mid{border:2px solid var(--ink, #16181D);background:linear-gradient(0deg,var(--mustard,#E0B04A) 50%,transparent 50%)}.ds-g--rep{border:2.25px solid var(--coral,#D9573A)}"
     },
     {
       "name": "Nawigacja",
       "kind": "nav",
       "description": "Header: znak, wordmark, etykieta przedmiotu, kotwice, mały przycisk.",
       "html": "<header class=\"ds-top\"><div><a class=\"ds-brand\" href=\"#\">egzaminy<span>.net</span></a><p class=\"ds-subj\">Matematyka · Egzamin ósmoklasisty 2027</p></div><nav class=\"ds-nav\"><a href=\"#\">Jak to działa?</a><a href=\"#\">Wynik</a><a href=\"#\">Free i Premium</a></nav><a class=\"ds-btn-s\" href=\"#\">Rozpocznij bezpłatną diagnozę</a></header>",
-      "css": ".ds-top{display:flex;align-items:center;gap:32px;min-height:68px;padding:0 24px;background:var(--paper, #F3F0E8);border-bottom:1px solid var(--rule, #CDC8BD);color:var(--ink, #16181D)}.ds-brand{font:600 1.375rem/1 \"Barlow Condensed\",\"Arial Narrow\",sans-serif;text-decoration:none;color:inherit}.ds-brand span{color:var(--ink-2, #4A4E57)}.ds-subj{margin:2px 0 0;font:600 .875rem/1.2 \"Barlow Condensed\",\"Arial Narrow\",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2, #4A4E57)}.ds-nav{display:flex;gap:30px;font:500 .9375rem/1 \"Barlow\",\"Segoe UI\",Arial,sans-serif}.ds-nav a{color:inherit;text-decoration:none;padding:6px 0;border-bottom:1.5px solid transparent}.ds-nav a:hover{border-color:currentColor}.ds-btn-s{margin-left:auto;padding:10px 18px;border-radius:3px;background:var(--cobalt, #1C3F94);color:#fff;font:600 .9375rem/1.2 \"Barlow\",\"Segoe UI\",Arial,sans-serif;text-decoration:none}.ds-btn-s:hover{background:var(--cobalt-deep,#142E6E)}"
+      "css": ".ds-top{display:flex;align-items:center;gap:32px;min-height:68px;padding:0 24px;background:var(--paper, #F3F0E8);border-bottom:1px solid var(--rule, #CDC8BD);color:var(--ink, #16181D)}.ds-brand{font:600 1.375rem/1 \"Barlow Condensed\",\"Arial Narrow\",sans-serif;text-decoration:none;color:inherit}.ds-brand span{color:var(--ink-2, #4A4E57)}.ds-subj{margin:2px 0 0;font:600 .875rem/1.2 \"Barlow Condensed\",\"Arial Narrow\",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2, #4A4E57)}.ds-nav{display:flex;gap:30px;font:500 .9375rem/1 \"Barlow\",\"Segoe UI\",Arial,sans-serif}.ds-nav a{color:inherit;text-decoration:none;padding:6px 0;border-bottom:1.5px solid transparent}.ds-nav a:hover{border-color:currentColor}.ds-btn-s{margin-left:auto;padding:10px 18px;border-radius:3px;background:var(--cobalt, #1C3F94);color:#FBFAF6;font:600 .9375rem/1.2 \"Barlow\",\"Segoe UI\",Arial,sans-serif;text-decoration:none}.ds-btn-s:hover{background:var(--cobalt-deep,#142E6E)}"
     }
   ],
   "narrative": {
@@ -468,12 +423,17 @@
       },
       {
         "name": "The Graphic-Only Rule",
-        "body": "Musztarda (`mustard`) i koral (`coral`) nie są kolorem tekstu na papierze; do tekstu służą `mustard-ink` i `coral-ink`. `rule` nigdy nie jest tekstem ani jedynym nośnikiem informacji.",
+        "body": "Musztarda (`mustard`) i koral (`coral`) nie są kolorem tekstu na papierze; do tekstu błędu służy `coral-ink`. `rule` nigdy nie jest tekstem ani jedynym nośnikiem informacji.",
         "section": "colors"
       },
       {
         "name": "The Opaque Tint Rule",
         "body": "Jasne odcienie (`cobalt-30`, `mustard-30`) to kryjące hexy spłaszczone na papier, a nie przezroczystości.",
+        "section": "colors"
+      },
+      {
+        "name": "The Thirteen Colours Rule",
+        "body": "Na stronie są tylko kolory z 13-elementowej bazy. Komponenty używają ról (`--text`, `--action`, `--line`…), które mają osobne wartości na papierze, tuszu i kobalcie.",
         "section": "colors"
       },
       {
@@ -545,7 +505,7 @@
     ],
     "donts": [
       "Don't wprowadzaj nowych kolorów, fontów, promieni, cieni ani teł sekcji bez decyzji zapisanej w tym pliku.",
-      "Don't używaj musztardy jako stanu UI (wybrana odpowiedź, panel, Premium, przycisk) ani jako koloru tekstu; do tekstu jest `mustard-ink`.",
+      "Don't używaj musztardy jako stanu UI (wybrana odpowiedź, panel, Premium, przycisk) ani jako koloru tekstu.",
       "Don't używaj kobaltu do dekoracji ani koralu jako koloru tekstu na papierze.",
       "Don't dodawaj drugiej ciemnej płaszczyzny ani trzeciej kolorowej płaszczyzny poza mapą w tuszu i kobaltowym zamknięciem.",
       "Don't stawiaj etykiet-kickerów nad nagłówkami ani nie wracaj do kolumny indeksu z numerami sekcji.",

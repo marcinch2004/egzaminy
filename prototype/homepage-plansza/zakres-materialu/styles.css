@@ -9,13 +9,13 @@
   margin-top: 18px;
   max-width: 40rem;
   font: 500 .9375rem/1.5 var(--sans);
-  color: var(--ink-2);
+  color: var(--text-2);
 }
 
 /* ---------- Hero: headline across, then copy | action on the page's 4/8 axis ---------- */
 
 .zm-hero { display: grid; gap: 32px; }
-.zm-hero .lead { color: var(--ink-2); max-width: 34rem; }
+.zm-hero .lead { color: var(--text-2); max-width: 34rem; }
 @media (min-width: 960px) {
   .zm-hero {
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
@@ -28,41 +28,40 @@
 
 /* ---------- Zakres: the list of sections ---------- */
 
-.zm-toc { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.zm-toc { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
 .zm-toc li {
   display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 16px; align-items: baseline;
   padding: 13px 0;
 }
-.zm-toc li + li { border-top: 1px solid var(--rule); }
-.zm-toc__num { font: 600 1.125rem/1.3 var(--cond); letter-spacing: .04em; color: var(--ink-2); }
+.zm-toc li + li { border-top: 1px solid var(--line); }
+.zm-toc__num { font: 600 1.125rem/1.3 var(--cond); letter-spacing: .04em; color: var(--text-2); }
 .zm-toc__name { font: 600 1.125rem/1.35 var(--sans); }
 
 /* ---------- Warstwy: top to bottom, like a building ---------- */
 
 .zm-layers { border-top: 1.5px solid var(--ink); }
 .zm-layer { display: grid; gap: 16px; padding: 24px 20px 26px; }
-.zm-layer--top { background: var(--ink); color: var(--paper); } /* the page's one dark plane */
-.zm-layer--mid { background: var(--raised); border-inline: 1px solid var(--rule); }
+.zm-layer--top { background: var(--ink); color: var(--text); } /* the page's one dark plane */
+.zm-layer--mid { background: var(--raised); border-inline: 1px solid var(--line); }
 .zm-layer--base { background: var(--paper-2); }
 .zm-layer__title { font: 600 1.1875rem/1.3 var(--sans); }
 .zm-layer__reqs li {
   display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 10px; align-items: baseline;
-  padding: 10px 0; border-top: 1px solid var(--on-ink-rule);
+  padding: 10px 0; border-top: 1px solid var(--line);
   font: 600 1.0625rem/1.35 var(--sans);
 }
-.zm-layer__n { font: 600 1.125rem/1 var(--cond); color: var(--on-ink-2); }
-.zm-layer__note, .zm-layer__bridge { font: 500 .9375rem/1.5 var(--sans); color: var(--ink-2); }
-.zm-layer--top .zm-layer__note { color: var(--on-ink-2); }
+.zm-layer__n { font: 600 1.125rem/1 var(--cond); color: var(--text-2); }
+.zm-layer__note, .zm-layer__bridge { font: 500 .9375rem/1.5 var(--sans); color: var(--text-2); }
 .zm-layer__topics { display: flex; flex-wrap: wrap; gap: 8px; }
 .zm-layer__topics li {
   padding: 6px 12px;
-  border: 1.5px solid var(--rule); border-radius: 3px;
+  border: 1.5px solid var(--line); border-radius: 3px;
   background: var(--paper);
   font: 600 1rem/1.2 var(--cond); letter-spacing: .04em; text-transform: uppercase;
 }
 /* the pair the example below follows: the base is mustard in an ink outline, the topic that fails is dashed coral */
 .zm-layer__topics .is-bridge { background: var(--mustard); border-color: var(--ink); }
-.zm-layer__topics .is-bridge--up { background: transparent; border: 1.5px dashed var(--coral); }
+.zm-layer__topics .is-bridge--up { background: transparent; border: 1.5px dashed var(--c-rep); }
 @media (min-width: 700px) {
   .zm-layer { padding: 28px 28px 30px; }
 }
@@ -76,31 +75,31 @@
 
 /* ---------- Metoda: one specimen, what we see | what the session does ---------- */
 
-.zm-method__lead { color: var(--ink-2); }
+.zm-method__lead { color: var(--text-2); }
 .zm-okaz__find, .zm-okaz__act { padding: 0 20px 28px; }
 .zm-okaz__head {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
   min-height: 62px; margin: 0 -20px 28px; padding: 14px 20px;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--line);
 }
 .zm-okaz__q { font: 600 clamp(1.25rem, 1.1rem + .5vw, 1.5rem)/1.2 var(--sans); }
-.zm-okaz__lead { margin-top: 10px; max-width: 34rem; color: var(--ink-2); }
+.zm-okaz__lead { margin-top: 10px; max-width: 34rem; color: var(--text-2); }
 .zm-okaz__groups { margin-top: 28px; display: grid; gap: 28px; }
-.zm-okaz__fine { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--rule); font: 500 .9375rem/1.45 var(--sans); color: var(--ink-2); }
+.zm-okaz__fine { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); font: 500 .9375rem/1.45 var(--sans); color: var(--text-2); }
 
 .zm-okaz__plan { margin-top: 28px; display: grid; gap: 32px; }
-.zm-steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; padding: 16px 0 18px; border-top: 1px solid var(--rule); }
-.zm-steps li:last-child { border-bottom: 1px solid var(--rule); }
+.zm-steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; padding: 16px 0 18px; border-top: 1px solid var(--line); }
+.zm-steps li:last-child { border-bottom: 1px solid var(--line); }
 .zm-steps strong { display: block; margin-bottom: 4px; font: 600 1.125rem/1.3 var(--sans); }
-.zm-steps div > span { color: var(--ink-2); }
+.zm-steps div > span { color: var(--text-2); }
 
 @media (max-width: 959px) {
-  .zm-okaz__act { border-top: 1px solid var(--rule); }
+  .zm-okaz__act { border-top: 1px solid var(--line); }
 }
 @media (min-width: 960px) {
   /* the right half starts on the page's 8/12 axis; the rule runs in the middle of the gap */
   .zm-okaz { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--part-gap); }
-  .zm-okaz::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc((100% - var(--part-gap)) / 3 + var(--part-gap) / 2); width: 1px; background: var(--rule); }
+  .zm-okaz::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc((100% - var(--part-gap)) / 3 + var(--part-gap) / 2); width: 1px; background: var(--line); }
   .zm-okaz__find { padding: 0 0 36px 28px; }
   .zm-okaz__act { padding: 0 28px 36px 0; }
   .zm-okaz__find .zm-okaz__head { margin: 0 calc(var(--part-gap) / -2) 32px -28px; padding: 14px 20px 14px 28px; }
@@ -130,22 +129,22 @@
 
 /* ---------- Źródła ---------- */
 
-.zm-docs { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.zm-docs { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
 .zm-docs > div { padding: 20px 0 22px; }
-.zm-docs > div + div { border-top: 1px solid var(--rule); }
+.zm-docs > div + div { border-top: 1px solid var(--line); }
 .zm-docs dt { font: 600 1.25rem/1.25 var(--sans); }
-.zm-docs dd { margin-top: 6px; max-width: 40rem; color: var(--ink-2); }
+.zm-docs dd { margin-top: 6px; max-width: 40rem; color: var(--text-2); }
 .zm-doc__links { display: flex; flex-wrap: wrap; gap: 4px 28px; }
 .zm-docs .zm-doc__links { margin-top: 10px; }
 .zm-doc__links a {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
-  font: 600 1rem/1.35 var(--sans); color: var(--cobalt);
+  font: 600 1rem/1.35 var(--sans); color: var(--action);
   text-decoration: underline 1.5px; text-underline-offset: 4px;
 }
-.zm-doc__links a:hover { color: var(--cobalt-deep); }
+.zm-doc__links a:hover { color: var(--action-hover); }
 .zm-ext { display: inline-block; font-size: .85em; text-decoration: none; }
 .zm-sub { margin-top: 48px; font: 600 1.25rem/1.25 var(--sans); }
-.zm-checks { max-width: 40rem; color: var(--ink-2); }
+.zm-checks { max-width: 40rem; color: var(--text-2); }
 
 /* ---------- Closing: the nine sections as empty rings on the cobalt plane ----------
    Shown, not yet known: no state colours, only the diagnosis assigns those.
@@ -155,12 +154,12 @@
 .zm-final__map .cta__note { margin-top: 24px; }
 .zm-map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 12px; max-width: 26rem; }
 .zm-map li { display: grid; justify-items: start; gap: 10px; }
-.zm-map__dot { position: relative; width: clamp(44px, 5vw, 72px); aspect-ratio: 1; border: 2px dashed var(--on-cobalt); border-radius: 50%; }
+.zm-map__dot { position: relative; width: clamp(44px, 5vw, 72px); aspect-ratio: 1; border: 2px dashed var(--line-strong); border-radius: 50%; }
 .zm-map .is-start .zm-map__dot::after {
   content: ""; position: absolute; left: 50%; top: -9px; width: 16px; height: 16px; margin-left: -8px;
   border: 2px solid var(--ink); border-radius: 50%; background: var(--mustard);
 }
-.zm-map__num { font: 600 1.125rem/1 var(--cond); letter-spacing: .04em; color: #fff; white-space: nowrap; }
+.zm-map__num { font: 600 1.125rem/1 var(--cond); letter-spacing: .04em; color: var(--text); white-space: nowrap; }
 @media (min-width: 700px) {
   .zm-final__map { grid-column: 9 / -1; align-self: center; margin-top: 0; }
 }
