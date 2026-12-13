@@ -603,6 +603,9 @@ strzałka w prawo prowadzi na inną stronę. Na tuszu rolę kobaltu przejmuje
   wiersz 22/24 px (od 1100 px 26/28), wariant `--compact` 13 px. Na początku
   części nie ma linii nad pierwszym wierszem. Używają jej zasady, FAQ, strony
   prawne, spis działów i źródła na `/zakres-materialu/`.
+- **Wyjaśnienie `.row-note`**: jedna linijka prostym językiem pod oficjalną
+  nazwą, Barlow 500 1rem w `text-2`. Działy i wymagania CKE na
+  `/zakres-materialu/`.
 - **Zasady `.principles`**: nazwa Barlow 600 1.375rem, pod nią jedno–trzy
   zdania w `ink-2`. Strona główna („Dlaczego egzaminy.net?”) i `/o-nas/`.
 - **Pasek nagłówka `.sheet__head`**: etykieta po lewej, `.tag` po prawej, linia

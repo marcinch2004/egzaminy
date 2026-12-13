@@ -9,6 +9,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-13 — `/zakres-materialu/`: nagłówek o egzaminie i prostszy język
+
+- **Decision:** Nagłówek „Co będzie na egzaminie z matematyki / i od czego zacząć powtórki” zastępuje „Zakres jak w oficjalnych dokumentach — nie przypadkowy zbiór zadań”. Działy i wymagania CKE zachowują oficjalne nazwy, a pod nimi jest jedna linijka prostym językiem. Dochodzą fakty o egzaminie z Informatora CKE i informacja, że codzienne sesje są częścią pełnego dostępu (wkrótce).
+- **Context:** Krytyka strony 2026-12-13 (23/36): rodzic nie rozumiał listy i mógł uznać sesje za dostępne bezpłatnie. Właściciel wybrał nagłówek i przyjął propozycje tekstów.
+- **Consequences:** Zmienione strona i `docs/design/zakres-materialu-content.md`. Nowy wspólny styl `.row-note` jest w `DESIGN.md`. Uwagi wyłącznie wizualne z krytyki czekają.
+
 ### 2026-12-13 — Wynik bez konta: tylko informacja o 14 dniach przy wyniku
 
 - **Decision:** Pod wynikiem mówimy: „Wynik zobaczysz od razu. Przechowujemy go 14 dni. Załóż bezpłatne konto rodzica, żeby go zachować.” Nie dodajemy wysyłki wyniku e-mailem ani dłuższego przechowywania w przeglądarce. Menu na `/zakres-materialu/`: „Klasy IV–VIII” zamiast „Warstwy”.
