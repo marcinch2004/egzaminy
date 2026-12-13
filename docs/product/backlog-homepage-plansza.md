@@ -101,7 +101,8 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 
 - `Id:` HP-5
 - `Priority:` P2
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-13 — etykieta „Bezpłatnie i pełny dostęp” w `site-footer.mjs` i stopkach podstron; `node --test`: 28 z 28.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Podstrony używają starych nazw wersji, choć właściciel wybrał „Bezpłatnie” i „Pełny dostęp” (2026-12-07).
 - `DirectObservation:` Stopki pięciu podstron: „Free i Premium”. Strona główna ma „Bezpłatnie i pełny dostęp”, ale generator `site-footer.mjs` ma starą nazwę, więc `node --test` daje 27 z 28 (footer is up to date).

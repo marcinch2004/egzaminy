@@ -18,7 +18,7 @@ export const SECTIONS = [
   { href: "#jak-to-dziala", label: "Jak to działa?" },
   { href: "#mapa", label: "Mapa umiejętności" },
   { href: "#rodzic-uczen", label: "Dla rodzica i ucznia" },
-  { href: "#free-premium", label: "Free i Premium" },
+  { href: "#free-premium", label: "Bezpłatnie i pełny dostęp" },
   { href: "#dlaczego", label: "Dlaczego egzaminy.net?" },
   { href: "#pytania", label: "Najczęstsze pytania" }
 ];
