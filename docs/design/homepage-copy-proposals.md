@@ -131,3 +131,32 @@ Pauzy w etykietach („FREE — 0 zł”, „Przykład — dane demonstracyjne�
 - **Wariant B (gdy będą imiona i zdjęcie):** podpis pod esejem, z małym zdjęciem `founders-duo.jpg` planowanym dla `/o-nas/`:
   > **[Imię] i [Imię]** — rodzice [ucznia / uczennicy], która zdawała egzamin ósmoklasisty w [rok]. Twórcy egzaminy.net.
 - **Rekomendacja:** A teraz, B przed publikacją. Strona `/o-nas/` i tak potrzebuje tych samych danych (decyzja 2026-12-05).
+
+---
+
+# Runda 2026-12-13: strona plansza (HP-2)
+
+> **Status:** K15–K23 zaakceptowane i wprowadzone 2026-12-13 · **Źródło:** piąta krytyka `prototype/homepage-plansza/` (2026-12-07), numery F w nawiasach. Teksty do sprawdzenia w aplikacji: `specs/2026-12-13-integracja-z-aplikacja.md`.
+
+| Nr | Gdzie | Było | Jest | Dlaczego |
+|---|---|---|---|---|
+| K15 (F4) | Notka pod przyciskiem: hero i „Bezpłatnie” | Bez rejestracji · Bez opłat · Około 15 minut | Rozwiązuje dziecko · Bez rejestracji · Około 15 minut | Rodzic od razu wie, kto siada do diagnozy. „Bez opłat” powtarza słowo „bezpłatną” z przycisku. W zamknięciu notka zostaje, bo mówi o tym zdanie nad nią. |
+| K16 (F12) | Hero, lead, 2. zdanie | Po założeniu konta rodzica dziecko wypróbuje jedną bezpłatną sesję nauki. | Po założeniu konta rodzica dziecko wypróbuje jedną bezpłatną sesję próbną. | Ta sama nazwa co w cenniku i FAQ (K4). |
+| K17 (F2) | „Co zobaczysz po diagnozie”, lead | Nie tylko wynik. Mapę tematów: co idzie dobrze, co warto utrwalić, co warto powtórzyć. | Nie tylko wynik, ale też listę tematów: co idzie dobrze, co warto utrwalić, co warto powtórzyć. | Ta sekcja pokazuje listę. Mapa umiejętności jest w następnej. |
+| K18 (F15) | Menu i hamburger | Wynik | Wynik diagnozy | Samo „Wynik” można wziąć za wynik egzaminu. |
+| K19 (F9) | Stopka, wszystkie strony | brak linku do wyniku | Wynik diagnozy (po „Jak to działa?”) | Stopka ma wtedy wszystkie pozycje menu, w tej samej kolejności i z tymi samymi nazwami, oraz dwie dodatkowe. |
+| K20 (F12) | Pełny dostęp, lista | Regularne sesje zadań dopasowanych do poziomu | Codzienne sesje zadań dopasowanych do poziomu | Schemat i część dla ucznia mówią „codzienna sesja”. |
+| K21 (F12) | Pełny dostęp, lista | Sprawdziany i obserwowanie postępów | Sprawdziany co jakiś czas i obserwowanie postępów | Właściciel 2026-12-13: sprawdziany odbywają się co jakiś czas; to nie to samo co ponowna diagnoza. Szczegóły z dokumentacji aplikacji uzupełniamy przy integracji (HP-4). |
+| K22 (F20) | FAQ „Kiedy ruszy pełny dostęp?” | Przygotowujemy uruchomienie sprzedaży: jednorazowa opłata, bez subskrypcji. W międzyczasie możesz skorzystać z bezpłatnej diagnozy i sesji próbnej. | Nie mamy jeszcze daty. Damy znać w newsletterze, do którego zapiszesz się po założeniu bezpłatnego konta rodzica. Planujemy jednorazową opłatę za dostęp do dnia egzaminu, bez subskrypcji. | Pytanie brzmi „kiedy”, więc odpowiedź zaczyna się od daty i mówi, skąd rodzic się dowie (K23 B). |
+
+**F3, bez zmian:** część dla ucznia ma już dopisek, że codzienne sesje to pełny dostęp (wkrótce).
+
+## K23 (F8). Następny krok dla rodzica, który chce pełnego dostępu
+
+**Decyzja właściciela 2026-12-13: wariant B.** Rodzic z kontem może zapisać się do newslettera i dowie się z niego, kiedy rusza pełny dostęp.
+
+- **Gdzie:** notka pod listą pełnego dostępu, ostatnie zdanie.
+- **Było:** „Już teraz możesz bezpłatnie sprawdzić, jak działa egzaminy.net.”
+- **Jest:** „Chcesz wiedzieć, kiedy ruszy? Załóż bezpłatne konto rodzica i zapisz się do newslettera.”
+- **Warunek publikacji:** zapis, zgoda i wysyłka działają, a polityka prywatności opisuje newsletter (HP-18).
+- Odrzucone: A (bez następnego kroku), C (lista oczekujących z samym adresem e-mail).
