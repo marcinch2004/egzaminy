@@ -305,3 +305,20 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 - `NoExperimentBecause:` porządek w dokumentach
 - `Source:` decyzja 2026-12-07 w `docs/product/decisions.md`; przegląd 2026-12-13
 - `LabelsUsed:` VerifiedFact
+
+### 2026-12-13 — [Task] Starsze style stron spoza design systemu
+
+- `Id:` HP-17
+- `Priority:` P2
+- `Status:` proposed
+- `Audience:` parent
+- `ProblemOrOpportunity:` Część wyglądu jest zapisana tylko dla jednej strony, więc podobne elementy mogą się znowu rozjechać.
+- `DirectObservation:` Białe boksy są już wspólne (`.sheet`), a cień rozwijanego menu usunięty (2026-12-13). Zostają: warstwy, spis działów i mapa działów w `zakres-materialu/styles.css` (`.zm-*`); notka z kobaltową linią w `o-nas/styles.css`; nadpisania wspólnych komponentów w `home.css`.
+- `NextAction:` Przejrzeć listę z właścicielem i dla każdego elementu zdecydować: dodać do design systemu albo zastąpić istniejącym komponentem.
+- `Effort:` M
+- `Confidence:` high
+- `OwnerDecisionNeeded:` yes — które elementy dodać do systemu, a które zastąpić
+- `RecommendationState:` prioritize
+- `NoExperimentBecause:` zgodność z `DESIGN.md`
+- `Source:` uwaga właściciela 2026-12-13; „The System First Rule” w `DESIGN.md`
+- `LabelsUsed:` DirectObservation

@@ -38,7 +38,7 @@
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
   /* Prototype header chrome; bump +0.01 per commit (0.8 → 0.81 …; 8.50 → 9.0). Quote required for content:. */
-  --proto-ver: "1.30";
+  --proto-ver: "1.31";
 
   /* ——— Layout & type scale ——— */
   --m: clamp(20px, 2.8vw, 40px);
@@ -258,6 +258,10 @@ p:not(:last-of-type) { margin-bottom: 1rem; }
   letter-spacing: .06em;
 }
 
+/* Sheet (design system): the one white box. Same 1px edge on all four sides, 3px corners.
+   Components add only their own padding and grid, never another edge, radius or background. */
+.sheet, .top__menu-list { background: var(--raised); border: 1px solid var(--rule); border-radius: 3px; }
+
 /* Prose lists (design system). Global ul/ol reset to none; always use .list. */
 .list {
   margin: 0;
@@ -476,8 +480,6 @@ html { scroll-padding-top: 84px; }
   position: absolute; top: calc(100% + 1px); right: var(--m); z-index: 31;
   width: min(20rem, calc(100vw - 2 * var(--m)));
   padding: 6px 0;
-  background: var(--raised); border: 1px solid var(--rule); border-top: 1.5px solid var(--ink); border-radius: 0 0 3px 3px;
-  box-shadow: 0 10px 24px rgba(22, 24, 29, .12);
 }
 .top__menu-list a {
   display: flex; align-items: center; min-height: 48px; padding: 0 20px;
@@ -1032,9 +1034,6 @@ html { scroll-padding-top: 84px; }
   margin-top: 72px;
   margin-inline: calc(-1 * var(--m));
   padding: 0 var(--m) 32px;
-  background: var(--raised);
-  border-top: 1.5px solid var(--ink);
-  border-bottom: 1px solid var(--rule);
 }
 .result__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 16px 0; }
 .result__score { padding-top: 12px; }

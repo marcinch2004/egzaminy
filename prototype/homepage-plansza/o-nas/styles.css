@@ -56,8 +56,6 @@
   aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: center 28%;
-  background: var(--raised);
-  border: 1px solid var(--rule);
 }
 
 .onas-d-hero__art figcaption,

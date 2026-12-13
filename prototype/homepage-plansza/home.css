@@ -80,7 +80,6 @@
 .part .task__card {
   margin: 0; max-width: 680px;
   padding: clamp(20px, 3vw, 40px);
-  background: var(--raised); border: 1px solid var(--rule); border-radius: 4px;
 }
 .part .task__q legend { font-family: var(--sans); font-size: clamp(1.25rem, 1.1rem + .5vw, 1.5rem); }
 .part .opt__key { font-family: var(--cond); font-size: .9375rem; }
@@ -164,7 +163,7 @@
 
 /* ---------- 08 FAQ ---------- */
 .faq .qa { margin-top: 0; }
-.faq .qa > div:first-child { border-top-color: var(--ink); }
+.faq .qa > div:first-child { padding-top: 0; border-top: 0; } /* the section rule above is enough */
 .qa dt { font-family: var(--sans); font-weight: 600; letter-spacing: 0; }
 @media (min-width: 700px) {
   .faq .qa > div { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
@@ -219,10 +218,8 @@
    Mustard means: the "warto utrwalić" state, a start point, and accents inside graphics
    (schema, illustrations, stars, H1 marker). UI states stay ink / cobalt / paper. */
 
-/* F15 one control shape: buttons and arrow links get theirs in styles.css, the task card here */
+/* F15 one control shape: buttons and arrow links get theirs in styles.css, the white boxes from .sheet */
 .home .opt { border-radius: 3px; }
-.home .task__card { border-radius: 3px; }
-.home .result { border-radius: 0; }
 
 /* F14 dials match the schema: a thick paper-2 track under a thick arc, no tick scale */
 .home .ring__track { stroke: var(--paper-2); stroke-width: 11; }

@@ -77,10 +77,6 @@
 /* ---------- Metoda: one specimen, what we see | what the session does ---------- */
 
 .zm-method__lead { color: var(--ink-2); }
-.zm-okaz {
-  background: var(--raised);
-  border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--rule);
-}
 .zm-okaz__find, .zm-okaz__act { padding: 0 20px 28px; }
 .zm-okaz__head {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
@@ -99,7 +95,7 @@
 .zm-steps div > span { color: var(--ink-2); }
 
 @media (max-width: 959px) {
-  .zm-okaz__act { border-top: 1px solid var(--ink); }
+  .zm-okaz__act { border-top: 1px solid var(--rule); }
 }
 @media (min-width: 960px) {
   /* the right half starts on the page's 8/12 axis; the rule runs in the middle of the gap */

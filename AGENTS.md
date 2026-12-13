@@ -156,7 +156,12 @@ AI output as professional legal clearance.
 When reviewing policies or terms, use
 `/legal-document-review`.
 
-Design: follow the design system in
+Design: never add one-off page styles. Every
+visual style comes from the design system; if
+something is missing, discuss it with the owner,
+add it to `DESIGN.md` and the shared
+`styles.css`, then use it ("The System First
+Rule"). Follow the design system in
 `DESIGN.md` (homepage section layout:
 `docs/design/design-direction.md` §8); build new
 public views on the design system in

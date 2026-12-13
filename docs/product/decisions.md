@@ -9,6 +9,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-13 — Jeden biały boks i zasada „najpierw design system”
+
+- **Decision:** Każdy biały boks w `prototype/homepage-plansza/` to komponent `.sheet`: obrys 1 px `rule` z czterech stron, narożnik 3 px, bez czarnej górnej linii. Nie tworzymy na stronach własnych stylów. Wyjątek najpierw omawiamy z właścicielem i dodajemy do design systemu.
+- **Context:** Karta wyniku miała czarną górną linię, a karta zadania równe krawędzie. Właściciel wybrał wygląd karty zadania dla wszystkich boksów.
+- **Consequences:** Zmienione: karta wyniku, okaz metody na `/zakres-materialu/`, rozwijane menu (także bez cienia) i ramka zdjęcia na `/o-nas/`. Reguła „The System First Rule” jest w `DESIGN.md` i `AGENTS.md`. Starsze style stron do przeglądu: HP-17.
+
 ### 2026-12-13 — Wynik diagnozy bez konta: 14 dni na serwerze w Polsce
 
 - **Decision:** Teksty dopasowujemy do aplikacji. FAQ i polityka prywatności mówią, że wynik bez konta jest przechowywany 14 dni na serwerze w Polsce, a potem usuwany. Zastępuje to ustalenie z 2026-12-06, że wynik żyje tylko w sesji przeglądarki.

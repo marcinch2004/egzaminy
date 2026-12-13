@@ -142,6 +142,10 @@ components:
     textColor: "{colors.white}"
     rounded: "{rounded.circle}"
     size: "30px"
+  sheet:
+    backgroundColor: "{colors.raised}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
   task-card:
     backgroundColor: "{colors.raised}"
     textColor: "{colors.ink}"
@@ -156,6 +160,7 @@ components:
   result-card:
     backgroundColor: "{colors.raised}"
     textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
     padding: "32px 28px"
   map-plane:
     backgroundColor: "{colors.ink}"
@@ -368,7 +373,7 @@ headerze, na każdej szerokości.
   jest separatorem); zamknięcie to pełnoszeroka kobaltowa sekcja z kopią w
   kolumnach 1–6 (od 1100 px) i tarczą wychodzącą za prawą krawędź.
 - **Wewnątrz części** wiersze oddzielamy linią 1 px `rule`; pierwszy wiersz
-  listy FAQ ma linię `ink`. Listy definicji dzielą się 5/7 od 700 px.
+  listy FAQ nie ma linii, bo wystarcza linia części. Listy definicji dzielą się 5/7 od 700 px.
 - **Header** jest sticky na papierze z dolną linią `rule` (min. 68 px);
   `scroll-padding-top: 84px`.
 - **Breakpointy:** 640 (legenda schematu w dwóch kolumnach), 700 (siatka
@@ -391,7 +396,8 @@ System jest płaski: bez cieni elewacji, gradientów dekoracyjnych i
 glassmorphismu. Głębię dają **tonalne warstwy** (papier → raised → tusz
 lub kobalt) i **grubość linii**. Linie mają stałe znaczenia: 1 px `ink` to
 początek części i podkreślenie podpisu figury; 1 px `rule` to separator
-wiersza; 1.5 px `ink` to początek okazu (wynik, wyjaśnienie); 2 px `ink` to
+wiersza i obrys białego boksu; 1.5 px `ink` to linia wewnątrz boksu (pod
+nagłówkiem zadania, nad wyjaśnieniem), nigdy jego krawędź; 2 px `ink` to
 kręgosłup drabinki i obrysy jej punktów; 2.5–3.5 px `ink` to rysunek
 schematu (drogi, węzły, słupki); linia przerywana oznacza „jeszcze
 niedostępne” albo „do powtórki”. Dwa wyjątki techniczne z `box-shadow`, oba
@@ -410,9 +416,8 @@ kolorowych teł sekcji.
 ## Shapes
 
 Kontrolki i powierzchnie mają małe, stałe narożniki `control` (3 px):
-przyciski, ikona `arrow-link`, tagi, opcje odpowiedzi, karta zadania, dni w
-widoku rodzica, tagi tematów, etykieta „wkrótce”. Karta wyniku jest
-prostokątna. Koło (`circle`) jest zarezerwowane dla **punktów**: klucze
+przyciski, ikona `arrow-link`, tagi, opcje odpowiedzi, każdy biały boks (`.sheet`), dni w
+widoku rodzica, tagi tematów, etykieta „wkrótce”. Koło (`circle`) jest zarezerwowane dla **punktów**: klucze
 A–D, numerowane objaśnienia, glify stanów, punkty drabinki i łańcucha,
 węzły mapy i schematu, tarcze wyniku. Obrys focusa ma `focus`. Strzałka
 zastąpiła kropkę: przycisk kończy się strzałką, `arrow-link` ma kwadratową
@@ -464,10 +469,14 @@ strzałka w prawo prowadzi na inną stronę. Na tuszu rolę kobaltu przejmuje
   linia 1.5 px `ink` z miejscem na rysunku.
 
 ### Cards / Containers
-- **Karta zadania**: `raised`, obrys 1 px `rule`, narożnik 3 px, padding
-  `clamp(20px, 3vw, 40px)`, max 680 px.
-- **Karta wyniku**: `raised`, prostokątna, górna linia 1.5 px `ink`. Od
-  960 px dzieli się `5fr | 7fr` (tarcza | obszary) z pionową linią `rule`.
+- **Biały boks `.sheet`**: jedyny wzorzec białej powierzchni: tło `raised`,
+  obrys 1 px `rule` taki sam z czterech stron, narożnik 3 px. Bez czarnej
+  górnej linii. Komponent dodaje do niego tylko własny padding i siatkę.
+  Używają go karta zadania, karta wyniku, okaz metody na
+  `/zakres-materialu/`, rozwijane menu i ramka zdjęcia na `/o-nas/`.
+- **Karta zadania**: `.sheet`, padding `clamp(20px, 3vw, 40px)`, wypełnia
+  kolumnę treści.
+- **Karta wyniku**: `.sheet`. Od 960 px dzieli się `5fr | 7fr` (tarcza | obszary) z pionową linią `rule`.
 - **Listy definicji** (`dl`, punkty, zasady, FAQ): tytuł Barlow 600, opis
   szeryfem w `ink-2`, wiersze oddzielone `rule`. Wszystkie odpowiedzi FAQ
   są widoczne, bez akordeonu.
@@ -623,8 +632,19 @@ w szerokościach około 1440, 1000 i 390 px.
 
 ## Do's and Don'ts
 
+### Named Rules
+**The System First Rule.** Wszystko, co widać na stronie, pochodzi z tego
+systemu. Nie tworzymy stylów tylko dla jednego miejsca. Gdy komponentu
+brakuje albo nie pasuje: (1) opisz potrzebę i omów ją z właścicielem,
+(2) po zgodzie dodaj komponent do wspólnego `styles.css` i do tego pliku,
+(3) dopiero wtedy użyj go na stronie. Arkusz strony (`home.css`,
+`zakres-materialu/styles.css` itd.) ustawia układ, nie wygląd: bez własnych
+kolorów, obrysów, narożników, cieni i krojów. Starsze style, które tego
+jeszcze nie spełniają, opisuje HP-17.
+
 ### Do:
 - **Do** buduj nowe widoki publiczne na `prototype/homepage-plansza/styles.css` i `home.css`: tych tokenach, układzie części i komponentach. Brakujący komponent najpierw dodaj do systemu (CSS i ten plik), dopiero potem go użyj.
+- **Do** buduj każdy biały boks na `.sheet`.
 - **Do** zaczynaj każdą sekcję linią 1 px `ink`, z nagłówkiem w lewej kolumnie (4/12) i treścią w prawej (8/12) od 960 px.
 - **Do** dawaj każdemu przyciskowi narożnik 3 px i strzałkę.
 - **Do** obrysowuj tuszem każdy musztardowy kształt na papierze.
@@ -635,6 +655,7 @@ w szerokościach około 1440, 1000 i 390 px.
 - **Do** zapewnij, że każda informacja jest dostępna bez ruchu i bez hovera.
 
 ### Don't:
+- **Don't** dawaj boksowi innej krawędzi z jednej strony ani nie nadpisuj obrysu, tła i narożnika `.sheet`.
 - **Don't** wprowadzaj nowych kolorów, fontów, promieni, cieni ani teł sekcji bez decyzji zapisanej w tym pliku.
 - **Don't** używaj musztardy jako stanu UI (wybrana odpowiedź, panel, Premium, przycisk) ani jako koloru tekstu; do tekstu jest `mustard-ink`.
 - **Don't** używaj kobaltu do dekoracji ani koralu jako koloru tekstu na papierze.
