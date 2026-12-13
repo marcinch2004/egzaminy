@@ -21,7 +21,8 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 
 - `Id:` HP-1
 - `Priority:` P2
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-13 — wszystkie 12 punktów wdrożone bez zmian w tekstach; sprawdzone przy 390, 700, 1100, 1440 i 1920 px, `node --test` bez błędów. Razem z podświetlaniem mapy zatrzymuje się też kropka na pętli powrotu.
 - `Audience:` both
 - `ProblemOrOpportunity:` Piąta krytyka impeccable strony `prototype/homepage-plansza/` (23/32) znalazła defekty układu, dostępności i zgodności z `DESIGN.md`, które da się poprawić bez zmian w tekstach.
 - `DirectObservation:` Raport `.impeccable/critique/2026-12-07T21-43-40Z__prototype-homepage-plansza-index-html.md` (przegląd i detektor niezależnie). Pomiary: etykiety „PODPOWIEDŹ 1/2/3” 11 px Barlow wersalikami (`styles.css:602`); podpisy paska „800 zł”, „+200 zł = 25%” 13 px; odpowiedzi FAQ 75–80 znaków w linii, wyjaśnienie błędu 83; skrajne etykiety mapy przy 1920 px wystają 20–35 px poza tekst; nagłówek przy 1440 px: 74 px przed menu, 120 px za nim; logo na telefonie 36 px; podświetlanie mapy krąży bez końca (WCAG 2.2.2); na telefonie ilustracja wyniku stoi przed kartą (~250 px w dół).
@@ -29,7 +30,7 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
   - F7 — na telefonie kolejność: karta wyniku → ilustracja ~160 px → przycisk (właściciel zapytał, co lepsze dla użytkownika; rekomendacja: karta pierwsza, zgodnie z „treść przed dodatkiem”);
   - F5 — podświetlanie mapy: dwa cykle i stop; stop na stałe po pierwszej interakcji;
   - F6 — etykiety podpowiedzi: Barlow Condensed 600, 0.875rem;
-  - F11 — tag demo wszędzie „Przykład — dane demonstracyjne” (jedna kropka → myślnik w `#rodzic-uczen`);
+  - F11 — tag demo wszędzie „Przykład — dane demonstracyjne” (jedna kropka → myślnik w `#rodzic-uczen`) — zrobione 2026-12-13;
   - F17 — podpisy paska ≥15 px, „+200 zł = 25%” Condensed, kobalt;
   - F19 — dok na telefonie chowa się przy karcie zadania;
   - F21 — mniej pustego granatu pod mapą (~170 px);
@@ -41,7 +42,7 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
   Po zmianach: zrzuty 390/1100/1440/1920, bump wersji, commit.
 - `Effort:` M
 - `Confidence:` high
-- `OwnerDecisionNeeded:` yes — akceptacja etapu 9 i kolejności na telefonie (F7)
+- `OwnerDecisionNeeded:` no
 - `RecommendationState:` prioritize
 - `NoExperimentBecause:` poprawki zgodności z systemem i WCAG, zmierzone w przeglądarce; nie wymagają testu
 - `LabelsUsed:` DirectObservation | VerifiedFact
@@ -83,16 +84,16 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 ### 2026-12-13 — [Ticket] `/diagnoza/`: zaślepka zamiast ekranu startowego
 
 - `Id:` HP-4
-- `Priority:` P1
-- `Status:` proposed
+- `Priority:` P3
+- `Status:` deferred
 - `Audience:` parent
 - `ProblemOrOpportunity:` Każdy przycisk diagnozy prowadzi do strony „Tu będzie działająca diagnoza”, z językiem wewnętrznym („Stub na czas prototypu”, „po scaleniu designu z aplikacją”).
 - `DirectObservation:` `diagnoza/index.html`. Gotowa nowsza treść jest w `prototype/homepage-conversion/diagnoza/` („Diagnozę rozwiązuje dziecko. Wynik zobaczycie od razu”); lista tekstów w `prototype/homepage-conversion/README.md`, jeszcze niezaakceptowana.
-- `NextAction:` Po akceptacji tekstów przenieść treść do `homepage-plansza/diagnoza/` w stylu planszy. Zdanie o wyniku w przeglądarce uzgodnić z HP-3.
+- `NextAction:` Odłożone do integracji designu z właściwą aplikacją (decyzja właściciela 2026-12-13); zaślepka zostaje do tego czasu. Przy integracji: po akceptacji tekstów przenieść treść do `homepage-plansza/diagnoza/` w stylu planszy. Zdanie o wyniku w przeglądarce uzgodnić z HP-3.
 - `Effort:` M
 - `Confidence:` high
-- `OwnerDecisionNeeded:` yes — akceptacja tekstów ekranu startowego
-- `RecommendationState:` prioritize
+- `OwnerDecisionNeeded:` no
+- `RecommendationState:` defer
 - `NoExperimentBecause:` usuwa ślepy zaułek; prawdziwa diagnoza przyjdzie z aplikacji
 - `Source:` stary backlog: 2026-11-29 „CTA destinations 404 in prototype” (zamknięty zaślepką)
 - `LabelsUsed:` DirectObservation
@@ -122,11 +123,11 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 - `Status:` proposed
 - `Audience:` parent
 - `ProblemOrOpportunity:` Po przejściu ze strony głównej na podstronę zmienia się układ i wygląd przycisków, więc serwis wygląda jak dwa różne.
-- `DirectObservation:` `/o-nas/`, `/zakres-materialu/` i `/diagnoza/` mają kolumnę indeksu („01 O nas”); strona główna ma układ 4/8. Kolory i kroje już się zgadzają, poza mapą metody (HP-11). Zrobione 2026-12-13: przyciski i strzałki mają na wszystkich podstronach kształt ze strony głównej (narożnik 3 px, strzałka zamiast kropki), reguły są wspólne w `styles.css`.
-- `NextAction:` Zostało: układ 4/8 na `/o-nas/` i `/zakres-materialu/` oraz etykieta „Przykład — dane demonstracyjne” na `/zakres-materialu/` (nadal pigułka, na stronie głównej 3 px). Strony prawne zostają w jednej szpalcie.
+- `DirectObservation:` `/o-nas/`, `/diagnoza/` i strony prawne mają kolumnę indeksu („01 O nas”); strona główna i `/zakres-materialu/` mają układ 4/8. Kolory i kroje już się zgadzają, poza mapą metody (HP-11). Zrobione 2026-12-13: przyciski i strzałki mają na wszystkich podstronach kształt ze strony głównej (narożnik 3 px, strzałka zamiast kropki), reguły są wspólne w `styles.css`. Zrobione 2026-12-13: `/zakres-materialu/` przebudowane na układ strony głównej (etykieta danych demonstracyjnych 3 px); header, stopka i stopnie nagłówków wspólne dla wszystkich podstron.
+- `NextAction:` Zostało: układ 4/8 i kobaltowe zamknięcie na `/o-nas/`, potem kolumna indeksu na `/diagnoza/` (razem z HP-4) i na stronach prawnych. Strony prawne zostają w jednej szpalcie.
 - `Effort:` L
 - `Confidence:` high
-- `OwnerDecisionNeeded:` yes — czy przebudować też układ podstron na 4/8
+- `OwnerDecisionNeeded:` yes — czy przebudować teraz `/o-nas/` (mapa metody czeka na HP-11)
 - `RecommendationState:` prioritize
 - `NoExperimentBecause:` zgodność z `DESIGN.md`
 - `Source:` README wersji plansza („Podstrony mają nowe kolory i fonty, ale stary układ”); przegląd 2026-12-13
@@ -243,7 +244,7 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 - `Audience:` parent
 - `ProblemOrOpportunity:` Zatwierdzona wersja to plansza, a pod publicznym adresem prototypu jest `homepage-illustrated`. Test z rodzicami sprawdziłby nie tę stronę.
 - `DirectObservation:` `.github/workflows/` wysyła `prototype/homepage-illustrated`. Reguła podbijania wersji w `AGENTS.md` też wskazuje stary katalog.
-- `NextAction:` Po decyzji zmienić ścieżkę w workflow i regułę wersji w `AGENTS.md`. Najpierw HP-3, HP-4 i HP-5. Adres zmieni się po wypchnięciu `main`.
+- `NextAction:` Po decyzji zmienić ścieżkę w workflow i regułę wersji w `AGENTS.md`. Najpierw HP-3 (HP-5 gotowe, HP-4 odłożone do integracji z aplikacją). Adres zmieni się po wypchnięciu `main`.
 - `Effort:` S
 - `Confidence:` high
 - `OwnerDecisionNeeded:` yes — kiedy przełączyć Pages na plansza

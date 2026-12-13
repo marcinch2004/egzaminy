@@ -16,21 +16,6 @@ import {
     return node;
   };
 
-  /* ---------- Tick scales (result ring, final circle) ---------- */
-
-  function drawTicks(group, { cx, cy, r, count, minor, major, majorEvery }) {
-    for (let i = 0; i < count; i++) {
-      const isMajor = i % majorEvery === 0;
-      const a = (i / count) * Math.PI * 2 - Math.PI / 2;
-      const len = isMajor ? major : minor;
-      el("line", {
-        x1: cx + Math.cos(a) * r, y1: cy + Math.sin(a) * r,
-        x2: cx + Math.cos(a) * (r + len), y2: cy + Math.sin(a) * (r + len),
-        class: isMajor ? "major" : ""
-      }, group);
-    }
-  }
-
   /* ---------- 01 · Task demo ---------- */
 
   function initTask() {
@@ -226,10 +211,6 @@ import {
     const barStaggerMs = 100;
     const ease = cubicBezierEase(0.3, 0.7, 0.2, 1);
 
-    drawTicks(ring.querySelector(".ring__ticks"), {
-      cx: 160, cy: 160, r: 142, count: 50, minor: 5, major: 12, majorEvery: 5
-    });
-
     const areaRows = [...result.querySelectorAll(".result__areas .areas li")].map((li) => ({
       li,
       target: Number(li.style.getPropertyValue("--v")) || 0
@@ -304,6 +285,7 @@ import {
   const RETURN = [2, 1]; // difficulty in Procenty → back to Ułamki → forward again
 
   let mapCleanup = null;
+  let mapTourDone = false; // survives a rebuild at the 1100px breakpoint
 
   function buildMap(container, vertical) {
     if (mapCleanup) {
@@ -376,8 +358,9 @@ import {
 
     const returnEl = el("path", { d: returnPath, class: "sm-return", "marker-end": "url(#sm-head)" }, svg);
 
-    if (!reduceMotion) {
-      const runner = el("circle", { r: vertical ? 4.5 : 5.5, class: "sm-runner" }, svg);
+    let runner = null;
+    if (!reduceMotion && !mapTourDone) {
+      runner = el("circle", { r: vertical ? 4.5 : 5.5, class: "sm-runner" }, svg);
       const anim = el("animateMotion", { dur: "7s", repeatCount: "indefinite", path: loopPath, keyPoints: "0;0;1;1", keyTimes: "0;0.12;0.88;1", calcMode: "linear" }, runner);
       anim.setAttribute("rotate", "0");
     }
@@ -416,8 +399,7 @@ import {
       returnEl.classList.add("is-on");
     };
 
-    let pauseUser = () => {};
-    let resumeUser = () => {};
+    let stopTour = () => {};
 
     NODES.forEach((node, i) => {
       const [x, y] = pos[i];
@@ -449,14 +431,17 @@ import {
       nodeEls.push(g);
       labelEls.push(label);
 
-      g.addEventListener("mouseenter", () => { pauseUser(); setFocus(i); });
-      g.addEventListener("mouseleave", () => { clearFocus(); resumeUser(); });
-      g.addEventListener("focus", () => { pauseUser(); setFocus(i); });
-      g.addEventListener("blur", () => { clearFocus(); resumeUser(); });
+      g.addEventListener("mouseenter", () => { stopTour(); setFocus(i); });
+      g.addEventListener("mouseleave", clearFocus);
+      g.addEventListener("focus", () => { stopTour(); setFocus(i); });
+      g.addEventListener("blur", clearFocus);
     });
 
     // Focus story autoplay runs even under prefers-reduced-motion: it is a discrete
     // highlight tour (not continuous motion). Only the runner ball respects reduceMotion.
+    // Two cycles, then the map rests; the first hover, tap or Tab on a node ends it for good
+    // (WCAG 2.2.2). The runner ball leaves with the tour.
+    if (mapTourDone) return;
     const autoplay = startFocusAutoplay({
       container,
       applyStep: (step) => {
@@ -464,11 +449,12 @@ import {
         else setFocus(step.i);
       },
       clearFocus,
-      onPauseResume: (pause, resume) => {
-        pauseUser = pause;
-        resumeUser = resume;
+      onEnd: () => {
+        mapTourDone = true;
+        if (runner) runner.remove();
       }
     });
+    stopTour = autoplay.end;
     mapCleanup = () => autoplay.stop();
   }
 
@@ -541,7 +527,7 @@ import {
     const tickGroup = svg.querySelector(".final__ticks");
     if (!tickGroup) return;
 
-    // Same clock positions as drawTicks (i=0 at 12 o'clock, clockwise).
+    // i=0 at 12 o'clock, clockwise.
     for (let i = 0; i < tickCount; i++) {
       const isMajor = i % tickMajorEvery === 0;
       const a = (i / tickCount) * Math.PI * 2 - Math.PI / 2;

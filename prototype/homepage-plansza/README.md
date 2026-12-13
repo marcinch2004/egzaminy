@@ -45,7 +45,10 @@ Z plansza-2: podpis schematu „Jak egzaminy.net układa naukę”, legenda 1–
 | Sekcja „Plan na egzamin… krok po kroku” | 3 kroki | usunięta (decyzja właściciela); metodę opisuje schemat w hero, kotwica `#jak-to-dziala` wskazuje schemat |
 | Nowa sekcja `#wynik` | wynik bez nagłówka w „Plan…” | „Co zobaczysz po diagnozie” + „Nie tylko wynik. Mapę tematów: co idzie, co utrwalić, do czego wrócić.” (plansza-2) |
 | Dla rodzica | dwa ogólne punkty + wykres bez podpisu | lead z plansza-2, etykieta „Przykład · dane demonstracyjne”, „Widok rodzica jest częścią Premium (wkrótce).”, trzy pytania z odpowiedziami. Dane demonstracyjne bez oparcia w dokumentacji: „5 z 7 dni z sesją”, „55% → 63% w 6 tygodni”, „Procenty, Bryły”. |
-| Dla ucznia | wykres schodków bez znaczenia | usunięty wykres; punkty bez zmian |
+| Dla rodzica, H2 (2026-12-13) | „Dziecko ćwiczy samodzielnie. Ty widzisz, jak mu idzie” | „Dziecko ćwiczy samo. Ty dostajesz trzy odpowiedzi” (plansza-2, decyzja właściciela) |
+| Dla rodzica, e-mail (2026-12-13) | brak | „Postępy także w e-mailu” + „Raz w tygodniu wyślemy Ci e-mail z postępami dziecka. Nie musisz pamiętać o zaglądaniu do panelu.” |
+| Dla ucznia (2026-12-13) | dwa punkty: „Krótkie sesje ćwiczeń”, „Podpowiedź zamiast gotowej odpowiedzi” | „Dziecko też dostaje trzy odpowiedzi”: trzy pytania z diagramami, dopisek o pełnym dostępie i jednej bezpłatnej sesji |
+| Dla ucznia (2026-12-07) | wykres schodków bez znaczenia | usunięty wykres; punkty bez zmian |
 | Cennik | „Link dostępu dla dziecka”; brak notki pod przyciskiem; Premium jako równorzędna kolumna | „…, bez jego adresu e-mail”; notka „Bez rejestracji · Około 15 minut · Wynik od razu”; Premium pod Free jako blok drugorzędny |
 | FAQ | „Dlaczego warto założyć konto rodzica?”, „Czy dziecko potrzebuje własnego adresu e-mail?”, „Czy można wypróbować naukę za darmo?” | połączone w „Czy trzeba zakładać konto? A e-mail dziecka?”; nowe „Czy to zastępuje korepetycje?” (product-context: aplikacja uzupełnia) i „Skąd są zadania?” (product-context: materiały CKE, bez certyfikatu) |
 | Zamknięcie, lead | „…Zajmie mu to około kwadransa.” | „…około kwadransa, a Ty od razu zobaczysz, co ćwiczyć dalej.” (plansza-2) |

@@ -11,14 +11,18 @@ export const FOCUS_STORY = [
 
 export const FOCUS_STEP_MS = 2400;
 export const RETURN_STEP_MS = 1600;
-export const RESUME_DELAY_MS = 300;
+/** The story plays this many times, then the map rests. */
+export const MAX_CYCLES = 2;
 
 /**
+ * Plays FOCUS_STORY while the container is on screen. Ends for good after MAX_CYCLES
+ * or on end() (the reader's first interaction), whichever comes first.
+ *
  * @param {object} opts
  * @param {Element} opts.container
  * @param {(step: {type: string, i?: number}) => void} opts.applyStep
  * @param {() => void} opts.clearFocus
- * @param {(pause: () => void, resume: () => void) => void} opts.onPauseResume
+ * @param {() => void} [opts.onEnd] called once when the story ends
  * @param {typeof setTimeout} [opts.setTimeoutFn]
  * @param {typeof clearTimeout} [opts.clearTimeoutFn]
  * @param {typeof IntersectionObserver} [opts.IntersectionObserverFn]
@@ -28,102 +32,68 @@ export function startFocusAutoplay({
   container,
   applyStep,
   clearFocus,
-  onPauseResume,
-  setTimeoutFn = setTimeout,
-  clearTimeoutFn = clearTimeout,
+  onEnd = () => {},
+  // Wrapped: native timers throw when called detached from window.
+  setTimeoutFn = (fn, ms) => setTimeout(fn, ms),
+  clearTimeoutFn = (id) => clearTimeout(id),
   IntersectionObserverFn = typeof IntersectionObserver !== "undefined" ? IntersectionObserver : null,
   threshold = 0.25
 }) {
-  let step = 0;
+  const lastStep = FOCUS_STORY.length * MAX_CYCLES;
+  let step = 0; // counts through all cycles
   let timer = null;
-  let resumeTimer = null;
-  let userPaused = false;
   // Wait for IntersectionObserver before treating as visible (avoids off-screen flash).
   let visible = !IntersectionObserverFn;
   let stopped = false;
+  let io = null;
 
   const cancelStep = () => {
-    if (timer != null) {
-      clearTimeoutFn(timer);
-      timer = null;
-    }
+    if (timer == null) return;
+    clearTimeoutFn(timer);
+    timer = null;
   };
 
-  const cancelResume = () => {
-    if (resumeTimer != null) {
-      clearTimeoutFn(resumeTimer);
-      resumeTimer = null;
-    }
-  };
-
-  const schedule = () => {
-    if (stopped || userPaused || !visible) return;
-    const current = FOCUS_STORY[step];
-    applyStep(current);
-    const ms = current.type === "return" ? RETURN_STEP_MS : FOCUS_STEP_MS;
-    timer = setTimeoutFn(() => {
-      step = (step + 1) % FOCUS_STORY.length;
-      schedule();
-    }, ms);
-  };
-
-  const pause = () => {
-    userPaused = true;
+  /** Teardown without the onEnd callback (the map is being rebuilt). */
+  const stop = () => {
+    stopped = true;
     cancelStep();
-    cancelResume();
+    if (io) io.disconnect();
   };
 
-  const resume = () => {
-    cancelResume();
-    resumeTimer = setTimeoutFn(() => {
-      if (stopped) return;
-      userPaused = false;
-      step = (step + 1) % FOCUS_STORY.length;
-      schedule();
-    }, RESUME_DELAY_MS);
+  const end = () => {
+    if (stopped) return;
+    stop();
+    clearFocus();
+    onEnd();
   };
 
-  onPauseResume(pause, resume);
+  const play = () => {
+    if (stopped || !visible) return;
+    const current = FOCUS_STORY[step % FOCUS_STORY.length];
+    applyStep(current);
+    timer = setTimeoutFn(() => {
+      step += 1;
+      if (step >= lastStep) end();
+      else play();
+    }, current.type === "return" ? RETURN_STEP_MS : FOCUS_STEP_MS);
+  };
 
-  let io = null;
   if (IntersectionObserverFn) {
     io = new IntersectionObserverFn((entries) => {
       const show = entries.some((en) => en.isIntersecting);
-      if (show === visible) return;
+      if (stopped || show === visible) return;
       visible = show;
-      if (!visible) {
+      if (visible) {
+        play();
+      } else {
         cancelStep();
-        if (!userPaused) clearFocus();
-      } else if (!userPaused) {
-        schedule();
+        clearFocus();
       }
     }, { threshold });
     io.observe(container);
   } else {
-    schedule();
+    play();
   }
 
-  return {
-    stop() {
-      stopped = true;
-      cancelStep();
-      cancelResume();
-      if (io) io.disconnect();
-    },
-    /** Test/debug helpers */
-    getState() {
-      return { step, userPaused, visible, stopped, timerPending: timer != null };
-    },
-    /** Force visibility when IO is mocked or absent */
-    setVisible(show) {
-      if (show === visible) return;
-      visible = show;
-      if (!visible) {
-        cancelStep();
-        if (!userPaused) clearFocus();
-      } else if (!userPaused) {
-        schedule();
-      }
-    }
-  };
+  return { stop, end };
 }

@@ -1,600 +1,180 @@
 /* egzaminy.net — /zakres-materialu/
-   Extends homepage-illustrated tokens & components (../styles.css). */
-
-/* ---------- Hero ---------- */
-
-.zm-hero {
-  position: relative;
-  overflow: hidden;
-  border-bottom: 1px solid var(--rule);
-}
-.zm-hero__atmosphere {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--raised) 70%, transparent) 0%, transparent 42%),
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 27px,
-      color-mix(in srgb, var(--rule) 55%, transparent) 27px,
-      color-mix(in srgb, var(--rule) 55%, transparent) 28px
-    );
-  opacity: .55;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 78%, transparent 100%);
-}
-.zm-hero > .wrap { position: relative; z-index: 1; }
-/* same top rhythm as every .sec: index and H1 start on one line */
-.zm-hero > .wrap.grid { padding-top: var(--sp); }
-.zm-hero__copy { padding-bottom: 64px; max-width: 40rem; }
-.zm-hero__lead { margin-top: 28px; }
-.zm-hero__meta {
-  margin-top: 14px;
-  max-width: 34rem;
-  font: 500 .9375rem/1.45 var(--sans);
-  color: var(--ink-2);
-}
-.zm-hero__copy .cta { margin-top: 32px; gap: 16px; }
-.zm-hero__jump { margin-top: 6px; color: var(--cobalt); }
-
-/* ---------- Shared section helpers ---------- */
-
-.zm-fine {
-  margin-top: 18px;
-  max-width: 40rem;
-  font: 500 .875rem/1.5 var(--sans);
-  color: var(--ink-2);
-}
-.zm-scope__copy,
-.zm-strata__copy,
-.zm-method__copy,
-.zm-sources__copy,
-.zm-final__copy {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.zm-scope__copy .h2,
-.zm-strata__copy .h2,
-.zm-method__copy .h2,
-.zm-sources__copy .h2,
-.zm-final__copy .h2 { max-width: 18ch; }
-
-.zm-scope__copy .lead,
-.zm-strata__copy .lead,
-.zm-method__copy .lead,
-.zm-sources__copy .lead,
-.zm-final__copy .lead { margin-top: 20px; }
-
-/* ---------- 02 TOC ---------- */
-
-.zm-toc {
-  margin-top: 40px;
-  padding: 0;
-  list-style: none;
-  max-width: 40rem;
-  background: var(--raised);
-  border-top: 1.5px solid var(--ink);
-  border-bottom: 1px solid var(--rule);
-}
-.zm-toc li {
-  display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr);
-  gap: 16px;
-  align-items: baseline;
-  padding: 14px 20px;
-  border-top: 1px solid var(--rule);
-  font-family: var(--sans);
-}
-.zm-toc li:first-child { border-top: 0; }
-.zm-toc__num {
-  font: 700 .875rem/1.3 var(--sans);
-  letter-spacing: .04em;
-  color: var(--cobalt);
-  font-variant-numeric: tabular-nums;
-}
-.zm-toc__name {
-  font-size: 1.0625rem;
-  font-weight: 500;
-  line-height: 1.35;
-}
-
-/* ---------- 03 Strata ---------- */
+   Layout, header, footer, type, buttons, tags, lists and the cobalt closing come from
+   ../styles.css (the homepage system). Only the specimens of this page live here. */
 
 /* class ranges (IV–VI, VII–VIII) never break at the dash */
 .nowrap { white-space: nowrap; }
 
-.zm-layers {
-  margin-top: 40px;
-  display: grid;
-  gap: 0;
-  max-width: 42rem;
+.zm-fine {
+  margin-top: 18px;
+  max-width: 40rem;
+  font: 500 .9375rem/1.5 var(--sans);
+  color: var(--ink-2);
 }
-.zm-layer {
-  padding: 22px 22px 20px;
-  border: 1px solid var(--rule);
-  border-bottom-width: 0;
+
+/* ---------- Hero: headline across, then copy | action on the page's 4/8 axis ---------- */
+
+.zm-hero { display: grid; gap: 32px; }
+.zm-hero .lead { color: var(--ink-2); max-width: 34rem; }
+@media (min-width: 960px) {
+  .zm-hero {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: clamp(40px, 5vw, 88px); row-gap: 40px;
+    align-items: start;
+  }
+  .zm-hero .h1 { grid-column: 1 / -1; }
+  .zm-hero .cta { padding-top: 6px; } /* button top meets the lead's first line */
 }
-.zm-layer:last-child { border-bottom-width: 1px; }
-.zm-layer--base {
-  background: color-mix(in srgb, var(--rule) 28%, var(--paper));
+
+/* ---------- Zakres: the list of sections ---------- */
+
+.zm-toc { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.zm-toc li {
+  display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 16px; align-items: baseline;
+  padding: 13px 0;
 }
-.zm-layer--mid {
-  background: var(--raised);
-  border-color: color-mix(in srgb, var(--cobalt) 22%, var(--rule));
-}
-.zm-layer--top {
-  background: var(--navy);
-  color: var(--paper);
-  border-color: var(--navy);
-}
-.zm-layer__title {
-  margin: 0;
-  font: 700 1rem/1.25 var(--sans);
-  letter-spacing: -.01em;
-}
-.zm-layer--top .zm-layer__title { color: var(--navy-text-2); }
-/* the exam layer names the four general requirements in full (merged from the old section 04) */
-.zm-layer__reqs {
-  margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--navy-rule);
-}
+.zm-toc li + li { border-top: 1px solid var(--rule); }
+.zm-toc__num { font: 600 1.125rem/1.3 var(--cond); letter-spacing: .04em; color: var(--ink-2); }
+.zm-toc__name { font: 600 1.125rem/1.35 var(--sans); }
+
+/* ---------- Warstwy: top to bottom, like a building ---------- */
+
+.zm-layers { border-top: 1.5px solid var(--ink); }
+.zm-layer { display: grid; gap: 16px; padding: 24px 20px 26px; }
+.zm-layer--top { background: var(--navy); color: var(--paper); } /* the page's one dark plane */
+.zm-layer--mid { background: var(--raised); border-inline: 1px solid var(--rule); }
+.zm-layer--base { background: var(--paper-2); }
+.zm-layer__title { font: 600 1.1875rem/1.3 var(--sans); }
 .zm-layer__reqs li {
-  display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr);
-  gap: 10px;
-  align-items: baseline;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--navy-rule);
-  font: 600 1rem/1.35 var(--sans);
-  letter-spacing: -.01em;
-  color: var(--paper);
+  display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 10px; align-items: baseline;
+  padding: 10px 0; border-top: 1px solid var(--navy-rule);
+  font: 600 1.0625rem/1.35 var(--sans);
 }
-.zm-layer__n {
-  font: 800 .9375rem/1 var(--sans);
-  color: var(--cobalt-30);
-  font-variant-numeric: tabular-nums;
-}
-.zm-layer__note {
-  margin: 14px 0 0;
-  font: 500 .875rem/1.45 var(--sans);
-  color: var(--navy-text-2);
-  text-wrap: pretty;
-}
-.zm-layer__topics {
-  margin: 14px 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
+.zm-layer__n { font: 600 1.125rem/1 var(--cond); color: var(--navy-text-2); }
+.zm-layer__note, .zm-layer__bridge { font: 500 .9375rem/1.5 var(--sans); color: var(--ink-2); }
+.zm-layer--top .zm-layer__note { color: var(--navy-text-2); }
+.zm-layer__topics { display: flex; flex-wrap: wrap; gap: 8px; }
 .zm-layer__topics li {
-  font: 500 .875rem/1.3 var(--sans);
-  padding: 6px 10px;
-  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
-  background: color-mix(in srgb, var(--paper) 55%, transparent);
+  padding: 6px 12px;
+  border: 1.5px solid var(--rule); border-radius: 3px;
+  background: var(--paper);
+  font: 600 1rem/1.2 var(--cond); letter-spacing: .04em; text-transform: uppercase;
 }
-.zm-layer--top .zm-layer__topics li {
-  border-color: rgba(243, 240, 232, .28);
-  background: transparent;
-  color: var(--paper);
-}
-.zm-layer__topics .is-bridge {
-  border-color: var(--ochre);
-  color: var(--ink);
-  background: color-mix(in srgb, var(--ochre) 12%, var(--paper));
-}
-.zm-layer__topics .is-bridge--up {
-  border-color: var(--coral);
-  color: var(--coral-ink);
-  background: color-mix(in srgb, var(--coral) 10%, var(--paper));
-}
-.zm-layer__bridge {
-  margin: 14px 0 0;
-  font: 600 .875rem/1.4 var(--sans);
-  color: var(--coral-ink); /* coral text fails AA on paper; --coral stays for strokes and fills (ticket 2026-12-06) */
-}
-
-/* ---------- 04 Method okaz (variant D) ---------- */
-
-.zm-method > .wrap.grid { padding-bottom: calc(var(--sp) * .45); }
-.zm-method > .wrap:not(.grid) { padding-bottom: var(--sp); }
-
-.zm-okaz {
-  margin: 0;
-  margin-inline: calc(-1 * var(--m));
-  padding: 0 var(--m) 28px;
-  background: var(--raised);
-  border-top: 1.5px solid var(--ink);
-  border-bottom: 1px solid var(--rule);
-  color: var(--ink);
-}
-.zm-okaz__head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 16px 0;
-}
-.zm-okaz__kicker {
-  margin: 0;
-  font: 600 .72rem/1 var(--sans);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-.zm-okaz__q {
-  margin: 10px 0 0;
-  font: 700 clamp(1.25rem, 1rem + 1vw, 1.5rem)/1.15 var(--sans);
-  letter-spacing: -.02em;
-}
-.zm-okaz__q--act { color: var(--cobalt); }
-.zm-okaz__lead {
-  margin: 10px 0 0;
-  max-width: 30rem;
-  color: var(--ink-2);
-  font: 400 1.0625rem/1.5 var(--serif);
-}
-.zm-okaz__groups {
-  margin-top: 28px;
-  display: grid;
-  gap: 28px;
-}
-.zm-okaz__fine {
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px solid var(--rule);
-  font: 500 .875rem/1.45 var(--sans);
-  color: var(--ink-2);
-}
-
-.zm-steps {
-  margin: 28px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.zm-steps li {
-  display: grid;
-  grid-template-columns: 2.5rem 1fr;
-  gap: 14px;
-  padding: 16px 0;
-  border-top: 1px solid var(--rule);
-  align-items: start;
-}
-.zm-steps li:last-of-type { border-bottom: 1px solid var(--rule); }
-.zm-steps__n {
-  font: 800 1.5rem/1 var(--sans);
-  letter-spacing: -.03em;
-  color: var(--cobalt);
-  font-variant-numeric: tabular-nums;
-}
-.zm-steps li.is-return .zm-steps__n { color: var(--coral-ink); }
-.zm-steps strong {
-  display: block;
-  font: 700 1.1rem/1.25 var(--sans);
-  letter-spacing: -.012em;
-  margin-bottom: 4px;
-}
-/* Step body only: a bare `.zm-steps span` also matched the numeral and overrode .zm-steps__n. */
-.zm-steps div > span {
-  color: var(--ink-2);
-  font: 400 1rem/1.5 var(--serif);
-}
-
-/* Phone: the two okaz halves need a visible break (ticket 2026-12-06). */
-@media (max-width: 699px) {
-  .zm-okaz__act { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--rule); }
-}
+/* the pair the example below follows: the base is mustard in an ink outline, the topic that fails is dashed coral */
+.zm-layer__topics .is-bridge { background: var(--mustard); border-color: var(--ink); }
+.zm-layer__topics .is-bridge--up { background: transparent; border: 1.5px dashed var(--coral); }
 @media (min-width: 700px) {
-  .zm-okaz {
-    margin-inline: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    padding: 0;
-  }
-  .zm-okaz__head {
-    grid-column: 1 / -1;
-    padding: 16px 28px;
-    border-bottom: 1px solid var(--rule);
-  }
-  .zm-okaz__find {
-    padding: 36px 28px;
-    border-right: 1px solid var(--rule);
-  }
-  .zm-okaz__act { padding: 36px 28px 40px; }
+  .zm-layer { padding: 28px 28px 30px; }
 }
 @media (min-width: 1100px) {
-  .zm-okaz { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
-  .zm-okaz__head { padding-inline: 40px; }
-  .zm-okaz__find { padding: 48px 40px; }
-  .zm-okaz__act { padding: 48px 40px 40px; }
+  .zm-layer { grid-template-columns: 13rem minmax(0, 1fr); column-gap: 32px; }
+  .zm-layer > * { grid-column: 2; }
+  .zm-layer > .zm-layer__title { grid-column: 1; grid-row: 1 / span 2; }
+  .zm-layer--base > .zm-layer__title { grid-row: 1; }
+  .zm-layer__reqs li:first-child { padding-top: 0; border-top: 0; }
 }
 
-/* Arc vignette (from skill-map-decision D) */
-.arc-return {
-  margin: 28px 0 0;
-  padding: 20px 12px 8px;
-  border-top: 1.5px dashed color-mix(in srgb, var(--coral) 45%, var(--rule));
-  background:
-    radial-gradient(ellipse 70% 55% at 50% 42%, color-mix(in srgb, var(--coral) 7%, transparent), transparent 70%);
+/* ---------- Metoda: one specimen, what we see | what the session does ---------- */
+
+.zm-method__lead { color: var(--ink-2); }
+.zm-okaz {
+  background: var(--raised);
+  border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--rule);
 }
-.arc-return__svg {
-  display: block;
-  width: 100%;
-  max-width: 480px;
-  height: auto;
-  margin: 0 auto;
-  overflow: visible;
+.zm-okaz__find, .zm-okaz__act { padding: 0 20px 28px; }
+.zm-okaz__head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 62px; margin: 0 -20px 28px; padding: 14px 20px;
+  border-bottom: 1px solid var(--rule);
 }
-.arc-return__wash {
-  fill: none;
-  stroke: color-mix(in srgb, var(--cobalt) 12%, transparent);
-  stroke-width: 22;
-  stroke-linecap: round;
+.zm-okaz__q { font: 600 clamp(1.25rem, 1.1rem + .5vw, 1.5rem)/1.2 var(--sans); }
+.zm-okaz__lead { margin-top: 10px; max-width: 34rem; color: var(--ink-2); }
+.zm-okaz__groups { margin-top: 28px; display: grid; gap: 28px; }
+.zm-okaz__fine { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--rule); font: 500 .9375rem/1.45 var(--sans); color: var(--ink-2); }
+
+.zm-okaz__plan { margin-top: 28px; display: grid; gap: 32px; }
+.zm-steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; padding: 16px 0 18px; border-top: 1px solid var(--rule); }
+.zm-steps li:last-child { border-bottom: 1px solid var(--rule); }
+.zm-steps strong { display: block; margin-bottom: 4px; font: 600 1.125rem/1.3 var(--sans); }
+.zm-steps div > span { color: var(--ink-2); }
+
+@media (max-width: 959px) {
+  .zm-okaz__act { border-top: 1px solid var(--ink); }
 }
-.arc-return__base {
-  stroke: color-mix(in srgb, var(--ink) 16%, transparent);
-  stroke-width: 1.5;
+@media (min-width: 960px) {
+  /* the right half starts on the page's 8/12 axis; the rule runs in the middle of the gap */
+  .zm-okaz { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--part-gap); }
+  .zm-okaz::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc((100% - var(--part-gap)) / 3 + var(--part-gap) / 2); width: 1px; background: var(--rule); }
+  .zm-okaz__find { padding: 0 0 36px 28px; }
+  .zm-okaz__act { padding: 0 28px 36px 0; }
+  .zm-okaz__find .zm-okaz__head { margin: 0 calc(var(--part-gap) / -2) 32px -28px; padding: 14px 20px 14px 28px; }
+  .zm-okaz__act .zm-okaz__head { margin: 0 -28px 32px calc(var(--part-gap) / -2); padding: 14px 28px 14px calc(var(--part-gap) / 2); }
 }
-.arc-return__fwd {
-  fill: none;
-  stroke: color-mix(in srgb, var(--cobalt) 55%, var(--ink-2));
-  stroke-width: 2.5;
-  stroke-linecap: round;
+/* narrow desktop: the tag wraps under its label; keep both strips one height */
+@media (min-width: 960px) and (max-width: 1239px) { .zm-okaz__head { min-height: 92px; align-content: center; } }
+@media (min-width: 1280px) {
+  .zm-okaz__plan { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 40px; align-items: center; }
 }
-.arc-return__back {
-  fill: none;
-  stroke: var(--coral);
-  stroke-width: 3.5;
-  stroke-dasharray: 8 6;
-  stroke-linecap: round;
-}
+
+/* the way back, drawn like the homepage schema */
+.arc-return__svg { display: block; width: 100%; max-width: 400px; height: auto; margin-inline: auto; overflow: visible; }
+.arc-return__fwd { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; }
+.arc-return__back, .arc-return__head { fill: none; stroke: var(--coral); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.arc-return__back { stroke-dasharray: 3 9; }
 .arc-return__runner { fill: var(--coral); }
-.arc-return__halo {
-  fill: color-mix(in srgb, var(--ochre) 10%, transparent);
-  stroke: none;
-}
-.arc-return__halo--on {
-  fill: color-mix(in srgb, var(--coral) 14%, transparent);
-}
-.arc-return__disc { stroke-width: 3; }
-.arc-return__disc--mid {
-  fill: var(--raised);
-  stroke: var(--ochre);
-}
-.arc-return__half { fill: var(--ochre); }
-.arc-return__disc--rep {
-  fill: var(--raised);
-  stroke: var(--coral);
-}
-.arc-return__label {
-  fill: var(--ink);
-  font: 700 16px var(--sans);
-}
-.arc-return__label--focus { fill: var(--coral-ink); }
-.arc-return__state {
-  fill: var(--ink-2);
-  font: 600 11px var(--sans);
-  letter-spacing: .07em;
-  text-transform: uppercase;
-}
-.arc-return__state--rep { fill: var(--coral-ink); }
-.arc-return__call {
-  fill: var(--coral-ink);
-  font: 700 14px var(--sans);
-  letter-spacing: -.015em;
-}
+.arc-return__node { stroke: var(--ink); stroke-width: 2.5; }
+.arc-return__node--base { fill: var(--mustard); }
+.arc-return__node--rep { fill: var(--raised); stroke: var(--coral); stroke-width: 4; }
+.arc-return__label { fill: var(--ink); font: 600 20px var(--sans); }
+.arc-return__state, .arc-return__call { fill: var(--ink-2); font: 600 18px var(--cond); letter-spacing: .05em; text-transform: uppercase; }
+.arc-return__call { fill: var(--coral-ink); }
 /* Reduced-motion hide for the runner is off while motion is reviewed; restore before
    launch (LAUNCH-CHECKLIST.md):
    @media (prefers-reduced-motion: reduce) { .arc-return__runner { display: none; } } */
-/* Phone: the SVG renders at ~63% of its viewBox, so labels grow in user units to stay >=12px (ticket 2026-12-06). */
-@media (max-width: 699px) {
-  .arc-return { padding-inline: 0; }
-  .arc-return__label { font-size: 21px; }
-  .arc-return__state { font-size: 19px; letter-spacing: .04em; transform: translateY(8px); }
-  .arc-return__call { font-size: 20px; }
-}
 
-/* ---------- 06 Sources ---------- */
+/* ---------- Źródła ---------- */
 
-/* The two documents as a list: name, version, links — scannable, not buried
-   in the lead. Grouped by space alone: the section already has enough rules. */
-.zm-docs {
-  margin: 36px 0 0;
-  padding: 0;
-  list-style: none;
-  max-width: 36rem;
-  display: grid;
-  gap: 28px;
-}
-.zm-doc__title {
-  margin: 0 0 6px;
-  font: 700 1.0625rem/1.3 var(--sans);
-  letter-spacing: -.01em;
-}
-.zm-doc .zm-doc__meta { /* beats the global p:not(:last-of-type) spacing */
-  margin: 0;
-  font: 400 1rem/1.5 var(--serif);
-  color: var(--ink-2);
-}
-.zm-doc__links {
-  margin: 12px 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-}
+.zm-docs { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.zm-docs > div { padding: 20px 0 22px; }
+.zm-docs > div + div { border-top: 1px solid var(--rule); }
+.zm-docs dt { font: 600 1.25rem/1.25 var(--sans); }
+.zm-docs dd { margin-top: 6px; max-width: 40rem; color: var(--ink-2); }
+.zm-doc__links { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.zm-docs .zm-doc__links { margin-top: 10px; }
 .zm-doc__links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font: 600 1rem/1.35 var(--sans);
-  color: var(--cobalt);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1.5px;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  font: 600 1rem/1.35 var(--sans); color: var(--cobalt);
+  text-decoration: underline 1.5px; text-underline-offset: 4px;
 }
-.zm-ext {
-  display: inline-block; /* keeps the link underline off the arrow */
-  font-size: .85em;
-  text-decoration: none;
+.zm-doc__links a:hover { color: var(--cobalt-deep); }
+.zm-ext { display: inline-block; font-size: .85em; text-decoration: none; }
+.zm-sub { margin-top: 48px; font: 600 1.25rem/1.25 var(--sans); }
+.zm-checks { max-width: 40rem; color: var(--ink-2); }
+
+/* ---------- Closing: the nine sections as empty rings on the cobalt plane ----------
+   Shown, not yet known: no state colours, only the diagnosis assigns those.
+   The mustard point marks the start, as on the homepage dial. */
+
+.zm-final__map { margin-top: 48px; }
+.zm-final__map .cta__note { margin-top: 24px; }
+.zm-map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 12px; max-width: 26rem; }
+.zm-map li { display: grid; justify-items: start; gap: 10px; }
+.zm-map__dot { position: relative; width: clamp(44px, 5vw, 72px); aspect-ratio: 1; border: 2px dashed var(--on-cobalt); border-radius: 50%; }
+.zm-map .is-start .zm-map__dot::after {
+  content: ""; position: absolute; left: 50%; top: -9px; width: 16px; height: 16px; margin-left: -8px;
+  border: 2px solid var(--ink); border-radius: 50%; background: var(--mustard);
 }
-.zm-sources__sub {
-  margin: 0;
-  font: 700 1.125rem/1.3 var(--sans);
-  letter-spacing: -.01em;
-}
-@media (max-width: 1099px) { .zm-sources__sub { margin-top: 40px; } }
-.zm-checks {
-  margin-top: 16px;
-  max-width: 42rem;
-  border-top: 1px solid var(--rule);
-}
-.zm-checks li {
-  position: relative;
-  padding: 14px 0 14px 22px;
-  border-bottom: 1px solid var(--rule);
-  font: 400 1.0625rem/1.5 var(--serif);
-  color: var(--ink-2);
-}
-.zm-checks li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 1.35em;
-  width: 12px;
-  border-top: 1.5px solid var(--ink);
+.zm-map__num { font: 600 1.125rem/1 var(--cond); letter-spacing: .04em; color: #fff; white-space: nowrap; }
+@media (min-width: 700px) {
+  .zm-final__map { grid-column: 9 / -1; align-self: center; margin-top: 0; }
 }
 
-/* ---------- 07 Final CTA ---------- */
-
-.zm-final__copy .cta { margin-top: 32px; }
-
-/* The scope from 01 as nine empty rings: shown, not yet known. No state colours —
-   only the diagnosis assigns those. A cobalt point marks where you start. */
-.zm-map {
-  --ring: 22px;
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  max-width: 34rem;
-  margin: 32px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.zm-map::before { /* the track through the ring centres */
-  content: "";
-  position: absolute;
-  left: calc(100% / 18);
-  right: calc(100% / 18);
-  top: calc(var(--ring) / 2);
-  border-top: 1px solid var(--rule);
-}
-.zm-map li {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-.zm-map__dot {
-  position: relative;
-  width: var(--ring);
-  height: var(--ring);
-  border-radius: 50%;
-  border: 1.5px dashed var(--ink-2);
-  background: var(--paper);
-}
-.zm-map .is-start .zm-map__dot::after { /* echoes .g--start and the button dot */
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: -7px;
-  width: 8px;
-  height: 8px;
-  margin-left: -4px;
-  border-radius: 50%;
-  background: var(--cobalt);
-}
-.zm-map__num {
-  font: 600 .6875rem/1 var(--sans);
-  letter-spacing: .02em;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-
-/* JS + motion allowed: rings draw in left to right, once. */
-.zm-map.js-trace .zm-map__dot,
-.zm-map.js-trace .zm-map__num {
-  opacity: 0;
-  translate: 0 4px;
-  transition: opacity .4s ease, translate .4s ease;
-  transition-delay: calc(var(--i) * 70ms);
-}
-.zm-map.js-trace.is-traced .zm-map__dot,
-.zm-map.js-trace.is-traced .zm-map__num { opacity: 1; translate: 0 0; }
-
-/* Then one pass of a cobalt point along the track, like a diagnosis walking
-   the scope: each ring firms up as it passes and settles back to unknown.
-   Runs once (~4s), so nothing keeps moving (WCAG 2.2.2). */
-.zm-map.js-trace::after {
-  content: "";
-  position: absolute;
-  top: calc(var(--ring) / 2 - 4px);
-  left: calc(100% / 18 - 4px);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--cobalt);
-  opacity: 0;
-}
-.zm-map.js-trace.is-traced::after {
-  animation: zm-map-run 3.2s linear 1.1s 1 both;
-}
-.zm-map.js-trace.is-traced .zm-map__dot {
-  animation: zm-map-scan .7s ease-out 1 both;
-  animation-delay: calc(1.1s + var(--i) * .4s - .1s);
-}
-@keyframes zm-map-run {
-  0%   { left: calc(100% / 18 - 4px); opacity: 0; }
-  6%   { opacity: 1; }
-  92%  { opacity: 1; }
-  100% { left: calc(100% - 100% / 18 - 4px); opacity: 0; }
-}
+/* JS + motion allowed: the rings appear in order, then firm up once, like a diagnosis
+   walking the scope. Runs once (~4s), so nothing keeps moving (WCAG 2.2.2). */
+.zm-map.js-trace li { opacity: 0; translate: 0 4px; transition: opacity .4s ease, translate .4s ease; transition-delay: calc(var(--i) * 70ms); }
+.zm-map.js-trace.is-traced li { opacity: 1; translate: 0 0; }
+.zm-map.js-trace.is-traced .zm-map__dot { animation: zm-map-scan .7s ease-out 1 both; animation-delay: calc(1s + var(--i) * .3s); }
 @keyframes zm-map-scan {
-  0%, 100% { border-style: dashed; border-color: var(--ink-2); scale: 1; }
-  25%      { border-style: solid; border-color: var(--ink); scale: 1.18; }
-}
-
-.zm-map__caption { margin-top: 14px; }
-
-@media (max-width: 699px) {
-  .zm-map { --ring: 18px; margin-top: 24px; }
-  .zm-map__num { font-size: .625rem; }
-}
-
-/* Phone: 44px tap targets for the source links (ticket 2026-12-06). */
-@media (max-width: 699px) {
-  .zm-doc__links a { min-height: 44px; }
-}
-
-/* ---------- Desktop split (≥1100px): see .split in ../styles.css ---------- */
-
-/* A page to read, not a stage: tighter section rhythm than the homepage. */
-.page-zakres { --sp: clamp(56px, 6vw, 96px); }
-
-@media (min-width: 1100px) {
-  .zm-hero__copy { max-width: none; padding-bottom: 72px; }
-  .zm-hero__copy .h1 { max-width: 22ch; }
-  /* lead (left) and action (right) start on one line */
-  .zm-hero__copy .cta { margin-top: 32px; }
-  .zm-hero__lead { margin-top: 32px; }
-
-  .zm-method__copy .lead { margin-top: .35rem; }
-
-  .zm-final__act { align-self: end; }
-  .zm-final__copy .h2 { max-width: 14ch; }
+  0%, 100% { border-style: dashed; scale: 1; }
+  25%      { border-style: solid; scale: 1.1; }
 }

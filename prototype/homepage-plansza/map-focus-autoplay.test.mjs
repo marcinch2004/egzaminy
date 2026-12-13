@@ -4,7 +4,7 @@ import {
   FOCUS_STORY,
   FOCUS_STEP_MS,
   RETURN_STEP_MS,
-  RESUME_DELAY_MS,
+  MAX_CYCLES,
   startFocusAutoplay
 } from "./map-focus-autoplay.js";
 
@@ -38,28 +38,23 @@ function createFakeTimers() {
   return { setTimeoutFn, clearTimeoutFn, advance, get now() { return now; } };
 }
 
-function createController(overrides = {}) {
+function createController() {
   const applied = [];
-  let cleared = 0;
-  let pauseFn = null;
-  let resumeFn = null;
+  const clearFocus = mock.fn();
+  const onEnd = mock.fn();
   const timers = createFakeTimers();
 
   const ctrl = startFocusAutoplay({
     container: { /* stub */ },
     applyStep: (step) => applied.push({ ...step, at: timers.now }),
-    clearFocus: () => { cleared += 1; },
-    onPauseResume: (pause, resume) => {
-      pauseFn = pause;
-      resumeFn = resume;
-    },
+    clearFocus,
+    onEnd,
     setTimeoutFn: timers.setTimeoutFn,
     clearTimeoutFn: timers.clearTimeoutFn,
-    IntersectionObserverFn: null,
-    ...overrides
+    IntersectionObserverFn: null
   });
 
-  return { ctrl, applied, get cleared() { return cleared; }, pauseFn, resumeFn, timers };
+  return { ctrl, applied, clearFocus, onEnd, timers };
 }
 
 describe("FOCUS_STORY", () => {
@@ -91,21 +86,23 @@ describe("startFocusAutoplay", () => {
     );
   });
 
-  it("pauses on user interact and resumes after leave from the next step", () => {
-    const { applied, timers, pauseFn, resumeFn } = createController();
+  it("plays two cycles, then clears the focus and rests", () => {
+    const { applied, timers, clearFocus, onEnd } = createController();
+    for (let i = 0; i < FOCUS_STORY.length * MAX_CYCLES + 5; i++) timers.advance(FOCUS_STEP_MS);
+
+    assert.equal(MAX_CYCLES, 2);
+    assert.equal(applied.length, FOCUS_STORY.length * MAX_CYCLES);
+    assert.equal(clearFocus.mock.callCount(), 1);
+    assert.equal(onEnd.mock.callCount(), 1);
+  });
+
+  it("ends for good on the first interaction", () => {
+    const { ctrl, applied, timers, onEnd } = createController();
+    ctrl.end();
+    ctrl.end();
+    timers.advance(FOCUS_STEP_MS * 5);
     assert.equal(applied.length, 1);
-
-    pauseFn();
-    timers.advance(FOCUS_STEP_MS * 3);
-    assert.equal(applied.length, 1, "no advance while paused");
-
-    resumeFn();
-    timers.advance(RESUME_DELAY_MS - 1);
-    assert.equal(applied.length, 1, "still waiting resume delay");
-
-    timers.advance(1);
-    assert.equal(applied.length, 2);
-    assert.equal(applied[1].i, 2, "resumes on next story step");
+    assert.equal(onEnd.mock.callCount(), 1, "onEnd runs once");
   });
 
   it("stops timers on stop()", () => {
@@ -132,7 +129,6 @@ describe("startFocusAutoplay", () => {
       container: {},
       applyStep: (step) => applied.push(step),
       clearFocus: mock.fn(),
-      onPauseResume: () => {},
       setTimeoutFn: timers.setTimeoutFn,
       clearTimeoutFn: timers.clearTimeoutFn,
       IntersectionObserverFn: FakeIO
@@ -148,6 +144,9 @@ describe("startFocusAutoplay", () => {
     observers[0].cb([{ isIntersecting: false }]);
     timers.advance(FOCUS_STEP_MS * 2);
     assert.equal(applied.length, 1, "paused off-screen");
+
+    observers[0].cb([{ isIntersecting: true }]);
+    assert.equal(applied.length, 2, "plays on when the map is back on screen");
 
     ctrl.stop();
   });

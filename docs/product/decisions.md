@@ -9,6 +9,24 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-13 — `/zakres-materialu/` na układzie strony głównej
+
+- **Decision:** Podstrona `/zakres-materialu/` w `prototype/homepage-plansza/` ma układ strony głównej: części z linią tuszu, nagłówek 4/12 i treść 8/12, kobaltowe zamknięcie. Zastępuje to układ `.split` z kolumną indeksu (decyzja z 2026-12-06) na tej stronie. Panel „Po diagnozie → sesja” zostaje na całą szerokość.
+- **Context:** Właściciel wskazał stronę główną jako punkt odniesienia i poprosił o stosowanie design systemu wszędzie (2026-12-13).
+- **Consequences:** Układ części, header z etykietą przedmiotu, stopka 4/8, stopnie H1/H2, marker H1, tagi i kobaltowe zamknięcie są wspólne w `styles.css`. Zniknęły numery i etykiety indeksu („Zakres jak Informator”, „Warstwy szkoły”, „Diagnoza → sesja”, „Źródła i zastrzeżenia”). Paski w przykładzie mają procenty ze strony głównej (38, 34, 82, 71%). Pozostałe teksty bez zmian. `/o-nas/` i `/diagnoza/` czekają na przebudowę (HP-6).
+
+### 2026-12-13 — E-mail raz w tygodniu i trzy odpowiedzi dla ucznia (`#rodzic-uczen`)
+
+- **Decision:** Strona główna w `prototype/homepage-plansza/` mówi, że rodzic raz w tygodniu dostaje e-mail z postępami dziecka. Punkty „Dla ucznia” zastępuje blok „Dziecko też dostaje trzy odpowiedzi”: „Co mam dziś zrobić?”, „Co, jeśli utknę?”, „Co mi to dało?”, każde z diagramem.
+- **Context:** Właściciel potwierdził częstotliwość i wybrał wariant A z trzech propozycji 2026-12-13. Tygodniowy raport wynika z decyzji z 2026-11-15; treść bloku ucznia z `product-context.md` §7.
+- **Consequences:** Dopisek mówi, że e-maile są częścią pełnego dostępu (wkrótce): to założenie, nie osobna decyzja. Przed publikacją sprawdzić, czy e-maile działają i co zawierają (`product-context.md` §9). „+2%”, „Ułamki” i „Procenty” to dane demonstracyjne.
+
+### 2026-12-13 — Trzy odpowiedzi dla rodzica obok siebie (`#rodzic-uczen`)
+
+- **Decision:** W `prototype/homepage-plansza/` trzy odpowiedzi dla rodzica („Czy ćwiczy?”, „Czy robi postępy?”, „Na co zwrócić uwagę?”) stoją obok siebie na całej szerokości, z numerami 1–3. Punkty „Dla ucznia” są pod nimi (tego samego dnia zastąpione, zob. wpis wyżej). Nagłówek: „Dziecko ćwiczy samo. Ty dostajesz trzy odpowiedzi” (dawniej „Dziecko ćwiczy samodzielnie. Ty widzisz, jak mu idzie”).
+- **Context:** Właściciel wskazał układ z wariantu `prototype/homepage-conversion/warianty/plansza-2/` i wybrał nagłówek oraz miejsce punktów dla ucznia 2026-12-13.
+- **Consequences:** Opis komponentu w `DESIGN.md` → „Pytania rodzica”. Pozostałe teksty sekcji, nazwa „pełny dostęp” i kotwica `#rodzic-uczen` bez zmian. Tag ma teraz myślnik („Przykład — dane demonstracyjne”), jak w reszcie strony.
+
 ### 2026-12-13 — `homepage-plansza` zatwierdzoną wersją strony głównej
 
 - **Decision:** Rozwijamy `prototype/homepage-plansza/` w tym samym katalogu, bez kolejnej kopii. Zadania tej wersji są na osobnej tablicy `docs/product/backlog-homepage-plansza.md`.

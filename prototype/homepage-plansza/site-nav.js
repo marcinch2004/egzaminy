@@ -14,14 +14,14 @@ function initTopMenu() {
 
 /* ---------- Phone dock: the diagnosis CTA stays one tap away (from plansza-2) ----------
    Shown once the hero button has scrolled away; hidden while another diagnosis
-   CTA or the footer is on screen. Without IntersectionObserver it stays hidden. */
+   CTA, the demo task (it would cover its controls) or the footer is on screen. Without IntersectionObserver it stays hidden. */
 function initDock() {
   const dock = document.getElementById("dock");
   if (!dock || !("IntersectionObserver" in window)) return;
   const link = dock.querySelector("a");
   const heroBtn = document.querySelector("[data-hero-cta]");
   const blockers = [
-    ...document.querySelectorAll("main [data-cta]"),
+    ...document.querySelectorAll("main [data-cta], main .task__card"),
     document.querySelector("footer")
   ].filter(Boolean);
   const visible = new Set();

@@ -219,7 +219,6 @@
           <div class="result__score">
             <div class="ring" data-value="55">
               <svg class="ring__svg" viewBox="0 0 320 320" aria-hidden="true">
-                <g class="ring__ticks"></g>
                 <circle class="ring__track" cx="160" cy="160" r="128"/>
                 <circle class="ring__arc" cx="160" cy="160" r="128" pathLength="100"/>
                 <circle class="ring__end" cx="160" cy="32" r="7"/>
@@ -298,47 +297,91 @@
 <!-- 05 · Dla rodzica i ucznia -->
 <section class="part duo" id="rodzic-uczen" aria-labelledby="duo-title">
   <div class="wrap part__grid">
-    <header class="part__head">
-      <h2 id="duo-title" class="h2 part__title duo__title">
-        <span class="duo__h-a">Dziecko ćwiczy samodzielnie.</span>
-        <span class="duo__h-b">Ty widzisz, jak mu idzie</span>
-      </h2>
-      <p class="part__dek">Nie widzisz każdego zadania z&nbsp;osobna i&nbsp;nie musisz sprawdzać zeszytów. Widzisz, czy dziecko pracuje, czy robi postępy i&nbsp;na co warto zwrócić uwagę.</p>
-    </header>
-    <div class="part__body duo__cols">
-      <div class="duo__col duo__col--student">
-        <h3 class="label duo__who">Dla ucznia</h3>
-        <dl class="points">
-          <div><dt>Krótkie sesje ćwiczeń</dt><dd>Łatwo je włączyć w codzienny plan nauki.</dd></div>
-          <div><dt>Podpowiedź zamiast gotowej odpowiedzi</dt><dd>Kiedy zadanie sprawia trudność, aplikacja pomaga zrozumieć rozwiązanie.</dd></div>
-        </dl>
+    <header class="part__head duo__head">
+      <h2 id="duo-title" class="h2 part__title"><span class="duo__line">Dziecko ćwiczy samo.</span> <span class="duo__line">Ty dostajesz trzy odpowiedzi</span></h2>
+      <div class="duo__intro">
+        <p class="part__dek">Nie widzisz każdego zadania z&nbsp;osobna i&nbsp;nie musisz sprawdzać zeszytów. Widzisz, czy dziecko pracuje, czy robi postępy i&nbsp;na co warto zwrócić uwagę.</p>
+        <p class="duo__note"><span class="tag">Przykład — dane demonstracyjne</span> Widok rodzica i&nbsp;e-maile są częścią pełnego dostępu (wkrótce).</p>
       </div>
+    </header>
 
-      <div class="duo__col duo__col--parent">
-        <h3 class="label duo__who">Dla rodzica</h3>
-        <p class="duo__note"><span class="tag">Przykład · dane demonstracyjne</span> Widok rodzica jest częścią pełnego dostępu (wkrótce).</p>
-        <div class="parent">
-          <div class="parent__q">
-            <h4>Czy ćwiczy?</h4>
-            <ul class="days" aria-label="Sesje w tym tygodniu: wykonane w poniedziałek, wtorek, czwartek, piątek i niedzielę; brak w środę i sobotę">
-              <li class="on">Pn</li><li class="on">Wt</li><li>Śr</li><li class="on">Cz</li><li class="on">Pt</li><li>So</li><li class="on">Nd</li>
+    <div class="part__full parent">
+      <div class="parent__q">
+        <h3>Czy ćwiczy?</h3>
+        <div class="aim">
+          <span class="ptr" aria-hidden="true"><span class="call">1</span></span>
+          <ul class="days" aria-label="Sesje w tym tygodniu: wykonane w poniedziałek, wtorek, czwartek, piątek i niedzielę; brak w środę i sobotę">
+            <li class="on">Pn</li><li class="on">Wt</li><li>Śr</li><li class="on">Cz</li><li class="on">Pt</li><li>So</li><li class="on">Nd</li>
+          </ul>
+        </div>
+        <p>5 z&nbsp;7 dni z&nbsp;sesją</p>
+      </div>
+      <div class="parent__q">
+        <h3>Czy robi postępy?</h3>
+        <div class="aim">
+          <span class="ptr" aria-hidden="true"><span class="call">2</span></span>
+          <svg class="trend" viewBox="0 16 300 82" role="img" aria-label="Orientacyjny poziom przygotowania rośnie z 55% do 63% w ciągu sześciu tygodni">
+            <line x1="0" y1="96" x2="300" y2="96" class="trend__axis"/>
+            <polyline points="8,80 62,74 116,72 170,56 224,46 290,28" class="trend__line"/>
+            <circle cx="290" cy="28" r="8" class="trend__end"/>
+          </svg>
+        </div>
+        <p>55% → 63% w&nbsp;6&nbsp;tygodni</p>
+      </div>
+      <div class="parent__q">
+        <h3>Na co zwrócić uwagę?</h3>
+        <div class="aim">
+          <span class="ptr" aria-hidden="true"><span class="call">3</span></span>
+          <p class="tags"><span>Procenty</span><span>Bryły</span></p>
+        </div>
+        <p>Warto powtórzyć: 2 tematy</p>
+      </div>
+    </div>
+
+    <div class="part__full mail">
+      <h3 class="mail__title">
+        <svg class="mail__fig" viewBox="0 0 64 46" aria-hidden="true"><rect x="2" y="2" width="60" height="42" rx="2"/><path d="M3 4l29 22L61 4"/><circle cx="52" cy="35" r="4.5"/></svg>
+        <span>Postępy także <span class="mail__nb">w&nbsp;e-mailu</span></span>
+      </h3>
+      <p>Raz w&nbsp;tygodniu wyślemy Ci e-mail z&nbsp;postępami dziecka. Nie musisz pamiętać o&nbsp;zaglądaniu do panelu.</p>
+    </div>
+
+    <div class="part__full student">
+      <div class="student__head">
+        <h3 class="student__title">Dziecko też dostaje trzy&nbsp;odpowiedzi</h3>
+        <p class="duo__note"><span class="tag">Przykład — dane demonstracyjne</span> Codzienne sesje są częścią pełnego dostępu (wkrótce). Jedną sesję dziecko wypróbuje bezpłatnie.</p>
+      </div>
+      <div class="parent">
+        <div class="parent__q">
+          <h4>Co mam dziś zrobić?</h4>
+          <div class="aim">
+            <svg class="clock" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38"/><path class="clock__quarter" d="M42 42V4A38 38 0 0 1 80 42Z"/><path d="M42 4v7M80 42h-7M42 80v-7M4 42h7"/></svg>
+            <span class="student__num" aria-hidden="true">15 min</span>
+          </div>
+          <p>Gotowa sesja, około 15&nbsp;minut</p>
+        </div>
+        <div class="parent__q">
+          <h4>Co, jeśli utknę?</h4>
+          <div class="aim">
+            <ol class="steps" aria-label="Trzy podpowiedzi, każda mówi trochę więcej, a po błędzie wyjaśnienie">
+              <li style="--h:33%"><i aria-hidden="true"></i><span><span class="sr-only">Podpowiedź </span>1</span></li>
+              <li style="--h:66%"><i aria-hidden="true"></i><span><span class="sr-only">Podpowiedź </span>2</span></li>
+              <li style="--h:100%"><i aria-hidden="true"></i><span><span class="sr-only">Podpowiedź </span>3</span></li>
+              <li class="steps__end"><i aria-hidden="true"></i><span>Wyjaśnienie</span></li>
+            </ol>
+          </div>
+          <p>Podpowiedzi zamiast gotowej odpowiedzi</p>
+        </div>
+        <div class="parent__q">
+          <h4>Co mi to dało?</h4>
+          <div class="aim">
+            <span class="student__num">+2%</span>
+            <ul class="gain">
+              <li><span class="glyph glyph--good" aria-hidden="true"></span>Ułamki: dobrze poszło</li>
+              <li><span class="glyph glyph--rep" aria-hidden="true"></span>Procenty: warto powtórzyć</li>
             </ul>
-            <p>5 z&nbsp;7 dni z&nbsp;sesją</p>
           </div>
-          <div class="parent__q">
-            <h4>Czy robi postępy?</h4>
-            <svg class="trend" viewBox="0 0 300 100" role="img" aria-label="Orientacyjny poziom przygotowania rośnie z 55% do 63% w ciągu sześciu tygodni">
-              <line x1="0" y1="96" x2="300" y2="96" class="trend__axis"/>
-              <polyline points="8,80 62,74 116,72 170,56 224,46 290,28" class="trend__line"/>
-              <circle cx="290" cy="28" r="8" class="trend__end"/>
-            </svg>
-            <p>55% → 63% w&nbsp;6&nbsp;tygodni</p>
-          </div>
-          <div class="parent__q">
-            <h4>Na co zwrócić uwagę?</h4>
-            <p class="tags"><span>Procenty</span><span>Bryły</span></p>
-            <p>Warto powtórzyć: 2 tematy</p>
-          </div>
+          <p>Podsumowanie po każdej sesji</p>
         </div>
       </div>
     </div>

@@ -213,10 +213,11 @@ formularz ani gra dla dzieci”. Układ pochodzi z
 okazów nadal opieramy na ekranach produktu (`wynik_diagnozy.png`,
 `egzaminy.net - przykladowe zadanie.png`).
 
-**Zasięg:** system opisuje stronę główną wariantu „plansza”. Podstrony w
-`prototype/homepage-plansza/` (`o-nas/`, `zakres-materialu/`, `diagnoza/`,
-strony prawne) mają już nowe kolory i fonty, ale **stary układ** z kolumną
-indeksu i pigułkowymi przyciskami. `prototype/homepage-illustrated/` w
+**Zasięg:** system opisuje stronę główną wariantu „plansza” i
+`zakres-materialu/`, która od 2026-12-13 stoi na tym samym układzie części.
+Header, stopka, stopnie pisma, przyciski i tagi są wspólne dla wszystkich
+podstron (`styles.css`). `o-nas/`, `diagnoza/` i strony prawne mają jeszcze
+**stary układ** z kolumną indeksu. `prototype/homepage-illustrated/` w
 całości używa archiwalnego systemu. Odrzucony kierunek v3.0 „Warm Editorial
 Learning” (archiwum: `docs/design/archive/`) nadal nie wraca.
 
@@ -375,7 +376,12 @@ headerze, na każdej szerokości.
   `scroll-padding-top: 84px`.
 - **Breakpointy:** 640 (legenda schematu w dwóch kolumnach), 700 (siatka
   12 kolumn, CTA w headerze, koniec paska na telefonie), 760, 960 (układ
-  części), 1080 (hero), 1100 (nawigacja w headerze).
+  części), 1080 (hero), 1100 (nawigacja w headerze podstron), 1440
+  (nawigacja w headerze strony głównej).
+
+- **Podstrona:** hero bez schematu ma H1 na całą szerokość, a pod nim lead
+  (4/12) i akcję (8/12) na osi części. Kończy ją kobaltowa płaszczyzna
+  (`.final`). Wzorzec: `zakres-materialu/`.
 
 ### Named Rules
 **The Article Part Rule.** Każda sekcja to linia tuszu, nagłówek po lewej i
@@ -451,8 +457,8 @@ strzałka w prawo prowadzi na inną stronę. Na granacie rolę kobaltu przejmuje
   3 px, tekst `ink-2`. Oznacza dane demonstracyjne („Przykład — dane
   demonstracyjne”, „Schemat · liczby przykładowe”). `--dark` jest
   przezroczysty na granacie.
-- **Etykieta „wkrótce”** przy Premium: obrys 1 px `ink-2`, narożnik 3 px,
-  Condensed. W legendzie schematu „Premium, wkrótce.” to kursywa Barlow
+- **Etykieta „wkrótce”** przy pełnym dostępie: obrys 1 px `ink-2`, narożnik 3 px,
+  Condensed. W legendzie schematu „Pełny dostęp, wkrótce.” to kursywa Barlow
   w `ink-2`.
 
 ### Callout
@@ -477,17 +483,21 @@ strzałka w prawo prowadzi na inną stronę. Na granacie rolę kobaltu przejmuje
   wierszu. Poprawna: kobaltowy obrys i klucz z dopiskiem „poprawna”;
   błędna: koralowy obrys i dopisek „wybrana” w `coral-ink`.
 - **Podpowiedzi** (`.hints`): lewa linia 3 px, coraz pełniejsza: `cobalt-30`
-  → pośredni kobalt → `cobalt`. `aria-live="polite"`.
+  → pośredni kobalt → `cobalt`. Etykieta „Podpowiedź n” to Barlow Condensed
+  600, 0.875rem, w wersalikach. `aria-live="polite"`.
 
 ### Navigation
 - **Header** (sticky): znak, wordmark „egzaminy” Condensed 600 + „.net” w
-  `ink-2`, pod nim etykieta przedmiotu. Od 1100 px nawigacja Barlow 500
-  (Jak to działa?, Wynik, Mapa umiejętności, Free i Premium, Najczęstsze
-  pytania); od 700 px `btn--small`. Bieżąca strona ma dolną linię.
+  `ink-2`, pod nim etykieta przedmiotu. Nawigacja Barlow 500 na stronie
+  głównej od 1440 px (Jak to działa?, Wynik, Mapa umiejętności, Bezpłatnie
+  i pełny dostęp, Najczęstsze pytania), na podstronach od 1100 px; niżej
+  hamburger 44 px z tymi samymi linkami. Od 1440 px odstępy po obu stronach
+  nawigacji są równe. Od 700 px `btn--small`. Bieżąca strona ma dolną linię.
 - **Pasek CTA na telefonie** (`.dock`, poniżej 700 px): przypięty u dołu
   pełnoszeroki `.btn` na papierze z linią `rule`, wjeżdża w .22 s
   (`cubic-bezier(.2,.8,.2,1)`), szanuje `safe-area-inset-bottom`. Jest
-  `aria-hidden` i poza tabulacją, bo duplikuje CTA ze strony.
+  `aria-hidden` i poza tabulacją, bo duplikuje CTA ze strony. Chowa się przy
+  innym CTA diagnozy, przy karcie zadania i przy stopce.
 - **Footer** (wspólny dla wszystkich stron): jedno źródło `site-footer.mjs`,
   statyczny HTML wpisywany do stron (`npm run footer`), test
   `site-footer.test.mjs`. Na telefonie linki mają 44 px.
@@ -513,6 +523,8 @@ wersalikach, opis szeryfem w `ink-2`.
   punkt końcowy z obrysem tuszem, liczba Condensed i podpis „orientacyjny
   poziom przygotowania”. **Bez skali kresek.** Zawsze tag demo i dopisek,
   że to nie prognoza wyniku egzaminacyjnego.
+- **Kolejność w jednej kolumnie (poniżej 960 px):** karta wyniku, ilustracja
+  ~160 px, przycisk. Treść przed dodatkiem.
 - **Paski obszarów:** 6 px, narożnik 3 px, kolor stanu na torze z tuszu
   9%, nazwa Barlow i procent Condensed.
 - **Glify stanu:** `good` pełne koło kobaltu, `mid` koło z obrysem
@@ -524,18 +536,41 @@ wersalikach, opis szeryfem w `ink-2`.
 Granatowa płaszczyzna. Łuki pokazują zależność, nie procent. Powrót do
 podstaw to zawsze koralowa linia przerywana ze strzałką. Mapa pokazuje
 **zależności**, tarcza i paski **poziomy**; nie łączymy ich w jeden obraz.
-Węzły można wybrać z klawiatury.
+Węzły można wybrać z klawiatury. Skrajne etykiety kończą się na krawędziach
+tekstu (kanwa max 1516 px).
 
 ### Pytania rodzica
-Trzy pytania (Barlow 600) z odpowiedzią-figurą i podpisem Condensed w
-`ink-2`: **dni** (siedem kwadratów 34 px z narożnikiem 3 px; dzień z sesją
-kobaltowy, bez sesji z przerywanym obrysem), **trend** (kobaltowa linia
-3.5 px na osi `rule`, musztardowy punkt końcowy), **tagi tematów**
-(przerywany koralowy obrys, Condensed). Całość pod tagiem danych
-demonstracyjnych i dopiskiem, że widok rodzica jest częścią Premium.
+Trzy pytania (Barlow 600) **obok siebie** na całej szerokości części
+(`.part__full.parent`), od 700 px; niżej jedno pod drugim. Każde ma numer
+(`.call` z krótką linią `.ptr`), odpowiedź-figurę i podpis Condensed w
+`ink-2`: **dni** (siedem kwadratów do 34 px z narożnikiem 3 px; dzień z
+sesją kobaltowy, bez sesji z przerywanym obrysem), **trend** (kobaltowa
+linia 3.5 px na osi `rule`, kobaltowy punkt końcowy), **tagi tematów**
+(przerywany koralowy obrys, Condensed). Pytania, figury i podpisy mają
+wspólne wiersze (subgrid). Nad rzędem linia 1 px `ink`, między kolumnami
+linia 1 px `rule`, bez kart i teł.
+
+Od 960 px nagłówek zajmuje 4/12, a lead, tag danych demonstracyjnych i
+dopisek o pełnym dostępie 8/12. Lead, tekst o e-mailu i drugie pytanie w
+obu rzędach zaczynają się w tej samej osi.
+
+**E-mail** (`.mail`): wiersz pod trzema odpowiedziami, za linią `rule`.
+Koperta obrysem tuszem 2.5 px z kobaltowym punktem, tytuł Barlow 600 i
+zdanie o cotygodniowej wiadomości.
+
+### Odpowiedzi dla ucznia
+`.student`: blok pod częścią rodzica, za linią 1 px `ink`, z szeryfowym
+podtytułem (1.625rem) i własnym tagiem danych demonstracyjnych. Te same trzy
+kolumny co u rodzica, ale bez numerów: **zegar** (tarcza obrysem tuszem,
+kobaltowy kwadrans, „15 min” jako Numeral), **podpowiedzi** (trzy
+prostokąty wypełnione kobaltem w 33, 66 i 100%, potem kobaltowy punkt
+„Wyjaśnienie”), **podsumowanie** („+2%” jako Numeral i dwa tematy z glifami
+stanu). Dopisek mówi, że codzienne sesje to pełny dostęp, a jedną można
+wypróbować bezpłatnie.
 
 ### Cennik
-Free prowadzi: linia 2 px `ink`, nazwa planu jako etykieta, „0 zł” jako
+Nazwy planów na stronie: „Bezpłatnie” i „Pełny dostęp” (w tym pliku także
+Free i Premium). Free prowadzi: linia 2 px `ink`, nazwa planu jako etykieta, „0 zł” jako
 Numeral w kobalcie, łańcuch dwóch kroków (pierwszy punkt musztardowy w
 otoczce, drugi kobaltowy; od 700 px obok siebie), `.btn` i notka. Premium
 idzie **pod** Free jako blok drugorzędny: linia 1 px `ink`, etykieta
@@ -568,7 +603,10 @@ zastępują okazów produktu. Wzorzec: `prototype/homepage-plansza/illustrations
 - Tarcza wyniku rysuje się raz (1.1 s) po wejściu w widok, paski obszarów
   kolejno za nią.
 - Hover: tło w .15 s, strzałka przycisku przesuwa się o 3 px.
-- Ciągłe animacje: punkt na pętli powrotu mapy (7 s), słupki planu przy
+- Mapa: podświetlanie tematów i punkt na pętli powrotu grają dwa cykle
+  (~27 s), potem mapa stoi. Pierwsze najechanie, dotknięcie albo Tab na
+  węźle kończy je na stałe (WCAG 2.2.2).
+- Ciągłe animacje: słupki planu przy
   ilustracji wyniku, unosząca się gwiazdka zamknięcia.
 - Dymek „Spróbuj — kliknij odpowiedź” podskakuje trzy razy i kończy po
   ~2.5 s (WCAG 2.2.2).
