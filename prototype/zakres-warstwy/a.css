@@ -1,0 +1,62 @@
+/* Round 2: git-style trees on .sheet. Type as in "Co pokazuje wynik?": .group__title and 1rem Barlow rows.
+   Every row paints its own piece of the lanes (3px, centres at 10.5 and 38.5px), so wrapping never breaks a line. */
+.nowrap { white-space: nowrap; }
+.pick { padding-block: 40px 24px; font: 500 1rem/1.5 var(--sans); color: var(--text-2); }
+.pick strong { color: var(--text); }
+
+.git { --rail: 64px; --l: linear-gradient(var(--ink), var(--ink)); padding: 28px 20px; }
+.git__r { position: relative; padding-left: var(--rail); }
+.git__h.group__title { display: block; padding-bottom: 12px; }
+.git__h > span { display: block; }
+.git__gap { height: 32px; }
+.l1, .l12 { background: var(--l) 9px 0 / 3px 100% no-repeat; }
+.l12 { background: var(--l) 9px 0 / 3px 100% no-repeat, var(--l) 37px 0 / 3px 100% no-repeat; }
+.from { background-position: 9px 10px; }
+.from2 { background-position: 9px 0, 37px 10px; }
+.to { background-size: 3px 10px; }
+
+.git__t { display: block; padding: 9px 0; border-top: 1px solid var(--line); font: 500 1rem/1.3 var(--sans); }
+.git__reqs .git__t { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.git__n { font: 600 1.0625rem/1 var(--cond); color: var(--text-2); }
+.git__d { display: block; margin-top: 2px; font-size: .9375rem; line-height: 1.4; color: var(--text-2); }
+.git__note { margin: 0; padding: 14px 0 0 var(--rail); }
+
+.git__node, .git__dot { position: absolute; z-index: 1; border: 2.5px solid var(--ink); border-radius: 50%; }
+.git__node { top: 2px; width: 17px; height: 17px; }
+.git__node.on1 { left: 2px; } .git__node.on2 { left: 30px; }
+.git__node--base { background: var(--mustard); }
+.git__node--mid { background: var(--cobalt); }
+.git__node--exam { top: 0; width: 21px; height: 21px; background: radial-gradient(circle, var(--cobalt) 3.5px, var(--raised) 4px); }
+.git__node--exam.on1 { left: 0; }
+.git__dot { top: 15px; width: 9px; height: 9px; border-width: 2px; background: var(--raised); }
+.git__dot.on1 { left: 6px; } .git__dot.on2 { left: 34px; }
+.git__join { display: block; }
+.git__join path { fill: none; stroke: var(--ink); stroke-width: 3; }
+
+/* A1: no points on topics; two columns where there is room */
+.git--two .git__reqs .git__r { background: none; }
+
+/* A2, A3: the main line runs on through the requirements */
+.ends > :not(:last-child) { background: var(--l) 9px 0 / 3px 100% no-repeat; }
+.ends { background: none; }
+.git--log .ends > :last-child { background: var(--l) 9px 0 / 3px 18px no-repeat; }
+
+/* A3: twigs */
+.git--tree { --rail: 56px; }
+.twig { position: absolute; left: 9px; width: 37px; border: 0 solid var(--ink); border-left-width: 3px; }
+.twig--in { top: 18px; height: 18px; border-top-width: 2.5px; border-top-left-radius: 18px; }
+.twig--out { top: 0; height: 20px; border-bottom-width: 2.5px; border-bottom-left-radius: 18px; }
+.git--tree .git__t { border-top-color: transparent; }
+
+@media (min-width: 700px) {
+  .git { padding: 32px 28px; }
+  .git--two .git__rows { padding-left: var(--rail); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0; }
+  .git--two .git__rows .git__r { padding-left: 0; }
+  .git--two .git__rows:not(.git__reqs) > :last-child { grid-column: 1 / -1; }
+  .git--two .git__t { padding-right: 24px; }
+}
+@media (min-width: 1100px) {
+  /* requirement on the left, plain words on the right, one line each */
+  .git--log .git__t > span:last-child, .git--tree .git__t > span:last-child { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; align-items: baseline; }
+  .git--log .git__d, .git--tree .git__d { margin-top: 0; }
+}

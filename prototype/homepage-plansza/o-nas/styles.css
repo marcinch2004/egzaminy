@@ -1,7 +1,5 @@
 /* egzaminy.net — /o-nas/ (copy: docs/design/o-nas-content-d.md)
    Layout and every component come from ../styles.css. Only what belongs to this
-   page's own two pictures lives here. */
+   page's own picture lives here. */
 
 .onas-photo img { object-position: center 28%; } /* keeps both faces in the crop */
-
-.onas-map { width: 100%; height: auto; }

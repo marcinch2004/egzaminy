@@ -83,26 +83,28 @@ Egzamin z matematyki trwa 125 minut. W arkuszu jest 20–21 zadań za 30 punktó
 
 *Sekcje 03 i 04 połączone 2026-12-06 decyzją właściciela: rysunek warstw stoi od góry (Egzamin → Nowy materiał → Podstawy), a warstwa „Egzamin” podaje cztery wymagania ogólne w pełnym brzmieniu zamiast skrótów. Nagłówek dawnej sekcji 04 („Egzamin sprawdza też sposób myślenia”) usunięty; jej lead, lista i podpis przeszły tutaj. Kotwica `#wymagania` zostaje na warstwie „Egzamin”.*
 
+*Od 2026-12-13 rysunek to drzewko w odwrotnej kolejności: Podstawy → Nowy materiał → Egzamin. Teksty bez zmian.*
+
 # Egzamin korzysta z tego, czego dziecko uczyło się od IV klasy
 
 W klasach IV–VI dziecko poznaje podstawy, w VII–VIII je rozwija. Egzamin sprawdza jedno i drugie.
 
 Informator CKE wyróżnia cztery wymagania ogólne — nie tylko listę działów.
 
-*Wizual — 3 warstwy od góry (bez chipów diagnostycznych); max 4–5 tematów na warstwę:*
+*Wizual — drzewko, 3 etapy od góry (bez chipów diagnostycznych); max 4–5 tematów na etap:*
+
+**Podstawy · klasy IV–VI (przykłady)**  
+Liczby i działania · Ułamki · Pola i obwody · Bryły · Obliczenia praktyczne
+
+**Nowy materiał · klasy VII–VIII**  
+Potęgi i pierwiastki · Procenty · Równania · Geometria płaska · Dane i prawdopodobieństwo
 
 **Egzamin · cztery wymagania ogólne**  
 I. Sprawność rachunkowa: liczy sprawnie i bez błędów  
 II. Wykorzystanie i tworzenie informacji: odczytuje dane z tekstu, tabeli i wykresu  
 III. Wykorzystanie i interpretowanie reprezentacji: zapisuje zadanie wzorem, równaniem lub rysunkiem  
 IV. Rozumowanie i argumentacja: planuje rozwiązanie i uzasadnia odpowiedź  
-*Podpis w warstwie:* Zadania w aplikacji ćwiczą te sprawności w ramach działów z zakresu powyżej.
-
-**Nowy materiał · klasy VII–VIII**  
-Potęgi i pierwiastki · Procenty · Równania · Geometria płaska · Dane i prawdopodobieństwo
-
-**Podstawy · klasy IV–VI (przykłady)**  
-Liczby i działania · Ułamki · Pola i obwody · Bryły · Obliczenia praktyczne
+*Podpis pod wymaganiami:* Zadania w aplikacji ćwiczą te sprawności w ramach działów z zakresu powyżej.
 
 *Mostu „Ułamki → Procenty” tu nie ma (usunięty 2026-12-13): zależność pokazują krok 2 i rysunek w sekcji 04.*
 

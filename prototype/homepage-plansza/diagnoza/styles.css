@@ -10,9 +10,9 @@
   max-width: 36rem;
 }
 
-.dg-stub__copy .h1 { margin: 0 0 1rem; }
-.dg-stub__copy .lead { margin: 0 0 1.25rem; }
-.dg-stub__back { margin-top: 2rem; }
+.dg-stub__copy .h1 { margin: 0 0 var(--space-16); }
+.dg-stub__copy .lead { margin: 0 0 var(--space-24); }
+.dg-stub__back { margin-top: var(--space-32); }
 
 .dg-stub__mark {
   display: none;
@@ -36,7 +36,7 @@
   .dg-stub__ring {
     position: absolute;
     inset: 8%;
-    border: 1.5px solid var(--ink);
+    border: var(--w-edge) solid var(--ink);
     border-radius: 50%;
   }
 

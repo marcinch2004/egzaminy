@@ -102,7 +102,7 @@
   --z-dock: 40;
 
   /* Prototype header chrome; bump +0.01 per commit (0.8 → 0.81 …; 8.50 → 9.0). Quote required for content:. */
-  --proto-ver: "1.45";
+  --proto-ver: "1.46";
 }
 
 /* Phone: the lead steps down to reading size, so the first button stays high on the screen. */

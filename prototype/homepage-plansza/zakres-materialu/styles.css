@@ -7,29 +7,29 @@
 
 /* ---------- Metoda: one specimen, what we see | what the session does ---------- */
 
-.zm-okaz__find, .zm-okaz__act { padding: 0 20px 28px; }
+.zm-okaz__find, .zm-okaz__act { padding: 0 var(--space-24) var(--space-24); }
 .zm-okaz__head {
-  margin: 0 -20px 28px;
+  margin: 0 calc(-1 * var(--space-24)) var(--space-24);
 }
-.zm-okaz__groups { margin-top: 28px; display: grid; gap: 28px; }
-.zm-okaz__fine { margin-top: 28px; max-width: none; }
+.zm-okaz__groups { margin-top: var(--space-24); display: grid; gap: var(--space-24); }
+.zm-okaz__fine { margin-top: var(--space-24); max-width: none; }
 
-.zm-okaz__plan { margin-top: 28px; display: grid; gap: 32px; }
+.zm-okaz__plan { margin-top: var(--space-24); display: grid; gap: var(--space-32); }
 @media (min-width: 960px) {
   /* the right half starts on the page's 8/12 axis; the rule runs in the middle of the gap */
-  .zm-okaz { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--part-gap); }
-  .zm-okaz__find { padding: 0 0 36px 28px; }
-  .zm-okaz__act { padding: 0 28px 36px 0; }
-  .zm-okaz__find .zm-okaz__head { margin: 0 calc(var(--part-gap) / -2) 32px -28px; padding: 14px 20px 14px 28px; }
-  .zm-okaz__act .zm-okaz__head { margin: 0 -28px 32px calc(var(--part-gap) / -2); padding: 14px 28px 14px calc(var(--part-gap) / 2); }
+  .zm-okaz { position: relative; display: grid; grid-template-columns: var(--axis); column-gap: var(--part-gap); }
+  .zm-okaz__find { padding: 0 0 var(--space-32) var(--space-24); }
+  .zm-okaz__act { padding: 0 var(--space-24) var(--space-32) 0; }
+  .zm-okaz__find .zm-okaz__head { margin: 0 calc(var(--part-gap) / -2) var(--space-32) calc(-1 * var(--space-24)); padding: var(--space-16) var(--space-24) var(--space-16) var(--space-24); }
+  .zm-okaz__act .zm-okaz__head { margin: 0 calc(-1 * var(--space-24)) var(--space-32) calc(var(--part-gap) / -2); padding: var(--space-16) var(--space-24) var(--space-16) calc(var(--part-gap) / 2); }
 }
 /* narrow desktop: the tag wraps under its label; keep both strips one height */
 @media (min-width: 960px) and (max-width: 1239px) { .zm-okaz__head { min-height: 92px; align-content: center; } }
 @media (min-width: 1280px) {
-  .zm-okaz__plan { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 40px; align-items: center; }
+  .zm-okaz__plan { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-48); align-items: center; }
 }
 
 .arc-return__svg { display: block; width: 100%; max-width: 400px; height: auto; margin-inline: auto; overflow: visible; }
-.zm-doc__links { display: flex; flex-wrap: wrap; gap: 4px 28px; }
-.zm-docs .zm-doc__links { margin-top: 10px; }
-.zm-sub { margin-top: 48px; }
+.zm-doc__links { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-24); }
+.zm-docs .zm-doc__links { margin-top: var(--space-12); }
+.zm-sub { margin-top: var(--space-48); }

@@ -9,6 +9,24 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-13 — Pięć stopni pisma i osiem odstępów
+
+- **Decision:** (1) Tekst ma pięć stałych stopni: 14, 16, 18, 22 i 28 px. Lead ma 22 px, a poniżej 700 px 18 px. Płynne zostają tylko H1, H2 i „0 zł”. (2) Odstępy wewnątrz części i komponentów: 4, 8, 12, 16, 24, 32, 48 i 64 px. Zastępuje to skalę co 4 px z punktu (2) wpisu „Jedna linia rysunku i wszystkie odstępy ze skali”; jej wartości 20, 28, 40 i 56 znikają. Punkt (1) tamtego wpisu, linia 3 px, zostaje.
+- **Context:** Właściciel uznał, że 16, 17, 18, 19 i 20 px to prawie równe stopnie, i poprosił o spójną skalę. Cztery stopnie uznał za zbyt mało; zatwierdził pięć po obejrzeniu tabeli przed i po.
+- **Consequences:** Tokeny: `--fs-label`, `--fs-ui`, `--fs-text`, `--fs-title`, `--fs-lead`, `--fs-subtitle`. Nie ma już `--fs-note`, `--fs-body`, `--fs-dek`, `--fs-title-m/-l/-xl` i `--fs-question`. Skala i zasady są w `DESIGN.md` (Typography → Skala, Layout → Odstępy i linie). `tokens.test.mjs` odrzuca rozmiar i odstęp spoza skali.
+
+### 2026-12-13 — Jedna linia rysunku i wszystkie odstępy ze skali
+
+- **Decision:** (1) Każda linia w infografikach ma 3 px (`--w-draw`), także na telefonie. (2) Marginesy, paddingi i odstępy siatki biorą wartości ze skali co 4 px; do skali dochodzą 20 i 28.
+- **Context:** Właściciel poprosił 2026-12-13 o jednolite infografiki i odstępy oparte na design systemie, bez zmiany charakteru strony.
+- **Consequences:** Znikają linie 1.5, 2 i 3.5 px w rysunkach oraz odstępy 5, 6, 10, 14, 18, 22, 26 px. Wyjątki: tarcza wyniku, gęsta mapa umiejętności i odstępy ustawiające tekst względem rysunku. Tego samego dnia właściciel przyjął też wspólne punkty i obrysy: mały punkt 16 px z obrysem tuszem 2 px, węzeł schematu `r="17"` z obrysem 2.5 px, koralowy pierścień 3 px. Porównanie sprzed zmiany: `prototype/infografiki/index.html`.
+
+### 2026-12-13 — `/zakres-materialu/`: drzewko zamiast warstw
+
+- **Decision:** Sekcja „Egzamin korzysta z tego, czego dziecko uczyło się od IV klasy” pokazuje drzewko w białym boksie: klasy IV–VI u góry, egzamin na dole. Linia podstaw biegnie do egzaminu, a klasy VII–VIII odchodzą od niej i wracają przed egzaminem. Zastępuje to warstwy w kolejności Egzamin → Nowy materiał → Podstawy (2026-12-06, 2026-12-13).
+- **Context:** Właściciel odwrócił kolejność i wybrał wariant A2 z `prototype/zakres-warstwy/a.html`. Style mają pochodzić z design systemu, a infografiki mają być jednolite.
+- **Consequences:** Komponent `.layers` znika, dochodzą `.tree` i znak celu `.s-goal`, opisane w `DESIGN.md`. Na `/zakres-materialu/` nie ma już płaszczyzny w tuszu. Teksty bez zmian.
+
 ### 2026-12-13 — Układ stron prawnych zostaje
 
 - **Decision:** `/polityka-prywatnosci/` i `/regulamin/` zachowują obecny układ: kolumna indeksu „01 Dokument prawny”, pionowa linia, paragrafy z tytułem po lewej i tekstem po prawej. Nie przebudowujemy ich na części 4/8.

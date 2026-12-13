@@ -1,0 +1,12 @@
+/* Accepted 2026-12-13, now in the site styles; kept for the record: one look for every point and outline in the drawings.
+   Small point 16px, outline 2px ink. Node r 17, outline 2.5px. Topic point 8px. Goal 20px. */
+.ladder .ladder__explain::before { border-color: var(--ink); }
+.chain__step::before, .chain__step:first-child::before { width: 16px; height: 16px; top: 3px; border: var(--w-spine) solid var(--ink); box-shadow: 0 0 0 4px var(--paper); }
+.trend__start, .trend__end { r: 7px; stroke: var(--ink); stroke-width: 2; }
+.s-node { stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.scheme .s-node, .arc-return .s-node { r: 17px; }
+.s-node--rep { stroke-width: 3; }
+.steps i { border-width: 2.5px; } .steps__end i { border: 2.5px solid var(--ink); }
+.final__point { stroke-width: 2.5; }
+.tree__node .s-node { r: 7px; stroke-width: 2; } .tree__node .s-goal { r: 9px; stroke-width: 2; }
+.tree__row::before { left: 6.5px; width: 8px; height: 8px; } .tree__on-2.tree__row::before { left: 34.5px; }
