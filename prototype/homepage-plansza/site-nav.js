@@ -1,0 +1,49 @@
+// Header menu and phone dock, shared by the homepage (via main.js) and the subpages.
+
+/* Section menu (.top__menu): close after a jump, on Escape and on a click outside. */
+function initTopMenu() {
+  const menu = document.querySelector(".top__menu");
+  if (!menu) return;
+  const close = () => { menu.open = false; };
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.open) { close(); menu.querySelector("summary").focus(); }
+  });
+  document.addEventListener("click", (e) => { if (menu.open && !menu.contains(e.target)) close(); });
+}
+
+/* ---------- Phone dock: the diagnosis CTA stays one tap away (from plansza-2) ----------
+   Shown once the hero button has scrolled away; hidden while another diagnosis
+   CTA or the footer is on screen. Without IntersectionObserver it stays hidden. */
+function initDock() {
+  const dock = document.getElementById("dock");
+  if (!dock || !("IntersectionObserver" in window)) return;
+  const link = dock.querySelector("a");
+  const heroBtn = document.querySelector("[data-hero-cta]");
+  const blockers = [
+    ...document.querySelectorAll("main [data-cta]"),
+    document.querySelector("footer")
+  ].filter(Boolean);
+  const visible = new Set();
+  let shown = false;
+  const update = () => {
+    const pastHero = heroBtn ? heroBtn.getBoundingClientRect().bottom < 0 : true;
+    const on = pastHero && visible.size === 0;
+    if (on === shown) return;
+    shown = on;
+    dock.classList.toggle("is-on", on);
+    dock.setAttribute("aria-hidden", String(!on));
+    link.tabIndex = on ? 0 : -1;
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+    update();
+  });
+  blockers.forEach((b) => io.observe(b));
+  // A jump can skip past the hero button without it ever intersecting, so check on scroll too.
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
+initDock();
+initTopMenu();

@@ -136,7 +136,8 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 
 - `Id:` HP-7
 - `Priority:` P2
-- `Status:` proposed
+- `Status:` completed
+- `Outcome:` 2026-12-13 — menu na pięciu podstronach poniżej 1100 px (te same linki co w nagłówku na komputerze), nagłówek zostaje na ekranie; pasek z przyciskiem diagnozy poniżej 700 px na `/o-nas/` i `/zakres-materialu/`. Wspólny kod ze stroną główną: `site-nav.js`, `styles.css`; test zgodności linków `site-nav.test.mjs`. Strona główna bez zmian w wyglądzie.
 - `Audience:` parent
 - `ProblemOrOpportunity:` Na stronie głównej problem rozwiązują hamburger i pasek z przyciskiem. Na podstronach rodzic na telefonie widzi w nagłówku tylko logo.
 - `DirectObservation:` Przy 390 px nagłówek pięciu podstron ma tylko logo. `/o-nas/`: przycisk diagnozy dopiero na ok. 2900 i 5000 px. `/zakres-materialu/`: na ok. 660, a potem 6800 px.

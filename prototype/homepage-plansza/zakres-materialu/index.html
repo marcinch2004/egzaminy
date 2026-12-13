@@ -30,6 +30,15 @@
       <a href="#metoda">Metoda</a>
       <a href="#zrodla">Źródła</a>
     </nav>
+    <details class="top__menu">
+      <summary><span class="sr-only">Menu</span><svg class="top__burger" viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path class="top__burger-a" d="M1 2h18"/><path class="top__burger-b" d="M1 8h18"/><path class="top__burger-c" d="M1 14h18"/></svg></summary>
+      <nav class="top__menu-list" aria-label="Na tej stronie">
+        <a href="#zakres">Zakres</a>
+        <a href="#warstwy">Warstwy</a>
+        <a href="#metoda">Metoda</a>
+        <a href="#zrodla">Źródła</a>
+      </nav>
+    </details>
     <a class="btn btn--small top__cta" href="../diagnoza/">Rozpocznij bezpłatną diagnozę</a>
   </div>
 </header>
@@ -55,7 +64,7 @@
       <p class="zm-hero__meta">Dobór zadań i&nbsp;dopasowanie do dziecka opracowujemy w&nbsp;egzaminy.net.</p>
       </div>
       <div class="cta split__body">
-        <a class="btn" href="../diagnoza/">Rozpocznij bezpłatną diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
+        <a class="btn" href="../diagnoza/" data-cta data-hero-cta>Rozpocznij bezpłatną diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
         <p class="cta__note">Bez rejestracji · Około 15 minut · Wynik od razu</p>
         <a class="arrow-link arrow-link--down zm-hero__jump" href="#metoda">Jak z&nbsp;tego korzysta sesja<span class="arrow-link__icon" aria-hidden="true"></span></a>
       </div>
@@ -338,7 +347,7 @@
       <div class="split__body zm-final__act">
       <p class="lead">Zacznijcie od bezpłatnej diagnozy — orientacyjny obraz przygotowania do egzaminu ósmoklasisty z&nbsp;matematyki.</p>
       <div class="cta">
-        <a class="btn btn--large" href="../diagnoza/">Rozpocznij bezpłatną diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
+        <a class="btn btn--large" href="../diagnoza/" data-cta>Rozpocznij bezpłatną diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
         <p class="cta__note">Bez rejestracji · Około 15 minut · Wynik od razu</p>
         <a class="arrow-link" href="../">Wróć do strony głównej<span class="arrow-link__icon" aria-hidden="true"></span></a>
       </div>
@@ -348,6 +357,10 @@
 </section>
 
 </main>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <a class="btn" href="../diagnoza/" tabindex="-1">Rozpocznij bezpłatną diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
+</div>
 
 <footer class="foot" data-site-footer data-root="../">
   <div class="wrap grid">
@@ -406,6 +419,7 @@
     io.observe(map);
   })();
 </script>
+<script type="module" src="../site-nav.js"></script>
 
 </body>
 </html>

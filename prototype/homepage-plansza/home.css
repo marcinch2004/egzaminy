@@ -4,8 +4,6 @@
    content on the right (8/12). Hero = question + the "how it works" scheme.
    Loaded after styles.css on the homepage only; subpages keep their own layout. */
 
-:root { --paper-2: #E8E3D6; }
-
 .home { font-family: var(--serif); }
 html:has(.home) { scroll-padding-top: 84px; }
 
@@ -230,19 +228,7 @@ html:has(.home) { scroll-padding-top: 84px; }
 @media (min-width: 1100px) { .home .final__copy { grid-column: 1 / 7; } }
 
 /* ---------- Etap 0: fixes from the 2026-12-07 critique ---------- */
-/* F2 phone dock (from plansza-2): diagnosis CTA pinned under the thumb below 700px */
-.dock { display: none; }
-@media (max-width: 699px) {
-  .dock {
-    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-    padding: 10px var(--m) calc(10px + env(safe-area-inset-bottom));
-    background: var(--paper); border-top: 1px solid var(--rule);
-    transform: translateY(110%); visibility: hidden;
-    transition: transform .22s cubic-bezier(.2,.8,.2,1), visibility 0s linear .22s;
-  }
-  .dock.is-on { transform: none; visibility: visible; transition: transform .22s cubic-bezier(.2,.8,.2,1), visibility 0s; }
-  .dock .btn { width: 100%; justify-content: center; }
-}
+/* F2 phone dock: shared with the subpages, see styles.css (header) and site-nav.js */
 /* F23 text buttons in the task: 44px tap height at every width */
 .home .link-btn { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; text-decoration-skip-ink: none; } /* label + counter live in one inline span, so the underline stays one line */
 /* F19 the navy plane is already a separator: no hairline on top; link sits on the paragraph's first line */
@@ -403,33 +389,8 @@ html:has(.home) { scroll-padding-top: 84px; }
 /* ---------- Etap 6 ---------- */
 
 /* F1/F9 header: the full nav only from 1440px (1280 since etap 6; the Polish tier label made it longer) (below it wrapped and hit the subject label at 1100–1185);
-   under 1280 one hamburger menu carries the same five links, phones included. */
-.top__menu { position: static; flex: none; }
-.top__menu summary {
-  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
-  border: 1.5px solid var(--ink); border-radius: 3px; color: var(--ink);
-  list-style: none; cursor: pointer;
-}
-.top__menu summary::-webkit-details-marker { display: none; }
-.top__menu summary:hover { background: var(--paper-2); }
-/* three bars; open turns them into a cross */
-.top__burger path { stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; transform-box: view-box; transform-origin: 10px 8px; transition: transform .2s, opacity .2s; }
-.top__menu[open] .top__burger-a { transform: translateY(6px) rotate(45deg); }
-.top__menu[open] .top__burger-b { opacity: 0; }
-.top__menu[open] .top__burger-c { transform: translateY(-6px) rotate(-45deg); }
-.top__menu-list {
-  position: absolute; top: calc(100% + 1px); right: var(--m); z-index: 31;
-  width: min(20rem, calc(100vw - 2 * var(--m)));
-  padding: 6px 0;
-  background: var(--raised); border: 1px solid var(--rule); border-top: 1.5px solid var(--ink); border-radius: 0 0 3px 3px;
-  box-shadow: 0 10px 24px rgba(22, 24, 29, .12);
-}
-.top__menu-list a {
-  display: flex; align-items: center; min-height: 48px; padding: 0 20px;
-  font: 500 1rem/1.2 var(--sans); color: var(--ink); text-decoration: none;
-}
-.top__menu-list a + a { border-top: 1px solid var(--rule); }
-.top__menu-list a:hover { background: var(--paper-2); color: var(--cobalt); }
+   below it one hamburger menu carries the same five links, phones included.
+   The menu itself is shared with the subpages: styles.css (header) and site-nav.js. */
 @media (max-width: 1439px) {
   .home .top .wrap { display: flex; align-items: center; gap: 16px; }
   .home .top__id { flex: 1 1 auto; min-width: 0; }

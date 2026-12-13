@@ -30,6 +30,15 @@
       <a href="#wierzymy">Wartości</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
+    <details class="top__menu">
+      <summary><span class="sr-only">Menu</span><svg class="top__burger" viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path class="top__burger-a" d="M1 2h18"/><path class="top__burger-b" d="M1 8h18"/><path class="top__burger-c" d="M1 14h18"/></svg></summary>
+      <nav class="top__menu-list" aria-label="Na tej stronie">
+        <a href="#zespol">Zespół</a>
+        <a href="#podejscie">Podejście</a>
+        <a href="#wierzymy">Wartości</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </details>
     <a class="btn btn--small top__cta" href="../diagnoza/">Rozpocznij bezpłatną diagnozę</a>
   </div>
 </header>
@@ -185,7 +194,7 @@
       </svg>
       <figcaption>Animacja metody: punkt = umiejętność, linia = zależność, okrąg = cykl sesji.</figcaption>
     </figure>
-    <a class="arrow-link onas-d-method__next" href="../diagnoza/">Rozpocznij bezpłatną diagnozę<span class="arrow-link__icon" aria-hidden="true"></span></a>
+    <a class="arrow-link onas-d-method__next" href="../diagnoza/" data-cta>Rozpocznij bezpłatną diagnozę<span class="arrow-link__icon" aria-hidden="true"></span></a>
     </div>
     </div>
   </div>
@@ -260,7 +269,7 @@
       <div class="split__body onas-d-cta__act">
       <p class="lead">Zacznij od bezpłatnej diagnozy i&nbsp;zobacz, czy nasze podejście odpowiada potrzebom Twojego dziecka.</p>
       <div class="cta">
-        <a class="btn btn--large" href="../diagnoza/">Rozpocznij bezpłatną diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
+        <a class="btn btn--large" href="../diagnoza/" data-cta>Rozpocznij bezpłatną diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
         <p class="cta__note">Bez rejestracji · Około 15 minut</p>
       </div>
       </div>
@@ -269,6 +278,10 @@
 </section>
 
 </main>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <a class="btn" href="../diagnoza/" tabindex="-1">Rozpocznij bezpłatną diagnozę<span class="btn__dot" aria-hidden="true"></span></a>
+</div>
 
 <footer class="foot" data-site-footer data-root="../">
   <div class="wrap grid">
@@ -296,5 +309,6 @@
   </div>
 </footer>
 
+<script type="module" src="../site-nav.js"></script>
 </body>
 </html>
