@@ -9,6 +9,39 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-14 — Powrót do papieru `#F3F0E8`
+
+- **Decision:** Tło strony wraca do `#F3F0E8`. Razem z nim `cobalt-30` `#B2BBCF`, `mustard-30` `#EDDDB9` i linie na tuszu; `cobalt-10` to teraz `#DEDEE0`.
+- **Context:** Właściciel po obejrzeniu `#F6F4F0` na stronie poprosił o poprzedni kolor tła.
+- **Consequences:** Cofa wpis „Jaśniejszy papier `#F6F4F0`”. Kolor `cobalt-10` i stany odpowiedzi (wariant „Gruby obrys”) zostają. Wartości `#E0E2E7` we wcześniejszych wpisach dotyczą jaśniejszego papieru.
+
+### 2026-12-14 — Stany odpowiedzi w zadaniu: wariant „Gruby obrys”
+
+- **Decision:** Pod kursorem odpowiedź dostaje tylko cienki kobaltowy obrys i jasny klucz. Wybrana ma obrys 3 px, tło `cobalt-10` i klucz w tuszu. Po sprawdzeniu stoi „✓ Poprawna” albo „✕ Twoja odpowiedź” (wcześniej „poprawna” i „wybrana”), a pozostałe odpowiedzi cichną.
+- **Context:** Przegląd z impeccable: wiersz pod kursorem i wybrany wyglądały prawie tak samo, a błąd od poprawnej odpowiedzi odróżniał głównie kolor. Użytkownikiem jest ósmoklasista. Właściciel wybrał wariant 1 z `prototype/odpowiedzi/`; odrzucone: pole z literą i pełny kobaltowy wiersz.
+- **Consequences:** Zastępuje wygląd hovera i wyboru z wpisu „Kobaltowy hover i wybór odpowiedzi, 14. kolor”; kolor `cobalt-10` i rola `--choice` zostają. Warianty nie były sprawdzone z uczniami.
+
+### 2026-12-14 — Kobaltowy hover i wybór odpowiedzi, 14. kolor `cobalt-10`
+
+- **Decision:** Odpowiedź pod kursorem w przykładowym zadaniu ma kobaltowy obrys i tło `cobalt-10` `#E0E2E7` (10% kobaltu na papierze). To 14. kolor bazowy, używany przez rolę `--choice`. Wybrana odpowiedź ma ten sam obrys i tło, a jej klucz wypełnia tusz (wcześniej: obrys tuszem, tło papieru).
+- **Context:** Poprzedni hover (tło papieru, obrys tuszem) był prawie niewidoczny: kontrast tła 1,05. Właściciel wybrał wariant 3. Odrzucone: sam obrys z kółkiem `cobalt-30` oraz pełne tło `cobalt-30`, mocniejsze niż odpowiedź już wybrana.
+- **Consequences:** Klucz wybranej odpowiedzi zostaje w tuszu, bo pełny kobaltowy klucz z dopiskiem znaczy „poprawna”. Po sprawdzeniu zadania wygląd odpowiedzi jest taki jak wcześniej. Hover nie działa na wybranej odpowiedzi ani po sprawdzeniu zadania, a na dotyk widać go tylko w chwili naciśnięcia. `cobalt-10` zależy od papieru: przy powrocie do `#F3F0E8` należy go zmienić na `#DEDEE0`.
+
+### 2026-12-14 — Jaśniejszy papier `#F6F4F0`
+
+- **Decision:** Tło strony (`paper`) w `prototype/homepage-plansza/` to `#F6F4F0` (było `#F3F0E8`). Odcienie mieszane z papierem: `cobalt-30` to `#B5BED4`, `mustard-30` to `#EFE0BE`. `raised`, `paper-2`, `rule` i pozostałe kolory bez zmian.
+- **Context:** Właściciel chciał tła trochę jaśniejszego i trochę mniej ciepłego. Wybrał B z trzech propozycji: A `#F5F3ED`, B `#F6F4F0`, C `#F6F6F3`.
+- **Consequences:** Zmienione tokeny, linie na tuszu, favicon i papier wtopiony w `illustrations/student-desk-diagnosis.png`. Kontrast tekstu rośnie (tusz 15,6 → 16,2, kobalt 8,4 → 8,7), a karty `raised` odcinają się od tła słabiej (1,09 → 1,05), więc wyróżnia je głównie obrys. Szkice, `o-nas/warianty/`, starsze prototypy, dashboard i skill `illustration-direction` zostają przy starym papierze.
+- **Powrót do oryginału:** przywróć razem wszystkie wartości z tabeli w `styles.css`, `favicon.svg`, `DESIGN.md`, `.impeccable/design.json` i `docs/design/visual-references.md`. Ilustrację PNG weź z commita `c31f3bc` (ostatni ze starym papierem): `git checkout c31f3bc -- prototype/homepage-plansza/illustrations/student-desk-diagnosis.png`.
+
+| Token | Oryginał (do 2026-12-14) | Teraz |
+|---|---|---|
+| `--paper` | `#F3F0E8` | `#F6F4F0` |
+| `--cobalt-30` | `#B2BBCF` | `#B5BED4` |
+| `--mustard-30` | `#EDDDB9` | `#EFE0BE` |
+| `--line` na tuszu | `rgba(243, 240, 232, .2)` | `rgba(246, 244, 240, .2)` |
+| `--line-strong` na tuszu | `rgba(243, 240, 232, .4)` | `rgba(246, 244, 240, .4)` |
+
 ### 2026-12-13 — `/zakres-materialu/`: bez numerów działów, fakty o egzaminie na wierzchu
 
 - **Decision:** Spis działów i wymagania CKE nie mają numerów rzymskich. Fakty o egzaminie stoją nad spisem jako trzy liczby. W przykładowym wyniku „Geometria płaska” to teraz „Kąty i pola figur” (także na stronie głównej). Przy bezpłatnej sesji mówimy o koncie rodzica.

@@ -5,7 +5,7 @@
    Homepage-only specimens: home.css. A page stylesheet only arranges its own pictures. */
 
 :root {
-  /* ——— Colour, layer 1: the 13 base colours (DESIGN.md, Colors). No other colour on the site. ——— */
+  /* ——— Colour, layer 1: the 14 base colours (DESIGN.md, Colors). No other colour on the site. ——— */
   --paper: #F3F0E8;
   --raised: #FBFAF6;
   --paper-2: #E8E3D6;
@@ -15,6 +15,7 @@
   --cobalt: #1C3F94;
   --cobalt-deep: #142E6E;
   --cobalt-30: #B2BBCF; /* 30% cobalt flattened onto --paper (opaque hex, not alpha) */
+  --cobalt-10: #DEDEE0; /* 10% cobalt on --paper: the chosen answer, and the key under the pointer */
   --mustard: #E0B04A; /* graphics only, never text */
   --mustard-30: #EDDDB9; /* 30% mustard on --paper */
   --coral: #D9573A; /* graphics only; text uses --coral-ink */
@@ -31,7 +32,8 @@
   --action-hover: var(--cobalt-deep);
   --on-action: var(--raised);
   --focus: var(--cobalt);
-  --strong: var(--ink); /* chosen answer, "check" button */
+  --choice: var(--cobalt-10); /* chosen answer and the key under the pointer, with an --action outline */
+  --strong: var(--ink); /* key of the chosen answer, "check" button */
   --strong-hover: var(--ink-2);
   --emphasis: var(--cobalt); /* H1 second part, big figures, numbered points */
   --emphasis-soft: var(--cobalt-30);
@@ -102,7 +104,7 @@
   --z-dock: 40;
 
   /* Prototype header chrome; bump +0.01 per commit (0.8 → 0.81 …; 8.50 → 9.0). Quote required for content:. */
-  --proto-ver: "1.46";
+  --proto-ver: "1.47";
 }
 
 /* Phone: the lead steps down to reading size, so the first button stays high on the screen. */
@@ -336,7 +338,7 @@ ol.list { list-style: decimal; }
 
 /* Temporary: unfinished draft gaps (“[… — do uzupełnienia]”). Remove before public launch. */
 .todo-fill {
-  background: #F0C4B6; /* the one exception to the 13 colours: ~38% --coral on --paper, gone before launch */
+  background: #F0C4B6; /* the one exception to the 14 colours: ~38% --coral on --paper, gone before launch */
   color: var(--text); /* --coral-ink on this tint is 3.8:1; ink keeps the marker readable (10.5:1) */
   padding: .05em .2em;
   box-decoration-break: clone;

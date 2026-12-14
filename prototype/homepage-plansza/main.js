@@ -32,6 +32,10 @@ import {
     const text = document.getElementById("explain-text");
     const reset = document.getElementById("task-reset");
     const options = [...form.querySelectorAll(".opt")];
+    const MARK = {
+      right: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5"/></svg>',
+      wrong: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"/></svg>',
+    };
     const msg = document.getElementById("task-msg");
 
     const CORRECT = "B";
@@ -120,8 +124,8 @@ import {
         const key = opt.dataset.key;
         const flag = opt.querySelector(".opt__flag");
         opt.querySelector("input").disabled = true;
-        if (key === CORRECT) { opt.classList.add("is-right"); flag.textContent = "poprawna"; }
-        if (key === v && v !== CORRECT) { opt.classList.add("is-wrong"); flag.textContent = "wybrana"; }
+        if (key === CORRECT) { opt.classList.add("is-right"); flag.innerHTML = `${MARK.right}Poprawna`; }
+        if (key === v && v !== CORRECT) { opt.classList.add("is-wrong"); flag.innerHTML = `${MARK.wrong}Twoja odpowiedź`; }
       });
       [title.textContent, text.textContent] = feedback[v];
       explain.hidden = false;

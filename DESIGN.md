@@ -10,6 +10,7 @@ colors:
   rule: "#CDC8BD"
   cobalt: "#1C3F94"
   cobalt-30: "#B2BBCF"
+  cobalt-10: "#DEDEE0"
   cobalt-deep: "#142E6E"
   mustard: "#E0B04A"
   mustard-30: "#EDDDB9"
@@ -237,7 +238,7 @@ Learning” (archiwum: `docs/design/archive/`) nadal nie wraca.
 Paleta jest papierowa i atramentowa, z dwoma kolorami o twardo rozdzielonych
 rolach. Kobalt działa, musztarda podkreśla w grafice, koral ostrzega.
 
-Kolory mają dwie warstwy (od 2026-12-13): **13 kolorów bazowych** i **role**.
+Kolory mają dwie warstwy (od 2026-12-13): **14 kolorów bazowych** i **role**.
 Komponent bierze kolor z roli. Rola ma inną wartość na każdym z trzech teł,
 więc komponent nie potrzebuje wyjątków na mapie ani w zamknięciu.
 
@@ -253,10 +254,11 @@ więc komponent nie potrzebuje wyjątków na mapie ani w zamknięciu.
 | `--action-hover` | `cobalt-deep` | `paper` | `cobalt-30` |
 | `--on-action` (tekst na przycisku) | `raised` | `ink` | `cobalt` |
 | `--focus` | `cobalt` | `paper` | `raised` |
+| `--choice` (wybrana odpowiedź i klucz pod kursorem, z obrysem `--action`) | `cobalt-10` | – | – |
 | `--c-good` | `cobalt` | `cobalt-30` | – |
 | `--c-mid` + `--c-mid-edge` | `mustard` + `ink` | `mustard` + `mustard` | – |
 | `--c-rep` | `coral` | `coral` | – |
-| `--strong` / `--strong-hover` (wybrana odpowiedź, `btn--ink`) | `ink` / `ink-2` | – | – |
+| `--strong` / `--strong-hover` (klucz wybranej odpowiedzi, `btn--ink`) | `ink` / `ink-2` | – | – |
 | `--emphasis` / `--emphasis-soft` (druga część H1, duże liczby, numery) | `cobalt` / `cobalt-30` | – | – |
 | `--error` (tekst błędu) | `coral-ink` | – | – |
 
@@ -273,6 +275,8 @@ najpierw ustaw jej wartość w bloku „Planes” w `styles.css`.
 - **Jasny kobalt** (`cobalt-30`): 30% kobaltu spłaszczone na papier (kryjący
   hex). Wypełnienia ilustracji, dwie pierwsze podpowiedzi, działanie i
   „Dobrze poszło” na tuszu, hover na kobalcie.
+- **Najjaśniejszy kobalt** (`cobalt-10`): 10% kobaltu na papierze, kryjący hex.
+  Tylko tło wybranej odpowiedzi i klucza pod kursorem.
 
 ### Secondary
 - **Musztarda** (`mustard`): akcent wyłącznie w grafice. Znaczy cztery
@@ -311,7 +315,8 @@ najpierw ustaw jej wartość w bloku „Planes” w `styles.css`.
 **Kontrast WCAG** (policzony 2026-12-07, kobalt 2026-12-13): ink/paper 15.6 · ink-2/paper 7.3 ·
 cobalt/paper 8.4 · raised/cobalt 9.2 · cobalt-30/cobalt 5.0 ·
 coral-ink/paper 5.3 · coral-ink/raised 5.7 · paper/ink 15.6 · cobalt-30/ink 9.2 ·
-rule/ink 10.7 · ink/mustard-30 13.2 · cobalt/mustard-30 7.1.
+rule/ink 10.7 · ink/mustard-30 13.2 · cobalt/mustard-30 7.1 ·
+ink/cobalt-10 13.2 · cobalt/cobalt-10 7.1.
 Grafika: coral/paper 3.4, coral/raised 3.7, papier 40%/ink 3.5, mustard/ink 8.9, coral/ink 4.6, mustard/cobalt 4.8;
 **mustard/paper tylko 1.8**, dlatego musztarda na papierze zawsze ma obrys
 tuszem.
@@ -328,14 +333,14 @@ stanem UI (wybrana odpowiedź, panel, pełny dostęp, przycisk, tło sekcji).
 kolorem tekstu na papierze; do tekstu błędu służy `coral-ink`,
 a musztardowego tekstu nie ma.
 `rule` nigdy nie jest tekstem na papierze ani jedynym nośnikiem informacji.
-**The Opaque Tint Rule.** Jasne odcienie (`cobalt-30`, `mustard-30`) to
+**The Opaque Tint Rule.** Jasne odcienie (`cobalt-30`, `cobalt-10`, `mustard-30`) to
 kryjące hexy spłaszczone na papier, a nie przezroczystości. Przezroczystym
 kolorem są tylko dwie linie na tuszu (papier 20% i 40%). Krycie elementu
 (`opacity`) służy stanom i podziałce tarczy, nie tworzeniu odcieni.
-**The Thirteen Colours Rule.** Na stronie są tylko kolory z listy na
+**The Fourteen Colours Rule.** Na stronie są tylko kolory z listy na
 początku tego pliku. Komponenty używają ról; bezpośrednio z bazy korzystają
 trzy powierzchnie (`paper`, `raised`, `paper-2`) oraz rysunki: schematy,
-diagramy i ilustracje. Nowy kolor dodajemy dopiero, gdy żaden z 13 nie
+diagramy i ilustracje. Nowy kolor dodajemy dopiero, gdy żaden z 14 nie
 pasuje, po decyzji właściciela zapisanej w `decisions.md`. Jedyny wyjątek to
 tło `.todo-fill` (`#F0C4B6`), które znika przed publikacją.
 
@@ -628,9 +633,9 @@ tej samej grubości na ekranie także wtedy, gdy rysunek się zmniejsza; 2.5 px
 tarczy zamknięcia). **Mały punkt na linii ma 16 px i obrys `ink` 2 px**
 (drabinka, łańcuch, trend, drzewko), także gdy jest kobaltowy. Wyjątki:
 tor i łuk tarczy oraz gęsta mapa umiejętności na tuszu, która ma cienkie łuki; linia przerywana oznacza „jeszcze
-niedostępne” albo „do powtórki”. Dwa wyjątki techniczne z `box-shadow`, oba
-bez rozmycia: obrys nieaktywnego `btn--ink` i papierowa otoczka punktu
-łańcucha.
+niedostępne” albo „do powtórki”. Trzy wyjątki techniczne z `box-shadow`, wszystkie
+bez rozmycia: obrys nieaktywnego `btn--ink`, obrys 3 px wybranej i poprawnej
+odpowiedzi oraz papierowa otoczka punktu łańcucha.
 
 ### Named Rules
 **The Flat Paper Rule.** Powierzchnie leżą na papierze. Wyróżnia je ton i
@@ -736,10 +741,19 @@ strzałka w prawo prowadzi na inną stronę. Na tuszu rolę kobaltu przejmuje
 ### Inputs / Fields
 - **Opcja odpowiedzi** (`answer-option`): prawdziwe `radio` w `fieldset`,
   obrys 1.5 px `rule`, narożnik 3 px, okrągły klucz A–D (Condensed),
-  wartość Condensed 600 `--fs-title`, min. 56 px. Hover: obrys `ink`. Wybrana:
-  obrys `ink`, tło papieru, klucz w tuszu. Focus: 3 px kobalt na całym
-  wierszu. Poprawna: kobaltowy obrys i klucz z dopiskiem „poprawna”;
-  błędna: koralowy obrys i dopisek „wybrana” w `coral-ink`.
+  wartość Condensed 600 `--fs-title`, min. 56 px. Cztery stany różnią się
+  więcej niż kolorem:
+  - **Pod kursorem** (tylko mysz i tylko odpowiedź, którą można jeszcze
+    wybrać; na dotyk w chwili naciśnięcia): cienki obrys `cobalt`, klucz
+    `cobalt-10` z kobaltową literą. Tło wiersza się nie zmienia.
+  - **Wybrana:** obrys `cobalt` 3 px rosnący do środka, tło `cobalt-10`,
+    klucz w tuszu (kobaltowy klucz znaczy „poprawna”).
+  - **Poprawna:** obrys `cobalt` 3 px, kobaltowy klucz, znak ✓ i „Poprawna”.
+  - **Błędna:** obrys `coral`, tekst `coral-ink`, znak ✕ i „Twoja odpowiedź”.
+
+  Po sprawdzeniu pozostałe odpowiedzi cichną do `ink-2`. Znak to SVG 20 px,
+  linia 3 px, i stoi zaraz za wartością. Wiersz nie zmienia wysokości.
+  Focus: 3 px kobalt na całym wierszu.
 - **Podpowiedzi** (`.hints`): lewa linia 3 px: pierwsza i druga `cobalt-30`,
   trzecia `cobalt`. Etykieta „Podpowiedź n” to Barlow Condensed
   600 `--fs-label` w wersalikach. `aria-live="polite"`.

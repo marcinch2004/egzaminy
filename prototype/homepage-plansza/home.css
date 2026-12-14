@@ -73,7 +73,7 @@
 /* answer option */
 .opt {
   position: relative;
-  display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: var(--space-16);
+  display: grid; grid-template-columns: 30px auto minmax(0, 1fr); align-items: center; gap: var(--space-16);
   min-height: 56px;
   padding: var(--space-12) var(--space-16);
   border: var(--w-edge) solid var(--line);
@@ -81,13 +81,11 @@
   background: var(--raised);
   cursor: pointer;
   font-family: var(--sans);
-  transition: background-color var(--t-fast), border-color var(--t-fast);
+  transition: background-color var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast);
 }
 .opt + .opt { margin-top: var(--space-8); }
 .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .opt:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
-.opt:hover, .opt:active { border-color: var(--line-strong); background: var(--paper); }
-.opt:hover .opt__key { border-color: var(--line-strong); }
 .opt__key {
   display: grid; place-items: center;
   width: 30px; height: 30px; border-radius: 50%;
@@ -97,19 +95,28 @@
   transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
 }
 .opt__val { font: 600 var(--fs-title)/1 var(--cond); }
-.opt__flag { font: 600 var(--fs-label)/1 var(--cond); letter-spacing: var(--ls-label); text-transform: uppercase; }
-.opt:has(input:checked) { border-color: var(--strong); background: var(--paper); }
+.opt__flag { display: flex; align-items: center; gap: var(--space-8); font: 600 var(--fs-ui)/1.2 var(--sans); }
+.opt__flag svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+/* Hover: a thin outline, only on an answer that can still be chosen; on touch only while pressed, so it never sticks after a tap. */
+.opt:has(input:enabled:not(:checked)):active { border-color: var(--action); }
+@media (hover: hover) {
+  .opt:has(input:enabled:not(:checked)):hover { border-color: var(--action); }
+  .opt:has(input:enabled:not(:checked)):hover .opt__key { border-color: var(--action); background: var(--choice); color: var(--action); }
+}
+/* Chosen: a 3px outline (it grows inwards, nothing moves), a tinted row and the key in ink.
+   The key is not cobalt: a cobalt key means "correct answer". */
+.opt:has(input:checked) { border-color: var(--action); background: var(--choice); box-shadow: inset 0 0 0 1.5px var(--action); }
 .opt:has(input:checked) .opt__key { background: var(--strong); border-color: var(--strong); color: var(--on-action); }
 
-.task.is-done .opt { cursor: default; }
-.task.is-done .opt:hover { border-color: var(--line); background: var(--raised); }
-.task.is-done .opt.is-wrong { border-color: var(--c-rep); }
-.task.is-done .opt.is-right { border-color: var(--c-good); }
-.task.is-done .opt.is-wrong .opt__key { background: transparent; border: 2.5px solid var(--c-rep); color: var(--error); }
-.opt.is-wrong .opt__val, .opt.is-wrong .opt__flag { color: var(--error); }
+/* Checked: a mark and a word say it, colour repeats it; the other answers step back. */
+.task.is-done .opt { border-color: var(--line); background: var(--raised); box-shadow: none; color: var(--text-2); cursor: default; }
+.task.is-done .opt__key { background: var(--raised); border-color: var(--line); color: var(--text-2); }
+.task.is-done .opt.is-right { border-color: var(--c-good); box-shadow: inset 0 0 0 1.5px var(--c-good); color: var(--c-good); }
 .task.is-done .opt.is-right .opt__key { background: var(--c-good); border-color: var(--c-good); color: var(--on-action); }
-.opt.is-right .opt__val, .opt.is-right .opt__flag { color: var(--c-good); }
-.opt.is-right .opt__val { font-weight: 700; }
+.task.is-done .opt.is-wrong { border-color: var(--c-rep); color: var(--error); }
+.task.is-done .opt.is-wrong .opt__key { background: var(--raised); border-color: var(--c-rep); color: var(--error); }
+/* Windows high contrast drops backgrounds and shadows: the chosen row keeps a thick outline */
+@media (forced-colors: active) { .opt:has(input:checked) { outline: 3px solid Highlight; outline-offset: -3px; } }
 
 /* Nudge: bubble + hand-drawn arrow pointing down at the A–D column (the whole list, not one option,
    so it never reads as a hint to the answer). Not part of the app's option component.

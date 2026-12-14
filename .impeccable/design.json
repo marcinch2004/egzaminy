@@ -124,6 +124,11 @@
           "#EAEEF7"
         ]
       },
+      "cobalt-10": {
+        "role": "primary",
+        "displayName": "Najjaśniejszy kobalt",
+        "canonical": "#DEDEE0"
+      },
       "cobalt-deep": {
         "role": "primary",
         "displayName": "Głęboki kobalt",
@@ -360,7 +365,7 @@
       "refersTo": "answer-option",
       "description": "Radio z okrągłym kluczem A–D; wybrana w tuszu, poprawna kobaltowa.",
       "html": "<label class=\"ds-opt\"><input type=\"radio\" name=\"ds\"><span class=\"ds-opt__k\">A</span><span class=\"ds-opt__v\">20%</span></label><label class=\"ds-opt\"><input type=\"radio\" name=\"ds\" checked><span class=\"ds-opt__k\">B</span><span class=\"ds-opt__v\">25%</span></label>",
-      "css": ".ds-opt{position:relative;display:grid;grid-template-columns:30px 1fr;align-items:center;gap:14px;min-height:56px;padding:10px 14px;border:1.5px solid var(--rule, #CDC8BD);border-radius:3px;background:var(--raised, #FBFAF6);cursor:pointer;transition:background-color .15s,border-color .15s}.ds-opt+.ds-opt{margin-top:8px}.ds-opt input{position:absolute;opacity:0;width:1px;height:1px}.ds-opt:hover{border-color:var(--ink, #16181D)}.ds-opt:has(input:focus-visible){outline:3px solid var(--cobalt, #1C3F94);outline-offset:2px}.ds-opt__k{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink-2, #4A4E57);background:var(--paper, #F3F0E8);font:600 .9375rem/1 \"Barlow Condensed\",\"Arial Narrow\",sans-serif}.ds-opt__v{font:600 1.375rem/1 \"Barlow Condensed\",\"Arial Narrow\",sans-serif;font-variant-numeric:tabular-nums}.ds-opt:has(input:checked){border-color:var(--ink, #16181D);background:var(--paper, #F3F0E8)}.ds-opt:has(input:checked) .ds-opt__k{background:var(--ink, #16181D);border-color:var(--ink, #16181D);color:var(--paper, #F3F0E8)}"
+      "css": ".ds-opt{position:relative;display:grid;grid-template-columns:30px 1fr;align-items:center;gap:14px;min-height:56px;padding:10px 14px;border:1.5px solid var(--rule, #CDC8BD);border-radius:3px;background:var(--raised, #FBFAF6);cursor:pointer;transition:background-color .15s,border-color .15s}.ds-opt+.ds-opt{margin-top:8px}.ds-opt input{position:absolute;opacity:0;width:1px;height:1px}.ds-opt:hover{border-color:var(--cobalt, #1C3F94)}.ds-opt:hover .ds-opt__k{border-color:var(--cobalt, #1C3F94);background:var(--cobalt-10, #DEDEE0);color:var(--cobalt, #1C3F94)}.ds-opt:has(input:focus-visible){outline:3px solid var(--cobalt, #1C3F94);outline-offset:2px}.ds-opt__k{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink-2, #4A4E57);background:var(--paper, #F3F0E8);font:600 .9375rem/1 \"Barlow Condensed\",\"Arial Narrow\",sans-serif}.ds-opt__v{font:600 1.375rem/1 \"Barlow Condensed\",\"Arial Narrow\",sans-serif;font-variant-numeric:tabular-nums}.ds-opt:has(input:checked){border-color:var(--cobalt, #1C3F94);background:var(--cobalt-10, #DEDEE0);box-shadow:inset 0 0 0 1.5px var(--cobalt, #1C3F94)}.ds-opt:has(input:checked) .ds-opt__k{background:var(--ink, #16181D);border-color:var(--ink, #16181D);color:var(--paper, #F3F0E8)}"
     },
     {
       "name": "Nagłówek części",
@@ -428,12 +433,12 @@
       },
       {
         "name": "The Opaque Tint Rule",
-        "body": "Jasne odcienie (`cobalt-30`, `mustard-30`) to kryjące hexy spłaszczone na papier, a nie przezroczystości.",
+        "body": "Jasne odcienie (`cobalt-30`, `cobalt-10`, `mustard-30`) to kryjące hexy spłaszczone na papier, a nie przezroczystości.",
         "section": "colors"
       },
       {
-        "name": "The Thirteen Colours Rule",
-        "body": "Na stronie są tylko kolory z 13-elementowej bazy. Komponenty używają ról (`--text`, `--action`, `--line`…), które mają osobne wartości na papierze, tuszu i kobalcie.",
+        "name": "The Fourteen Colours Rule",
+        "body": "Na stronie są tylko kolory z 14-elementowej bazy. Komponenty używają ról (`--text`, `--action`, `--line`…), które mają osobne wartości na papierze, tuszu i kobalcie.",
         "section": "colors"
       },
       {
