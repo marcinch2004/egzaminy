@@ -9,6 +9,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-14 — Dwa kroje zamiast trzech: Source Serif 4 i Noto Sans
+
+- **Decision:** Barlow i Barlow Condensed wychodzą z systemu. Source Serif 4: nagłówki, tekst do czytania i duże liczby. Noto Sans (z Noto Sans Math dla znaków): zadania, kontrolki, etykiety. Wagi 400 i 600. Znak słowny to rysunek SVG w niezmienionym kształcie. Wersaliki tylko w etykietach 14 px do trzech słów. Na telefonie przycisk diagnozy mieści się w jednym wierszu od 360 px.
+- **Context:** Barlow nie ma części znaków matematycznych, więc w zadaniach wchodził font systemowy, a na jednym ekranie aplikacji spotykały się cztery kroje. Właściciel obejrzał stronę przed i po zmianie i wybrał ten wariant.
+- **Consequences:** Ta sama zmiana jest w aplikacji (`web/`) i w `prototype/homepage-plansza/`. `DESIGN.md`: The Two Voices Rule i The Short Capitals Rule zastępują The Three Voices Rule. Teksty strony bez zmian.
+
 ### 2026-12-14 — Migracja designu do aplikacji: zakres i kolejność
 
 - **Decision:** (1) Motyw ciemny powstanie na podstawie nowego designu, w osobnym kroku. (2) Stany umiejętności w aplikacji przechodzą z zieleni, żółci i czerwieni na kobalt, musztardę i koral, zawsze ze znakiem i słowem. (3) Nowy design zastępuje stary dokument w repozytorium aplikacji; stary zostaje do wglądu jako `ui-design/design-old.md`. (4) Panel personelu na razie bez przebudowy układu.

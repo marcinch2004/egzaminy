@@ -19,7 +19,7 @@
 /* the scheme's own drawings; shared signs (.route, .s-node…) are in styles.css */
 .s-track { fill: var(--raised); stroke: var(--paper-2); stroke-width: 14; }
 .s-arc { fill: none; stroke: var(--cobalt); stroke-width: 14; stroke-dasharray: 55 100; }
-.s-num { font: 600 28px var(--cond); fill: var(--ink); }
+.s-num { font: 600 28px var(--serif); fill: var(--ink); }
 .s-week rect { fill: var(--cobalt); stroke: var(--ink); stroke-width: 2.5; }
 .s-week rect.off { fill: var(--raised); stroke-dasharray: 5 4; }
 .s-bars rect { fill: var(--mustard); stroke: var(--ink); stroke-width: 2.5; }
@@ -41,7 +41,7 @@
 /* help ladder: how much each step tells */
 .fig {
   margin-bottom: var(--space-16); padding-bottom: var(--space-12); border-bottom: var(--w-line) solid var(--ink);
-  font: 600 var(--fs-label)/1.2 var(--cond); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-2);
+  font: 600 var(--fs-label)/1.2 var(--sans); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-2);
 }
 .ladder { position: relative; display: grid; gap: var(--space-16); padding-left: var(--space-32); max-width: 26rem; }
 .ladder::before { content: ""; position: absolute; left: 6.5px; top: 8px; bottom: 8px; width: var(--w-draw); background: var(--ink); }
@@ -49,7 +49,7 @@
 .ladder li::before { content: ""; position: absolute; left: -32px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--paper); border: var(--w-spine) solid var(--ink); }
 .ladder .ladder__task::before { background: var(--mustard); }
 .ladder .ladder__explain::before { background: var(--emphasis); }
-.ladder b { font: 600 var(--fs-ui)/1.2 var(--cond); text-transform: uppercase; letter-spacing: var(--ls-caption); }
+.ladder b { font: 600 var(--fs-ui)/1.2 var(--sans); }
 .ladder span { color: var(--text-2); font-size: var(--fs-ui); line-height: 1.45; }
 .ladder__hint i { display: block; height: 4px; margin-top: var(--space-8); background: var(--paper-2); position: relative; max-width: 180px; }
 .ladder__hint i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--h) * 1%); background: var(--cobalt); }
@@ -59,7 +59,7 @@
 .task__meta {
   display: flex; justify-content: space-between; gap: var(--space-12);
   padding-bottom: var(--space-12); border-bottom: var(--w-edge) solid var(--ink);
-  font: 600 var(--fs-label)/1.35 var(--cond); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-2);
+  font: 600 var(--fs-label)/1.35 var(--sans); color: var(--text-2);
 }
 .task__topic { color: var(--text); }
 .task__q { border: 0; padding: 0; margin: 0; min-width: 0; }
@@ -91,10 +91,10 @@
   width: 30px; height: 30px; border-radius: 50%;
   border: var(--w-edge) solid var(--ink-2);
   background: var(--paper);
-  font-family: var(--cond); font-size: var(--fs-ui); font-weight: 700;
+  font-family: var(--sans); font-size: var(--fs-ui); font-weight: 600;
   transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
 }
-.opt__val { font: 600 var(--fs-title)/1 var(--cond); }
+.opt__val { font: 600 var(--fs-title)/1 var(--sans); }
 .opt__flag { display: flex; align-items: center; gap: var(--space-8); font: 600 var(--fs-ui)/1.2 var(--sans); }
 .opt__flag svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 /* Hover: a thin outline, only on an answer that can still be chosen; on touch only while pressed, so it never sticks after a tap. */
@@ -171,26 +171,26 @@
 .hints li {
   margin-top: var(--space-12); padding: var(--space-4) 0 var(--space-4) var(--space-16);
   border-left: 3px solid var(--emphasis-soft);
-  font-size: var(--fs-ui); line-height: 1.5;
+  font: 400 var(--fs-ui)/1.5 var(--sans);
 }
 .hints li:nth-child(3) { border-left-color: var(--emphasis); }
 .hints li::before {
   display: block; margin-bottom: var(--space-4);
-  font: 600 var(--fs-label)/1.3 var(--cond); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-2);
+  font: 600 var(--fs-label)/1.3 var(--sans); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-2);
   content: attr(data-n);
 }
 
 /* explanation after the answer, then the bridge to the diagnosis */
 .explain { margin-top: var(--space-24); padding-top: var(--space-24); border-top: var(--w-edge) solid var(--ink); scroll-margin-bottom: 24px; }
 .explain:focus { outline: none; }
-.explain__title { font: 700 var(--fs-title)/1.3 var(--sans); }
-.explain__text { margin-top: var(--space-8); font-size: var(--fs-ui); line-height: 1.55; }
+.explain__title { font: 600 var(--fs-title)/1.3 var(--sans); }
+.explain__text { margin-top: var(--space-8); font: 400 var(--fs-ui)/1.55 var(--sans); }
 .explain__next { margin-top: var(--space-24); padding-top: var(--space-16); border-top: var(--w-line) solid var(--line); }
-.explain__next p { margin: 0 0 var(--space-12); font: 500 var(--fs-ui)/1.45 var(--sans); color: var(--text-2); text-wrap: pretty; }
+.explain__next p { margin: 0 0 var(--space-12); font: 400 var(--fs-ui)/1.45 var(--sans); color: var(--text-2); text-wrap: pretty; }
 .explain__text, .explain__next p, .hints li { max-width: 36rem; }
 
 .bar { margin: var(--space-24) 0 var(--space-16); }
-.bar__row, .bar__legend { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); font: 600 var(--fs-ui)/1.2 var(--cond); font-variant-numeric: tabular-nums; }
+.bar__row, .bar__legend { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); font: 600 var(--fs-ui)/1.2 var(--sans); font-variant-numeric: tabular-nums; }
 .bar__row { height: 34px; line-height: 1; }
 .bar__seg { display: grid; place-items: center; border: var(--w-edge) solid var(--ink); }
 .bar__seg::after { content: "200 zł"; }
@@ -265,10 +265,10 @@
   text-align: center;
 }
 .ring__num {
-  font: 600 clamp(2.25rem, 25cqi, 5rem)/1 var(--cond); letter-spacing: -.01em;
+  font: 600 clamp(2.25rem, 25cqi, 5rem)/1 var(--serif); letter-spacing: -.02em;
   font-variant-numeric: tabular-nums;
 }
-.ring__label { max-width: 13ch; font: 500 var(--fs-label)/1.3 var(--sans); color: var(--text-2); }
+.ring__label { max-width: 13ch; font: 400 var(--fs-label)/1.3 var(--sans); color: var(--text-2); }
 
 /* student with growing plan bars; everything scales with --how-w */
 .how__art {
@@ -359,8 +359,8 @@
 .sm-node[data-state="mid"] .half { fill: var(--c-mid); }
 .sm-node[data-state="rep"] .disc { fill: var(--ink); stroke: var(--c-rep); }
 .sm-axis-line { stroke: var(--text-2); stroke-width: 1; fill: none; }
-.sm-label { fill: var(--text); font: 500 15px var(--sans); }
-.sm-axis { fill: var(--text-2); font: 600 14px var(--cond); letter-spacing: var(--ls-label); text-transform: uppercase; }
+.sm-label { fill: var(--text); font: 400 15px var(--sans); }
+.sm-axis { fill: var(--text-2); font: 600 14px var(--sans); }
 /* From 1100px the map is drawn in a 1440-unit viewBox and scales with the page:
    larger units on narrower screens keep the rendered labels at 14px or more. */
 @media (min-width: 1100px) { .sm-label { font-size: 17px; } }
@@ -369,7 +369,7 @@
 svg.has-focus .sm-edge { opacity: .22; }
 svg.has-focus .sm-edge.is-on { opacity: 1; stroke: var(--paper); stroke-width: 2.25; }
 svg.has-focus .sm-label { opacity: .55; }
-svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacity: 1; font-weight: 700; }
+svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacity: 1; font-weight: 600; }
 
 /* ---------- 05 Parent and student ----------
    Three answers side by side, twice. From 960px every row shares the page axis: the lead,
@@ -381,13 +381,13 @@ svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacit
 .parent__q { display: grid; gap: var(--space-16); align-content: start; padding: var(--space-24) 0; }
 .parent__q + .parent__q { border-top: var(--w-line) solid var(--line); }
 .parent__q h3, .parent__q h4 { margin: 0; font: 600 var(--fs-title)/1.25 var(--sans); }
-.parent__q > p { font: 600 var(--fs-ui)/1.3 var(--cond); text-transform: uppercase; letter-spacing: var(--ls-caption); font-variant-numeric: tabular-nums; color: var(--text-2); }
+.parent__q > p { font: 600 var(--fs-ui)/1.3 var(--sans); font-variant-numeric: tabular-nums; color: var(--text-2); }
 .aim { display: flex; align-items: center; gap: var(--space-8); min-width: 0; }
 .ptr { display: inline-flex; align-items: center; flex: none; }
 .ptr::after { content: ""; width: 16px; height: 1.5px; background: var(--ink); }
 
 .days { display: flex; flex: 0 1 268px; gap: var(--space-4); min-width: 0; }
-.days li { flex: 1 1 0; min-width: 0; max-width: 34px; aspect-ratio: 1; display: grid; place-items: center; border: var(--w-edge) dashed var(--ink-2); border-radius: var(--radius); font: 600 var(--fs-label)/1 var(--cond); color: var(--text-2); }
+.days li { flex: 1 1 0; min-width: 0; max-width: 34px; aspect-ratio: 1; display: grid; place-items: center; border: var(--w-edge) dashed var(--ink-2); border-radius: var(--radius); font: 600 var(--fs-label)/1 var(--sans); color: var(--text-2); }
 .days li.on { background: var(--cobalt); border: var(--w-edge) solid var(--cobalt); color: var(--on-action); }
 .trend { flex: 1 1 0; width: 100%; min-width: 0; max-width: 300px; height: auto; }
 .trend__axis { stroke: var(--line); stroke-width: 2; }
@@ -412,16 +412,16 @@ svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacit
 .student .duo__note { margin: 0; max-width: var(--max-text); }
 .student .parent { border-top-color: var(--line); }
 .student .aim { gap: var(--space-16); }
-.student__num { flex: none; font: 600 2.75rem/1 var(--cond); font-variant-numeric: tabular-nums; color: var(--emphasis); white-space: nowrap; }
+.student__num { flex: none; font: 600 2.75rem/1 var(--serif); letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--emphasis); white-space: nowrap; }
 .clock { flex: none; width: 84px; height: 84px; fill: none; stroke: var(--ink); stroke-width: 2.5; }
 .clock circle { fill: var(--raised); }
 .clock .clock__quarter { fill: var(--mustard); stroke-linejoin: round; }
 .steps { display: flex; align-items: flex-end; gap: var(--space-8); }
-.steps li { display: grid; gap: var(--space-8); justify-items: center; font: 600 var(--fs-ui)/1 var(--cond); color: var(--text-2); }
+.steps li { display: grid; gap: var(--space-8); justify-items: center; font: 600 var(--fs-ui)/1 var(--sans); color: var(--text-2); }
 .steps i { width: 34px; height: 56px; border: 2.5px solid var(--ink); border-radius: var(--radius); background: linear-gradient(0deg, var(--mustard) var(--h), var(--ink) var(--h) calc(var(--h) + 2px), var(--raised) 0); }
 .steps .steps__end { margin-left: var(--space-8); }
 .steps__end i { width: 30px; height: 30px; margin-bottom: 13px; border-radius: 50%; background: var(--cobalt); }
-.gain { display: grid; gap: var(--space-8); font: 500 var(--fs-ui)/1.3 var(--sans); }
+.gain { display: grid; gap: var(--space-8); font: 400 var(--fs-ui)/1.3 var(--sans); }
 .gain li { display: flex; align-items: center; gap: var(--space-8); }
 
 @media (max-width: 420px) { .days { gap: var(--space-4); } .ptr::after { width: 8px; } }
@@ -451,16 +451,16 @@ svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacit
 /* ---------- 06 Plans: free leads; full access follows as a secondary block, not a rival column ---------- */
 .offer__plans { display: grid; grid-template-columns: 1fr; gap: var(--space-48); }
 .plan__name { display: flex; flex-direction: column; gap: var(--space-8); font-family: var(--sans); }
-.plan__tier { font-family: var(--cond); font-size: var(--fs-ui); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.plan__tier { font-family: var(--sans); font-size: var(--fs-ui); font-weight: 600; }
 .plan__big {
-  font-family: var(--cond); font-weight: 600; letter-spacing: -.01em; line-height: .9; color: var(--emphasis);
+  font-family: var(--serif); font-weight: 600; letter-spacing: -.02em; line-height: .9; color: var(--emphasis);
   font-size: var(--fs-numeral); font-variant-numeric: tabular-nums;
 }
 .plan__big--soon {
   align-self: flex-start;
   padding: var(--space-4) var(--space-8);
   border: var(--w-line) solid var(--ink-2); border-radius: var(--radius);
-  font: 600 var(--fs-label)/1 var(--cond); letter-spacing: .1em; text-transform: uppercase; color: var(--text-2);
+  font: 600 var(--fs-label)/1 var(--sans); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-2);
 }
 .plan__lead { margin-top: var(--space-24); font: 600 var(--fs-title)/1.25 var(--sans); }
 
@@ -487,7 +487,7 @@ svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacit
   box-shadow: 0 0 0 4px var(--paper);
 }
 .chain__step:first-child::before { background: var(--mustard); }
-.chain__when { font: 700 var(--fs-ui)/1.4 var(--cond); text-transform: uppercase; letter-spacing: var(--ls-tight); }
+.chain__when { font: 600 var(--fs-ui)/1.4 var(--sans); }
 
 @media (min-width: 700px) {
   .chain { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-48); padding-left: 0; }
@@ -522,7 +522,7 @@ svg.has-focus .sm-node.is-on + .sm-label, svg.has-focus .sm-label.is-on { opacit
 
 .final__value {
   fill: var(--ink);
-  font: 600 20px/1 var(--cond);
+  font: 600 20px/1 var(--serif);
   font-variant-numeric: tabular-nums;
   pointer-events: none;
   user-select: none;

@@ -39,7 +39,7 @@ typography:
     letterSpacing: "-0.022em"
     fontVariation: "\"opsz\" 60"
   title:
-    fontFamily: "Barlow, Segoe UI, Arial, sans-serif"
+    fontFamily: "Noto Sans, Segoe UI, Arial, sans-serif"
     fontSize: "1.375rem"
     fontWeight: 600
     lineHeight: 1.25
@@ -54,12 +54,12 @@ typography:
     fontWeight: 400
     lineHeight: 1.6
   ui:
-    fontFamily: "Barlow, Segoe UI, Arial, sans-serif"
+    fontFamily: "Noto Sans, Segoe UI, Arial, sans-serif"
     fontSize: "1rem"
-    fontWeight: 500
+    fontWeight: 400
     lineHeight: 1.4
   button:
-    fontFamily: "Barlow, Segoe UI, Arial, sans-serif"
+    fontFamily: "Noto Sans, Segoe UI, Arial, sans-serif"
     fontSize: "1rem"
     fontWeight: 600
     lineHeight: 1.2
@@ -69,17 +69,17 @@ typography:
     fontWeight: 600
     lineHeight: 1.15
   label:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontFamily: "Noto Sans, Segoe UI, Arial, sans-serif"
     fontSize: ".875rem"
     fontWeight: 600
     lineHeight: 1.35
-    letterSpacing: ".08em"
+    letterSpacing: ".05em"
   numeral:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
     fontSize: "clamp(4.5rem, 3rem + 5vw, 7rem)"
     fontWeight: 600
     lineHeight: 0.9
-    letterSpacing: "-0.01em"
+    letterSpacing: "-0.02em"
     fontFeature: "tnum"
 rounded:
   focus: "2px"
@@ -227,7 +227,7 @@ Learning” (archiwum: `docs/design/archive/`) nadal nie wraca.
 - sekcja jako fragment artykułu: linia tuszu, nagłówek 4/12, treść 8/12;
 - tusz na ciepłym papierze; kobalt to działanie i stan, musztarda tylko w grafice;
 - geometria punktu, linii i okręgu, w której każdy kształt coś znaczy;
-- szeryf do nagłówków i czytania, Barlow do UI, Barlow Condensed do etykiet i liczb;
+- dwa kroje: szeryf do nagłówków, czytania i dużych liczb, Noto Sans do zadań, kontrolek i etykiet;
 - płasko, bez cieni; narożniki 3 px na kontrolkach, koła tylko dla punktów;
 - dwie kolorowe płaszczyzny: mapa w tuszu (jedyna ciemna) i kobaltowe zamknięcie;
 - okazy produktu (zadanie, wynik diagnozy) zamiast kart z ikonami;
@@ -348,41 +348,47 @@ tło `.todo-fill` (`#F0C4B6`), które znika przed publikacją.
 
 **Display Font:** Source Serif 4 (z Georgia, Times New Roman)
 **Body Font:** Source Serif 4
-**UI Font:** Barlow (z Segoe UI, Arial)
-**Label/Numeral Font:** Barlow Condensed (z Arial Narrow)
+**UI Font:** Noto Sans (z Segoe UI, Arial)
+**Znaki matematyczne:** Noto Sans Math, dopełnia oba kroje i nie jest osobnym głosem
 
 Wszystkie fonty są hostowane lokalnie (`fonts/`, `fonts.css`), bez CDN.
 
 **Character:** Szeryf w wadze 600 z optycznym rozmiarem 60 daje nagłówkom
-głos podręcznika, a w wadze 400 niesie tekst do czytania. Barlow obsługuje
-interfejs i małe nagłówki. Wąski Barlow Condensed w wersalikach podpisuje
-planszę jak legenda mapy i niesie każdą liczbę.
+głos podręcznika, w wadze 400 niesie tekst do czytania, a w dużych liczbach
+jest wynikiem, na który się patrzy. Noto Sans obsługuje interfejs, małe
+nagłówki, etykiety i treść zadań: ma wszystkie polskie litery i cyfry tej
+samej szerokości. Wagi są dwie: 400 i 600.
+
+Znak słowny „egzaminy.net” to rysunek SVG (`.brand__name`, kontury Barlow
+Condensed 600), nie tekst, więc nie potrzebuje własnego fontu.
 
 ### Hierarchy
 - **Display** (H1, jeden na stronę): dwa bloki; drugi kobaltowy z pasem
   markera `mustard-30` (68–94% wysokości linii). `text-wrap: balance`.
 - **Headline** (H2 części, max 18ch): nagłówek lewej kolumny.
 - **Headline XL** (`.h2--xl`): tylko kobaltowe zamknięcie.
-- **Title** (Barlow 600): pytania FAQ, pytania widoku rodzica, punkty,
+- **Title** (Noto Sans 600): pytania FAQ, pytania widoku rodzica, punkty,
   zasady, pytanie zadania, nazwy działów, lead planu.
 - **Subtitle** (Source Serif 4 600): podtytuł w części i werdykt przy wyniku.
 - **Lead** (max 34–38rem, w `ink-2` w hero i częściach): akapit pod
   nagłówkiem. Dek części ma rozmiar Body i max 30rem.
 - **Body**: domyślny krój `body`. Rytm akapitów:
   `p:not(:last-of-type) { margin-bottom: 1rem }`. Pogrubienie w prozie to
-  `strong` w wadze 700 i kolorze akapitu: początek punktu („Dane techniczne:”)
+  `strong` w wadze 600 i kolorze akapitu: początek punktu („Dane techniczne:”)
   albo jedno kluczowe zdanie. Nie zastępuje nagłówka.
-- **UI** (Barlow 500): nawigacja, stopka, notki pod CTA.
-- **Label** (Barlow Condensed 600, UPPERCASE, +0.04…0.1em, min. 14 px):
-  tagi, podpisy figur (`.fig`, podpis schematu `--fs-title`), etykieta
-  przedmiotu przy logo, nazwy kolumn, kroki drabinki, nazwy planów.
-- **Numeral** (Barlow Condensed 600, `tabular-nums`): „0 zł” do 7rem, „55%”
-  w tarczach, numery objaśnień, wartości opcji, dni tygodnia, procenty
-  obszarów.
+- **UI** (Noto Sans 400): nawigacja, stopka, notki pod CTA, podpowiedzi i
+  wyjaśnienia w zadaniu.
+- **Label** (Noto Sans 600, min. 14 px): podpisy figur, tagi, kroki
+  drabinki, nazwy grup i planów, przedmiot przy logo. Zwykłe litery;
+  wersaliki według The Short Capitals Rule.
+- **Numeral** (Source Serif 4 600, `tabular-nums`): liczba, która jest
+  wynikiem: „0 zł” do 7rem, „55%” w tarczach, „15 min”, „+2%”. Liczby
+  obsługowe (numery objaśnień, wartości opcji, dni tygodnia, procenty
+  obszarów) są w Noto Sans.
 
 ### Skala
-Rozmiar, krój i odstęp liter w etykiecie bierzemy z tokenów. Kroje: `--serif`,
-`--sans`, `--cond`.
+Rozmiar, krój i odstęp liter w etykiecie bierzemy z tokenów. Kroje: `--serif` i
+`--sans`.
 
 | Token | Rozmiar | Gdzie |
 |---|---|---|
@@ -400,20 +406,11 @@ Rozmiar, krój i odstęp liter w etykiecie bierzemy z tokenów. Kroje: `--serif`
 Stałych stopni jest pięć: 14, 16, 18, 22 i 28 px. Nie dodajemy rozmiaru
 pomiędzy nimi. Gdy element ma się wyróżnić w tym samym stopniu, zmieniamy wagę,
 krój, kolor albo odstęp (duży przycisk ma większy padding, nie większy tekst).
-16 i 18 px nie konkurują: 16 to głównie Barlow, 18 to Source Serif, który ma
+16 i 18 px nie konkurują: 16 to głównie Noto Sans, 18 to Source Serif, który ma
 niższe małe litery, więc oba wyglądają na podobnej wielkości. Szeryf w boksie ma
 16 px, poza boksem 18. Pilnuje tego `tokens.test.mjs`.
 
-Stałych stopni jest pięć: 14, 16, 18, 22 i 28 px. Nie dodajemy rozmiaru
-pomiędzy nimi. Gdy element ma się wyróżnić w tym samym stopniu, zmieniamy wagę,
-krój, kolor albo odstęp (duży przycisk ma większy padding, nie większy tekst).
-16 i 18 px nie konkurują: 16 to głównie Barlow, 18 to Source Serif, który ma
-niższe małe litery, więc oba wyglądają na podobnej wielkości. Szeryf w boksie ma
-16 px, poza boksem 18. Pilnuje tego `tokens.test.mjs`.
-
-Odstęp liter w wersalikach: `--ls-label` (.08em) w etykietach, `--ls-caption`
-(.05em) w większych podpisach, `--ls-tight` (.04em) w nazwach i numerach
-Condensed. Tekst w SVG ma rozmiar w jednostkach rysunku, dobrany tak, żeby na
+Odstęp liter w wersalikach: `--ls-label` (.05em). Tekst w SVG ma rozmiar w jednostkach rysunku, dobrany tak, żeby na
 ekranie miał co najmniej 14 px. Poza skalą są tylko trzy liczby: „55%” w tarczy,
 liczby w odpowiedziach dla ucznia (2.75rem) i numer wersji prototypu.
 
@@ -422,11 +419,14 @@ liczby w odpowiedziach dla ucznia (2.75rem) i numer wersji prototypu.
 tytułów na listach (zasady, FAQ, paragrafy). Gdy nagłówek ma dwa zdania, kropka
 stoi tylko między nimi: „Zacznij od diagnozy. Resztę zaplanujemy krok po
 kroku”. Znak zapytania zostaje. Pilnuje tego `layout.test.mjs`.
-**The Three Voices Rule.** Szeryf mówi (nagłówki, czytanie), Barlow
-obsługuje (UI, małe nagłówki), Barlow Condensed podpisuje i liczy (etykiety,
-wszystkie liczby). Nie zamieniamy tych ról.
-**The Label Floor Rule.** Etykieta w wersalikach ma co najmniej 14 px
-(`.875rem`). Wersaliki tylko w Barlow Condensed.
+**The Two Voices Rule.** Szeryfem strona mówi do czytelnika (nagłówki,
+akapity, duże liczby), a w Noto Sans uczeń i rodzic działają (zadanie,
+kontrolki, etykiety). Trzeciego kroju nie dodajemy.
+**The Label Floor Rule.** Etykieta ma co najmniej 14 px (`.875rem`).
+**The Short Capitals Rule.** Wersaliki tylko w etykiecie 14 px do trzech słów
+(„Jak działa pomoc”, „Wynik diagnozy”, „Wkrótce”). Dłuższy podpis, zdanie i
+wszystko od 16 px ma zwykłe litery: na telefonie wersaliki łamią się na dwa
+wiersze i czyta się je wolniej.
 **The No Kicker Rule.** Nad nagłówkami nie ma etykiet-kickerów. Przedmiot i
 rok egzaminu („Matematyka · Egzamin ósmoklasisty 2027”) stoją przy logo w
 headerze, na każdej szerokości.
@@ -601,7 +601,7 @@ właściciela 2026-12-13. Nie przebudowujemy ich na części 4/8.
 - **Treść** od kolumny 3: H1, notka o wersji roboczej i paragrafy jako
   `dl.qa.rows`. Od 700 px tytuł paragrafu stoi po lewej, a tekst po prawej
   (max 38rem); niżej jeden pod drugim.
-- **Typografia i kolory** są wspólne: tytuł paragrafu to Title (Barlow 600,
+- **Typografia i kolory** są wspólne: tytuł paragrafu to Title (Noto Sans 600,
   jak pytania FAQ), tekst to Body w `ink-2`, listy `.list`, braki
   `.todo-fill`. Strony nie mają własnych arkuszy.
 - Nie ma kobaltowego zamknięcia ani paska z przyciskiem na telefonie.
@@ -667,10 +667,11 @@ Kontrolka nigdy nie jest pigułką ani kołem.
 
 ### Buttons
 - **Główny `.btn`** (`button-primary`): kobaltowy prostokąt z narożnikiem
-  3 px, tekst Barlow 600 w `raised` i **strzałka** (`.btn__dot` przycięty do
+  3 px, tekst Noto Sans 600 w `raised` i **strzałka** (`.btn__dot` przycięty do
   strzałki 20×14 px), która przy hover przesuwa się o 3 px. Hover
-  `cobalt-deep` w .15 s. Warianty: `--small` (header), `--large`
-  (zamknięcie), `--ink` (czarny, „Sprawdź odpowiedź”, żeby nie
+  `cobalt-deep` w .15 s. Na telefonie ma padding 16 px, żeby „Rozpocznij
+  bezpłatną diagnozę” mieściło się w jednym wierszu od 360 px. Warianty:
+  `--small` (header), `--large` (zamknięcie), `--ink` (czarny, „Sprawdź odpowiedź”, żeby nie
   konkurował z CTA diagnozy; nieaktywny jest przezroczysty z obrysem
   `rule`).
 - **Na kobalcie** (`button-on-cobalt`): przycisk w `raised` z kobaltowym
@@ -681,27 +682,27 @@ Kontrolka nigdy nie jest pigułką ani kołem.
   na stronie albo na podstronę. Inne akcje nie dostają przycisku.
 
 ### Arrow link
-Kobaltowy tekst Barlow 600 i ikona 34 px z narożnikiem 3 px, **wypełniona
+Kobaltowy tekst Noto Sans 600 i ikona 34 px z narożnikiem 3 px, **wypełniona
 kobaltem w spoczynku**, ze strzałką w kolorze papieru. Hover zmienia kolor na
 `cobalt-deep`. `--down` obraca strzałkę o 90° (skok w dół tej samej strony);
 strzałka w prawo prowadzi na inną stronę. Na tuszu rolę kobaltu przejmuje
 `cobalt-30`, a hover zmienia kolor na papier.
 
 ### Chips
-- **`.tag`**: etykieta Barlow Condensed na `raised`, obrys `rule`, narożnik
+- **`.tag`**: etykieta zwykłymi literami na `raised`, obrys `rule`, narożnik
   3 px, tekst `ink-2`. Oznacza dane demonstracyjne („Przykład — dane
   demonstracyjne”, „Schemat · liczby przykładowe”). `--dark` jest
   przezroczysty na granacie.
 - **Etykieta „wkrótce”** przy pełnym dostępie: obrys 1 px `ink-2`, narożnik 3 px,
-  Condensed. W legendzie schematu „Pełny dostęp, wkrótce.” to kursywa Barlow
+  wersaliki. W legendzie schematu „Pełny dostęp, wkrótce.” to kursywa Noto Sans
   w `ink-2`.
-- **Tematy `.chips`**: Barlow Condensed w wersalikach, obrys 1.5 px `rule`,
+- **Tematy `.chips`**: Noto Sans 600, obrys 1.5 px `rule`,
   narożnik 3 px, tło `paper`. `.chip--start` (musztarda w obrysie tuszem) to
   punkt startu, `.chip--gap` (koralowa linia przerywana) to temat do
   powtórzenia.
 
 ### Callout
-- **`.call`**: kobaltowe koło 30 px z białą cyfrą Condensed. Numeruje
+- **`.call`**: kobaltowe koło 30 px z białą cyfrą Noto Sans. Numeruje
   elementy schematu i jego legendę (1–4). W SVG ten sam punkt łączy cienka
   linia 1.5 px `ink` z miejscem na rysunku.
 
@@ -712,18 +713,18 @@ strzałka w prawo prowadzi na inną stronę. Na tuszu rolę kobaltu przejmuje
   Używają go karta zadania, karta wyniku, okaz metody na
   `/zakres-materialu/`, rozwijane menu i zdjęcie na `/o-nas/`.
 - **Zdjęcie `.photo`**: `figure` ze zdjęciem w `.sheet`, kadr 3:2, podpis
-  Barlow 500 w `ink-2`. Tylko prawdziwe osoby z zespołu.
+  Noto Sans 400 w `ink-2`. Tylko prawdziwe osoby z zespołu.
 - **Lista wierszy `.rows`**: linia 1 px `rule` między wierszami i pod ostatnim,
   wiersz 24 px, wariant `--compact` 12 px. Na początku
   części nie ma linii nad pierwszym wierszem. Używają jej zasady, FAQ, strony
   prawne, spis działów i źródła na `/zakres-materialu/`.
 - **Wyjaśnienie `.row-note`**: jedna linijka prostym językiem pod oficjalną
-  nazwą, Barlow 500 `--fs-ui` w `text-2`. Działy i wymagania CKE na
+  nazwą, Noto Sans 400 `--fs-ui` w `text-2`. Działy i wymagania CKE na
   `/zakres-materialu/`.
 - **Fakty `.facts`**: trzy liczby o egzaminie w jednym wierszu, szeryf 600
   `--fs-subtitle`, pod nimi `.fine` ze źródłem. Nad spisem działów na
   `/zakres-materialu/`.
-- **Zasady `.principles`**: nazwa Barlow 600 `--fs-title`, pod nią jedno–trzy
+- **Zasady `.principles`**: nazwa Noto Sans 600 `--fs-title`, pod nią jedno–trzy
   zdania w `ink-2`. Strona główna („Dlaczego egzaminy.net?”) i `/o-nas/`.
 - **Pasek nagłówka `.sheet__head`**: etykieta po lewej, `.tag` po prawej, linia
   `rule` pod spodem, min. 62 px. Karta wyniku i okaz metody.
@@ -734,14 +735,14 @@ strzałka w prawo prowadzi na inną stronę. Na tuszu rolę kobaltu przejmuje
 - **Karta zadania**: `.sheet`, padding `clamp(20px, 3vw, 40px)`, wypełnia
   kolumnę treści.
 - **Karta wyniku**: `.sheet`. Od 700 px dzieli się `5fr | 7fr` (tarcza | obszary) z pionową linią `rule`.
-- **Listy definicji** (`dl`, punkty, zasady, FAQ): tytuł Barlow 600, opis
+- **Listy definicji** (`dl`, punkty, zasady, FAQ): tytuł Noto Sans 600, opis
   szeryfem w `ink-2`, wiersze oddzielone `rule`. Wszystkie odpowiedzi FAQ
   są widoczne, bez akordeonu.
 
 ### Inputs / Fields
 - **Opcja odpowiedzi** (`answer-option`): prawdziwe `radio` w `fieldset`,
-  obrys 1.5 px `rule`, narożnik 3 px, okrągły klucz A–D (Condensed),
-  wartość Condensed 600 `--fs-title`, min. 56 px. Cztery stany różnią się
+  obrys 1.5 px `rule`, narożnik 3 px, okrągły klucz A–D,
+  wartość Noto Sans 600 `--fs-title`, min. 56 px. Cztery stany różnią się
   więcej niż kolorem:
   - **Pod kursorem** (tylko mysz i tylko odpowiedź, którą można jeszcze
     wybrać; na dotyk w chwili naciśnięcia): cienki obrys `cobalt`, klucz
@@ -755,12 +756,12 @@ strzałka w prawo prowadzi na inną stronę. Na tuszu rolę kobaltu przejmuje
   linia 3 px, i stoi zaraz za wartością. Wiersz nie zmienia wysokości.
   Focus: 3 px kobalt na całym wierszu.
 - **Podpowiedzi** (`.hints`): lewa linia 3 px: pierwsza i druga `cobalt-30`,
-  trzecia `cobalt`. Etykieta „Podpowiedź n” to Barlow Condensed
-  600 `--fs-label` w wersalikach. `aria-live="polite"`.
+  trzecia `cobalt`. Etykieta „Podpowiedź n” to Label
+  w wersalikach, treść Noto Sans. `aria-live="polite"`.
 
 ### Navigation
-- **Header** (sticky): znak, wordmark „egzaminy” Condensed 600 + „.net” w
-  `ink-2`, pod nim etykieta przedmiotu. Nawigacja Barlow 500 na stronie
+- **Header** (sticky): znak, rysunek słowa „egzaminy” + „.net” w
+  `ink-2`, pod nim przedmiot zwykłymi literami. Nawigacja Noto Sans 400 na stronie
   głównej od 1440 px (Jak to działa?, Wynik diagnozy, Mapa umiejętności, Bezpłatnie
   i pełny dostęp, Najczęstsze pytania), na podstronach od 1100 px; niżej
   hamburger 44 px z tymi samymi linkami. Od 1440 px odstępy po obu stronach
@@ -779,7 +780,7 @@ strzałka w prawo prowadzi na inną stronę. Na tuszu rolę kobaltu przejmuje
 - **Znak marki:** otwarty łuk ¾ okręgu w kolorze tekstu z kobaltowym punktem.
 
 ### Schemat (signature)
-`figure.scheme` to wspólna rama rysunku: podpis Condensed `--fs-title` z linią
+`figure.scheme` to wspólna rama rysunku: podpis Noto Sans 600 `--fs-title` z linią
 `ink`, tag, SVG (max 560 px) i numerowana legenda w HTML, zawsze w jednej
 kolumnie. Numery `.s-call` na
 rysunku odpowiadają numerom `.call` w legendzie. Używają jej hero strony
@@ -802,7 +803,7 @@ koralowy 3 px; obrys nie cienieje, gdy rysunek się zmniejsza.
 
 **Hero:** tag „Schemat · liczby przykładowe”, legenda 1–4. Cztery etapy połączone
 drogą tuszu 3 px: tarcza diagnozy (tor `paper-2` 14 px, łuk kobaltu,
-liczba Condensed), trójkąt mapy (kobaltowy węzeł, musztardowy węzeł podstaw,
+liczba szeryfem), trójkąt mapy (kobaltowy węzeł, musztardowy węzeł podstaw,
 pusty koralowy węzeł z przerywaną pętlą powrotu), tydzień sesji (kobaltowe
 prostokąty, dzień bez sesji przerywany), postępy (musztardowe słupki,
 ostatni kobaltowy). Każdy kształt ma obrys tuszem 2.5–3 px.
@@ -820,8 +821,8 @@ egzaminu; nowy materiał (VII–VIII) odchodzi od niej i wraca tuż przed celem.
 - **Rysunek** ze znaków schematu: `.s-edge`, `.s-node--base` (początek),
   `.s-node` (nowy materiał), `.s-goal` (egzamin). Punkty etapów mają 16 px, cel
   20 px, temat to mały punkt 8 px; wszystkie z obrysem `--w-spine` na swojej gałęzi.
-- **Pismo** jak w obszarach wyniku: tytuł etapu `.group__title`, temat Barlow
-  500 `--fs-ui`, wiersze z linią `rule`. Wymagania CKE mają prosty opis, a
+- **Pismo** jak w obszarach wyniku: tytuł etapu `.group__title`, temat Noto Sans
+  400 `--fs-ui`, wiersze z linią `rule`. Wymagania CKE mają prosty opis, a
   nazwę urzędową jako `.row-note`: pod nim, od 1440 px obok.
 - Każdy wiersz rysuje swój kawałek linii, więc łamanie tekstu jej nie
   przerywa. Wiersz, przez który biegnie też druga gałąź, ma `.tree__on-2`.
@@ -829,17 +830,17 @@ egzaminu; nowy materiał (VII–VIII) odchodzi od niej i wraca tuż przed celem.
 ### Drabinka pomocy
 `.ladder`: pionowa linia 3 px `ink`, punkty 16 px z obrysem tuszem. Pierwszy
 (zadanie) musztardowy, ostatni (wyjaśnienie) kobaltowy, podpowiedzi z
-paskiem `paper-2`/kobalt pokazującym, ile mówią. Kroki Condensed w
-wersalikach, opis szeryfem w `ink-2`.
+paskiem `paper-2`/kobalt pokazującym, ile mówią. Kroki Noto Sans 600,
+opis szeryfem w `ink-2`.
 
 ### Wynik i obszary
 - **Tarcza wyniku:** tor `paper-2` 11 px, kobaltowy łuk 11 px, musztardowy
-  punkt końcowy z obrysem tuszem, liczba Condensed i podpis „orientacyjny
+  punkt końcowy z obrysem tuszem, liczba szeryfem i podpis „orientacyjny
   poziom przygotowania”. **Bez skali kresek.** Zawsze tag demo i dopisek,
   że to nie prognoza wyniku egzaminacyjnego.
 - **Kolejność w jednej kolumnie (poniżej 960 px):** karta wyniku, ilustracja
   ~160 px, przycisk. Treść przed dodatkiem.
-- **Paski obszarów:** 6 px, narożnik 3 px, kolor stanu na torze `paper-2`, nazwa Barlow i procent Condensed.
+- **Paski obszarów:** 6 px, narożnik 3 px, kolor stanu na torze `paper-2`, nazwa i procent Noto Sans.
 - **Glify stanu:** `good` pełne koło kobaltu, `mid` koło z obrysem
   tuszem (na tuszu: musztardą) wypełnione w połowie musztardą, `rep` pusty koralowy okrąg.
   Jedyne etykiety stanów: „Dobrze poszło”, „Warto utrwalić”, „Warto
@@ -857,14 +858,14 @@ tekstu (kanwa max 1516 px).
 > klawiatury nie traktujemy jako wzorca dla nowych schematów.
 
 ### Pytania rodzica
-Trzy pytania (Barlow 600) **obok siebie** na całej szerokości części
+Trzy pytania (Noto Sans 600) **obok siebie** na całej szerokości części
 (`.part__full.parent`), od 700 px; niżej jedno pod drugim. Każde ma numer
-(`.call` z krótką linią `.ptr`), odpowiedź-figurę i podpis Condensed w
+(`.call` z krótką linią `.ptr`), odpowiedź-figurę i podpis Noto Sans w
 `ink-2`: **dni** (siedem kwadratów do 34 px z narożnikiem 3 px; dzień z
 sesją kobaltowy, bez sesji z przerywanym obrysem), **trend** (kobaltowa
 linia 3 px na osi `rule`, musztardowy punkt startu z obrysem tuszem,
 kobaltowy punkt końcowy z takim samym obrysem), **tagi tematów**
-(przerywany koralowy obrys, Condensed). Pytania, figury i podpisy mają
+(przerywany koralowy obrys). Pytania, figury i podpisy mają
 wspólne wiersze (subgrid). Nad rzędem linia 1 px `ink`, między kolumnami
 linia 1 px `rule`, bez kart i teł.
 
@@ -873,7 +874,7 @@ dopisek o pełnym dostępie 8/12. Lead, tekst o e-mailu i drugie pytanie w
 obu rzędach zaczynają się w tej samej osi.
 
 **E-mail** (`.mail`): wiersz pod trzema odpowiedziami, za linią `rule`.
-Koperta obrysem tuszem 2.5 px z kobaltowym punktem, tytuł Barlow 600 i
+Koperta obrysem tuszem 2.5 px z kobaltowym punktem, tytuł Noto Sans 600 i
 zdanie o cotygodniowej wiadomości.
 
 ### Odpowiedzi dla ucznia
@@ -906,7 +907,7 @@ wejściu w widok. Na podstronie stoi na starcie: bez łuku i liczby, kreski z
 
 Wariant `/zakres-materialu/`: zamiast tarczy puste przerywane okręgi
 (`.zm-map`) w dwóch kolumnach po pięć, po jednym na wiersz spisu działów, z
-krótką nazwą tematu (Barlow 600) i musztardowym punktem przy pierwszym. Po
+krótką nazwą tematu (Noto Sans 600) i musztardowym punktem przy pierwszym. Po
 wejściu w widok punkt raz przeskakuje przez wszystkie okręgi i wraca na start.
 
 ### Lists
@@ -914,7 +915,7 @@ wejściu w widok punkt raz przeskakuje przez wszystkie okręgi i wraca na start.
   wcięcie 1.35em). Globalny reset zostaje, więc w prozie **zawsze**
   dodajemy `class="list"`.
 - **`.ticks`**: krótka kreska zamiast punktora; w pełnym dostępie przerywana.
-- **Drobny dopisek `.fine`**: Barlow 500 `--fs-ui` w `ink-2`, max 40rem;
+- **Drobny dopisek `.fine`**: Noto Sans 400 `--fs-ui` w `ink-2`, max 40rem;
   `--line` dodaje linię `rule` nad tekstem.
 - **Dokumenty**: linki zewnętrzne to `.link-btn` ze strzałką `↗`.
 
@@ -980,7 +981,7 @@ kolorów, obrysów, narożników, cieni i krojów.
 - **Do** zaczynaj każdą sekcję linią 1 px `ink`, z nagłówkiem w lewej kolumnie (4/12) i treścią w prawej (8/12) od 960 px.
 - **Do** dawaj każdemu przyciskowi narożnik 3 px i strzałkę.
 - **Do** obrysowuj tuszem każdy musztardowy kształt na papierze.
-- **Do** składaj każdą liczbę (%, „0 zł”, numery kroków, dni) w Barlow Condensed z `tabular-nums`.
+- **Do** składaj każdą liczbę (%, „0 zł”, numery kroków, dni) z `tabular-nums`; liczbę, która jest wynikiem, szeryfem 600.
 - **Do** rozróżniaj stan umiejętności kształtem, tekstem i procentem, nigdy samym kolorem.
 - **Do** oznaczaj każde dane demonstracyjne tagiem („Przykład — dane demonstracyjne”) i pisz, że wynik to orientacyjny poziom, nie prognoza.
 - **Do** w prozie używaj wyłącznie `.list`.
@@ -999,4 +1000,4 @@ kolorów, obrysów, narożników, cieni i krojów.
 - **Don't** buduj rzędów identycznych kart z ikonami ani nie stawiaj pełnego dostępu jako równorzędnej kolumny obok planu bezpłatnego.
 - **Don't** używaj zieleni, żółci i czerwieni z ekranu aplikacji ani jego etykiet („do powtórki”, „Gotowość”) jako stanów.
 - **Don't** łącz mapy zależności z tarczą i paskami poziomów w jeden obraz.
-- **Don't** używaj wersalików poza etykietami Barlow Condensed, etykiet poniżej 14 px ani wag poniżej 400.
+- **Don't** używaj wersalików w etykietach dłuższych niż trzy słowa, etykiet poniżej 14 px ani wag innych niż 400 i 600.
