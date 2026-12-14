@@ -9,6 +9,18 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-14 — Strony publiczne: decyzje P1–P6
+
+- **Decision:** (P1) Strona główna ma teksty prototypu, poprawione tam, gdzie przeczą aplikacji. (P2) Pytanie o klasę 7 lub 8 zostaje. (P3) Przykładowy wynik bez konta wygląda jak w aplikacji: poziom słowami, bez procentów i ocen tematów. (P4) Oferta opisuje dzisiejszy okres próbny z jego datą, bez „wkrótce” i newslettera. (P5) Mapa ma 9 tematów z dopiskiem, że to wybór; nazwy stanów „Dobrze poszło”, „Warto utrwalić”, „Warto powtórzyć” i „Do sprawdzenia” obowiązują w całej aplikacji. (P6) Publikujemy regulamin i politykę z tego repozytorium, w etapie 3.4, z nowymi numerami wersji; rozbieżności z aplikacją są zadaniami.
+- **Context:** Prototyp i aplikacja mówiły co innego o wyniku, ofercie i stanach umiejętności, a rodzice akceptują dziś wersje dokumentów, do których nie ma tekstów. Właściciel aplikacji przeszedł pytania po kolei.
+- **Consequences:** Szczegóły w `specs/2026-12-14-migracja-designu.md` §8.4. Zadania HP-22–HP-25. Teksty stanów zmienią się też na ekranach ucznia i rodzica. Newsletter (HP-18) nie wchodzi na stronę. Prawnik ocenia, czy dotychczasowi rodzice muszą zaakceptować dokumenty ponownie.
+
+### 2026-12-14 — Strony publiczne wchodzą do migracji razem z treścią
+
+- **Decision:** Strona główna, `/o-nas/`, `/zakres-materialu/`, polityka prywatności i regulamin przechodzą z `prototype/homepage-plansza/` do aplikacji razem z treścią, jako część migracji designu.
+- **Context:** Wcześniej plan przenosił tylko wygląd, a treść odkładał. Strona główna, nagłówek i stopka wymagają połączenia z tym, co aplikacja już ma.
+- **Consequences:** Etap 3 w `specs/2026-12-14-migracja-designu.md` dzieli się na 3.1–3.4; sposób łączenia opisuje §8. Pytania P1–P6 z §8.4 rozstrzyga wpis „Strony publiczne: decyzje P1–P6”.
+
 ### 2026-12-14 — Dwa kroje zamiast trzech: Source Serif 4 i Noto Sans
 
 - **Decision:** Barlow i Barlow Condensed wychodzą z systemu. Source Serif 4: nagłówki, tekst do czytania i duże liczby. Noto Sans (z Noto Sans Math dla znaków): zadania, kontrolki, etykiety. Wagi 400 i 600. Znak słowny to rysunek SVG w niezmienionym kształcie. Wersaliki tylko w etykietach 14 px do trzech słów. Na telefonie przycisk diagnozy mieści się w jednym wierszu od 360 px.

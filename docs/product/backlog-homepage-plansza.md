@@ -401,3 +401,75 @@ Zadania zatwierdzonej wersji strony: `prototype/homepage-plansza/` ze wszystkimi
 - `NoExperimentBecause:` przegląd ekspercki; rozmowy z rodzicami są w HP-14
 - `Source:` notatki właściciela z 2026-12-13 w `docs/product/backlog.md`
 - `LabelsUsed:` OpenQuestion
+
+### 2026-12-14 — [Ticket] Polityka prywatności: trzy poprawki przed etapem 3.4
+
+- `Id:` HP-22
+- `Summary:` Poprawić 14 dni, GA4 z banerem zgód i zdanie o imieniu ucznia.
+- `Priority:` P1
+- `Status:` planned
+- `Audience:` parent
+- `ProblemOrOpportunity:` Polityka opisuje trzy rzeczy inaczej, niż działa aplikacja.
+- `DirectObservation:` (1) §5 i §8 liczą 14 dni od ukończenia diagnozy, aplikacja od jej rozpoczęcia (ADR-018 §9). (2) §2, §3, §7, §8 i §10 opisują GA4 i baner zgód, których nie ma; GA4 wymienia też regulamin §4. (3) §2 mówi „Nie wymagamy imienia ucznia”, a formularz dodania dziecka wymaga imienia lub nazwy (`ChildrenPage.tsx`, 1–40 znaków) i klasy.
+- `NextAction:` Poprawić `prototype/homepage-plansza/polityka-prywatnosci/` i `regulamin/` oraz ich źródła w `docs/privacy policy and terms of service/`, potem `/legal-document-review`.
+- `Effort:` S
+- `Confidence:` high
+- `OwnerDecisionNeeded:` no — zgoda właściciela 2026-12-14
+- `RecommendationState:` prioritize
+- `NoExperimentBecause:` zgodność dokumentów prawnych z aplikacją, nie hipoteza
+- `Source:` decyzja P6 z 2026-12-14, `specs/2026-12-14-migracja-designu.md` §8.4
+- `LabelsUsed:` DirectObservation | VerifiedFact
+
+### 2026-12-14 — [Ticket] Regulamin i polityka: uzupełnić opis tego, co robi aplikacja
+
+- `Id:` HP-23
+- `Summary:` Dopisać do dokumentów zasady, które aplikacja już ma.
+- `Priority:` P1
+- `Status:` planned
+- `Audience:` parent
+- `ProblemOrOpportunity:` Dokumenty mają luki w nawiasach albo pomijają rzeczy, które aplikacja robi z danymi.
+- `DirectObservation:` Z podręcznika aplikacji (rozdz. 14, „stan dziś”) i kodu: link lub kod dla dziecka jest jednorazowy i ważny 15 minut, a rodzic może usunąć urządzenie (regulamin §7); usunięcie dziecka lub konta zleca się w aplikacji, z 30 dniami na wycofanie (regulamin §6 i §11); kopie zapasowe wygasają po 30 dniach (polityka §5). Polityka pomija klasę dziecka i e-mail rodzica podany przez gościa, usuwany po wysłaniu wyniku. W §10 brakuje ciasteczek sesji rodzica, ucznia i gościa. Regulamin §7 mówi o „bezpłatnej sesji próbnej”, a aplikacja ma okres próbny (P4).
+- `NextAction:` Uzupełnić dokumenty. Właściciel podaje dane administratora, e-mail i dostawców. Sprawdzić na serwerze, czy stare kopie naprawdę są usuwane: robi to zadanie instalowane ręcznie. Potem `/legal-document-review`.
+- `Effort:` M
+- `Confidence:` high
+- `OwnerDecisionNeeded:` yes — dane administratora, adres e-mail i dostawcy
+- `RecommendationState:` prioritize
+- `NoExperimentBecause:` zgodność dokumentów prawnych z aplikacją, nie hipoteza
+- `Source:` decyzja P6 z 2026-12-14, `specs/2026-12-14-migracja-designu.md` §8.4
+- `LabelsUsed:` DirectObservation | VerifiedFact | OpenQuestion
+
+### 2026-12-14 — [Ticket] Regulamin i polityka: pytania do prawnika
+
+- `Id:` HP-24
+- `Summary:` Zebrać odpowiedzi prawnika, bez których nie można opublikować dokumentów.
+- `Priority:` P1
+- `Status:` planned
+- `Audience:` parent
+- `ProblemOrOpportunity:` Kilku zapisów nie da się ustalić na podstawie aplikacji.
+- `DirectObservation:` Rodzice zaakceptowali `terms-v1` i `privacy-v1`, do których nie było tekstów. Podstawa prawna danych dziecka (polityka §3), art. 22 RODO (§6) i tryb rozwiązania umowy (regulamin §11) mają w dokumentach nawiasy do uzupełnienia.
+- `NextAction:` Przekazać prawnikowi oba dokumenty po HP-22 i HP-23 z pytaniami: (1) czy dotychczasowi rodzice muszą zaakceptować je ponownie; (2) jaka jest podstawa prawna danych dziecka, także w diagnozie bez konta; (3) czy dobór zadań podlega art. 22 RODO; (4) jak i kiedy rozwiązuje się umowa; (5) czy okresy przechowywania są właściwe; (6) czy politykę rodzic ma akceptować, czy tylko się z nią zapoznać.
+- `Effort:` M
+- `Confidence:` high
+- `OwnerDecisionNeeded:` yes — wybór prawnika i akceptacja odpowiedzi
+- `RecommendationState:` prioritize
+- `NoExperimentBecause:` zgodność dokumentów prawnych z aplikacją, nie hipoteza
+- `Source:` decyzja P6 z 2026-12-14, `specs/2026-12-14-migracja-designu.md` §8.4
+- `LabelsUsed:` DirectObservation | OpenQuestion
+
+### 2026-12-14 — [Ticket] Aplikacja: rozbieżności z regulaminem i polityką
+
+- `Id:` HP-25
+- `Summary:` Dostosować aplikację tam, gdzie dokumenty mówią więcej, niż ona robi.
+- `Priority:` P1
+- `Status:` planned
+- `Audience:` parent
+- `ProblemOrOpportunity:` Rodzic akceptuje dokumenty, których nie może przeczytać, a część ich zapisów nie ma pokrycia w aplikacji.
+- `DirectObservation:` (1) Przy rejestracji, dodawaniu dziecka i zapisie wyniku gościa nie ma linków do dokumentów. (2) Rejestracja wymaga akceptacji polityki, a regulamin §6 mówi o zapoznaniu się z nią. (3) Nie znaleziono mechanizmu ponownej akceptacji ani powiadamiania o zmianach, o których mówią polityka §12 i regulamin §13. (4) Według podręcznika aplikacji nic nie usuwa starych zdarzeń bezpieczeństwa, wygasłych sesji i nieaktywnych kont (karty `FAC-87` i `FAC-90` w repozytorium aplikacji).
+- `NextAction:` W 3.4: strony, linki i nowe numery wersji (`IDENTITY_ACTIVE_TERMS_VERSION`, `IDENTITY_ACTIVE_PRIVACY_VERSION`; zmiana na produkcji za osobną zgodą). Punkty 2 i 3 po odpowiedzi prawnika (HP-24). Punkt 4 prowadzą karty aplikacji; nie zakładać nowych. Przed startem właściciel potwierdza, że osoba wskazana przy `FAC-89` nie robi tego równolegle.
+- `Effort:` M
+- `Confidence:` high
+- `OwnerDecisionNeeded:` yes — potwierdzenie w sprawie `FAC-89`
+- `RecommendationState:` prioritize
+- `NoExperimentBecause:` zgodność dokumentów prawnych z aplikacją, nie hipoteza
+- `Source:` decyzja P6 z 2026-12-14, `specs/2026-12-14-migracja-designu.md` §8.4
+- `LabelsUsed:` DirectObservation | VerifiedFact
