@@ -9,6 +9,12 @@ Newest first. Each entry: date, decision, context, and consequences.
 
 ## Log
 
+### 2026-12-14 — Migracja designu do aplikacji: zakres i kolejność
+
+- **Decision:** (1) Motyw ciemny powstanie na podstawie nowego designu, w osobnym kroku. (2) Stany umiejętności w aplikacji przechodzą z zieleni, żółci i czerwieni na kobalt, musztardę i koral, zawsze ze znakiem i słowem. (3) Nowy design zastępuje stary dokument w repozytorium aplikacji; stary zostaje do wglądu jako `ui-design/design-old.md`. (4) Panel personelu na razie bez przebudowy układu.
+- **Context:** Plan migracji `specs/2026-12-14-migracja-designu.md`. Najpierw przenosimy wygląd, treścią zajmiemy się później.
+- **Consequences:** Aplikacja jest tylko jasna do czasu etapu z motywem ciemnym. Po etapie 1 o designie rozstrzyga `ui-design/design-system-foundations.md` w aplikacji, a to repozytorium zostaje miejscem prototypów. Zdanie „Zielone, żółte, czerwone…” na stronie głównej aplikacji zmieni się razem z kolorami na: „Widzisz, co już idzie dobrze, a co warto powtórzyć, zanim pokaże to egzamin.” Właściciel aplikacji zgodził się na te zmiany.
+
 ### 2026-12-14 — Powrót do papieru `#F3F0E8`
 
 - **Decision:** Tło strony wraca do `#F3F0E8`. Razem z nim `cobalt-30` `#B2BBCF`, `mustard-30` `#EDDDB9` i linie na tuszu; `cobalt-10` to teraz `#DEDEE0`.
